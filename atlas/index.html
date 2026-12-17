@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everything Is a Lie — How Many Knobs Does a Theory Really Have?</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --bg-elevated: #ffffff;
+    --bg-subtle: #f2f1ec;
+    --bg-code: #f4f3ee;
+    --border: #e4e2da;
+    --border-strong: #cfcbb9;
+    --ink: #14171f;
+    --ink-soft: #434a59;
+    --ink-muted: #6b7280;
+    --accent: #1d4ed8;
+    --accent-soft: rgba(29, 78, 216, 0.10);
+    --accent-border: rgba(29, 78, 216, 0.28);
+    --coral: #dc2626;
+    --coral-soft: rgba(220, 38, 38, 0.10);
+    --coral-border: rgba(220, 38, 38, 0.30);
+    --emerald: #047857;
+    --emerald-soft: rgba(4, 120, 87, 0.10);
+    --emerald-border: rgba(4, 120, 87, 0.30);
+    --amber: #b45309;
+    --amber-soft: rgba(180, 83, 9, 0.11);
+    --amber-border: rgba(180, 83, 9, 0.30);
+    --canvas-bg: #0f172a;
+    --canvas-border: #1e293b;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b101b;
+    --bg-elevated: #111827;
+    --bg-subtle: #162033;
+    --bg-code: #141d2e;
+    --border: #22304a;
+    --border-strong: #33486e;
+    --ink: #eef2f7;
+    --ink-soft: #b6c2d4;
+    --ink-muted: #8292ab;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --accent-border: rgba(96, 165, 250, 0.32);
+    --coral: #fb7185;
+    --coral-soft: rgba(251, 113, 133, 0.14);
+    --coral-border: rgba(251, 113, 133, 0.35);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52, 211, 153, 0.13);
+    --emerald-border: rgba(52, 211, 153, 0.32);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.13);
+    --amber-border: rgba(251, 191, 36, 0.32);
+    --canvas-bg: #080d17;
+    --canvas-border: #22304a;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Top Navigation */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topnav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand:hover {
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    color: var(--ink-soft);
+    font-size: 0.87rem;
+    font-weight: 500;
+  }
+  .nav-links a:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .theme-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 60px;
+  }
+
+  .kicker {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    max-width: 820px;
+    color: var(--ink);
+  }
+
+  .hero-sub {
+    margin-top: 20px;
+    font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+    color: var(--ink-soft);
+    max-width: 720px;
+    line-height: 1.55;
+  }
+
+  .hero-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid transparent;
+  }
+  .btn-primary:hover {
+    text-decoration: none;
+    opacity: 0.92;
+  }
+
+  .btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-secondary:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+  }
+
+  /* Section Headings */
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 12px;
+  }
+
+  .lead {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 760px;
+    margin-bottom: 24px;
+  }
+  .lead strong {
+    color: var(--ink);
+  }
+
+  /* Definition Callout */
+  .def-callout {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .def-callout p {
+    font-size: 1.03rem;
+    color: var(--ink);
+  }
+  .def-callout p + p {
+    margin-top: 8px;
+    color: var(--ink-soft);
+  }
+
+  /* Interactive SU(5) Stage */
+  .interactive-stage {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(290px, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .canvas-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    min-height: 360px;
+    background: var(--canvas-bg);
+    border: 1px solid var(--canvas-border);
+    border-radius: 11px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .canvas-wrap:active {
+    cursor: grabbing;
+  }
+
+  .canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .canvas-hint {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    pointer-events: none;
+  }
+
+  .canvas-legend {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    pointer-events: none;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-surface { background: #38bdf8; }
+  .dot-live { background: #facc15; box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35); }
+  .dot-pdg { background: #fb7185; box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.40); }
+
+  .camera-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .chip-btn:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .chip-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Controls & Readout Panel */
+  .controls-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .control-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .control-box h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+
+  .slider-row {
+    margin-bottom: 14px;
+  }
+  .slider-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .slider-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .slider-val {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slider-sub {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .readout-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .readout-table th {
+    text-align: left;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding: 0 0 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .readout-table th:not(:first-child),
+  .readout-table td:not(:first-child) {
+    text-align: right;
+  }
+
+  .readout-table td {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.84rem;
+  }
+  .readout-table td:first-child {
+    font-family: var(--sans);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .readout-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .miss-ok {
+    color: var(--emerald);
+    font-weight: 700;
+  }
+  .miss-bad {
+    color: var(--coral);
+    font-weight: 700;
+  }
+
+  .verdict-strip {
+    background: var(--coral-soft);
+    border: 1px solid var(--coral-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+  .verdict-strip strong {
+    color: var(--coral);
+  }
+
+  /* 4 Property Cards */
+  .prop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .prop-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .prop-card h3 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-bottom: 7px;
+    color: var(--ink);
+  }
+
+  .prop-card p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* Model Cards */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .model-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .model-card:hover {
+    border-color: var(--border-strong);
+  }
+  .model-card.hidden {
+    display: none;
+  }
+
+  .model-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .model-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-out {
+    background: var(--coral-soft);
+    color: var(--coral);
+    border: 1px solid var(--coral-border);
+  }
+
+  .badge-future {
+    background: var(--amber-soft);
+    color: var(--amber);
+    border: 1px solid var(--amber-border);
+  }
+
+  .badge-base {
+    background: var(--bg-subtle);
+    color: var(--ink-soft);
+    border: 1px solid var(--border-strong);
+  }
+
+  .counts-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .count-cell {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 8px;
+    text-align: center;
+  }
+
+  .count-num {
+    font-family: var(--mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .count-cell.highlight-tested .count-num {
+    color: var(--coral);
+  }
+  .count-cell.highlight-future .count-num {
+    color: var(--amber);
+  }
+
+  .count-lbl {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    margin-top: 3px;
+    line-height: 1.2;
+  }
+
+  .model-desc {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .model-test {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .model-test strong {
+    color: var(--ink);
+  }
+
+  /* Contrast Callout */
+  .contrast-box {
+    margin-top: 20px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+
+  .contrast-item h3 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .contrast-item p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  /* Neutrino Window Widget */
+  .neutrino-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nu-svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .nu-svg {
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+    display: block;
+  }
+
+  .nu-controls {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+  }
+
+  .nu-status {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 17px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nu-status-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .nu-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .nu-metric {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+
+  .nu-metric-lbl {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+  .nu-metric-val {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Symmetry Library Cards */
+  .sym-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+  }
+
+  .sym-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sym-index {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .sym-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .sym-card p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* Check It Yourself & Non-Claims */
+  .verify-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .cmd-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cmd-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .cmd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .cmd-row code {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink);
+    overflow-x: auto;
+  }
+
+  .copy-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink-soft);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .check-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.88rem;
+  }
+
+  .check-table th {
+    text-align: left;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .check-table td {
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .check-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .check-table code {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+
+  .nonclaims-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+
+  .nonclaims-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .nonclaims-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .nonclaims-list li {
+    font-size: 0.91rem;
+    color: var(--ink-soft);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .nonclaims-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-muted);
+  }
+
+  .nonclaims-list strong {
+    color: var(--ink);
+  }
+
+  /* Footer */
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .footer-links a {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 920px) {
+    .interactive-stage,
+    .model-grid,
+    .contrast-box,
+    .nu-controls,
+    .verify-grid {
+      grid-template-columns: 1fr;
+    }
+    .prop-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links {
+      display: none;
+    }
+    .prop-grid {
+      grid-template-columns: 1fr;
+    }
+    .counts-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero {
+      padding: 48px 0 40px;
+    }
+    section {
+      padding: 40px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Primary">
+  <div class="topnav-inner">
+    <a href="#top" class="brand">Everything Is a Lie</a>
+    <div class="nav-links">
+      <a href="#definition">Definition</a>
+      <a href="#findings">Findings</a>
+      <a href="#neutrino-window">Neutrino Window</a>
+      <a href="#symmetry-library">Symmetry Library</a>
+      <a href="#verify">Check It Yourself</a>
+    </div>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">
+      <span id="themeIcon" aria-hidden="true">☾</span>
+      <span id="themeLabel">Dark</span>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <span class="kicker">Machine-checked in Lean 4</span>
+    <h1>How many knobs does a theory of physics really have?</h1>
+    <p class="hero-sub">
+      A machine-checked answer in Lean 4, and what it says about physics beyond the Standard Model.
+      Among the 108 beyond-the-Standard-Model extensions in our compiled multi-sector catalog, every one has either already failed a measurement or makes only future predictions.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#definition">Try the interactive SU(5) surface ↓</a>
+      <a class="btn-secondary" href="#findings">See the findings</a>
+    </div>
+  </section>
+
+  <!-- SECTION 1: THE DEFINITION, SHOWN -->
+  <section id="definition">
+    <div class="section-num">Section 1 · The Definition, Shown</div>
+    <h2>Count knobs on the output side, not in the equations.</h2>
+    <p class="lead">
+      Counting constants written in a Lagrangian is fragile: rewrite the variables and the number changes.
+      Count what the theory lets you observe instead.
+    </p>
+
+    <div class="def-callout">
+      <p>
+        <strong>Parameter:</strong> the smallest number of dials that sweeps out every outcome the theory allows.
+      </p>
+      <p>
+        <strong>Prediction:</strong> the number of measurable quantities minus the number of parameters.
+      </p>
+    </div>
+
+    <p class="lead">
+      <strong>Worked example: simplest one-scale SU(5) unification.</strong>
+      You measure three force strengths at the Z-boson mass: electromagnetic (α<sub>em</sub><sup>−1</sup>),
+      weak mixing (sin<sup>2</sup>θ<sub>W</sub>), and strong (α<sub>s</sub><sup>−1</sup>).
+      The theory has only two dials: the shared coupling strength α<sub>G</sub><sup>−1</sup> and the unification scale
+      <em>t</em> = ln(M<sub>GUT</sub> / M<sub>Z</sub>) / (2π). Turning them sweeps out a two-dimensional surface inside three-dimensional space.
+      Try hitting the measured PDG 2024 dot with the two sliders below.
+    </p>
+
+    <div class="interactive-stage">
+      <div class="canvas-panel">
+        <div class="canvas-wrap" id="su5CanvasWrap">
+          <canvas id="su5Canvas" aria-label="Interactive 3D projection of the simplest SU(5) surface and the measured PDG 2024 force strengths"></canvas>
+          <div class="canvas-hint">Drag to rotate 3D view</div>
+          <div class="canvas-legend">
+            <div class="legend-row"><span class="dot dot-surface"></span><span>Allowed SU(5) surface (2 dials)</span></div>
+            <div class="legend-row"><span class="dot dot-live"></span><span>Your slider point</span></div>
+            <div class="legend-row"><span class="dot dot-pdg"></span><span>Measured PDG 2024 point</span></div>
+          </div>
+        </div>
+        <div class="camera-bar">
+          <div class="pill-group" role="group" aria-label="Camera views">
+            <button type="button" class="chip-btn active" data-cam="default">Default 3D</button>
+            <button type="button" class="chip-btn" data-cam="edge">Edge-on view (see the gap)</button>
+            <button type="button" class="chip-btn" data-cam="top">Top-down</button>
+          </div>
+          <span style="font-size: 0.78rem; color: var(--ink-muted);">One-loop SM slopes: (41/10, −19/6, −7)</span>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-box">
+          <h3>Two SU(5) Dials</h3>
+          <div class="slider-row">
+            <div class="slider-head">
+              <label class="slider-label" for="sliderAG">Unification coupling α<sub>G</sub><sup>−1</sup></label>
+              <span class="slider-val" id="valAG">42.41</span>
+            </div>
+            <input type="range" id="sliderAG" min="20" max="60" step="0.05" value="42.41">
+            <div class="slider-sub">Range: 20 to 60 (higher means weaker coupling)</div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label class="slider-label" for="sliderT">Log-scale <em>t</em> = ln(M<sub>GUT</sub>/M<sub>Z</sub>)/(2π)</label>
+              <span class="slider-val" id="valT">4.05</span>
+            </div>
+            <input type="range" id="sliderT" min="1" max="7" step="0.01" value="4.05">
+            <div class="slider-sub" id="valScale">Implied scale M<sub>GUT</sub> ≈ 1.0 × 10<sup>13</sup> GeV</div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="chip-btn" id="presetEmWeak">Match α<sub>em</sub><sup>−1</sup> &amp; sin<sup>2</sup>θ<sub>W</sub></button>
+            <button type="button" class="chip-btn" id="presetEmStrong">Match α<sub>em</sub><sup>−1</sup> &amp; α<sub>s</sub><sup>−1</sup></button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <h3>Live Output vs. PDG 2024 Data</h3>
+          <table class="readout-table">
+            <thead>
+              <tr>
+                <th>Observable</th>
+                <th>SU(5)</th>
+                <th>PDG 2024</th>
+                <th>Miss</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>α<sub>em</sub><sup>−1</sup></td>
+                <td id="outAem">127.93</td>
+                <td>127.93</td>
+                <td id="missAem" class="miss-ok">+0.00</td>
+              </tr>
+              <tr>
+                <td>sin<sup>2</sup>θ<sub>W</sub></td>
+                <td id="outSin2w">0.2313</td>
+                <td>0.2313</td>
+                <td id="missSin2w" class="miss-ok">+0.0000</td>
+              </tr>
+              <tr>
+                <td>α<sub>s</sub><sup>−1</sup></td>
+                <td id="outAs">14.07</td>
+                <td>8.47</td>
+                <td id="missAs" class="miss-bad">+5.60</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="verdict-strip" id="su5Verdict">
+          <strong>Ruled out (1 tested prediction):</strong> Matching α<sub>em</sub><sup>−1</sup> and sin<sup>2</sup>θ<sub>W</sub> leaves α<sub>s</sub><sup>−1</sup> off by <strong>+5.60</strong>—about 45× the PDG 2024 uncertainty box. No setting of the two dials lands inside the box.
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-grid">
+      <div class="prop-card">
+        <h3>You can't cheat by rewriting</h3>
+        <p>Relabeling or reshuffling a theory's internal variables never changes the outcomes it allows, so the parameter count is unchanged.</p>
+      </div>
+      <div class="prop-card">
+        <h3>You can't hide knobs</h3>
+        <p>Any smooth way of sweeping out the allowed outcomes counts, including hidden freedoms the authors did not list.</p>
+      </div>
+      <div class="prop-card">
+        <h3>Menus don't help</h3>
+        <p>Keeping a discrete list of model variants—even a countably infinite list—adds no continuous freedom to the dimension.</p>
+      </div>
+      <div class="prop-card">
+        <h3>Each prediction is a real risk</h3>
+        <p>With <em>n</em> measurable quantities and <em>r</em> dials, allowed outcomes fill zero volume. At finite precision, each prediction cuts the coverable fraction by (ε / Δ), scaling as (ε / Δ)<sup><em>n</em> − <em>r</em></sup>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FINDINGS AS MODEL CARDS -->
+  <section id="findings">
+    <div class="section-num">Section 2 · Findings</div>
+    <h2>Genuinely predictive theories exist, yet none of the 108 extensions in our compiled catalog has passed a tested prediction.</h2>
+    <p class="lead">
+      We always separate <strong>tested predictions</strong> (about quantities already measured) from
+      <strong>future predictions</strong> (about quantities not yet measured well enough). Never add the two together.
+      The Standard Model's own tested relations (ρ = 1, fermion Yukawa proportionality) are internal to the Standard Model, and single-sector flavor textures such as Gatto–Sartori–Tonin (sin<sup>2</sup>θ<sub>C</sub> = m<sub>d</sub>/m<sub>s</sub>) and Koide are isolated three-observable formulas rather than complete beyond-the-Standard-Model extensions.
+    </p>
+
+    <div class="filter-bar" role="group" aria-label="Filter model cards">
+      <button type="button" class="chip-btn active" data-filter="all">All models (4)</button>
+      <button type="button" class="chip-btn" data-filter="ruled-out">Ruled out (1)</button>
+      <button type="button" class="chip-btn" data-filter="future">Future / partial (3)</button>
+    </div>
+
+    <div class="model-grid">
+      <!-- Card 1: SU(5) -->
+      <article class="model-card" data-status="ruled-out">
+        <div class="model-head">
+          <h3 class="model-title">Simplest grand unification (one-scale SU(5))</h3>
+          <span class="badge badge-out">Ruled out</span>
+        </div>
+        <div class="counts-strip">
+          <div class="count-cell">
+            <div class="count-num">2</div>
+            <div class="count-lbl">Dials</div>
+          </div>
+          <div class="count-cell">
+            <div class="count-num">3</div>
+            <div class="count-lbl">Measurable</div>
+          </div>
+          <div class="count-cell highlight-tested">
+            <div class="count-num">1</div>
+            <div class="count-lbl">Tested pred.</div>
+          </div>
+          <div class="count-cell">
+            <div class="count-num">0</div>
+            <div class="count-lbl">Future pred.</div>
+          </div>
+        </div>
+        <p class="model-desc">
+          Two unification dials predict three measured force strengths at the Z-boson mass.
+          The allowed outcomes form a two-dimensional surface that misses the measured point.
+        </p>
+        <div class="model-test">
+          <strong>Tested by:</strong> PDG 2024 precision gauge-coupling measurements (force strengths miss the surface).
+        </div>
+      </article>
+
+      <!-- Card 2: Two-Zero A1 Neutrinos -->
+      <article class="model-card" data-status="future">
+        <div class="model-head">
+          <h3 class="model-title">Two-zero A<sub>1</sub> &amp; A<sub>2</sub> neutrino patterns</h3>
+          <span class="badge badge-future">Nearly excluded (ΛCDM)</span>
+        </div>
+        <div class="counts-strip">
+          <div class="count-cell">
+            <div class="count-num">5</div>
+            <div class="count-lbl">Dials</div>
+          </div>
+          <div class="count-cell">
+            <div class="count-num">9</div>
+            <div class="count-lbl">Measurable</div>
+          </div>
+          <div class="count-cell">
+            <div class="count-num">0</div>
+            <div class="count-lbl">Tested pred.</div>
+          </div>
+          <div class="count-cell highlight-future">
+            <div class="count-num">4</div>
+            <div class="count-lbl">Future pred.</div>
+          </div>
+        </div>
+        <p class="model-desc">
+          Setting two entries of the neutrino mass matrix (<em>M</em><sub>ee</sub> = <em>M</em><sub>eμ</sub> = 0 for A<sub>1</sub>, or <em>M</em><sub>ee</sub> = <em>M</em><sub>eτ</sub> = 0 for A<sub>2</sub>) to zero leaves 5 dials across 9 neutrino properties.
+          Both forbid leading neutrinoless double-beta decay (<em>m</em><sub>ββ</sub> = 0) and have explicit 0.0640 eV DESI DR2 witnesses; Lean proves sharp windows 0.0631–0.0724 eV for A<sub>1</sub> and 0.0625–0.0716 eV for A<sub>2</sub>, with DESI DR2 (&lt; 0.0642 eV in ΛCDM) cutting over 88% of A<sub>1</sub> and over 81% of A<sub>2</sub> to squeeze both into 0.0625–0.0642 eV.
+        </p>
+        <div class="model-test">
+          <strong>Clean model-independent test:</strong> LEGEND-1000 &amp; nEXO (double-beta decay); DESI DR2 (&lt; 0.0642 eV in ΛCDM), Euclid &amp; CMB-S4 (cosmology).
+        </div>
+      </article>
+
+      <!-- Card 3: Starobinsky Inflation -->
+      <article class="model-card" data-status="future">
+        <div class="model-head">
+          <h3 class="model-title">Starobinsky inflation</h3>
+          <span class="badge badge-future">Future pred. (n<sub>s</sub> tension)</span>
+        </div>
+        <div class="counts-strip">
+          <div class="count-cell">
+            <div class="count-num">2</div>
+            <div class="count-lbl">Dials</div>
+          </div>
+          <div class="count-cell">
+            <div class="count-num">3</div>
+            <div class="count-lbl">Measurable</div>
+          </div>
+          <div class="count-cell">
+            <div class="count-num">0</div>
+            <div class="count-lbl">Tested pred.</div>
+          </div>
+          <div class="count-cell highlight-future">
+            <div class="count-num">1</div>
+            <div class="count-lbl">Future pred.</div>
+          </div>
+        </div>
+        <p class="model-desc">
+          Adding a curvature-squared term (<em>R</em><sup>2</sup>) to gravity locks the gravitational-wave ratio to the spectral tilt: <em>r</em> = 3(1 − <em>n</em><sub>s</sub>)<sup>2</sup>.
+          ACT DR6 + Planck + lensing (arXiv:2511.06640, 2025) gives <em>n</em><sub>s</sub> ≈ 0.974 ± 0.003, putting <em>N</em><sub>e</sub> = 55–60 in 2–3σ tension (matching the center needs <em>N</em><sub>e</sub> ≈ 77).
+        </p>
+        <div class="model-test">
+          <strong>Will be tested by:</strong> LiteBIRD &amp; CMB-S4 (B-mode ratio <em>r</em> = 3(1 − <em>n</em><sub>s</sub>)<sup>2</sup>, carrying the ACT DR6 <em>n</em><sub>s</sub> caveat).
+        </div>
+      </article>
+
+      <!-- Card 4: QCD Axion -->
+      <article class="model-card" data-status="future">
+        <div class="model-head">
+          <h3 class="model-title">The QCD axion</h3>
+          <span class="badge badge-future">Not yet tested</span>
+        </div>
+        <div class="counts-strip">
+          <div class="count-cell">
+            <div class="count-num">1</div>
+            <div class="count-lbl">Dial</div>
+          </div>
+          <div class="count-cell">
+            <div class="count-num">2</div>
+            <div class="count-lbl">Measurable</div>
+          </div>
+          <div class="count-cell">
+            <div class="count-num">0</div>
+            <div class="count-lbl">Tested pred.</div>
+          </div>
+          <div class="count-cell highlight-future">
+            <div class="count-num">1</div>
+            <div class="count-lbl">Future pred.</div>
+          </div>
+        </div>
+        <p class="model-desc">
+          A dark-matter candidate governed by a single decay constant.
+          That one dial fixes both the axion's mass and its coupling to light along a single line in the lab plane.
+        </p>
+        <div class="model-test">
+          <strong>Will be tested by:</strong> ADMX &amp; MADMAX (microwave cavity and dielectric haloscopes).
+        </div>
+      </article>
+    </div>
+
+    <div class="contrast-box">
+      <div class="contrast-item">
+        <h3>Baseline contrast: Standard Model gauge couplings</h3>
+        <p>
+          <strong>3 dials · 3 measurable force strengths · 0 predictions.</strong>
+          With as many dials as measurements, the allowed outcomes fill positive volume and fit any nearby data without risk.
+        </p>
+      </div>
+      <div class="contrast-item">
+        <h3>The bottom line so far</h3>
+        <p>
+          Among the 108 beyond-the-Standard-Model extensions in our compiled catalog, <strong>none has yet passed a tested prediction on already-measured quantities.</strong>
+          Simplest SU(5) failed its test (and tree-level Georgi–Jarlskog mass unification sits in tension with FLAG/PDG 2024); the surviving catalog extensions carry future predictions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE NEUTRINO MASS-SUM WINDOW -->
+  <section id="neutrino-window">
+    <div class="section-num">Section 3 · The Neutrino Mass-Sum Window</div>
+    <h2>DESI DR2 cuts strictly more than 88% of the proved A<sub>1</sub> neutrino mass window under ΛCDM.</h2>
+    <p class="lead">
+      Under NuFIT 6.0 IC24 normal-ordering bounds, Lean proves the wider <em>M</em><sub>ee</sub> = 0 window
+      (<strong>0.0594–0.0727 eV</strong>), the sharp two-zero A<sub>1</sub> window
+      (<strong>0.0631–0.0724 eV</strong>, 0.00369 &lt; <em>m</em><sub>1</sub> &lt; 0.00838 eV), and the sharp two-zero A<sub>2</sub> window
+      (<strong>0.0625–0.0716 eV</strong>, 0.00331 &lt; <em>m</em><sub>1</sub> &lt; 0.00808 eV).
+      DESI DR2 + CMB (arXiv:2503.14744, 2025) sets <strong>Σm<sub>ν</sub> &lt; 0.0642 eV</strong> at 95% CL in ΛCDM,
+      removing more than <strong>88% (82/93)</strong> of A<sub>1</sub> and more than <strong>81% (74/91)</strong> of A<sub>2</sub>,
+      squeezing both surviving two-zero patterns into <strong>0.0625–0.0642 eV</strong> (containing both checked 0.0640 eV witnesses).
+      Because that bound depends on ΛCDM, double-beta decay is the clean model-independent test.
+    </p>
+
+    <div class="neutrino-card">
+      <div class="nu-svg-wrap">
+        <svg class="nu-svg" id="nuSvg" viewBox="0 0 860 232" role="img" aria-label="Number line from 0.050 to 0.080 eV showing the M_ee = 0 window, the tighter two-zero A1 window, and the cosmological upper limit">
+          <defs>
+            <pattern id="exclHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#dc2626" stroke-width="2" stroke-opacity="0.32" />
+            </pattern>
+          </defs>
+
+          <!-- Background track -->
+          <rect x="50" y="96" width="760" height="28" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2" />
+
+          <!-- Proved M_ee = 0 alone window (0.0594 to 0.0727) -->
+          <rect id="nuMeeWin" x="288.13" y="94" width="336.93" height="32" rx="6" fill="rgba(4, 120, 87, 0.08)" stroke="var(--ink-muted)" stroke-width="1.3" stroke-dasharray="4 3" />
+
+          <!-- Full two-zero A1 proved window (0.0631 to 0.0724) -->
+          <rect id="nuFullWin" x="381.87" y="90" width="235.60" height="40" rx="6" fill="rgba(4, 120, 87, 0.16)" stroke="var(--emerald)" stroke-width="1.8" />
+
+          <!-- Surviving A1 sliver (0.0631 to 0.0642) -->
+          <rect id="nuSurviving" x="381.87" y="90" width="27.87" height="40" rx="4" fill="rgba(4, 120, 87, 0.52)" />
+
+          <!-- Excluded region above simulated limit -->
+          <rect id="nuExcluded" x="409.73" y="88" width="400.27" height="44" rx="4" fill="url(#exclHatch)" />
+          <rect id="nuExcludedTint" x="409.73" y="88" width="400.27" height="44" rx="4" fill="rgba(220, 38, 38, 0.12)" />
+
+          <!-- Proved M_ee = 0 lower boundary marker (0.0594 eV) -->
+          <line x1="288.13" y1="74" x2="288.13" y2="132" stroke="var(--ink-muted)" stroke-width="1.6" stroke-dasharray="3 3" />
+          <text x="283" y="65" text-anchor="end" fill="var(--ink-soft)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">0.0594 eV</text>
+          <text x="283" y="50" text-anchor="end" fill="var(--ink-muted)" font-family="-apple-system, sans-serif" font-size="10.5">M_ee = 0 proved</text>
+
+          <!-- Proved two-zero A1 lower boundary marker (0.0631 eV) -->
+          <line x1="381.87" y1="74" x2="381.87" y2="134" stroke="var(--emerald)" stroke-width="2.2" />
+          <text x="377" y="65" text-anchor="end" fill="var(--emerald)" font-family="ui-monospace, monospace" font-size="12" font-weight="700">0.0631 eV</text>
+          <text x="377" y="50" text-anchor="end" fill="var(--ink-muted)" font-family="-apple-system, sans-serif" font-size="11">A₁ proved lower</text>
+
+          <!-- Upper boundary markers (A1: 0.0724 eV; M_ee = 0: 0.0727 eV) -->
+          <line x1="617.47" y1="74" x2="617.47" y2="134" stroke="var(--emerald)" stroke-width="2" />
+          <line x1="625.07" y1="74" x2="625.07" y2="132" stroke="var(--ink-muted)" stroke-width="1.5" stroke-dasharray="3 3" />
+          <text x="636" y="50" text-anchor="start" fill="var(--emerald)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">A₁ upper: 0.0724 eV</text>
+          <text x="636" y="66" text-anchor="start" fill="var(--ink-muted)" font-family="ui-monospace, monospace" font-size="10.5">(M_ee = 0: 0.0727 eV)</text>
+
+          <!-- Fixed DESI DR2 reference marker (0.0642 eV) -->
+          <line x1="409.73" y1="88" x2="409.73" y2="170" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="417" y="183" text-anchor="start" fill="var(--amber)" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700">DESI DR2 (ΛCDM): 0.0642 eV</text>
+
+          <!-- Verified DR2-surviving witness (0.0640 eV) -->
+          <line x1="404.67" y1="116" x2="404.67" y2="170" stroke="var(--accent)" stroke-width="1.5" />
+          <circle id="nuBenchDot" cx="404.67" cy="110" r="6" fill="var(--accent)" stroke="#ffffff" stroke-width="2" />
+          <text x="397" y="183" text-anchor="end" fill="var(--accent)" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700">DR2 witness: 0.0640 eV</text>
+
+          <!-- Interactive cosmological limit cursor -->
+          <g id="nuLimitGroup">
+            <line id="nuLimitLine" x1="409.73" y1="34" x2="409.73" y2="136" stroke="var(--coral)" stroke-width="3" />
+            <polygon id="nuLimitTri" points="409.73,86 402.73,74 416.73,74" fill="var(--coral)" />
+            <rect id="nuLimitPill" x="348.73" y="10" width="122" height="24" rx="12" fill="var(--coral)" />
+            <text id="nuLimitText" x="409.73" y="26" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">&lt; 0.0642 eV</text>
+          </g>
+
+          <!-- Axis ticks & labels (0.050 to 0.080 eV) -->
+          <g id="nuTicks"></g>
+          <text x="430" y="216" text-anchor="middle" fill="var(--ink-muted)" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">Sum of the three neutrino masses Σm_ν (eV)</text>
+        </svg>
+      </div>
+
+      <div class="nu-controls">
+        <div>
+          <div class="slider-head">
+            <label class="slider-label" for="sliderNuLimit">Simulate cosmological upper bound on Σm<sub>ν</sub></label>
+            <span class="slider-val" id="valNuLimit">0.0642 eV</span>
+          </div>
+          <input type="range" id="sliderNuLimit" min="0.054" max="0.078" step="0.0002" value="0.0642">
+          <div class="preset-row">
+            <button type="button" class="chip-btn active" data-nu="0.0642">DESI DR2 (0.0642)</button>
+            <button type="button" class="chip-btn" data-nu="0.0700">Non-ΛCDM (0.070)</button>
+            <button type="button" class="chip-btn" data-nu="0.0630">A₁ closure (0.063)</button>
+            <button type="button" class="chip-btn" data-nu="0.0590">M_ee = 0 closure (0.059)</button>
+          </div>
+        </div>
+
+        <div class="nu-status">
+          <div class="nu-status-head">
+            <strong style="font-size: 0.92rem;">A<sub>1</sub> Two-Zero Window Status</strong>
+            <span class="badge badge-future" id="nuStatusBadge">Nearly excluded (ΛCDM)</span>
+          </div>
+          <p id="nuStatusText" style="font-size: 0.85rem; color: var(--ink-soft);">
+            DESI DR2 (0.0642 eV in ΛCDM) removes 88.2% (&gt; 88%, exact 82/93) of A₁'s proved two-zero window (0.0631–0.0724 eV). Our checked 0.0640 eV witness sits inside this sliver, while the 0.0671 eV witness is excluded.
+          </p>
+          <div class="nu-metrics">
+            <div class="nu-metric">
+              <div class="nu-metric-lbl">Surviving A₁ sliver</div>
+              <div class="nu-metric-val" id="nuSliverVal">0.0631–0.0642 eV</div>
+            </div>
+            <div class="nu-metric">
+              <div class="nu-metric-lbl">A₁ window remaining</div>
+              <div class="nu-metric-val" id="nuPctVal">11.8%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: THE SYMMETRY LIBRARY -->
+  <section id="symmetry-library">
+    <div class="section-num">Section 4 · The Symmetry Library</div>
+    <h2>Counting parameters rested on a machine-checked library of particle-physics symmetries.</h2>
+    <p class="lead">
+      Every symmetry fact below is proved in Lean 4 from first principles, with standard axioms only.
+    </p>
+
+    <div class="sym-grid">
+      <div class="sym-card">
+        <div class="sym-index">01 · HIGHEST-WEIGHT CLASSIFICATION &amp; ALL-RANK SPINORS</div>
+        <h3>Complete all-rank classification, universal SU(<em>N</em>) traces &amp; spinors</h3>
+        <p>
+          Every finite-dimensional representation of SU(2), SO(3), SO(5), SO(<em>n</em>) for <em>n</em> ≥ 7, Sp(2<em>n</em>), and G<sub>2</sub>–E<sub>8</sub> is proved anomaly-free from first principles.
+          Automatic Cartan triangularizability, complete all-rank Cartan–Weyl existence and uniqueness (unconditional over ℂ and every split char-0 field, with a <code>WithWeightOrder</code> <code>PartialOrder</code> instance), Weyl character/dimension and unconditional Brauer–Klimyk formulas, universal arbitrary-weight SU(<em>N</em>) cubic anomaly traces and master real-module soundness across every simple family, all-rank SO(<em>n</em>) spinors with mod-8 Bott periodicity, concrete G<sub>2</sub>, F<sub>4</sub> (<strong>26</strong>, <strong>52</strong>), E<sub>6</sub> (<strong>27</strong>), and E<sub>7</sub> (<strong>56</strong>) bridges, actual commuting Lie subalgebras and internal direct-sum branchings inside E<sub>8</sub>, Mathlib Haar-measure Weyl integration formulas and Schur character orthogonality at all ranks across all four classical compact families—SU(<em>N</em>)/U(<em>N</em>)/PSU(<em>N</em>) (<em>N</em> ≥ 2), Sp(<em>k</em>)/PSp(<em>k</em>) (<em>k</em> ≥ 1), SO(2<em>k</em>+1) (<em>k</em> ≥ 1), and SO(2<em>k</em>)/PSO(2<em>k</em>) (<em>k</em> ≥ 2), plus Spin(4) and Spin(5)—and maximal-torus character orthogonality for G<sub>2</sub> and F<sub>4</sub> (Haar Weyl integration for general Spin(<em>n</em> ≥ 7) double covers and the five exceptional compact groups remains open) are proved (<a href="../docs/03-the-symmetry-library.md">details</a>).
+        </p>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-index">02 · CHARGE RIGIDITY, GENERALIZED SYMMETRIES &amp; CALCULATOR</div>
+        <h3>Standard Model charges, 1-form/2-group/non-invertible symmetries &amp; calculator</h3>
+        <p>
+          Anomaly cancellation fixes Standard Model hypercharges up to an overall scale, while a right-handed neutrino opens one extra direction (<em>B</em> − <em>L</em>).
+          Across all four global forms (SU(3) × SU(2) × U(1))/Γ, the discrete electric 1-form symmetry is ℤ<sub>6</sub>/Γ and the magnetic 1-form symmetry is U(1) (alongside AST σ<sub>1</sub>(<em>N</em>) global forms for SU(<em>N</em>), discrete 2-group Postnikov 3-cocycles, Tambara–Yamagami non-invertible fusion categories, finite Abelian SymTFT <em>Z</em>(Vec<sub>ℤ<sub><em>N</em></sub></sub>) bosonic Lagrangian algebras with exact count <em>d</em>(<em>N</em>) and electric–magnetic duality (<em>e</em>, <em>m</em>) ↦ (<em>m</em>, <em>e</em>), and encoded abelian ABJ rational-rotation invertibility arithmetic).
+          The certified anomaly calculator lists every consistent particle set within bounds and proves none is missing (<a href="../docs/03-the-symmetry-library.md">details</a>).
+        </p>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-index">03 · UNIFICATION EMBEDDINGS</div>
+        <h3>How the Standard Model fits inside SU(5) and SO(10)</h3>
+        <p>
+          Explicit embeddings show how the Standard Model's symmetry group and its matter representations fit inside SU(5) and SO(10), checked step by step.
+        </p>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-index">04 · RUNNING COUPLINGS</div>
+        <h3>How force strengths run with energy</h3>
+        <p>
+          A general one- and two-loop gauge beta-function engine (gauge contributions only, omitting Yukawa couplings) tracks how force strengths vary with energy, and shows why adding complete SU(5) matter multiplets shifts the meeting point without fixing the mismatch.
+        </p>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-index">05 · SPACETIME SYMMETRY</div>
+        <h3>Poincaré algebra, Wigner orbits, induced reps &amp; Dirac P/C/CPT</h3>
+        <p>
+          Stage one proves the Poincaré algebra of 4D spacetime (10 generators) with Pauli–Lubanski Casimirs (<em>W</em><sup>2</sup> = −<em>m</em><sup>2</sup><em>s</em>(<em>s</em>+1) and <em>W</em><sup>μ</sup> = <em>hP</em><sup>μ</sup>), momentum orbits, little groups, quantized helicity, unitary SU(2) spin-<em>j</em> reps, O(1, 3)/SO<sup>+</sup>(1, 3) ≅ ℤ<sub>2</sub> × ℤ<sub>2</sub>, Dirac <em>P</em>/<em>C</em>/<em>CPT</em>, and 4D Majorana–Weyl equivalence.
+          Stage two builds Wigner's <em>L</em><sup>2</sup> unitary representations across four momentum regimes and five families—massive spin-<em>j</em>, massless helicity-(<em>k</em>/2), massless continuous-spin (<em>L</em><sup>2</sup>(<em>C</em><sub>0</sub><sup>+</sup>; <em>L</em><sup>2</sup>(<em>S</em><sup>1</sup>)), proved irreducible with full (<em>ρ</em>, <em>ε</em>) uniqueness), zero-momentum (trivial vacuum, finite-dim unitary SL(2, ℂ) no-go, and <em>L</em><sup>2</sup>(ℂ) principal series), and tachyonic (SU(1, 1) ≅ SL(2, ℝ), two-branch hyperboloid)—all proved to have full strong continuity on SL(2, ℂ) ⋉ ℝ<sup>1,3</sup> and pairwise unitary inequivalence across all 10 pairs. From first principles we prove Bochner's theorem on ℝ<sup>4</sup> and SNAG PVM existence/uniqueness, separable constant-rank direct-integral models, SU(2) Peter–Weyl, complete ISO(2) irreducible unitary classification, and non-abelian cocycle reduction yielding unconditional exhaustiveness on the nonzero causal cone (<em>p</em><sup>2</sup> ≥ 0, <em>p</em> ≠ 0): positive/past massive (unique <em>m</em>, <em>j</em>) and positive/past massless (unique helicity <em>k</em>/2 or continuous-spin (<em>ρ</em>, <em>ε</em>), ruling out all 1 &lt; <em>d</em> &lt; ∞). At zero momentum (<em>p</em> = 0), translations act trivially and the representation factors through an irreducible SL(2, ℂ) representation (classified as the trivial vacuum when finite-dimensional); infinite-dimensional <em>p</em> = 0 SL(2, ℂ) and tachyonic SU(1, 1) classifications remain open. Alongside this, we prove the algebraic last step of Coleman–Mandula (plus the 11-generator Weyl dilatation loophole), 4D 𝒩 = 1 super-Poincaré with Witten index and 𝒩 = 2 BPS bound, and 4D conformal so(2, 4) ≅ su(2, 2).
+        </p>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-index">06 · TEN DIMENSIONS</div>
+        <h3>Ten-dimensional anomaly cancellation</h3>
+        <p>
+          In ten-dimensional string theory, cancelling quantum anomalies via the Green–Schwarz mechanism forces the gauge symmetry group to have dimension 496.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CHECK IT YOURSELF & WHAT WE DO NOT CLAIM -->
+  <section id="verify">
+    <div class="section-num">Section 5 · Verification &amp; Scope</div>
+    <h2>You do not have to trust us: rebuild the proofs yourself.</h2>
+    <p class="lead">
+      Every proof compiles in Lean 4 with zero unfinished steps, no unverified computation shortcuts, and only the three standard axioms of Lean's math library.
+    </p>
+
+    <div class="verify-grid">
+      <div class="cmd-card">
+        <h3>Run the verification</h3>
+        <div class="cmd-row">
+          <code>lake build EverythingIsALie</code>
+          <button type="button" class="copy-btn" data-copy="lake build EverythingIsALie">Copy</button>
+        </div>
+        <div class="cmd-row">
+          <code>python3 scripts/verify_all.py</code>
+          <button type="button" class="copy-btn" data-copy="python3 scripts/verify_all.py">Copy</button>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 6px;">
+          Requires Lean 4 (version pinned in <code>lean-toolchain</code>) and Python 3.
+        </p>
+
+        <h3 style="margin-top: 22px;">Where to check the main results</h3>
+        <table class="check-table">
+          <thead>
+            <tr>
+              <th>Result</th>
+              <th>Lean file</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The definition of a parameter, and why it is fair</td>
+              <td><a href="../lean/EverythingIsALie/Foundations/Parameter.lean"><code>Foundations/Parameter.lean</code></a></td>
+            </tr>
+            <tr>
+              <td>Finite-precision "each prediction is a real risk" bound &amp; typed tested-vs-future split</td>
+              <td><a href="../lean/EverythingIsALie/Foundations/ParameterBridge.lean"><code>Foundations/ParameterBridge.lean</code></a></td>
+            </tr>
+            <tr>
+              <td>Simplest SU(5), A<sub>1</sub> &amp; A<sub>2</sub> neutrinos (sharp A<sub>1</sub> 0.0631–0.0724 eV &amp; A<sub>2</sub> 0.0625–0.0716 eV windows and DESI DR2 witnesses), certified model menu, Standard Model ledger, electroweak, flavor, seesaw, cosmology &amp; axion counts</td>
+              <td>
+                <a href="../lean/EverythingIsALie/Foundations/CorePhysicsParameters.lean"><code>Foundations/CorePhysicsParameters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Foundations/A1SharpMassBound.lean"><code>Foundations/A1SharpMassBound.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Foundations/TwoZeroA2Parameters.lean"><code>Foundations/TwoZeroA2Parameters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Foundations/A2SharpMassBound.lean"><code>Foundations/A2SharpMassBound.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Foundations/PredictivityCompiler.lean"><code>Foundations/PredictivityCompiler.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Foundations/StandardModelFullParameterCount.lean"><code>Foundations/StandardModelFullParameterCount.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Foundations/ElectroweakAndFlavorParameters.lean"><code>Foundations/ElectroweakAndFlavorParameters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Foundations/QuarkAndUVSeesawParameters.lean"><code>Foundations/QuarkAndUVSeesawParameters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Foundations/CosmologyAndAxionParameters.lean"><code>Foundations/CosmologyAndAxionParameters.lean</code></a>
+              </td>
+            </tr>
+            <tr>
+              <td>Starobinsky inflation and the QCD axion</td>
+              <td><a href="../lean/EverythingIsALie/Gauge/CosmoAndAxionJacobianRank.lean"><code>Gauge/CosmoAndAxionJacobianRank.lean</code></a></td>
+            </tr>
+            <tr>
+              <td>Which symmetry groups are anomaly-safe (classical &amp; exceptional, from first principles)</td>
+              <td>
+                <a href="../lean/EverythingIsALie/Lie/MathlibClassicalAndG2AnomalyMaster.lean"><code>Lie/MathlibClassicalAndG2AnomalyMaster.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/ExceptionalF4.lean"><code>Lie/ExceptionalF4.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/ExceptionalE8E7E6.lean"><code>Lie/ExceptionalE8E7E6.lean</code></a>
+              </td>
+            </tr>
+            <tr>
+              <td>Complete all-rank highest-weight existence &amp; classification (automatic Cartan triangularizability over every split char-0 field), Weyl dimension expression, and highest-weight anomaly indices</td>
+              <td>
+                <a href="../lean/EverythingIsALie/Lie/HighestWeight.lean"><code>Lie/HighestWeight.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/VermaModuleExistence.lean"><code>Lie/VermaModuleExistence.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CartanWeylExistence.lean"><code>Lie/CartanWeylExistence.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SplitTriangularizability.lean"><code>Lie/SplitTriangularizability.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/WeylDimensionFormula.lean"><code>Lie/WeylDimensionFormula.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/HighestWeightAnomalyIndices.lean"><code>Lie/HighestWeightAnomalyIndices.lean</code></a>
+              </td>
+            </tr>
+            <tr>
+              <td>All-rank Weyl character/dimension, universal Dynkin &amp; arbitrary-weight SU(<em>N</em>) cubic anomaly traces, all-rank SO(<em>n</em>) spinors &amp; mod-8 Bott periodicity, concrete G<sub>2</sub>, F<sub>4</sub>, E<sub>6</sub> bridges, and 248-dim E<sub>8</sub> adjoint with root-system decompositions</td>
+              <td>
+                <a href="../lean/EverythingIsALie/Lie/FreudenthalMultiplicity.lean"><code>Lie/FreudenthalMultiplicity.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/GeneralWeylDimensionTheorem.lean"><code>Lie/GeneralWeylDimensionTheorem.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/ComplexWeylCharacterTheorem.lean"><code>Lie/ComplexWeylCharacterTheorem.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/UniversalDynkinIndexBridge.lean"><code>Lie/UniversalDynkinIndexBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/UniversalSUNCubicAnomalyBridge.lean"><code>Lie/UniversalSUNCubicAnomalyBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/UniversalAnomalySoundnessMaster.lean"><code>Lie/UniversalAnomalySoundnessMaster.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SOEvenSpinorRepBridge.lean"><code>Lie/SOEvenSpinorRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SOOddSpinorRepBridge.lean"><code>Lie/SOOddSpinorRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SpinorBottPeriodicity.lean"><code>Lie/SpinorBottPeriodicity.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SL3IrredClassification.lean"><code>Lie/SL3IrredClassification.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SUNRepBridge.lean"><code>Lie/SUNRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SUNExteriorAndSymRepBridge.lean"><code>Lie/SUNExteriorAndSymRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/ClassicalRepBridge.lean"><code>Lie/ClassicalRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SO10SpinorRepBridge.lean"><code>Lie/SO10SpinorRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/G2OctonionRepBridge.lean"><code>Lie/G2OctonionRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/F4JordanRepBridge.lean"><code>Lie/F4JordanRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/E6TrinificationRepBridge.lean"><code>Lie/E6TrinificationRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/E7FreudenthalRepBridge.lean"><code>Lie/E7FreudenthalRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/E8AdjointRepBridge.lean"><code>Lie/E8AdjointRepBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/E8SubalgebraBranching.lean"><code>Lie/E8SubalgebraBranching.lean</code></a>
+              </td>
+            </tr>
+            <tr>
+              <td>Compact Lie group characters, Clebsch–Gordan, and character orthogonality on the maximal torus with the Weyl density |Δ|<sup>2</sup>/|<em>W</em>| at all ranks for SU(<em>N</em>), Sp(<em>k</em>), and SO(<em>n</em>), plus G<sub>2</sub> and Spin(4, 5, 6)</td>
+              <td>
+                <a href="../lean/EverythingIsALie/Lie/CompactGroupCharacters.lean"><code>Lie/CompactGroupCharacters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactSU2HaarWeylIntegration.lean"><code>Lie/CompactSU2HaarWeylIntegration.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactSU3Characters.lean"><code>Lie/CompactSU3Characters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SU3ClebschGordan.lean"><code>Lie/SU3ClebschGordan.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactSpAndSOCharacters.lean"><code>Lie/CompactSpAndSOCharacters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/SU2ClebschGordan.lean"><code>Lie/SU2ClebschGordan.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactSpin5Sp2.lean"><code>Lie/CompactSpin5Sp2.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactSp2Characters.lean"><code>Lie/CompactSp2Characters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactSpin6SU4.lean"><code>Lie/CompactSpin6SU4.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactSU4Characters.lean"><code>Lie/CompactSU4Characters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactSU5Characters.lean"><code>Lie/CompactSU5Characters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactSUNGeneralWeyl.lean"><code>Lie/CompactSUNGeneralWeyl.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactClassicalGeneralWeyl.lean"><code>Lie/CompactClassicalGeneralWeyl.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactG2Characters.lean"><code>Lie/CompactG2Characters.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Lie/CompactRootSystemWeyl.lean"><code>Lie/CompactRootSystemWeyl.lean</code></a>
+              </td>
+            </tr>
+            <tr>
+              <td>Standard Model charges, 1-form center symmetries (AST σ<sub>1</sub>(<em>N</em>) &amp; SM ℤ<sub>6</sub>/Γ electric + U(1) magnetic), and certified anomaly calculators</td>
+              <td>
+                <a href="../lean/EverythingIsALie/Gauge/StandardModelRigidity.lean"><code>Gauge/StandardModelRigidity.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Gauge/HigherFormOneFormSymmetries.lean"><code>Gauge/HigherFormOneFormSymmetries.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Gauge/CertifiedAnomalyEnumerator.lean"><code>Gauge/CertifiedAnomalyEnumerator.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Gauge/CertifiedReductiveEnumerator.lean"><code>Gauge/CertifiedReductiveEnumerator.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Gauge/BoundedWeightEnumerator.lean"><code>Gauge/BoundedWeightEnumerator.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Gauge/ClassicalBoundedEnumerator.lean"><code>Gauge/ClassicalBoundedEnumerator.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Gauge/ReductiveBoundedEnumerator.lean"><code>Gauge/ReductiveBoundedEnumerator.lean</code></a>
+              </td>
+            </tr>
+            <tr>
+              <td>Poincaré algebra of 4D spacetime (10 generators) &amp; Pauli–Lubanski, Wigner orbits &amp; little groups, five <em>L</em><sup>2</sup> Wigner families, Bochner/SNAG PVM existence, separable direct-integral model &amp; Stage 2 exhaustiveness, Dirac <em>P</em>/<em>C</em>/<em>CPT</em>, algebraic Coleman–Mandula, 4D 𝒩 = 1 SUSY &amp; 𝒩 = 2 BPS, and conformal so(2, 4) ≅ su(2, 2)</td>
+              <td>
+                <a href="../lean/EverythingIsALie/Spacetime/WignerOrbits.lean"><code>Spacetime/WignerOrbits.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerRepresentations.lean"><code>Spacetime/WignerRepresentations.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerInducedRepresentations.lean"><code>Spacetime/WignerInducedRepresentations.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerL2Representations.lean"><code>Spacetime/WignerL2Representations.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerMasslessL2Representations.lean"><code>Spacetime/WignerMasslessL2Representations.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerL2StrongContinuity.lean"><code>Spacetime/WignerL2StrongContinuity.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/BochnerTheoremR4.lean"><code>Spacetime/BochnerTheoremR4.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerSNAGExistence.lean"><code>Spacetime/WignerSNAGExistence.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerMackeyDirectIntegral.lean"><code>Spacetime/WignerMackeyDirectIntegral.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/SU2PeterWeylClassification.lean"><code>Spacetime/SU2PeterWeylClassification.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerMackeyMassiveAllSpins.lean"><code>Spacetime/WignerMackeyMassiveAllSpins.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/ISO2IrredClassification.lean"><code>Spacetime/ISO2IrredClassification.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerMackeyMasslessGauge.lean"><code>Spacetime/WignerMackeyMasslessGauge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerFullExhaustiveness.lean"><code>Spacetime/WignerFullExhaustiveness.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerPastEnergyExhaustiveness.lean"><code>Spacetime/WignerPastEnergyExhaustiveness.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/WignerMasslessFullExhaustiveness.lean"><code>Spacetime/WignerMasslessFullExhaustiveness.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/LorentzSL2CSpinorBridge.lean"><code>Spacetime/LorentzSL2CSpinorBridge.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/PoincarePauliLubanski.lean"><code>Spacetime/PoincarePauliLubanski.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/DiscreteLorentzAndDiracCPT.lean"><code>Spacetime/DiscreteLorentzAndDiracCPT.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/ColemanMandulaAlgebra.lean"><code>Spacetime/ColemanMandulaAlgebra.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/HaagLopuszanskiSohniusSUSY.lean"><code>Spacetime/HaagLopuszanskiSohniusSUSY.lean</code></a>,
+                <a href="../lean/EverythingIsALie/Spacetime/ConformalAlgebraSO24.lean"><code>Spacetime/ConformalAlgebraSO24.lean</code></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="nonclaims-card">
+        <h3>What we do not claim</h3>
+        <ul class="nonclaims-list">
+          <li>
+            <strong>We do not explain the Standard Model's numbers.</strong>
+            Nothing here explains why the measured masses, mixing angles, or coupling strengths take the values they do.
+          </li>
+          <li>
+            <strong>We do not construct four-dimensional interacting quantum field theory.</strong>
+            We do not solve the Yang–Mills mass-gap problem or prove non-perturbative existence.
+          </li>
+          <li>
+            <strong>Experimental numbers are inputs, not theorems.</strong>
+            Bounds from the Particle Data Group, NuFIT 6.0, Planck, ACT DR6, and DESI DR2 enter as stated inputs. Lean checks the mathematics given those numbers, not the experiments themselves.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Everything Is a Lie · Offline Interactive Atlas</span>
+  <div class="footer-links">
+    <a href="../README.md">README</a>
+    <a href="../ROADMAP.md">Roadmap</a>
+    <a href="../docs/README.md">Background chapters</a>
+    <a href="../LICENSE">License</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------------------
+  // 1. Theme Toggle
+  // ---------------------------------------------------------------------------
+  const rootEl = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const themeLabel = document.getElementById("themeLabel");
+
+  function setTheme(theme) {
+    rootEl.setAttribute("data-theme", theme);
+    themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+    themeLabel.textContent = theme === "dark" ? "Light" : "Dark";
+  }
+
+  themeBtn.addEventListener("click", function () {
+    const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    setTheme(next);
+  });
+
+  // ---------------------------------------------------------------------------
+  // 2. Interactive 3D Simplest SU(5) Surface
+  // ---------------------------------------------------------------------------
+  const canvas = document.getElementById("su5Canvas");
+  const canvasWrap = document.getElementById("su5CanvasWrap");
+  const ctx = canvas.getContext("2d");
+
+  const sliderAG = document.getElementById("sliderAG");
+  const sliderT = document.getElementById("sliderT");
+  const valAG = document.getElementById("valAG");
+  const valT = document.getElementById("valT");
+  const valScale = document.getElementById("valScale");
+  const outAem = document.getElementById("outAem");
+  const outSin2w = document.getElementById("outSin2w");
+  const outAs = document.getElementById("outAs");
+  const missAem = document.getElementById("missAem");
+  const missSin2w = document.getElementById("missSin2w");
+  const missAs = document.getElementById("missAs");
+  const su5Verdict = document.getElementById("su5Verdict");
+
+  // Exact one-loop SM beta coefficients and PDG 2024 measured center + half-widths
+  const BETA_1 = 41 / 10;
+  const BETA_2 = -19 / 6;
+  const BETA_3 = -7;
+
+  const PDG = {
+    aem: 127.93,
+    sin2w: 0.2313,
+    asInv: 8.47,
+    halfAem: 0.03,
+    halfSin2w: 0.0002,
+    halfAs: 0.125
+  };
+
+  // Normalized 3D box bounds for clean visual framing
+  const BOX = {
+    aemMin: 55, aemMax: 190,
+    sinMin: 0.12, sinMax: 0.38,
+    asMin: 0, asMax: 55
+  };
+
+  function evalSU5(aG, t) {
+    const a1 = aG + BETA_1 * t;
+    const a2 = aG + BETA_2 * t;
+    const a3 = aG + BETA_3 * t;
+    const aem = (5 / 3) * a1 + a2;
+    const sin2w = a2 / aem;
+    const asInv = a3;
+    return {
+      a1: a1,
+      a2: a2,
+      a3: a3,
+      aem: aem,
+      sin2w: sin2w,
+      asInv: asInv,
+      valid: a1 > 0 && a2 > 0 && a3 > 0
+    };
+  }
+
+  function toNorm(aem, sin2w, asInv) {
+    return {
+      x: (2 * (aem - BOX.aemMin)) / (BOX.aemMax - BOX.aemMin) - 1,
+      y: (2 * (sin2w - BOX.sinMin)) / (BOX.sinMax - BOX.sinMin) - 1,
+      z: (2 * (asInv - BOX.asMin)) / (BOX.asMax - BOX.asMin) - 1
+    };
+  }
+
+  // Camera state (yaw around vertical z-axis, pitch tilt)
+  const CAM_PRESETS = {
+    default: { yaw: -1.25, pitch: 0.44 },
+    edge: { yaw: -1.90, pitch: 0.62 },
+    top: { yaw: -0.78, pitch: 1.28 }
+  };
+
+  const cam = {
+    yaw: CAM_PRESETS.default.yaw,
+    pitch: CAM_PRESETS.default.pitch,
+    targetYaw: CAM_PRESETS.default.yaw,
+    targetPitch: CAM_PRESETS.default.pitch,
+    dragging: false,
+    lastX: 0,
+    lastY: 0
+  };
+
+  function projectPoint(pt, w, h) {
+    const cy = Math.cos(cam.yaw);
+    const sy = Math.sin(cam.yaw);
+    const cp = Math.cos(cam.pitch);
+    const sp = Math.sin(cam.pitch);
+
+    // Rotate around z (vertical), then pitch around screen-x
+    const x1 = pt.x * cy - pt.y * sy;
+    const y1 = pt.x * sy + pt.y * cy;
+    const z1 = pt.z;
+
+    const y2 = y1 * cp - z1 * sp;
+    const z2 = y1 * sp + z1 * cp;
+
+    const dist = 4.35;
+    const scale = Math.min(w, h) * 0.46;
+    const persp = dist / (dist + y2);
+
+    return {
+      sx: w * 0.5 + x1 * scale * persp,
+      sy: h * 0.54 - z2 * scale * persp,
+      depth: y2
+    };
+  }
+
+  function formatSci(val) {
+    if (!isFinite(val) || val <= 0) return "—";
+    const exp = Math.floor(Math.log10(val));
+    const mant = val / Math.pow(10, exp);
+    return mant.toFixed(1) + " × 10<sup>" + exp + "</sup>";
+  }
+
+  function formatSigned(num, digits) {
+    return (num >= 0 ? "+" : "−") + Math.abs(num).toFixed(digits);
+  }
+
+  function drawLine3D(p1, p2, w, h, color, width, dash) {
+    const a = projectPoint(p1, w, h);
+    const b = projectPoint(p2, w, h);
+    ctx.save();
+    ctx.beginPath();
+    if (dash) ctx.setLineDash(dash);
+    ctx.moveTo(a.sx, a.sy);
+    ctx.lineTo(b.sx, b.sy);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function renderSU5() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvasWrap.getBoundingClientRect();
+    const w = Math.max(300, Math.floor(rect.width));
+    const h = Math.max(260, Math.floor(rect.height));
+
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle radial glow background inside canvas
+    const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+    grad.addColorStop(0, "#15223d");
+    grad.addColorStop(1, "#090f1d");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Draw 3D bounding box floor grid & back edges
+    const boxColor = "rgba(148, 163, 184, 0.22)";
+    const gridColor = "rgba(148, 163, 184, 0.10)";
+    for (let i = -1; i <= 1; i += 0.5) {
+      drawLine3D({ x: i, y: -1, z: -1 }, { x: i, y: 1, z: -1 }, w, h, gridColor, 1);
+      drawLine3D({ x: -1, y: i, z: -1 }, { x: 1, y: i, z: -1 }, w, h, gridColor, 1);
+    }
+
+    const corners = [
+      [{ x: -1, y: -1, z: -1 }, { x: 1, y: -1, z: -1 }],
+      [{ x: 1, y: -1, z: -1 }, { x: 1, y: 1, z: -1 }],
+      [{ x: 1, y: 1, z: -1 }, { x: -1, y: 1, z: -1 }],
+      [{ x: -1, y: 1, z: -1 }, { x: -1, y: -1, z: -1 }],
+      [{ x: -1, y: -1, z: 1 }, { x: 1, y: -1, z: 1 }],
+      [{ x: 1, y: -1, z: 1 }, { x: 1, y: 1, z: 1 }],
+      [{ x: 1, y: 1, z: 1 }, { x: -1, y: 1, z: 1 }],
+      [{ x: -1, y: 1, z: 1 }, { x: -1, y: -1, z: 1 }],
+      [{ x: -1, y: -1, z: -1 }, { x: -1, y: -1, z: 1 }],
+      [{ x: 1, y: -1, z: -1 }, { x: 1, y: -1, z: 1 }],
+      [{ x: 1, y: 1, z: -1 }, { x: 1, y: 1, z: 1 }],
+      [{ x: -1, y: 1, z: -1 }, { x: -1, y: 1, z: 1 }]
+    ];
+    for (let c = 0; c < corners.length; c++) {
+      drawLine3D(corners[c][0], corners[c][1], w, h, boxColor, 1);
+    }
+
+    // Highlight primary coordinate axes
+    drawLine3D({ x: -1, y: -1, z: -1 }, { x: 1.08, y: -1, z: -1 }, w, h, "rgba(125, 211, 252, 0.72)", 1.6);
+    drawLine3D({ x: -1, y: -1, z: -1 }, { x: -1, y: 1.08, z: -1 }, w, h, "rgba(167, 139, 250, 0.72)", 1.6);
+    drawLine3D({ x: -1, y: -1, z: -1 }, { x: -1, y: -1, z: 1.08 }, w, h, "rgba(52, 211, 153, 0.72)", 1.6);
+
+    // Axis labels
+    const lblX = projectPoint({ x: 0, y: -1.16, z: -1.04 }, w, h);
+    const lblY = projectPoint({ x: -1.18, y: 0, z: -1.04 }, w, h);
+    const lblZ = projectPoint({ x: -1.14, y: -1.14, z: 0.1 }, w, h);
+    ctx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#7dd3fc";
+    ctx.fillText("α_em⁻¹  (55 → 190)", lblX.sx, lblX.sy);
+    ctx.fillStyle = "#c4b5fd";
+    ctx.fillText("sin²θ_W  (0.12 → 0.38)", lblY.sx, lblY.sy);
+    ctx.fillStyle = "#6ee7b7";
+    ctx.fillText("α_s⁻¹  (0 → 55)", lblZ.sx, lblZ.sy);
+
+    // Build and depth-sort the 2D ruled surface quads in the physical domain (a3 >= 0)
+    const stepsG = 20;
+    const stepsT = 18;
+    const quads = [];
+
+    for (let ig = 0; ig < stepsG; ig++) {
+      const g0 = 20 + (40 * ig) / stepsG;
+      const g1 = 20 + (40 * (ig + 1)) / stepsG;
+      for (let it = 0; it < stepsT; it++) {
+        const t0 = 1 + (6 * it) / stepsT;
+        const t1 = 1 + (6 * (it + 1)) / stepsT;
+        const v00 = evalSU5(g0, t0);
+        const v10 = evalSU5(g1, t0);
+        const v11 = evalSU5(g1, t1);
+        const v01 = evalSU5(g0, t1);
+        if (!v00.valid || !v10.valid || !v11.valid || !v01.valid) continue;
+
+        const p00 = projectPoint(toNorm(v00.aem, v00.sin2w, v00.asInv), w, h);
+        const p10 = projectPoint(toNorm(v10.aem, v10.sin2w, v10.asInv), w, h);
+        const p11 = projectPoint(toNorm(v11.aem, v11.sin2w, v11.asInv), w, h);
+        const p01 = projectPoint(toNorm(v01.aem, v01.sin2w, v01.asInv), w, h);
+        const avgDepth = (p00.depth + p10.depth + p11.depth + p01.depth) * 0.25;
+        const fracT = (it + 0.5) / stepsT;
+        quads.push({ pts: [p00, p10, p11, p01], depth: avgDepth, fracT: fracT });
+      }
+    }
+
+    // Painter's algorithm: farthest first (larger depth is farther in this projection)
+    quads.sort(function (a, b) { return b.depth - a.depth; });
+
+    for (let q = 0; q < quads.length; q++) {
+      const item = quads[q];
+      const pts = item.pts;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].sx, pts[0].sy);
+      ctx.lineTo(pts[1].sx, pts[1].sy);
+      ctx.lineTo(pts[2].sx, pts[2].sy);
+      ctx.lineTo(pts[3].sx, pts[3].sy);
+      ctx.closePath();
+
+      const shade = Math.max(0.18, Math.min(0.42, 0.32 - item.depth * 0.08));
+      const hue = 198 + Math.round(item.fracT * 24);
+      ctx.fillStyle = "hsla(" + hue + ", 86%, 56%, " + shade.toFixed(3) + ")";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.28)";
+      ctx.lineWidth = 0.75;
+      ctx.stroke();
+    }
+
+    // Current slider values
+    const aG = parseFloat(sliderAG.value);
+    const t = parseFloat(sliderT.value);
+    const cur = evalSU5(aG, t);
+
+    // Highlight active constant-t and constant-aG curves passing through current slider point
+    ctx.save();
+    ctx.beginPath();
+    let started = false;
+    for (let k = 0; k <= 40; k++) {
+      const gk = 20 + k;
+      const ev = evalSU5(gk, t);
+      if (!ev.valid) continue;
+      const pr = projectPoint(toNorm(ev.aem, ev.sin2w, ev.asInv), w, h);
+      if (!started) { ctx.moveTo(pr.sx, pr.sy); started = true; }
+      else ctx.lineTo(pr.sx, pr.sy);
+    }
+    ctx.strokeStyle = "rgba(250, 204, 21, 0.72)";
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    ctx.beginPath();
+    started = false;
+    for (let k = 0; k <= 40; k++) {
+      const tk = 1 + (6 * k) / 40;
+      const ev = evalSU5(aG, tk);
+      if (!ev.valid) continue;
+      const pr = projectPoint(toNorm(ev.aem, ev.sin2w, ev.asInv), w, h);
+      if (!started) { ctx.moveTo(pr.sx, pr.sy); started = true; }
+      else ctx.lineTo(pr.sx, pr.sy);
+    }
+    ctx.strokeStyle = "rgba(250, 204, 21, 0.72)";
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.restore();
+
+    // Measured PDG 2024 point and drop line
+    const pdgNorm = toNorm(PDG.aem, PDG.sin2w, PDG.asInv);
+    const pdgFloor = { x: pdgNorm.x, y: pdgNorm.y, z: -1 };
+    drawLine3D(pdgFloor, pdgNorm, w, h, "rgba(251, 113, 133, 0.45)", 1.3, [4, 4]);
+
+    // Dashed mismatch segment between live point and PDG 2024 point
+    const curNorm = toNorm(cur.aem, cur.sin2w, Math.max(0, cur.asInv));
+    if (cur.valid) {
+      drawLine3D(curNorm, pdgNorm, w, h, "rgba(251, 113, 133, 0.85)", 2, [5, 4]);
+    }
+
+    // Draw markers in depth order (farther marker first)
+    const pdgProj = projectPoint(pdgNorm, w, h);
+    const curProj = projectPoint(curNorm, w, h);
+
+    function drawPDGPoint() {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(pdgProj.sx, pdgProj.sy, 13, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(251, 113, 133, 0.24)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(pdgProj.sx, pdgProj.sy, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#fb7185";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      ctx.font = "700 12px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = "#fecdd3";
+      ctx.textAlign = "left";
+      ctx.fillText("PDG 2024", pdgProj.sx + 11, pdgProj.sy + 4);
+      ctx.restore();
+    }
+
+    function drawLivePoint() {
+      if (!cur.valid) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(curProj.sx, curProj.sy, 11, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(250, 204, 21, 0.25)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(curProj.sx, curProj.sy, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#facc15";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#0f172a";
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (pdgProj.depth > curProj.depth) {
+      drawPDGPoint();
+      drawLivePoint();
+    } else {
+      drawLivePoint();
+      drawPDGPoint();
+    }
+  }
+
+  function updateSU5Readout() {
+    const aG = parseFloat(sliderAG.value);
+    const t = parseFloat(sliderT.value);
+    valAG.textContent = aG.toFixed(2);
+    valT.textContent = t.toFixed(2);
+
+    const mGut = 91.1876 * Math.exp(2 * Math.PI * t);
+    valScale.innerHTML = "Implied scale M<sub>GUT</sub> ≈ " + formatSci(mGut) + " GeV";
+
+    const cur = evalSU5(aG, t);
+    if (!cur.valid) {
+      outAem.textContent = cur.aem.toFixed(2);
+      outSin2w.textContent = cur.sin2w.toFixed(4);
+      outAs.textContent = cur.asInv.toFixed(2);
+      missAem.textContent = "—";
+      missSin2w.textContent = "—";
+      missAs.textContent = "unphysical";
+      missAs.className = "miss-bad";
+      su5Verdict.innerHTML =
+        "<strong>Unphysical region:</strong> At this dial setting, α<sub>s</sub><sup>−1</sup> drops below zero. Raise α<sub>G</sub><sup>−1</sup> or lower <em>t</em> to stay in the positive-coupling domain.";
+      renderSU5();
+      return;
+    }
+
+    const dAem = cur.aem - PDG.aem;
+    const dSin = cur.sin2w - PDG.sin2w;
+    const dAs = cur.asInv - PDG.asInv;
+
+    outAem.textContent = cur.aem.toFixed(2);
+    outSin2w.textContent = cur.sin2w.toFixed(4);
+    outAs.textContent = cur.asInv.toFixed(2);
+
+    missAem.textContent = formatSigned(dAem, 2);
+    missSin2w.textContent = formatSigned(dSin, 4);
+    missAs.textContent = formatSigned(dAs, 2);
+
+    const ratioAem = Math.abs(dAem) / PDG.halfAem;
+    const ratioSin = Math.abs(dSin) / PDG.halfSin2w;
+    const ratioAs = Math.abs(dAs) / PDG.halfAs;
+
+    missAem.className = ratioAem <= 1 ? "miss-ok" : "miss-bad";
+    missSin2w.className = ratioSin <= 1 ? "miss-ok" : "miss-bad";
+    missAs.className = ratioAs <= 1 ? "miss-ok" : "miss-bad";
+
+    const worstRatio = Math.max(ratioAem, ratioSin, ratioAs);
+    let worstName = "α<sub>s</sub><sup>−1</sup>";
+    let worstDelta = formatSigned(dAs, 2);
+    if (ratioSin >= ratioAem && ratioSin >= ratioAs) {
+      worstName = "sin<sup>2</sup>θ<sub>W</sub>";
+      worstDelta = formatSigned(dSin, 4);
+    } else if (ratioAem >= ratioSin && ratioAem >= ratioAs) {
+      worstName = "α<sub>em</sub><sup>−1</sup>";
+      worstDelta = formatSigned(dAem, 2);
+    }
+
+    su5Verdict.innerHTML =
+      "<strong>Ruled out (1 tested prediction):</strong> Largest mismatch is on " +
+      worstName + " (" + worstDelta + ", about <strong>" + Math.round(worstRatio) +
+      "×</strong> the PDG 2024 box half-width). No choice of the two dials lands inside the box.";
+
+    renderSU5();
+  }
+
+  // Smooth camera transition loop
+  let animFrameId = null;
+  function animateCamera() {
+    const dy = cam.targetYaw - cam.yaw;
+    const dp = cam.targetPitch - cam.pitch;
+    if (Math.abs(dy) < 0.002 && Math.abs(dp) < 0.002) {
+      cam.yaw = cam.targetYaw;
+      cam.pitch = cam.targetPitch;
+      renderSU5();
+      animFrameId = null;
+      return;
+    }
+    cam.yaw += dy * 0.16;
+    cam.pitch += dp * 0.16;
+    renderSU5();
+    animFrameId = requestAnimationFrame(animateCamera);
+  }
+
+  function setCameraTarget(yaw, pitch) {
+    cam.targetYaw = yaw;
+    cam.targetPitch = pitch;
+    if (!animFrameId) animFrameId = requestAnimationFrame(animateCamera);
+  }
+
+  // Drag-to-rotate pointer events
+  canvasWrap.addEventListener("pointerdown", function (e) {
+    cam.dragging = true;
+    cam.lastX = e.clientX;
+    cam.lastY = e.clientY;
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+    }
+    canvasWrap.setPointerCapture(e.pointerId);
+    document.querySelectorAll("[data-cam]").forEach(function (b) { b.classList.remove("active"); });
+  });
+
+  canvasWrap.addEventListener("pointermove", function (e) {
+    if (!cam.dragging) return;
+    const dx = e.clientX - cam.lastX;
+    const dy = e.clientY - cam.lastY;
+    cam.lastX = e.clientX;
+    cam.lastY = e.clientY;
+    cam.yaw += dx * 0.0085;
+    cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch + dy * 0.0085));
+    cam.targetYaw = cam.yaw;
+    cam.targetPitch = cam.pitch;
+    renderSU5();
+  });
+
+  function stopDrag() {
+    cam.dragging = false;
+  }
+  canvasWrap.addEventListener("pointerup", stopDrag);
+  canvasWrap.addEventListener("pointercancel", stopDrag);
+
+  document.querySelectorAll("[data-cam]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const key = btn.getAttribute("data-cam");
+      const preset = CAM_PRESETS[key];
+      if (!preset) return;
+      document.querySelectorAll("[data-cam]").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      setCameraTarget(preset.yaw, preset.pitch);
+    });
+  });
+
+  sliderAG.addEventListener("input", updateSU5Readout);
+  sliderT.addEventListener("input", updateSU5Readout);
+
+  document.getElementById("presetEmWeak").addEventListener("click", function () {
+    sliderAG.value = "42.41";
+    sliderT.value = "4.05";
+    updateSU5Readout();
+  });
+
+  document.getElementById("presetEmStrong").addEventListener("click", function () {
+    sliderAG.value = "41.49";
+    sliderT.value = "4.72";
+    updateSU5Readout();
+  });
+
+  window.addEventListener("resize", renderSU5);
+
+  // ---------------------------------------------------------------------------
+  // 3. Model Card Filters
+  // ---------------------------------------------------------------------------
+  const filterBtns = document.querySelectorAll("[data-filter]");
+  const modelCards = document.querySelectorAll(".model-card");
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const filter = btn.getAttribute("data-filter");
+      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      modelCards.forEach(function (card) {
+        const status = card.getAttribute("data-status");
+        const show = filter === "all" || status === filter;
+        card.classList.toggle("hidden", !show);
+      });
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // 4. Interactive Neutrino Mass-Sum Window (0.050 to 0.080 eV)
+  // ---------------------------------------------------------------------------
+  const NU_MIN = 0.050;
+  const NU_MAX = 0.080;
+  const MEE_LO = 0.0594;
+  const MEE_HI = 0.0727;
+  const A1_LO = 0.0631;
+  const A1_HI = 0.0724;
+  const BENCHMARK = 0.0640;
+  const X_LEFT = 50;
+  const X_RIGHT = 810;
+
+  function nuToX(val) {
+    return X_LEFT + ((val - NU_MIN) / (NU_MAX - NU_MIN)) * (X_RIGHT - X_LEFT);
+  }
+
+  // Render SVG axis ticks cleanly
+  const nuTicksGroup = document.getElementById("nuTicks");
+  const svgNS = "http://www.w3.org/2000/svg";
+  for (let mv = 50; mv <= 80; mv += 1) {
+    const val = mv / 1000;
+    const x = nuToX(val);
+    const major = mv % 5 === 0;
+    const tick = document.createElementNS(svgNS, "line");
+    tick.setAttribute("x1", x.toFixed(2));
+    tick.setAttribute("x2", x.toFixed(2));
+    tick.setAttribute("y1", "128");
+    tick.setAttribute("y2", major ? "139" : "134");
+    tick.setAttribute("stroke", "var(--ink-muted)");
+    tick.setAttribute("stroke-width", major ? "1.4" : "0.9");
+    nuTicksGroup.appendChild(tick);
+
+    if (major) {
+      const label = document.createElementNS(svgNS, "text");
+      label.setAttribute("x", x.toFixed(2));
+      label.setAttribute("y", "154");
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("fill", "var(--ink-muted)");
+      label.setAttribute("font-family", "ui-monospace, monospace");
+      label.setAttribute("font-size", "11.5");
+      label.textContent = val.toFixed(3);
+      nuTicksGroup.appendChild(label);
+    }
+  }
+
+  const sliderNuLimit = document.getElementById("sliderNuLimit");
+  const valNuLimit = document.getElementById("valNuLimit");
+  const nuSurviving = document.getElementById("nuSurviving");
+  const nuExcluded = document.getElementById("nuExcluded");
+  const nuExcludedTint = document.getElementById("nuExcludedTint");
+  const nuLimitLine = document.getElementById("nuLimitLine");
+  const nuLimitTri = document.getElementById("nuLimitTri");
+  const nuLimitPill = document.getElementById("nuLimitPill");
+  const nuLimitText = document.getElementById("nuLimitText");
+  const nuBenchDot = document.getElementById("nuBenchDot");
+  const nuStatusBadge = document.getElementById("nuStatusBadge");
+  const nuStatusText = document.getElementById("nuStatusText");
+  const nuSliverVal = document.getElementById("nuSliverVal");
+  const nuPctVal = document.getElementById("nuPctVal");
+  const nuPresetBtns = document.querySelectorAll("[data-nu]");
+
+  function updateNeutrinoWindow() {
+    const limit = parseFloat(sliderNuLimit.value);
+    valNuLimit.textContent = limit.toFixed(4) + " eV";
+
+    const xLim = nuToX(limit);
+    const xLo = nuToX(A1_LO);
+    const xHi = nuToX(A1_HI);
+
+    // Update excluded region
+    const exclWidth = Math.max(0, X_RIGHT - xLim);
+    nuExcluded.setAttribute("x", xLim.toFixed(2));
+    nuExcluded.setAttribute("width", exclWidth.toFixed(2));
+    nuExcludedTint.setAttribute("x", xLim.toFixed(2));
+    nuExcludedTint.setAttribute("width", exclWidth.toFixed(2));
+
+    // Update surviving sliver
+    const survHi = Math.min(limit, A1_HI);
+    const survWidth = Math.max(0, survHi - A1_LO);
+    const survPx = Math.max(0, nuToX(Math.max(A1_LO, survHi)) - xLo);
+    nuSurviving.setAttribute("x", xLo.toFixed(2));
+    nuSurviving.setAttribute("width", survPx.toFixed(2));
+
+    // Update interactive cursor
+    nuLimitLine.setAttribute("x1", xLim.toFixed(2));
+    nuLimitLine.setAttribute("x2", xLim.toFixed(2));
+    nuLimitTri.setAttribute(
+      "points",
+      xLim.toFixed(2) + ",86 " + (xLim - 7).toFixed(2) + ",74 " + (xLim + 7).toFixed(2) + ",74"
+    );
+    const pillX = Math.max(X_LEFT, Math.min(X_RIGHT - 122, xLim - 61));
+    nuLimitPill.setAttribute("x", pillX.toFixed(2));
+    nuLimitText.setAttribute("x", (pillX + 61).toFixed(2));
+    nuLimitText.textContent = "< " + limit.toFixed(4) + " eV";
+
+    // Benchmark marker visual feedback
+    const benchSurvives = limit > BENCHMARK;
+    nuBenchDot.setAttribute("fill", benchSurvives ? "var(--accent)" : "var(--coral)");
+
+    // Metrics and status text
+    const pct = Math.max(0, Math.min(100, (survWidth / (A1_HI - A1_LO)) * 100));
+    nuPctVal.textContent = pct.toFixed(1) + "%";
+
+    if (limit <= MEE_LO) {
+      nuSliverVal.textContent = "None (closed)";
+      nuStatusBadge.className = "badge badge-out";
+      nuStatusBadge.textContent = "A₁ & M_ee = 0 ruled out";
+      nuStatusText.textContent =
+        "An upper bound below 0.0594 eV closes both A₁ (0.0631–0.0724 eV) and the wider proved M_ee = 0 window (0.0594–0.0727 eV) under ΛCDM.";
+    } else if (limit <= A1_LO) {
+      nuSliverVal.textContent = "None (A₁ closed)";
+      nuStatusBadge.className = "badge badge-out";
+      nuStatusBadge.textContent = "A₁ ruled out (ΛCDM)";
+      nuStatusText.textContent =
+        "Below 0.0631 eV, the proved two-zero A₁ window closes under ΛCDM; only part of the wider proved M_ee = 0 window (down to 0.0594 eV) remains.";
+    } else if (limit < A1_HI) {
+      nuSliverVal.textContent = "0.0631–" + limit.toFixed(4) + " eV";
+      nuStatusBadge.className = "badge badge-future";
+      nuStatusBadge.textContent = pct < 20 ? "Nearly excluded (ΛCDM)" : (pct < 50 ? "Mostly excluded (ΛCDM)" : "Partially trimmed");
+      const cutPct = (100 - pct).toFixed(1);
+      const benchMsg = benchSurvives
+        ? "Our checked 0.0640 eV witness sits inside this sliver, while the 0.0671 eV witness is excluded."
+        : "Both the 0.0640 eV and 0.0671 eV witnesses are excluded.";
+      nuStatusText.textContent =
+        "This bound removes " + cutPct + "% of A₁'s proved two-zero window (0.0631–0.0724 eV) under ΛCDM. " + benchMsg;
+    } else {
+      nuSliverVal.textContent = "0.0631–0.0724 eV";
+      nuStatusBadge.className = "badge badge-base";
+      nuStatusBadge.textContent = "Untouched";
+      nuStatusText.textContent =
+        "Above 0.0724 eV, the full proved two-zero A₁ mass-sum window (0.0631–0.0724 eV) remains open.";
+    }
+  }
+
+  sliderNuLimit.addEventListener("input", function () {
+    nuPresetBtns.forEach(function (b) { b.classList.remove("active"); });
+    updateNeutrinoWindow();
+  });
+
+  nuPresetBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const target = btn.getAttribute("data-nu");
+      sliderNuLimit.value = target;
+      nuPresetBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      updateNeutrinoWindow();
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // 5. Copy-to-Clipboard Buttons
+  // ---------------------------------------------------------------------------
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const text = btn.getAttribute("data-copy");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+        });
+      }
+    });
+  });
+
+  // Initial renders
+  updateSU5Readout();
+  updateNeutrinoWindow();
+})();
+</script>
+</body>
+</html>

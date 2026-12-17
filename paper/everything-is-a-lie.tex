@@ -1,0 +1,1073 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={What Counts as a Parameter? A Machine-Checked Answer, and What It Says About Physics Beyond the Standard Model},
+  pdfauthor={Everything Is a Lie Project}
+}
+
+% Verbatim Lean 4 catalog citation macro (verified against catalog.json by scripts/check_paper_citations.py)
+\newcommand{\leancite}[1]{\texttt{\detokenize{#1}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\GSM}{G_{\mathrm{SM}}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\title{\textbf{What Counts as a Parameter?\\ A Machine-Checked Answer, and What It Says About Physics Beyond the Standard Model}}
+\author{The Everything Is a Lie Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many knobs does a physical theory truly have, and does every extension of the Standard Model add as many parameters as it explains? Counting symbols in equations fails because rewriting variables or hiding choices alters the tally. We count on the output side instead: a theory's parameter count is the smallest number of real dials whose differentiable images sweep out every allowed outcome, and its prediction count is measurable quantities minus parameters. We prove this count is invariant under reparameterization, unchanged by countable menus, and tied to falsifiability through zero Lebesgue measure and an $O((\varepsilon/\Delta)^{n-r})$ finite-precision bound. Predictive theories exist, yet among the 108 beyond-the-Standard-Model extensions in our compiled catalog, every one has either failed a measurement or makes only future predictions (internal Standard Model relations and isolated flavor textures such as Gatto--Sartori--Tonin and Koide sit outside that catalog). Simplest $\SU(5)$ unification (1 tested prediction) is ruled out. Two-zero $A_1$ and $A_2$ neutrinos (4 future predictions: $m_{\beta\beta} = 0$, proved windows $0.0631$--$0.0724$ and $0.0625$--$0.0716\,\mathrm{eV}$) are squeezed under $\Lambda$CDM by DESI~DR2 ($< 0.0642\,\mathrm{eV}$) into $0.0625$--$0.0642\,\mathrm{eV}$ ($>88\%$ of $A_1$ and $>81\%$ of $A_2$ removed). Starobinsky inflation (1 future prediction; $n_s$ in 2--3$\sigma$ tension with ACT~DR6) and the QCD axion (1 future prediction) await tests. Everything is machine-checked in Lean~4.
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Genuinely predictive extensions of the Standard Model exist, yet among the 108 beyond-the-Standard-Model extensions in our compiled multi-sector catalog, every one has either already failed a measurement or makes only future predictions. The Standard Model's own tested relations ($\rho = 1$, fermion Yukawa proportionality) are internal to the Standard Model, and single-sector flavor textures such as Gatto--Sartori--Tonin ($\sin^2\theta_C = m_d/m_s$) and Koide are isolated three-observable formulas rather than complete beyond-the-Standard-Model extensions. To establish these counts without ambiguity, we give a coordinate-invariant mathematical definition of a parameter, prove its basic properties, and apply it to concrete models alongside a machine-checked library of symmetry theorems.
+
+\subsection{The Question}
+
+The Standard Model of particle physics describes every laboratory interaction of elementary particles with a compact gauge group
+\[
+  \GSM \;=\; \frac{\SU(3)_c \times \SU(2)_L \times \U(1)_Y}{\Z_6},
+\]
+three generations of chiral fermions, and one electroweak Higgs doublet. Despite its precision, the theory carries roughly nineteen continuous numbers that must be measured and typed in by hand. It also leaves clear physical phenomena unexplained: neutrinos have nonzero masses and mixings, dark matter dominates the cosmic matter budget, the universe contains more matter than antimatter, and an early epoch of cosmic inflation explains the observed primordial density perturbations.
+
+Every proposed extension of the Standard Model introduces new fields, symmetries, or scales to account for these facts. A sharp suspicion motivates this work: perhaps every consistent extension adds at least as many new adjustable knobs as the observations it explains. If that suspicion held universally, every extension beyond the Standard Model would reduce to curve fitting rather than explanation.
+
+Testing this suspicion requires a precise way to count knobs. Surprisingly, particle physics has no standard, coordinate-invariant definition of a parameter.
+
+\subsection{Why Counting Symbols in Equations Fails}
+
+The traditional habit looks at a Lagrangian and counts the coupling constants, mass parameters, and mixing angles written on the page. That input-side count breaks down in three distinct ways.
+
+First, rewriting the same physical theory in different variables changes the tally. Adding a redundant field, introducing a spectator coupling that drops out of all low-energy measurements, or reparameterizing a scalar potential alters the number of symbols without changing a single experimental outcome.
+
+Second, unobservable high-energy directions inflate the input count. In a seesaw model of neutrino masses, heavy right-handed Majorana masses and complex Yukawa couplings may contain eleven or more real constants at high energy, even when all low-energy neutrino measurements depend on only five combinations of them.
+
+Third, hidden choices can artificially deflate the input count. If an author fixes a coupling constant by hand after inspecting the data, or picks a model out of an unrestricted family of functions, the written Lagrangian appears to have zero parameters while the hidden choice carries all the freedom.
+
+The remedy is to stop counting on the input side and count on the \emph{output side} instead. A theory is judged strictly by the subset $S \subseteq \R^n$ of observable outcomes it permits.
+
+\subsection{Main Findings}
+
+We define a theory's \textbf{parameter count} as the smallest number of real dials whose differentiable images sweep out every outcome the theory allows. Its \textbf{prediction count} is the number of measurable quantities minus its parameter count.
+
+Under this definition, the opening suspicion is false: models with strictly fewer parameters than measurable quantities exist and remain consistent with current data. However, separating predictions about quantities already measured (\textbf{tested predictions}) from predictions about quantities not yet measured sharply enough (\textbf{future predictions}) reveals a striking empirical pattern. Table~\ref{tab:headline} summarizes the four headline models analyzed in Section~\ref{sec:models}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Headline findings under the output-side definition. Tested predictions and future predictions are always reported in separate columns and never combined into a single net number.}
+  \label{tab:headline}
+  \begin{tabular}{@{}lccccl@{}}
+    \toprule
+    \textbf{Theory} & \textbf{Dials} & \textbf{Observables} & \textbf{Tested pred.} & \textbf{Future pred.} & \textbf{Status} \\
+    \midrule
+    Simplest one-scale $\SU(5)$ & 2 & 3 & 1 & 0 & \textbf{Ruled out} (PDG 2024) \\
+    Two-zero $A_1$ and $A_2$ neutrinos & 5 & 9 & 0 & 4 & \textbf{Nearly excluded ($\Lambda$CDM)}; $0\nu\beta\beta$ clean test \\
+    Starobinsky $R^2$ inflation & 2 & 3 & 0 & 1 & \textbf{Future pred.} (LiteBIRD/CMB-S4); $n_s$ tension (ACT~DR6) \\
+    QCD axion (KSVZ lab band) & 1 & 2 & 0 & 1 & \textbf{Not yet tested} (haloscopes) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Among the 108 beyond-the-Standard-Model extensions in our compiled multi-sector catalog evaluated on the ten already-measured observables (five neutrino oscillation parameters, two cosmic microwave background parameters, and three gauge couplings), every extension has either already failed a measurement or makes only future predictions. Simplest one-scale $\SU(5)$ unification, bare quartic inflation, and tree-level $\SU(5)$ and Georgi--Jarlskog $45_H$ mass relations all make tested predictions and fail or sit in tension with current data. Internal Standard Model relations ($\rho = 1$, fermion Yukawa proportionality) and isolated three-observable flavor textures (Gatto--Sartori--Tonin and Koide) sit outside that 108-model catalog.
+
+\subsection{Shared Vocabulary and Machine Checking}
+
+To keep statements unambiguous throughout the paper, we use eight terms with fixed meanings:
+\begin{itemize}
+  \item \textbf{parameter}: a real dial counted on the output side---the smallest number of dials that sweeps out everything the theory allows;
+  \item \textbf{prediction}: the number of measurable quantities minus the number of parameters;
+  \item \textbf{tested prediction}: a prediction constraining quantities that are already measured;
+  \item \textbf{future prediction}: a prediction constraining quantities not yet measured well enough;
+  \item \textbf{ruled out}: a tested prediction contradicted by experimental data;
+  \item \textbf{proved}: machine-checked in Lean~4 using only the three standard axioms of classical mathematics (propositional extensionality, choice, and quotient soundness), with no unfinished proofs and no unverified computational shortcuts;
+  \item \textbf{encoded}: resting on a numerical table transcribed from the literature rather than proved from first principles;
+  \item \textbf{open}: a mathematical or empirical question not yet resolved.
+\end{itemize}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:parameter} introduces the output-side definition of parameter count and proves its four core properties, including the finite-precision volume bound. Section~\ref{sec:models} applies the framework to four concrete physical models and establishes the whole-catalog result on already-measured observables. Section~\ref{sec:symmetry} presents the machine-checked symmetry library that underpins these models: anomaly safety, Standard Model charge rigidity, grand-unified embeddings, one- and two-loop coupling evolution, and higher-dimensional consistency conditions. Section~\ref{sec:not-claimed} states plainly what is not claimed. Section~\ref{sec:outlook} outlines the roadmap ahead. Appendix~\ref{app:index} maps every proved result in Sections~\ref{sec:parameter}--\ref{sec:symmetry} to its exact Lean~4 file and theorem name, and Appendix~\ref{app:reproduce} gives instructions for reproducing the verification.
+
+% ==============================================================================
+\section{Defining a Parameter}
+\label{sec:parameter}
+% ==============================================================================
+
+Counting parameters on the output side---by the smallest number of real dials sweeping out the allowed observable set---yields a coordinate-invariant measure of predictivity with exact measure-theoretic and finite-precision guarantees. This section states the definition, illustrates it on one-loop grand unification, and proves the four properties that make it a fair count.
+
+\subsection{The Output-Side Definition}
+
+Fix a finite list of $n$ real-valued measurable quantities, so that an experimental outcome is a point $y \in \R^n$. A physical theory may have any input space $\alpha$ whatsoever: continuous couplings, discrete representation labels, finite choices of texture, or even infinite-dimensional function spaces. All that matters empirically is the map $f : \alpha \to \R^n$ sending a model specification to its predicted observable values, restricted to the physical domain $D \subseteq \alpha$ where the theory is well-defined. Its \textbf{allowed outcome set} is the image $S = f(D) \subseteq \R^n$.
+
+\begin{definition}[Swept by $r$ dials]
+\label{def:swept-by}
+A subset $S \subseteq \R^n$ is \emph{swept by $r$ dials} (for a natural number $r \in \mathbb{N}$) if there exist a countable index set $\iota$, subsets $s_i \subseteq \R^r$, and maps $g_i : \R^r \to \R^n$ for each $i \in \iota$ such that every $g_i$ is differentiable on $s_i$ and
+\[
+  S \;\subseteq\; \bigcup_{i \in \iota} g_i(s_i).
+\]
+\end{definition}
+
+Every subset $S \subseteq \R^n$ is trivially swept by $n$ dials via the identity map on $S$. Therefore the set of integers $r$ such that $S$ is swept by $r$ dials is nonempty and has a unique least element.
+
+\begin{definition}[Parameter dimension, parameter count, and prediction count]
+\label{def:param-dim}
+For any outcome set $S \subseteq \R^n$, its \emph{parameter dimension} is
+\[
+  p(S) \;=\; \inf \{ r \in \mathbb{N} \mid S \text{ is swept by } r \text{ dials} \}.
+\]
+For a theory $f : \alpha \to \R^n$ with physical domain $D \subseteq \alpha$, its \emph{parameter count} on $D$ is $p(f|_D) = p(f(D))$, and its \emph{prediction count} on $D$ is
+\[
+  \Pi(f|_D) \;=\; n - p(f|_D).
+\]
+When $D = \alpha$ we write $p(f) = p(f(\alpha))$ and $\Pi(f) = n - p(f)$.
+\end{definition}
+
+Several elementary properties follow immediately from the definition. First, $0 \le p(S) \le n$, so $\Pi(f|_D) \in \{0, 1, \dots, n\}$. Second, enlarging the allowed outcome set can only increase the parameter count: if $S \subseteq T \subseteq \R^n$, then $p(S) \le p(T)$. Third, independent sectors combine subadditively: for $S_1 \subseteq \R^{n_1}$ and $S_2 \subseteq \R^{n_2}$, the Cartesian product satisfies
+\[
+  p(S_1 \times S_2) \;\le\; p(S_1) + p(S_2).
+\]
+The proof pairs the countable sweeping families of $S_1$ and $S_2$ over the countable product index set $\iota_1 \times \iota_2$. Fourth, when observables split into $m$ already-measured coordinates and $k$ unmeasured coordinates, total predictions decompose unconditionally as $\Pi(f|_D) = \Pi_{\mathrm{tested}}(f|_D) + \Pi_{\mathrm{future}}(f|_D)$ with $\Pi_{\mathrm{future}}(f|_D) \le k$, separating tested and future predictions formally across electroweak, flavor, seesaw, cosmology, and axion models.
+
+\begin{remark}[Why differentiable maps instead of continuous maps?]
+\label{rem:why-diff}
+Allowing merely continuous maps $g_i$ would collapse the definition: a Peano space-filling curve maps $\R^1$ continuously onto all of $\R^n$, which would assign every theory at most one parameter. Requiring differentiability on each $s_i$ prevents space-filling pathologies and unlocks Sard's theorem, the inverse function theorem, and the implicit function theorem.
+\end{remark}
+
+\subsection{Worked Example: Two Dials, Three Numbers}
+
+Before proving the general theorems, we test Definition~\ref{def:param-dim} on the canonical example of simplest one-loop grand unification. Suppose the three inverse gauge couplings $\alpha_1^{-1}, \alpha_2^{-1}, \alpha_3^{-1}$ meet at a single high energy scale $M_{\mathrm{GUT}}$ with common inverse strength $x_0 = \alpha_{\mathrm{GUT}}^{-1}$. Letting $x_1 = \frac{1}{2\pi}\ln(M_{\mathrm{GUT}}/M_Z)$ denote the logarithmic running distance, one-loop evolution predicts three measurable numbers at the electroweak scale $M_Z$:
+\[
+  y_i(x_0, x_1, x_2) \;=\; x_0 + b_i x_1 \qquad (i = 1, 2, 3),
+\]
+where $b_1, b_2, b_3$ are the fixed one-loop beta coefficients (with $b_1 \neq b_2$) and $x_2 \in \R$ is an extra hidden-sector coupling written into the theory's Lagrangian that does not enter the low-energy gauge couplings.
+
+An input-side count sees three continuous symbols $(x_0, x_1, x_2)$ and concludes that the theory has three parameters and makes zero predictions. Definition~\ref{def:param-dim} sees through the deception immediately.
+
+\begin{proposition}[Three written inputs, two parameters, one prediction]
+\label{prop:gut-worked}
+Let $f_{\mathrm{hid}}(x_0, x_1, x_2) = (x_0 + b_1 x_1,\; x_0 + b_2 x_1,\; x_0 + b_3 x_1) \in \R^3$ with $b_1 \neq b_2$. Then $p(f_{\mathrm{hid}}) = 2$, $\Pi(f_{\mathrm{hid}}) = 1$, and the outcome set $f_{\mathrm{hid}}(\R^3)$ has zero three-dimensional Lebesgue measure.
+\end{proposition}
+
+\emph{Proof sketch.} The map $f_{\mathrm{hid}}$ factors through the surjective projection $(x_0, x_1, x_2) \mapsto (x_0, x_1)$ followed by the linear map $g(x_0, x_1) = (x_0 + b_1 x_1, x_0 + b_2 x_1, x_0 + b_3 x_1)$. Because $g$ is differentiable on $\R^2$, the range of $f_{\mathrm{hid}}$ is swept by two dials, so $p(f_{\mathrm{hid}}) \le 2$. Conversely, projecting the outcome set onto its first two coordinates $(y_1, y_2)$ covers all of $\R^2$ because $b_1 \neq b_2$ lets us solve $x_1 = (y_1 - y_2)/(b_1 - b_2)$ and $x_0 = y_1 - b_1 x_1$. By coordinate invariance (Theorem~\ref{thm:reparam}) and the volume theorem (Theorem~\ref{thm:sard}), $2 = p(\R^2) \le p(f_{\mathrm{hid}}(\R^3))$. Hence $p(f_{\mathrm{hid}}) = 2$, $\Pi(f_{\mathrm{hid}}) = 3 - 2 = 1$, and the two-dimensional plane of allowed outcomes has zero volume in $\R^3$.
+
+\subsection{Four Properties of a Fair Count}
+
+We now verify that Definition~\ref{def:param-dim} satisfies the four requirements of a fair parameter count: rewriting cannot cheat, knobs cannot hide, menus do not help, and every prediction carries a measurable risk of falsification.
+
+\paragraph{(a) Rewriting cannot cheat.}
+
+Changing how a theory is written on the input side, or changing how observables are packaged on the output side, never changes the parameter count.
+
+\begin{theorem}[Reparameterization and coordinate invariance]
+\label{thm:reparam}
+Let $f : \alpha \to \R^n$ and $S \subseteq \R^n$.
+\begin{enumerate}
+  \item \emph{Input invariance:} For any surjective reparameterization $\varphi : \beta \to \alpha$, we have $p(f \circ \varphi) = p(f)$. For any map $\varphi : \beta \to \alpha$ (not necessarily surjective), $p(f \circ \varphi) \le p(f)$.
+  \item \emph{Observable monotonicity:} For any differentiable map $\psi : \R^n \to \R^m$, we have $p(\psi(S)) \le p(S)$.
+  \item \emph{Observable diffeomorphism invariance:} If $\psi : \R^n \to \R^m$ and $\chi : \R^m \to \R^n$ are differentiable and satisfy $\chi(\psi(y)) = y$ for all $y \in S$, then $p(\psi(S)) = p(S)$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof sketch.} Input invariance is immediate because $f(\varphi(\beta)) = f(\alpha)$ whenever $\varphi$ is surjective. For observable monotonicity, composing a differentiable sweeping family $g_i : s_i \to \R^n$ with $\psi$ produces a differentiable sweeping family $\psi \circ g_i$ for $\psi(S)$ with the same dial count $r$. Applying this inequality to both $\psi$ and $\chi$ yields equality when $\chi \circ \psi = \mathrm{id}$ on $S$.
+
+Thus reporting a weak mixing angle as $\theta_W$ versus $\sin^2\theta_W$, or a gauge coupling as $g$ versus $\alpha^{-1}$, leaves the parameter count strictly invariant.
+
+\paragraph{(b) Knobs cannot hide.}
+
+Any way of sweeping out the allowed outcomes counts, including ways the authors never wrote down. Two dual bounds operationalize this principle: factorization bounds $p$ from above, while the Jacobian rank bounds $p$ from below.
+
+\begin{theorem}[Factorization upper bound and Jacobian-rank lower bound]
+\label{thm:factor-and-rank}
+Let $f : \alpha \to \R^n$ with physical domain $D \subseteq \alpha$.
+\begin{enumerate}
+  \item \emph{Factorization bound:} If $f = g \circ h$ on $D$, where $h : \alpha \to \R^r$ maps $D$ into $s \subseteq \R^r$ and $g : \R^r \to \R^n$ is differentiable on $s$, then $p(f|_D) \le r$ and $\Pi(f|_D) \ge n - r$, regardless of the size or nature of $\alpha$.
+  \item \emph{Jacobian-rank lower bound:} Suppose $\alpha = \R^q$ and $f$ is strictly differentiable at $x \in \R^q$ with derivative matrix $J \in \R^{n \times q}$. For any neighborhood $D$ of $x$,
+  \[
+    \operatorname{rank}(J) \;\le\; p(f|_D),
+    \qquad\text{and equivalently}\qquad
+    \Pi(f|_D) \;\le\; n - \operatorname{rank}(J).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof sketch.} The first claim holds because the single chart $(s, g)$ sweeps $f(D)$. For the second claim, let $V = \operatorname{im}(J) \subseteq \R^n$ have dimension $k = \operatorname{rank}(J)$, and choose a linear projection $\pi : \R^n \to \R^k$ restricting to an isomorphism on $V$. Then $\pi \circ f$ has surjective strict derivative at $x$. By the inverse function theorem (open mapping for submersions), $(\pi \circ f)(D)$ contains an open neighborhood of $\pi(f(x))$ in $\R^k$, hence has positive $k$-dimensional volume and parameter dimension $k$ (by Theorem~\ref{thm:sard} below). Observable monotonicity then gives $k = p(\pi(f(D))) \le p(f(D))$.
+
+Theorem~\ref{thm:factor-and-rank} exposes a crucial asymmetry that is often overlooked in phenomenology. Computing the Jacobian rank at a single point gives a \emph{lower} bound on parameters and therefore only an \emph{upper} bound on predictions. Proving that a model truly makes $k$ predictions requires a global argument on the physical domain---such as an explicit factorization or a regular system of observable constraints (Theorem~\ref{thm:ift}).
+
+The same framework resolves the ``oracle'' paradox cleanly. A single outcome $c \in \R^n$ fixed in advance has $p(\{c\}) = 0$ and $n$ predictions. By contrast, an algorithm that waits to see the data and then outputs $c$ is the identity map $c \mapsto c$ on $\R^n$, which has $p(\mathrm{id}) = n$ and zero predictions. Parameters cannot hide inside the choice of constant.
+
+\paragraph{(c) Menus do not help.}
+
+A theorist might try to evade falsification by publishing a menu of ten, a thousand, or even countably infinitely many candidate models, each with $r$ parameters, and claiming success if any single entry matches the data. In the exact measure-theoretic sense, a countable menu adds no continuous parameters.
+
+\begin{theorem}[Countable menus]
+\label{thm:countable-menu}
+Let $\{S_k\}_{k \in \kappa}$ be a countable family of subsets of $\R^n$. If $p(S_k) \le r$ for every $k \in \kappa$, then
+\[
+  p\!\left(\bigcup_{k \in \kappa} S_k\right) \;\le\; r.
+\]
+\end{theorem}
+
+\emph{Proof sketch.} Each $S_k$ is swept by a countable family of differentiable maps from $\R^r$ (padding lower-dimensional sweeps with dummy coordinates when $p(S_k) < r$). The disjoint union of countably many countable families is again countable, so their union sweeps $\bigcup_k S_k$ using $r$ dials.
+
+At finite experimental precision, of course, searching through a large menu of $N$ models does increase the chance of a coincidence; Theorem~\ref{thm:finite-precision} below quantifies that exact penalty.
+
+\paragraph{(d) A prediction is a real risk.}
+
+Why does having $p(S) < n$ distinguish genuine explanation from curve fitting? We prove three complementary theorems: an exact measure-zero criterion, a geometric characterization of predictions as smooth relations among observables, and a quantitative finite-precision volume bound.
+
+\begin{theorem}[Measure-zero criterion and accommodation]
+\label{thm:sard}
+Let $S \subseteq \R^n$ and let $\mathrm{vol}_n$ denote $n$-dimensional Lebesgue measure.
+\begin{enumerate}
+  \item \emph{Sard measure-zero theorem:} If $p(S) < n$ (equivalently, if a theory makes at least one prediction), then $\mathrm{vol}_n(S) = 0$.
+  \item \emph{Accommodation theorem:} Conversely, if $\mathrm{vol}_n(S) > 0$ (in particular, if $S$ contains an open neighborhood of any point), then $p(S) = n$ and the theory makes zero predictions.
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof sketch.} Suppose $S$ is swept by $r < n$ dials via countably many maps $g_i : s_i \to \R^n$. Pad each map to $\tilde{g}_i = g_i \circ \mathrm{trunc} : \mathrm{trunc}^{-1}(s_i) \subseteq \R^n \to \R^n$, dropping the last $n - r \ge 1$ coordinates. The derivative of $\tilde{g}_i$ annihilates the basis vector $e_r$, so its Jacobian determinant vanishes identically. By Sard's lemma in fixed dimension, $\mathrm{vol}_n(g_i(s_i)) \le \mathrm{vol}_n(\tilde{g}_i(\mathrm{trunc}^{-1}(s_i))) = 0$. Countable subadditivity gives $\mathrm{vol}_n(S) = 0$. The second claim is the contrapositive.
+
+In plain terms, a theory with at least one prediction excludes almost every conceivable measurement: data drawn from any continuous distribution miss the theory with probability one. Conversely, a theory that fills a positive-volume patch of observable space accommodates whatever is measured there and predicts nothing.
+
+To prove lower bounds on predictions directly in observable space---without diagonalizing messy input parameterizations---the implicit function theorem translates equations among observables directly into predictions.
+
+\begin{theorem}[A prediction is a relation among observables]
+\label{thm:ift}
+Let $S \subseteq \R^n$ and let $F : \R^n \to \R^k$ ($k \le n$) be a $C^1$ map such that $F(y) = 0$ and the derivative $DF(y) : \R^n \to \R^k$ is surjective for every $y \in S$. Then $p(S) \le n - k$. If, in addition, there exists a differentiable projection $\pi : \R^n \to \R^{n-k}$ whose image $\pi(S)$ contains an open neighborhood of some point $w \in \R^{n-k}$, then
+\[
+  p(S) \;=\; n - k, \qquad n - p(S) \;=\; k,
+\]
+and $\mathrm{vol}_n(S) = 0$ whenever $k > 0$.
+\end{theorem}
+
+\emph{Proof sketch.} Around each $a \in S$, surjectivity of $DF(a)$ lets the implicit function theorem parameterize the level set $\{y : F(y) = 0\}$ locally near $a$ as the $C^1$ image of an open subset of $\ker DF(a) \cong \R^{n-k}$. Since $\R^n$ is second-countable, the open cover of $S$ by these neighborhoods admits a countable subcover, sweeping $S$ by $n - k$ dials and proving $p(S) \le n - k$. When $\pi(S)$ contains an open neighborhood in $\R^{n-k}$, Theorems~\ref{thm:reparam} and~\ref{thm:sard} give $n - k = p(\pi(S)) \le p(S)$, pinning down the exact equality.
+
+Applied to our worked unification example $y_i = x_0 + b_i x_1$, the three observables satisfy the single linear relation
+\[
+  F(y_1, y_2, y_3) \;=\; (b_2 - b_3) y_1 + (b_3 - b_1) y_2 + (b_1 - b_2) y_3 \;=\; 0.
+\]
+When $b_1 \neq b_2$, the derivative $DF$ is nonzero everywhere, so Theorem~\ref{thm:ift} immediately certifies $\Pi \ge 1$ from the observable relation alone.
+
+Finally, real experiments measure quantities with finite precision $\varepsilon > 0$ rather than infinite precision. Even a measure-zero surface thickens into a slab of nonzero volume once measurement error is included. The following theorem proves that the codimension $n - r$ directly governs how rapidly the falsifiable risk tightens as experimental precision improves, and how large a finite menu of $N$ models must grow before it erodes that evidence.
+
+\begin{theorem}[Finite-precision volume bound and finite menus]
+\label{thm:finite-precision}
+Equip $\R^m$ with the sup-norm, so that closed balls $B(z, \rho)$ are coordinate cubes of side length $2\rho$ and volume $(2\rho)^m$. Let $r \le n$, let $g : \R^r \to \R^n$ be $K$-Lipschitz on the parameter cube $B(x_0, R)$ ($R > 0$), and let $B(y_0, \Delta) \subseteq \R^n$ ($\Delta > 0$) be a prior box of plausible observable values. For any measurement precision $\varepsilon$ with $0 < \varepsilon \le R$, let $\mathcal{N}_\varepsilon(A) = \{y \in \R^n : \operatorname{dist}(y, A) < \varepsilon\}$ denote the $\varepsilon$-thickening of $A$. Then:
+\begin{enumerate}
+  \item \emph{Single model:}
+  \[
+    \frac{\mathrm{vol}_n\big(B(y_0, \Delta) \cap \mathcal{N}_\varepsilon(g(B(x_0, R)))\big)}{\mathrm{vol}_n(B(y_0, \Delta))}
+    \;\le\; 2^n \left(\frac{(K + 2)R}{\Delta}\right)^r \left(\frac{\varepsilon}{\Delta}\right)^{n - r}.
+  \]
+  \item \emph{Finite menu of $N$ models:} If $g_1, \dots, g_N : \R^r \to \R^n$ are each $K$-Lipschitz on $B(x_0, R)$, then
+  \[
+    \frac{\mathrm{vol}_n\!\left(B(y_0, \Delta) \cap \bigcup_{j=1}^N \mathcal{N}_\varepsilon(g_j(B(x_0, R)))\right)}{\mathrm{vol}_n(B(y_0, \Delta))}
+    \;\le\; N \cdot 2^n \left(\frac{(K + 2)R}{\Delta}\right)^r \left(\frac{\varepsilon}{\Delta}\right)^{n - r}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof sketch.} Choose $M = \lceil KR/\varepsilon \rceil + 1$ and partition the parameter cube $B(x_0, R) \subseteq \R^r$ into $M^r$ sub-cubes of radius $R/M$ with grid centers $c_k$. By the Lipschitz condition and choice of $M$, every point in $g(B(x_0, R))$ lies within distance $K(R/M) \le \varepsilon$ of some $g(c_k)$, so the triangle inequality places the entire $\varepsilon$-thickening inside $\bigcup_k B(g(c_k), 2\varepsilon)$. Each ball has volume $(4\varepsilon)^n$, giving total volume at most $M^r (4\varepsilon)^n = 4^n (M\varepsilon)^r \varepsilon^{n-r}$. Since $M\varepsilon \le KR + 2\varepsilon \le (K + 2)R$, dividing by $\mathrm{vol}_n(B(y_0, \Delta)) = (2\Delta)^n = 2^n \Delta^r \Delta^{n-r}$ produces the single-model fraction. Taking a union bound over $j = 1, \dots, N$ gives the finite-menu bound.
+
+Every additional prediction multiplies the fraction of the prior observable box that the theory can accommodate by another factor of $\varepsilon/\Delta$. Sending $\varepsilon \to 0$ when $r < n$ recovers Lebesgue measure zero. For one-loop single-scale unification ($n = 3$, $r = 2$), the map $g(x_0, x_1) = (x_0 + b_1 x_1, x_0 + b_2 x_1, x_0 + b_3 x_1)$ is globally Lipschitz with explicit constant $K = 1 + \max(|b_1|, |b_2|, |b_3|)$, yielding an exact linear $O(\varepsilon/\Delta)$ prior-box fraction. A finite menu of $N$ such models erodes the predictive surprise only once $N$ grows to order $(\Delta/\varepsilon)^{n-r}$.
+
+% ==============================================================================
+\section{Counting Real Models}
+\label{sec:models}
+% ==============================================================================
+
+Applying Definition~\ref{def:param-dim} to four major extensions of the Standard Model refutes the suspicion that no predictive models exist, yet establishes that among the 108 beyond-the-Standard-Model extensions in our compiled multi-sector catalog, none passes a tested prediction on already-measured data. We work through each model in turn, establishing exact two-sided parameter counts, measure-zero results, and explicit comparisons with current and upcoming experiments.
+
+\subsection{Simplest One-Scale $\SU(5)$ Unification}
+\label{sec:su5}
+
+Simplest one-scale $\SU(5)$ grand unification has exactly 2 parameters, makes 1 tested prediction on the three measured gauge couplings, and is ruled out by Particle Data Group (PDG) 2024 measurements~\cite{PDG2024}.
+
+In the minimal Georgi--Glashow scenario~\cite{GeorgiGlashow} with no intermediate mass thresholds between $M_Z$ and $M_{\mathrm{GUT}}$, the three GUT-normalized inverse gauge couplings evolve at one loop as
+\[
+  \alpha_1^{-1}(M_Z) = x_0 + \frac{41}{10}\,x_1, \qquad
+  \alpha_2^{-1}(M_Z) = x_0 - \frac{19}{6}\,x_1, \qquad
+  \alpha_3^{-1}(M_Z) = x_0 - 7\,x_1,
+\]
+where $x_0 = \alpha_{\mathrm{GUT}}^{-1}$ and $x_1 = \frac{1}{2\pi}\ln(M_{\mathrm{GUT}}/M_Z)$. The physical domain $D_{\SU(5)} \subseteq \R^2$ is the open region where all three low-energy inverse couplings are strictly positive. The three experimentally reported observables at the $Z$-boson pole are $(\alpha_{\mathrm{em}}^{-1}, \sin^2\theta_W, \alpha_s^{-1})$, related to the running couplings by the exact map
+\[
+  f_{\SU(5)}(x_0, x_1) \;=\; \left(\frac{5}{3}\alpha_1^{-1} + \alpha_2^{-1},\;\; \frac{\alpha_2^{-1}}{\frac{5}{3}\alpha_1^{-1} + \alpha_2^{-1}},\;\; \alpha_3^{-1}\right) \;\in\; \R^3.
+\]
+The PDG 2024 measured intervals define the three-dimensional box
+\[
+  \alpha_{\mathrm{em}}^{-1}(M_Z) \in [127.90,\, 127.96], \qquad
+  \sin^2\theta_W(M_Z) \in [0.2311,\, 0.2315], \qquad
+  \alpha_s^{-1}(M_Z) \in [8.35,\, 8.60].
+\]
+
+\begin{theorem}[Simplest one-scale $\SU(5)$: exact count and falsification]
+\label{thm:su5-model}
+On the physical positivity domain $D_{\SU(5)} \subseteq \R^2$, the simplest one-scale $\SU(5)$ observable map $f_{\SU(5)} : D_{\SU(5)} \to \R^3$ satisfies:
+\begin{enumerate}
+  \item $p(f_{\SU(5)}|_{D_{\SU(5)}}) = 2$, $\Pi(f_{\SU(5)}|_{D_{\SU(5)}}) = 1$, and $\mathrm{vol}_3(f_{\SU(5)}(D_{\SU(5)})) = 0$;
+  \item for every $(x_0, x_1) \in D_{\SU(5)}$, the image $f_{\SU(5)}(x_0, x_1)$ lies strictly outside the PDG 2024 measured box.
+\end{enumerate}
+By contrast, the unconstrained Standard Model gauge sector fills the open interior of the PDG 2024 box, which has positive three-dimensional volume, $p = 3$, and $\Pi = 0$.
+\end{theorem}
+
+\emph{Proof sketch.} The map $f_{\SU(5)}$ is differentiable on $D_{\SU(5)}$ because $\frac{5}{3}\alpha_1^{-1} + \alpha_2^{-1} > 0$, so Theorem~\ref{thm:factor-and-rank} gives $p \le 2$. Projecting onto the first and third observables $(\alpha_{\mathrm{em}}^{-1}, \alpha_s^{-1})$ admits an explicit affine inverse
+\[
+  x_0 = \frac{21}{67}\,\alpha_{\mathrm{em}}^{-1} + \frac{11}{67}\,\alpha_s^{-1}, \qquad
+  x_1 = \frac{3}{67}\,\alpha_{\mathrm{em}}^{-1} - \frac{8}{67}\,\alpha_s^{-1},
+\]
+which maps a neighborhood of the image of $(25, 2) \in D_{\SU(5)}$ back into $D_{\SU(5)}$; hence $p \ge 2$ and $\Pi = 1$. Eliminating $x_0$ and $x_1$ yields the scale-independent ratio
+\[
+  B \;=\; \frac{\alpha_1^{-1}(M_Z) - \alpha_2^{-1}(M_Z)}{\alpha_2^{-1}(M_Z) - \alpha_3^{-1}(M_Z)}
+  \;=\; \frac{b_1 - b_2}{b_2 - b_3} \;=\; \frac{218}{115} \;\approx\; 1.896,
+\]
+whereas every point in the PDG 2024 box forces $\alpha_1^{-1} \in [58.97, 59.07]$, $\alpha_2^{-1} \in [29.55, 29.63]$, and $\alpha_s^{-1} \in [8.35, 8.60]$, giving $B \approx 1.39$--$1.40$. No choice of $(x_0, x_1) \in D_{\SU(5)}$ can bridge this gap.
+
+The three forces do not meet at a single scale without split multiplets. The same pattern holds for $\SU(5)$ down-quark and charged-lepton mass unification (3 parameters, 3 tested predictions): against FLAG~2024 and PDG~2024 ($m_s/m_d \in [17, 22]$, central value $\approx 20.0$; $m_\mu/m_e \in [206, 207]$), both minimal $\SU(5)$ ($m_\mu/m_e = m_s/m_d \le 22 < 206$) and tree-level Georgi--Jarlskog $45_H$ ($m_\mu/m_e = 9\,m_s/m_d \le 198 < 206$, needing $m_s/m_d \approx 22.97$) are ruled out or in tension at tree level without threshold corrections.
+
+\subsection{The Two-Zero $A_1$ Majorana Neutrino Pattern}
+\label{sec:a1}
+
+The two-zero $A_1$ Majorana neutrino pattern has exactly 5 parameters in the 9-dimensional space of physical neutrino observables and makes 4 future predictions. Across the NuFIT~6.0 $3\sigma$ oscillation box, its proved mass-sum window is $0.0631 < \sum m_\nu < 0.0724\,\mathrm{eV}$; under $\Lambda$CDM cosmology, DESI~DR2 ($< 0.0642\,\mathrm{eV}$) removes strictly more than $88\%$ ($82/93$) of that window, leaving only $0.0631$--$0.0642\,\mathrm{eV}$, while neutrinoless double-beta decay ($m_{\beta\beta} = 0$) provides the clean model-independent test.
+
+For three light Majorana neutrinos, the symmetric $3 \times 3$ complex mass matrix $M_\nu$ in the charged-lepton mass basis is parameterized by nine physical observables:
+\[
+  y \;=\; (m_1,\, m_2,\, m_3,\, \theta_{12},\, \theta_{23},\, \theta_{13},\, \delta,\, \alpha_{21},\, \alpha_{31}) \;\in\; \R^9,
+\]
+consisting of three positive masses, three mixing angles, one Dirac CP phase $\delta$, and two Majorana CP phases $\alpha_{21}, \alpha_{31}$. In terms of the standard Pontecorvo--Maki--Nakagawa--Sakata matrix $U$, the matrix entries are $M_{\alpha\beta} = \sum_{j=1}^3 U_{\alpha j} U_{\beta j} m_j e^{i\alpha_{j1}}$ (with $\alpha_{11} = 0$).
+
+The Frampton--Glashow--Marfatia two-zero texture $A_1$~\cite{FramptonGlashowMarfatia} imposes two complex zeros,
+\[
+  M_{ee}(y) \;=\; 0 \qquad\text{and}\qquad M_{e\mu}(y) \;=\; 0,
+\]
+yielding four smooth real constraint equations $F_{A_1}(y) = (\mathrm{Re}\,M_{ee}, \mathrm{Im}\,M_{ee}, \mathrm{Re}\,M_{e\mu}, \mathrm{Im}\,M_{e\mu}) = 0$.
+
+Define the open physical interior $\Omega_{\mathrm{phys}} \subseteq \R^9$ by requiring strictly positive masses $m_1, m_2, m_3 > 0$, non-degenerate mixing angles $\theta_{12}, \theta_{23}, \theta_{13} \in (0, \pi/2)$, and the generic non-degeneracy condition
+\[
+  \cos\theta_{12}\cos\theta_{23}\sin\theta_{13} \;\neq\; \sin\theta_{12}\sin\theta_{23},
+\]
+which removes the measure-zero boundary where the entry $|U_{\tau 1}|$ vanishes at $\delta = 0$. Let $S_{A_1} = \{y \in \Omega_{\mathrm{phys}} : F_{A_1}(y) = 0\}$ denote the physical $A_1$ outcome locus.
+
+\begin{theorem}[Two-zero $A_1$: exact output-side count, measure zero, and data compatibility]
+\label{thm:a1-model}
+On the open physical interior $\Omega_{\mathrm{phys}} \subseteq \R^9$:
+\begin{enumerate}
+  \item \emph{Unconditional regularity:} At every $y \in \Omega_{\mathrm{phys}}$, the $4 \times 4$ real Jacobian minor of $F_{A_1}$ with respect to $(m_2, \alpha_{21}, m_3, \alpha_{31})$ satisfies the exact identity
+  \[
+    \det J_{(m_2, \alpha_{21}, m_3, \alpha_{31})}(y)
+    \;=\; m_2 m_3 (s_{12} c_{13})^2 s_{13}^2 \left|s_{12} s_{23} - c_{12} c_{23} s_{13} e^{-i\delta}\right|^2 \;>\; 0,
+  \]
+  so $DF_{A_1}(y) : \R^9 \to \R^4$ is surjective everywhere on $\Omega_{\mathrm{phys}}$.
+  \item \emph{Exact parameter and prediction count:}
+  \[
+    p(S_{A_1}) \;=\; 5, \qquad 9 - p(S_{A_1}) \;=\; 4, \qquad \mathrm{vol}_9(S_{A_1}) \;=\; 0.
+  \]
+  By contrast, the unconstrained Majorana neutrino region $\Omega_{\mathrm{phys}}$ has positive nine-dimensional volume, $p(\Omega_{\mathrm{phys}}) = 9$, and zero predictions.
+  \item \emph{Current viability under $\Lambda$CDM:} There exists an explicit interior witness $y^*_{\mathrm{DR2}} \in S_{A_1}$ with normal mass ordering $0 < m_1 < m_2 < m_3$ and $\sum m_\nu \approx 0.0640\,\mathrm{eV}$ satisfying all NuFIT~6.0 $3\sigma$ oscillation intervals~\cite{NuFIT60} and the DESI~DR2 + CMB upper bound $\sum m_\nu < 0.0642\,\mathrm{eV}$ at $95\%$ CL in $\Lambda$CDM~\cite{DESIDR2}. By contrast, the higher witness at $\sum m_\nu \approx 0.0671\,\mathrm{eV}$ is excluded by DESI~DR2.
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof sketch.} The constraint map $F_{A_1}$ is $C^1$ globally on $\R^9$. Differentiating with respect to $(m_2, \alpha_{21}, m_3, \alpha_{31})$ produces a $4 \times 4$ real block representation of the complex $2 \times 2$ linear system for $(m_2 e^{i\alpha_{21}}, m_3 e^{i\alpha_{31}})$, whose real determinant factors exactly into $m_2 m_3$ times the squared modulus of the complex $2 \times 2$ determinant. By unitarity identities, that complex factor equals $e^{i(\alpha_{21}+\alpha_{31})} U_{e2} U_{e3} (s_{12}s_{23} - c_{12}c_{23}s_{13}e^{-i\delta})$, which is strictly nonzero everywhere on $\Omega_{\mathrm{phys}}$. Theorem~\ref{thm:ift} therefore proves $p(S_{A_1}) \le 5$. Conversely, Cramer's rule solves uniquely for $(m_2, \alpha_{21}, m_3, \alpha_{31})$ as continuous functions of $(m_1, \theta_{12}, \theta_{23}, \theta_{13}, \delta)$ near an explicit rational-angle interior witness, so the projection of $S_{A_1}$ onto $\R^5$ contains an open neighborhood, forcing $p(S_{A_1}) = 5$ and $\mathrm{vol}_9(S_{A_1}) = 0$. Evaluating Cramer's rule at the rational Pythagorean point $(\sin\theta_{12} = 228/397,\, \sin\theta_{23} = 319/481,\, \sin\theta_{13} = 123/845,\, \sin\delta = -12/13,\, m_1 = 0.00431\,\mathrm{eV})$ yields $y^*_{\mathrm{DR2}}$ with $\sum m_\nu \approx 0.0640\,\mathrm{eV} < 0.0642\,\mathrm{eV}$.
+
+Does embedding $A_1$ into an explicit ultraviolet-complete seesaw model ruin its predictivity by adding heavy parameters? No. In the renormalizable Grimus--Joshipura--Lavoura Type-I seesaw realization~\cite{GrimusLavoura} enforced by a single complex singlet scalar and a $\Z_4$ symmetry, the seesaw map takes eleven continuous high-energy real inputs into $\R^9$. Evaluating its exact Fr\'echet derivative at an explicit pre-image reproducing our data-compatible $A_1$ witness yields Jacobian rank exactly $5$. The six remaining high-energy directions are unobservable at low energy, leaving the output-side parameter count unchanged at 5.
+
+Critically, none of the four predictions of $A_1$ is yet a confirmed test on the five already-measured oscillation parameters $(\Delta m_{21}^2, \Delta m_{31}^2, \sin^2\theta_{12}, \sin^2\theta_{23}, \sin^2\theta_{13})$: on those five coordinates alone, $A_1$ covers an open neighborhood and makes 0 tested predictions. Those five measured numbers fix the five dials of $A_1$. The four predictions therefore fix the four quantities not yet measured: the absolute mass scale $m_1$ and the three phases $(\delta, \alpha_{21}, \alpha_{31})$. Two sharp testable consequences follow directly from these constraints:
+
+\begin{theorem}[Sharp experimental tests of two-zero $A_1$]
+\label{thm:a1-tests}
+For every symmetric $3 \times 3$ Majorana mass matrix $M_\nu$ matching the NuFIT~6.0 IC24 normal-ordering $3\sigma$ oscillation bounds:
+\begin{enumerate}
+  \item \emph{No leading neutrinoless double-beta decay:} Whenever $M_{ee} = 0$, the effective Majorana mass vanishes identically, $m_{\beta\beta} = |M_{ee}| = 0$. Any positive observation of $0\nu\beta\beta$ decay (for example by LEGEND-1000 or nEXO) rules out $A_1$ and its companion $A_2$.
+  \item \emph{Proved $M_{ee} = 0$ and sharp two-zero $A_1$ mass-sum windows:} For $M_{ee} = 0$ alone, the mass sum is trapped in $0.0594\,\mathrm{eV} < m_1 + m_2 + m_3 < 0.0727\,\mathrm{eV}$. Imposing both $A_1$ zeros ($M_{ee} = M_{e\mu} = 0$) eliminates $\delta$, $\alpha_{21}$, and $\alpha_{31}$ identically via the closed-form identity
+  \[
+    m_1^2\big(c_{13}^4 c_{23}^2 - s_{13}^2(s_{23}^2 + c_{23}^2 s_{13}^2)\big)
+    \;=\; \Delta m_{31}^2\, s_{13}^2(s_{23}^2 + c_{23}^2 s_{13}^2) - \Delta m_{21}^2\, s_{12}^2 c_{13}^4 c_{23}^2,
+  \]
+  which forces every point on $S_{A_1}$ clearing the NuFIT~6.0 IC24 $3\sigma$ oscillation box into
+  \[
+    0.00369\,\mathrm{eV} \;<\; m_1 \;<\; 0.00838\,\mathrm{eV}
+    \qquad\text{and}\qquad
+    0.0631\,\mathrm{eV} \;<\; m_1 + m_2 + m_3 \;<\; 0.0724\,\mathrm{eV}.
+  \]
+  Combined with DESI~DR2 + CMB ($\sum m_\nu < 0.0642\,\mathrm{eV}$ at $95\%$ CL in $\Lambda$CDM~\cite{DESIDR2}), DESI~DR2 removes strictly more than $88\%$ ($82/93$) of $A_1$'s proved oscillation window, leaving only the sliver $(0.0631, 0.0642)\,\mathrm{eV}$.
+  \item \emph{Texture landscape:} Among all 20 three-zero Majorana textures, all 20 are already ruled out by NuFIT~6.0 and DESI. Among all 15 two-zero textures, 13 are already ruled out under normal ordering and $\sum m_\nu < 0.12\,\mathrm{eV}$, leaving only $A_1$ and $A_2$.
+\end{enumerate}
+\end{theorem}
+
+The surviving DESI~DR2 sliver $(0.0631, 0.0642)\,\mathrm{eV}$ is nonempty: our machine-checked $0.0640\,\mathrm{eV}$ witness sits inside it, whereas the higher $0.0671\,\mathrm{eV}$ witness is excluded. Because the DESI~DR2 bound assumes $\Lambda$CDM cosmology, neutrinoless double-beta decay ($m_{\beta\beta} = 0$) remains the clean model-independent test.
+
+The second surviving two-zero pattern $A_2$ ($M_{ee} = M_{e\tau} = 0$) inherits the same exact output-side count through a global affine $\mu \leftrightarrow \tau$ diffeomorphism on $\R^9$ ($\theta_{23} \mapsto \pi/2 - \theta_{23}$, $\delta \mapsto \delta + \pi$). By coordinate invariance (Theorem~\ref{thm:reparam}), $A_2$ has exact output-side $p(S_{A_2}) = 5$, $\Pi = 4$, $\mathrm{vol}_9(S_{A_2}) = 0$, $m_{\beta\beta} = 0$, and the swapped phase-free $m_1^2$ identity. Across the NuFIT~6.0 IC24 $3\sigma$ oscillation box, this proves $0.00331 < m_1 < 0.00808\,\mathrm{eV}$ and $0.0625 < \sum m_\nu < 0.0716\,\mathrm{eV}$ for $A_2$, with DESI~DR2 removing strictly more than $81\%$ ($74/91$) and leaving $(0.0625, 0.0642)\,\mathrm{eV}$ (containing the checked $0.0640\,\mathrm{eV}$ witness). Together, both surviving two-zero patterns ($A_1 \cup A_2$) are squeezed into $(0.0625, 0.0642)\,\mathrm{eV}$ with $m_{\beta\beta} = 0$.
+
+\subsection{Starobinsky $R^2$ Inflation}
+\label{sec:starobinsky}
+
+Starobinsky $R^2$ inflation~\cite{Starobinsky} has 2 parameters (including reheating uncertainty), predicts 3 cosmic microwave background observables, and makes 1 future prediction ($r = 3(1 - n_s)^2$), though its spectral tilt $n_s$ is in $2$--$3\sigma$ tension with ACT~DR6.
+
+Adding an $R^2$ curvature-squared term to general relativity introduces a single scalaron mass scale $m_{\mathrm{eff}}$. In slow-roll inflation, the three primary cosmic microwave background (CMB) observables are the scalar perturbation amplitude $A_s$, the scalar spectral tilt $n_s$, and the tensor-to-scalar ratio $r$. Treating both $m_{\mathrm{eff}}$ and the number of inflationary $e$-folds $N_e > 0$ as continuous free parameters---so that reheating physics is never hidden as a fixed external number---yields the observable map
+\[
+  f_{\mathrm{Star}}(m_{\mathrm{eff}}, N_e) \;=\; \left(\frac{m_{\mathrm{eff}}^2 N_e^2}{24},\;\; 1 - \frac{2}{N_e},\;\; \frac{12}{N_e^2}\right) \;\in\; \R^3
+\]
+on the open domain $D_{\mathrm{Star}} = \{(m_{\mathrm{eff}}, N_e) \in \R^2 : N_e > 0\}$.
+
+\begin{theorem}[Starobinsky $R^2$ inflation vs.\ bare quartic inflation]
+\label{thm:starobinsky}
+On the open physical domain $D_{\mathrm{Star}} \subseteq \R^2$:
+\begin{enumerate}
+  \item \emph{Exact output-side count:} $p(f_{\mathrm{Star}}|_{D_{\mathrm{Star}}}) = 2$, $\Pi(f_{\mathrm{Star}}|_{D_{\mathrm{Star}}}) = 1$, and $\mathrm{vol}_3(f_{\mathrm{Star}}(D_{\mathrm{Star}})) = 0$.
+  \item \emph{Parameter-free plateau curve:} Every point in $D_{\mathrm{Star}}$ obeys the exact relation
+  \[
+    r \;=\; 3\,(1 - n_s)^2.
+  \]
+  \item \emph{ACT~DR6 tension and future test:} ACT~DR6 combined with Planck and lensing~\cite{ACTDR6} gives $n_s \approx 0.974 \pm 0.003$. Starobinsky inflation yields $n_s = 1 - 2/N_e = 0.9636$ at $N_e = 55$ (roughly $3\sigma$ low) and $0.9667$ at $N_e = 60$ (over $2\sigma$ low); reaching $2\sigma$ requires $N_e \ge 62.5$, and matching the central value needs $N_e \approx 77$, which strains standard reheating. Its tensor-to-scalar curve $r = 3(1 - n_s)^2$ remains a future prediction carrying this $n_s$ caveat: $r$ clears current upper bounds ($r < 0.036$), a bound $r \le 0.002$ (LiteBIRD) rules out all $N_e \le 77$ ($n_s \le 0.974$), and $r \le 0.001$ (CMB-S4) rules out the entire observed tilt band $n_s \le 0.979$.
+  \item \emph{Contrasts:} Bare minimally coupled quartic inflation $\lambda\phi^4$ at $N_e = 55$ has 1 parameter and 2 predictions ($n_s = 1 - 3/55 \approx 0.9455$, $r = 16/55 \approx 0.291$) and is ruled out by more than a factor of seven on $r$ and more than $3\sigma$ on $n_s$. Generic single-field slow-roll inflation $(V_*, \varepsilon_V, \eta_V) \mapsto (A_s, n_s, r)$ has Jacobian rank 3, 3 parameters, and 0 predictions.
+\end{enumerate}
+\end{theorem}
+
+Why is Starobinsky's single prediction classified as a \emph{future} prediction rather than a tested one? Because $(A_s, n_s)$ are already measured, whereas $r$ currently has only an upper bound. Projected onto $(A_s, n_s)$, the two dials $(m_{\mathrm{eff}}, N_e)$ sweep out a full two-dimensional neighborhood, giving 0 tested predictions (though matching ACT~DR6's $n_s$ pushes $N_e$ into reheating tension). Detecting or excluding $r = 3(1 - n_s)^2$ with LiteBIRD or CMB-S4 will test this curve directly.
+
+\subsection{The QCD Axion}
+\label{sec:axion}
+
+The QCD axion~\cite{PecceiQuinn,KimKSVZ,SVZ} has 1 continuous parameter in its pure laboratory sector, predicts 2 laboratory observables, makes 1 future prediction, and awaits experimental detection.
+
+Spontaneous breaking of a Peccei--Quinn $\U(1)_{\mathrm{PQ}}$ symmetry at a decay constant $f_a > 0$ produces a pseudo-Nambu--Goldstone boson whose mass $m_a$ and photon coupling $g_{a\gamma\gamma}$ both scale inversely with $f_a$. For a fixed discrete electromagnetic-to-color anomaly ratio (illustrated by the canonical KSVZ benchmark $E/N = 0$), expressing $x = 10^{12}\,\mathrm{GeV}/f_a > 0$ gives the laboratory map into $(m_a\,[\mu\mathrm{eV}],\; g_{a\gamma\gamma}\,[10^{-15}\,\mathrm{GeV}^{-1}])$:
+\[
+  f_{\mathrm{PQ}}(x) \;=\; \left(5.7\,x,\;\; 2.23\,x\right) \;\in\; \R^2
+\]
+on the open domain $D_{\mathrm{PQ}} = \{x \in \R : x > 0\}$.
+
+\begin{theorem}[QCD axion laboratory band and Strong CP separation]
+\label{thm:axion}
+On the open physical domain $D_{\mathrm{PQ}} \subseteq \R^1$:
+\begin{enumerate}
+  \item \emph{Pure laboratory count:} $p(f_{\mathrm{PQ}}|_{D_{\mathrm{PQ}}}) = 1$, $\Pi(f_{\mathrm{PQ}}|_{D_{\mathrm{PQ}}}) = 1$, and $\mathrm{vol}_2(f_{\mathrm{PQ}}(D_{\mathrm{PQ}})) = 0$. The mass and photon coupling are locked along the single line $2.23\,m_a = 5.7\,g_{a\gamma\gamma}$ (in the units above), testable by axion haloscopes and helioscopes.
+  \item \emph{Separation of the Strong CP naturalness assumption:} Including the vanishing QCD vacuum angle $\bar\theta = 0$ alongside $(m_a, g_{a\gamma\gamma})$ raises the codimension from 1 to 2 (or to 2 out of 4 observables when adding the misalignment relic density $\Omega_a h^2$ controlled by the initial misalignment angle $\theta_i$). However, the experimental bound $|\bar\theta| < 10^{-10}$ is satisfied by the Standard Model itself if $\bar\theta$ simply happens to be small. Counting $\bar\theta = 0$ as an extra prediction is therefore a naturalness assumption, not a direct experimental exclusion of the Standard Model.
+  \item \emph{Unconstrained contrast:} An unconstrained axion-like particle with independent $(m_a, g_{a\gamma\gamma}, \Omega_a h^2, \bar\theta)$ has Jacobian rank 4 and 0 predictions.
+\end{enumerate}
+\end{theorem}
+
+For completeness, our library also checks scalar-singlet Higgs-portal dark matter as a contrasting dark-matter benchmark: in the heavy-singlet limit ($m_S \gg m_h$), the relic abundance $\Omega_{\mathrm{DM}} h^2$ and spin-independent cross section $\sigma_{\mathrm{SI}}$ depend only on the ratio $m_S/\lambda_{HS}$, giving Jacobian rank 1 and one inverse correlation $\Omega_{\mathrm{DM}} \cdot \sigma_{\mathrm{SI}} = \text{const}$ (strongly pressured by direct detection), whereas in the resonant region ($m_S \approx m_h/2$), $(m_S, \sigma_{\mathrm{SI}})$ has full Jacobian rank 2 and zero predictions.
+
+\subsection{Summary Table and the Whole-Catalog Verdict}
+\label{sec:catalog-verdict}
+
+Table~\ref{tab:full-models} collects the exact parameter counts, tested predictions, future predictions, and empirical status for every model analyzed in this section, keeping tested and future predictions strictly separated.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact output-side counts across the analyzed models and contrasts. Tested predictions (on already-measured quantities) and future predictions (on unmeasured or partially bounded quantities) are reported in separate columns.}
+  \label{tab:full-models}
+  \begin{tabular}{@{}lccccl@{}}
+    \toprule
+    \textbf{Model / Sector} & \textbf{Dials} & \textbf{Obs.} & \textbf{Tested} & \textbf{Future} & \textbf{Status / Decisive test} \\
+    \midrule
+    Simplest one-scale $\SU(5)$ & 2 & 3 & 1 & 0 & \textbf{Ruled out} (PDG 2024) \\
+    Bare quartic $\lambda\phi^4$ ($N_e = 55$) & 1 & 3 & 2 & 0 & \textbf{Ruled out} ($r$ and $n_s$) \\
+    Two-zero $A_1$ and $A_2$ neutrinos & 5 & 9 & 0 & 4 & \textbf{Nearly excluded ($\Lambda$CDM)}; $0\nu\beta\beta$ clean test \\
+    Starobinsky $R^2$ inflation & 2 & 3 & 0 & 1 & \textbf{Future pred.} (LiteBIRD/CMB-S4); $n_s$ tension (ACT~DR6) \\
+    QCD axion (lab band, $E/N=0$) & 1 & 2 & 0 & 1 & \textbf{Not yet tested} (ADMX, MADMAX, IAXO) \\
+    Unconstrained SM gauge & 3 & 3 & 0 & 0 & Positive volume (0 predictions) \\
+    Unconstrained Majorana $\nu$ & 9 & 9 & 0 & 0 & Positive volume (0 predictions) \\
+    Generic slow-roll inflation & 3 & 3 & 0 & 0 & Full rank (0 predictions) \\
+    Unconstrained ALP & 4 & 4 & 0 & 0 & Full rank (0 predictions) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Does combining these sectors---even with cross-sector couplings that share a common scale between the Peccei--Quinn axion and the right-handed neutrino seesaw, as in SMASH-type unified models~\cite{SMASH}---ever produce a tested prediction on quantities that are already measured?
+
+To test this across an entire multi-sector catalog without bias, we fix a pre-registered 10-dimensional space of already-measured observables:
+\[
+  \mathcal{M}_{10} \;=\; \R^{10}
+  \;=\; \underbrace{\R^5}_{\text{5 NuFIT 6.0 osc.}}
+  \;\times\; \underbrace{\R^2}_{(A_s,\, n_s)}
+  \;\times\; \underbrace{\R^3}_{(\alpha_{\mathrm{em}}^{-1},\, \sin^2\theta_W,\, \alpha_s^{-1})}.
+\]
+Partial upper limits ($\sum m_\nu$, $r$) and unmeasured quantities ($m_{\beta\beta}$, $\delta$, $\alpha_{21}, \alpha_{31}$, and $(m_a, g_{a\gamma\gamma})$) are excluded from $\mathcal{M}_{10}$ by construction. We then build a deterministic multi-sector compiler covering all $108 = 2 \times 3 \times 3 \times 3 \times 2$ combinations of:
+\begin{itemize}
+  \item neutrino sector: unconstrained Majorana or complex-singlet Type-I seesaw $A_1$;
+  \item inflation sector: generic slow roll, Starobinsky $R^2$, or bare quartic $\lambda\phi^4$;
+  \item gauge sector: Standard Model gauge couplings, single-scale $\SU(5)$, or split-threshold $\SU(5)$;
+  \item axion sector: none, laboratory $(m_a, g_{a\gamma\gamma})$ band, or laboratory band with $\bar\theta = 0$;
+  \item cross-sector coupling: decoupled, or shared Peccei--Quinn and seesaw scale.
+\end{itemize}
+By construction, none of the 108 compiled maps is a constant oracle.
+
+\begin{theorem}[Exhaustive catalog ceiling on already-measured observables]
+\label{thm:catalog-ceiling}
+Let $S$ be any of the 108 compiled multi-sector specifications, and let $f_S^{\mathrm{meas}} : \R^{q(S)} \to \mathcal{M}_{10}$ be its projection onto the ten already-measured observables. For every open parameter domain $D \subseteq \R^{q(S)}$ that contains at least one point entering the measured 2025 box,
+\[
+  p\!\left(f_S^{\mathrm{meas}}|_D\right) \;=\; 10
+  \qquad\text{and}\qquad
+  \Pi\!\left(f_S^{\mathrm{meas}}|_D\right) \;=\; 0.
+\]
+\end{theorem}
+
+\emph{Proof sketch.} Any specification using single-scale $\SU(5)$ fails the PDG 2024 gauge box (Theorem~\ref{thm:su5-model}), and any specification using bare quartic inflation fails the measured $n_s$ interval (Theorem~\ref{thm:starobinsky}); neither enters the measured 2025 box. For every remaining specification, inside any open domain $D$ we perturb slightly away from coordinate zeros and isolated trigonometric degeneracies to construct an interior point where the projected derivative $Df_S^{\mathrm{meas}}$ is strictly differentiable and surjective onto all of $\R^{10}$ (even when the axion decay constant rescales the seesaw mass matrix). By Theorem~\ref{thm:factor-and-rank}, the parameter count on $D$ is at least 10 and hence equals 10, leaving zero tested predictions.
+
+Theorem~\ref{thm:catalog-ceiling} also highlights why local Jacobian counting over mixed observable spaces must be interpreted carefully. For the coupled SMASH-like combination (seesaw $A_1$ + Starobinsky $R^2$ + Standard Model gauge + laboratory axion band with shared Peccei--Quinn/seesaw scale), the full 17-observable map has local Jacobian rank 11 at the witness point, giving $17 - 11 = 6$ as an \emph{upper bound} on total predictions (mixing four future neutrino predictions, one future tensor-ratio prediction, and one future axion prediction). Projected onto the ten already-measured quantities, however, its output-side parameter count is 10 and its tested prediction count is strictly 0. Separately, our library packages thirteen certified Standard Model, unification, neutrino, inflation, and axion sectors into an executable model menu with exact independent-sector additivity for both tested and future predictions.
+
+% ==============================================================================
+\section{The Symmetry Library}
+\label{sec:symmetry}
+% ==============================================================================
+
+Counting parameters in realistic gauge theories requires a reliable foundation of Lie-algebraic, spacetime, and field-theoretic theorems: which symmetry groups are consistent with chiral matter, how irreducible representations are classified by highest weights, why the Standard Model's charges take their observed fractions, how the Standard Model embeds into larger unified groups, how force strengths run with energy, what changes in higher dimensions, and what spacetime symmetry allows particles to be. Every result in this section is machine-checked in Lean~4.
+
+\subsection{Anomaly Safety Across Simple Lie Algebras}
+\label{sec:anomalies}
+
+Every finite-dimensional representation of every non-$\SU(m \ge 3)$ simple Lie algebra---$\SU(2)$, $\SO(3)$, $\SO(5)$ and $\SO(n)$ for $n \ge 7$, $\Sp(2n)$, and all five exceptional algebras $G_2, F_4, E_6, E_7, E_8$---is automatically free of cubic gauge anomalies, whereas $\SU(m)$ for $m \ge 3$ is not.
+
+In plain terms, a \emph{representation} specifies how a symmetry group rotates a collection of particle fields. In a four-dimensional chiral gauge theory, classical gauge symmetry can break at the quantum level via triangle Feynman diagrams---a \emph{cubic gauge anomaly}---unless the symmetrized cubic trace
+\[
+  A(\rho)(X, Y, Z) \;=\; \frac{1}{2}\,\mathrm{Tr}_V\!\big(\rho(X)\rho(Y)\rho(Z) + \rho(Y)\rho(X)\rho(Z)\big)
+\]
+vanishes identically across all left-handed Weyl fermions. If $A(\rho) = 0$ for every finite-dimensional representation $\rho$ of a Lie algebra $\mathfrak{g}$, then any matter content is automatically safe from cubic anomalies.
+
+\begin{theorem}[Unconditional all-representation cubic anomaly classification]
+\label{thm:anomaly-master}
+Let $\mathfrak{g}$ be any of the native Lie algebras over $\Q$ in the classical families $\mathfrak{sl}_2$, $\mathfrak{so}(2n+1)$ ($n \ge 1$), $\mathfrak{sp}(2n)$ ($n \ge 1$), $\mathfrak{so}(2n)$ ($n \ge 4$, including $\mathfrak{so}(10)$), or the concrete 14-dimensional exceptional algebra $G_2$ realized as the triality-invariant subalgebra inside $\mathfrak{so}(8)$; or let $\mathfrak{g}$ be any of the four exceptional simple Lie algebras $F_4, E_6, E_7, E_8$ over $\C$ constructed from concrete rational root systems matching Mathlib's Cartan matrices via the Geck construction. Then for \emph{every} finite-dimensional representation $\rho : \mathfrak{g} \to \operatorname{End}(V)$ (with no additional hypotheses on $\rho$),
+\[
+  A(\rho)(X, Y, Z) \;=\; 0 \qquad\text{and}\qquad \mathrm{Tr}_V\!\big(\rho(X)^3\big) \;=\; 0
+  \qquad\forall X, Y, Z \in \mathfrak{g}.
+\]
+By contrast, for $m \ge 2$, every finite-dimensional representation of $\mathfrak{sl}_m$ is cubic-anomaly-free if and only if $m = 2$. For every $m \ge 3$, there exists an explicit diagonal generator $T_m \in \mathfrak{sl}_m$ whose defining-representation symmetrized cubic trace is
+\[
+  A(\mathrm{std})(T_m, T_m, T_m) \;=\; -2\,(m - 1)\,m\,(m - 2) \;\neq\; 0,
+\]
+yielding $-12$ for $\SU(3)$, $-48$ for $\SU(4)$, and $-120$ for $\SU(5)$.
+\end{theorem}
+
+The proof reveals why $\SO(10)$ and $E_6$ unification occupy a special place in particle physics. For $\SU(2)$, $\SO(2n+1)$, $\Sp(2n)$, $G_2$, $F_4$, $E_7$, and $E_8$, the Weyl group (the finite reflection symmetry acting on the diagonal Cartan generators) contains the element $-1$. That reflection pairs every weight $\lambda$ of a representation with $-\lambda$, forcing \emph{every} odd-power trace $\mathrm{Tr}_V(\rho(H)^{2k+1}) = 0$ on the Cartan subalgebra; polarizing $k = 1$ kills the cubic anomaly automatically.
+
+For $\SO(10)$ ($D_5$) and $E_6$, however, $-1$ is \emph{not} in the Weyl group, which is precisely what allows both groups to carry complex, chiral representations (such as the 16-dimensional spinor of $\SO(10)$ and the 27-dimensional representation of $E_6$) rather than vectorlike ones. Even without $-1$ in the Weyl group, the Weyl-invariant symmetric cubic polynomial on $D_n$ ($n \ge 4$) and on $E_6$ vanishes identically, forcing $A(\rho) = 0$ for every finite-dimensional representation. Thus $\SO(10)$ and $E_6$ avoid the delicate cancellation required in $\SU(5)$, where the anomalies of the $\mathbf{10}$ and $\bar{\mathbf{5}}$ representations must cancel against each other.
+
+Together with the four classical families and $G_2$, building concrete rational root systems for $F_4$ (48 roots) and $E_8, E_7, E_6$ (inside the doubled $E_8$ lattice), matching their simple bases verbatim to Mathlib's Cartan matrices, and feeding them into Mathlib's Geck construction completes the entire Killing--Cartan list of simple Lie algebras from first principles.
+
+\paragraph{Highest-weight representation theory, universal anomaly traces, and all-rank spinors.}
+Every finite-dimensional representation of a semisimple Lie algebra splits into \emph{weight spaces}, the simultaneous eigenspaces of a commuting Cartan subalgebra. A \emph{highest-weight vector} is a nonzero state annihilated by every positive raising root. For every finite-dimensional split semisimple Lie algebra of arbitrary rank over any characteristic-zero field (including $\Q$, $\R$, and $\C$), we prove \textbf{automatic Cartan triangularizability} on every finite-dimensional module, eliminating the module triangularizability hypothesis and yielding the unconditional \textbf{complete Cartan--Weyl theorem of the highest weight} directly in Mathlib: every nontrivial finite-dimensional module has a dominant integral highest weight with a one-dimensional top weight space; conversely, every dominant integral weight $\lambda$ produces a finite-dimensional irreducible module (constructed via PBW-free Verma modules and finite-dimensionality), unique up to isomorphism, satisfying both the Weyl character identity and $\dim M = \mathrm{weylDim}(\lambda)$. On $\mathfrak{sl}_3(\C)$, this irreducible module is explicitly identified with the concrete harmonic module $V(p, q)$.
+
+Via Freudenthal's multiplicity formula and rational crystallographic descent, the all-rank \textbf{Weyl character and dimension formulas} hold unconditionally over every split characteristic-zero field and are verified on $\mathfrak{sl}_2(\C)$, every irreducible $V(p, q)$ of $\mathfrak{sl}_3(\C)$, and rational $\mathfrak{sl}_2(\Q)$ and $\mathfrak{sl}_3(\Q)$ modules. We further prove: (i) the \textbf{universal quadratic Dynkin trace formula} over algebraically closed fields and the \textbf{universal arbitrary-weight $\SU(N)$ cubic anomaly trace theorem}---for every $N \ge 3$ and every dominant partition $\lambda$, the irreducible highest-weight module simultaneously realizes the Weyl dimension, quadratic Dynkin trace, and full off-Cartan cubic anomaly trace, so symbolic anomaly cancellation holds if and only if the actual off-Cartan cubic traces vanish, unified across every simple Killing--Cartan family (alongside explicit exterior $\bigwedge^k$ and symmetric $\operatorname{Sym}^p$ bridges); (ii) \textbf{all-rank orthogonal spinor families and unified mod-8 Bott periodicity} for every $\SO(n)$ ($n \ge 3$): $\SO(2k)$ ($k \ge 3$) chiral half-spinors $S^\pm$ ($\dim 2^{k-1}$, Dynkin ratio $2^{k-4}$, sharp cubic dichotomy $k = 3$ nonzero versus $k \ge 4$ zero, and $\SU(k) \times \U(1)$ exterior-power branching), $\SO(2k+1)$ ($k \ge 1$) $2^k$-dimensional spinors (Dynkin ratio $2^{k-3}$, identically zero cubic trace), and mod-8 reality classification (real for $n \equiv 0, 1, 7$, pseudoreal for $n \equiv 3, 4, 5$, complex chiral conjugate pair with zero invariant self-pairing for $n \equiv 2, 6 \pmod 8$, certified from $\SO(3)$ through $\SO(16)$); (iii) concrete exceptional module bridges for $G_2$, $F_4 = \mathrm{Der}(J_3(\mathbb{O}))$ acting on 26-dimensional $J_3^0(\mathbb{O})$ ($T(\mathbf{52})/T(\mathbf{26}) = 3$, cubic zero, $\mathfrak{so}(8) \subset \mathfrak{so}(9) \subset \mathfrak{f}_4$ with $\mathbf{26} = \mathbf{1} \oplus \mathbf{9} \oplus \mathbf{16}$ and $\mathbf{52} = \mathbf{36} \oplus \mathbf{16}$), and $E_6$ on $V_{27}$, together with the 248-dimensional simple $E_8$ algebra ($\dim = 248$, all-rep anomaly vanishing) paired with root-system decompositions ($D_8 + S^+$, $E_6 \times A_2$, $D_5 \times A_3$) and index sum rules ($h^\vee(E_8) = 30$) on separately built modules (explicit subalgebra embeddings into $E_8$ and a concrete 56-dimensional $E_7$ bridge remain open); and (iv) compact Weyl-measure orthogonality and Clebsch--Gordan decompositions through rank 3: $\SU(2)$, $\SU(3)$ (2D Weyl orthogonality, $\Z_3$ triality, all-$(p, q)$ Pieri, QCD baryon and gluon rules), $\Sp(2) \cong \mathrm{Spin}(5)$ (2D Weyl orthogonality, $\Z_2$ parity, $C_2 \cong B_2$ decompositions), and rank-3 $\SU(4) \cong \mathrm{Spin}(6)$ (3D Weyl-measure orthogonality $1/(24(2\pi)^3)$, $\Z_4 / \SO(6) / \mathrm{PSU}(4)$ descent, and Pati--Salam Clebsch--Gordan). Table~\ref{tab:rep-bridges} summarizes what is proved and what remains open.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Representation-theory formulas and real-module bridges: proved results versus open targets.}
+  \label{tab:rep-bridges}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Group} & \textbf{Proved with real modules} & \textbf{Open} \\
+    \midrule
+    General split simple (char $0$, $\C$) & Auto.\ Cartan triang., Cartan--Weyl, Weyl char/dim \& uncond.\ Brauer--Klimyk & Mathlib PR prep \\
+    General simple (all Killing--Cartan) & Universal Dynkin trace, arb.-wt.\ $\SU(N)$ cubic \& master soundness & --- \\
+    $\SU(2)$ / $\mathfrak{sl}_2$ & All spin-$j$: Weyl char/dim, traces, Casimir, CG, Haar Weyl int. & --- \\
+    $\SU(3)$ / $\mathfrak{sl}_3$ & Complete $M \simeq V(p,q)$, compact $\SU(3)/\mathrm{PSU}(3)/\U(3)$ Haar Weyl int., CG & --- \\
+    $\SU(N)/\U(N)/\mathrm{PSU}(N)$ & Arb.-wt.\ traces, $\bigwedge^k/\operatorname{Sym}^p$, all-$N$ Haar Weyl int.\ \& Schur orthog. & --- \\
+    $\SO(n)$, $\Sp(k)$ & Vec/adj ratios; all-rank Haar Weyl int.\ ($\Sp/\mathrm{PSp}, \SO(2k+1), \SO/\mathrm{PSO}(2k)$) & $\mathrm{Spin}(n \ge 7)$ Haar \\
+    $\SO(n)$ spinors ($n \ge 3$) & All-rank $\SO(2k)$ $S^\pm$, $\SO(2k+1)$ $2^k$-dim, unified mod-8 Bott ($\SO(3)$--$\SO(16)$) & --- \\
+    $G_2, F_4, E_6, E_7, E_8$ & $\mathfrak{g}_2$ (+ 2D torus), $\mathfrak{f}_4$ ($\mathbf{26},\mathbf{52}$ + 4D torus), $\mathfrak{e}_6$ ($\mathbf{27}$), $\mathfrak{e}_7$ ($\mathbf{56}$); $\mathfrak{e}_8$ subalgebras & Haar int. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The remaining representation-theory targets are the Haar-measure Weyl integration formula for general $\mathrm{Spin}(n \ge 7)$ covers and the five exceptional compact groups (proved at all ranks for all four classical compact families $\SU(N)/\U(N)/\mathrm{PSU}(N)$, $\Sp(k)/\mathrm{PSp}(k)$, $\SO(2k+1)$, and $\SO(2k)/\mathrm{PSO}(2k)$) and upstream Mathlib integration (Zulip coordination and opening PRs from our standalone Mathlib stack).
+
+Alongside anomaly safety, we prove the classical structural and cohomological theorems universally for every finite-dimensional Lie algebra $\mathfrak{g}$ whose Killing form (the canonical symmetric bilinear form $\kappa(X, Y) = \mathrm{Tr}(\operatorname{ad}_X \operatorname{ad}_Y)$) is nondegenerate:
+\begin{enumerate}
+  \item \emph{Whitehead's first and second lemmas ($H^1 = H^2 = 0$):} Every derivation of $\mathfrak{g}$ is inner, and every infinitesimal deformation of the Lie bracket is trivial. We emphasize that algebraic bracket rigidity governs the discrete structure constants of $\mathfrak{g}$, not the continuous values of Yang--Mills coupling constants.
+  \item \emph{Bargmann's theorem:} Every central extension of $\mathfrak{g}$ splits trivially, in sharp contrast to the non-split three-dimensional Heisenberg algebra whose symplectic 2-cocycle is nontrivial.
+  \item \emph{Complete reducibility when the Casimir is injective:} Every invariant submodule of a finite-dimensional module over $\mathfrak{g}$ splits cleanly when the Casimir operator acts injectively (and universally on adjoint extensions), contrasted with a non-split two-dimensional Jordan block over an Abelian algebra.
+  \item \emph{Cartan 3-cocycle ($H^3 \neq 0$):} The alternating 3-form $\omega_3(X, Y, Z) = \kappa([X, Y], Z)$ is closed and not a coboundary on any nonzero algebra with nondegenerate Killing form (whereas it vanishes identically on Abelian algebras).
+\end{enumerate}
+
+\subsection{Why the Standard Model's Charges Are Fixed}
+\label{sec:sm-rigidity}
+
+Once the quark doublet carries hypercharge ($Y_Q \neq 0$), anomaly cancellation fixes the hypercharges of all five fermion multiplets in a Standard Model generation up to an overall scale and a $u \leftrightarrow d$ relabelling, and adding a right-handed neutrino opens exactly one extra direction proportional to baryon minus lepton number.
+
+In the Standard Model, \emph{hypercharge} $Y$ is the $\U(1)_Y$ charge that combines with weak isospin $T_3$ to produce electric charge via $Q = T_3 + Y$. Consider one chiral generation of left-handed Weyl fermions under $\SU(N_c) \times \SU(2)_L \times \U(1)_Y$: quark doublet $Q_L$ ($Y_Q$), up-type antiquark $u_R^c$ ($Y_u$), down-type antiquark $d_R^c$ ($Y_d$), lepton doublet $L_L$ ($Y_L$), charged antilepton $e_R^c$ ($Y_e$), and an optional right-handed antineutrino $\nu_R^c$ ($Y_\nu$). Perturbative gauge and gravitational anomaly cancellation imposes four polynomial equations:
+\[
+  2 Y_Q + Y_u + Y_d = 0, \qquad
+  N_c Y_Q + Y_L = 0,
+\]
+\[
+  N_c (2 Y_Q + Y_u + Y_d) + 2 Y_L + Y_e + Y_\nu = 0, \qquad
+  N_c (2 Y_Q^3 + Y_u^3 + Y_d^3) + 2 Y_L^3 + Y_e^3 + Y_\nu^3 = 0.
+\]
+In addition, Witten's non-perturbative global $\SU(2)_L$ anomaly~\cite{WittenSU2} requires an even number of $\SU(2)_L$ doublets per generation, meaning $N_c + 1$ must be even.
+
+\begin{theorem}[Standard Model charge rigidity and global quotient]
+\label{thm:sm-rigidity}
+Let $s = (N_c, Y_Q, Y_u, Y_d, Y_L, Y_e, Y_\nu)$ be an anomaly-free chiral generation with $N_c \ge 1$ and $Y_Q \neq 0$.
+\begin{enumerate}
+  \item \emph{Witten parity:} The doublet count $N_c + 1$ is even if and only if $N_c$ is odd; excluding the Abelian case $N_c = 1$, $N_c = 3$ is the smallest allowed non-Abelian color count.
+  \item \emph{Geng--Marshak / Minahan--Ramond--Warner uniqueness~\cite{GengMarshak,MRW}:} If $Y_\nu = 0$, the cubic equation factors cleanly as $6 N_c Y_Q (Y_u + (N_c + 1)Y_Q)(Y_u - (N_c - 1)Y_Q) = 0$, uniquely forcing
+  \[
+    Y_L = -N_c Y_Q, \qquad Y_e = 2 N_c Y_Q, \qquad
+    \{Y_u, Y_d\} = \{-(N_c + 1)Y_Q,\; (N_c - 1)Y_Q\}.
+  \]
+  At $N_c = 3$, this fixes $(Y_Q, Y_u, Y_d, Y_L, Y_e) = Y_Q (1, -4, 2, -3, 6)$ up to $u \leftrightarrow d$ relabeling. Setting $Y_Q = 1/(2N_c)$ yields $Q_u = (1 + 1/N_c)/2$, $Q_d = (-1 + 1/N_c)/2$, $Q_\nu = 0$, $Q_e = -1$, and exact proton-electron neutrality; the measured quark charge $Q_u = +2/3$ selects $N_c = 3$ uniquely.
+  \item \emph{Right-handed neutrino direction:} Allowing $Y_\nu \neq 0$ opens an exact one-parameter anomaly-free affine family
+  \[
+    Y(\varepsilon) \;=\; \left(\frac{1}{6} + \frac{\varepsilon}{3},\; -\frac{2}{3} - \frac{\varepsilon}{3},\; \frac{1}{3} - \frac{\varepsilon}{3},\; -\frac{1}{2} - \varepsilon,\; 1 + \varepsilon,\; \varepsilon\right)
+    \;=\; Y_{\mathrm{SM}} + \varepsilon\,(B - L)
+  \]
+  for every $\varepsilon \in \Q$. Requiring a Majorana mass term for $\nu_R$ ($Y_\nu = 0$) collapses this line back to $\varepsilon = 0$.
+  \item \emph{Global $\Z_6$ quotient:} Writing $Y = y_6 / 6$, every Standard Model fermion multiplet and the Higgs doublet $(1, 2, +1/2)$ satisfies the exact congruence
+  \[
+    y_6 + 2 \cdot \mathrm{triality} - 3\,(d_2 - 1) \;\equiv\; 0 \pmod{6},
+  \]
+  showing that the central $\Z_6 \subset \SU(3)_c \times \SU(2)_L \times \U(1)_Y$ acts trivially on all observed fields, whereas a hypercharge-zero color triplet $(3, 1, 0)$ violates it. The four consistent global quotients correspond to the four divisors $\{1, 2, 3, 6\}$ of $6$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{1-form center symmetries and global forms.}
+Extending the global $\Z_6$ quotient to electric--magnetic line-operator lattices, we prove the Aharony--Seiberg--Tachikawa classification of global forms of $\SU(N)$: maximal mutually local subgroups of $\Z_N \times \Z_N$ under the Dirac--Schwinger--Zwanziger symplectic pairing have exact count $\sigma_1(N) = \sum_{d \mid N} d$ (giving $3, 4, 7, 6$ for $N = 2, 3, 4, 5$), and dynamical matter screens the electric 1-form center symmetry by its $N$-ality. For the full Standard Model $G_{\mathrm{SM}}(\Gamma) = (\SU(3)_c \times \SU(2)_L \times \U(1)_Y)/\Gamma$, $\pi_1(G_{\mathrm{SM}}(\Gamma)) = \Z$ for all four $\Gamma \in \{1, \Z_2, \Z_3, \Z_6\}$, so the magnetic 1-form symmetry is $\U(1)_m^{(1)}$ in every case while the discrete electric 1-form symmetry is $\Z_6 / \Gamma$ (trivial for the unification-selected quotient $\Gamma = \Z_6$).
+
+\paragraph{Certified anomaly enumeration.}
+Alongside these symbolic classifications, we construct executable, kernel-verified anomaly calculators proved sound, duplicate-free, and complete inside any integer charge box $[-B, B]$ for arbitrary compact reductive products $(\prod_i G_i) \times \U(1)^r$. Dimension, quadratic Dynkin index, cubic anomaly, and Witten $\SU(2)/\Sp(2k)$ parity are evaluated from the Weyl, Freudenthal--Casimir, and Banks--Georgi/Okubo highest-weight formulas. Automatic sound, duplicate-free, and complete dimension-bounded dominant-weight enumeration covers every simple type ($A_r, B_r, C_r, D_r, G_2, F_4, E_6, E_7, E_8$) as well as arbitrary reductive products. Precisely stated, the automatic enumerator bounds the \emph{Weyl dimension expression}; by the Weyl dimension theorem and automatic Cartan triangularizability, that expression equals the actual module dimension unconditionally on every finite-dimensional irreducible module over $\C$ and over every split characteristic-zero algebra. Moreover, for every $N \ge 3$ and every dominant partition, the irreducible highest-weight module realizes the Weyl dimension, quadratic Dynkin trace, and full off-Cartan cubic anomaly trace simultaneously, so symbolic anomaly cancellation holds if and only if the actual off-Cartan cubic traces vanish across every simple Killing--Cartan family.
+
+Kernel-checked discoveries cover single simple types---$\SU(2)$ ($\dim \le 6$), $\SU(3)$ ($\dim \le 10$), $\SU(5)$ ($\dim \le 15$) and 2-multiplet $\SU(5)$ ($\bar{\mathbf{5}} \oplus \mathbf{10}$), plus $\Sp(4)$, $\SO(7)$, $\SO(10)$ ($\dim \le 45$), and $G_2$--$E_8$---and reductive products, including $\SU(3) \times \SU(2)$ ($\dim \le 6$), Pati--Salam $(4, 2, 1) \oplus (\bar{4}, 1, 2)$ uniqueness ($\le 2$ chiral multiplets), trinification $(3, \bar{3}, 1) \oplus (\bar{3}, 1, 3) \oplus (1, 3, \bar{3})$, and mixed $\Sp(4) \times \SU(2)$ and $\SO(10) \times \SU(2)$ Witten-parity filtering. Fixed-pool benchmarks also reproduce Standard Model hypercharge uniqueness (with and without $\nu_R$), Left--Right $B - L$ uniqueness, mixed $\U(1)^2$ cubic obstructions, $\SO(12)$ chiral spinors ($\mathbf{32}$), and $\SO(10)$ $\mathbf{126}$-plets, while exact unbounded single-$\U(1)$ theorems establish the sharp five-fermion chirality threshold witnessed by $(1, 5, -7, -8, 9)$ and completeness of the Allanach--Gripaios--Tooby-Smith cubic merger.
+
+\subsection{Embeddings into $\SU(5)$, Pati--Salam, and $\SO(10)$}
+\label{sec:embeddings}
+
+The Standard Model Lie algebra embeds injectively into $\mathfrak{su}(5)$, into the Pati--Salam algebra $\mathfrak{su}(4) \oplus \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$, and into $\mathfrak{so}(10)$ along two commuting chains, with an explicit 16-dimensional chiral spinor unifying an entire fermion generation plus a right-handed neutrino.
+
+Using Mathlib's native classical Lie algebras over $\Q$, we construct explicit injective Lie algebra homomorphisms for both grand-unified routes~\cite{GeorgiGlashow,PatiSalam,FritzschMinkowski}:
+\[
+  \mathfrak{g}_{\mathrm{SM}} \;\hookrightarrow\; \mathfrak{su}(5) \;\hookrightarrow\; \mathfrak{so}(10)
+  \qquad\text{and}\qquad
+  \mathfrak{g}_{\mathrm{SM}} \;\hookrightarrow\; \mathfrak{su}(4) \oplus \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R \;\hookrightarrow\; \mathfrak{so}(10).
+\]
+The second chain rests on two machine-checked accidental isomorphisms: $\mathfrak{sl}_4 \cong \mathfrak{so}(3,3)$ ($A_3 \cong D_3$, via the alternating square action on $\bigwedge^2 \Q^4$) and $\mathfrak{sl}_2 \oplus \mathfrak{sl}_2 \cong \mathfrak{so}(2,2)$ ($A_1 \oplus A_1 \cong D_2$, via $X \mapsto A X + X B^\top$ preserving the $2 \times 2$ determinant).
+
+\begin{theorem}[Commuting GUT chains and the Clifford $\mathbf{16}_+$ spinor]
+\label{thm:gut-chain}
+The explicit embeddings into $\mathfrak{so}(5,5; \Q)$ satisfy:
+\begin{enumerate}
+  \item \emph{Commutativity and normalization:} The Georgi--Glashow and Pati--Salam embeddings agree identically on $\mathfrak{g}_{\mathrm{SM}}$. Inside $\mathfrak{su}(5)$, the hypercharge generator $Y = \operatorname{diag}(-1/3, -1/3, -1/3, 1/2, 1/2)$ has trace norm $\mathrm{Tr}(Y^2) / \mathrm{Tr}(T_3^2) = 5/3$, fixing the canonical hypercharge normalization $k_Y = 5/3$ and the unification-scale Weinberg angle $\sin^2\theta_W(M_{\mathrm{GUT}}) = 3/8$.
+  \item \emph{Unified charge relations:} Inside $\mathfrak{so}(10)$, the Standard Model hypercharge, the Pati--Salam generators $T_{3R}$ and $B - L$, and the central $\U(1)_X$ commuting with $\SU(5)$ obey the exact operator identities
+  \[
+    Y \;=\; T_{3R} + \frac{1}{2}\,(B - L)
+    \qquad\text{and}\qquad
+    5\,(B - L) - 4\,Y \;=\; -2\,X.
+  \]
+  \item \emph{Explicit chiral spinor $\mathbf{16}_+$:} On the 32-dimensional five-mode fermionic Fock space $\mathrm{Cl}(5,5)$ built from Jordan--Wigner creation and annihilation operators, the positive-chirality eigenspace has dimension 16, carries an exact representation of $\mathfrak{so}(5,5)$, decomposes by Hamming weight into the exact $\SU(5) \times \U(1)_X$ branching
+  \[
+    \mathbf{16}_+ \;=\; \mathbf{1}_{-5} \;\oplus\; \mathbf{10}_{-1} \;\oplus\; \bar{\mathbf{5}}_{+3}
+    \qquad (1 + 10 + 5 = 16),
+  \]
+  and has identically vanishing cubic Cartan trace directly from its sixteen weights.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Running Gauge Couplings at One and Two Loops}
+\label{sec:rg}
+
+Complete $\SU(5)$ multiplets can never fix the one-loop unification mismatch of the Standard Model; repairing unification requires split multiplets, which introduce new threshold mass scales.
+
+In quantum field theory, the effective strengths of the gauge forces vary with the energy scale $\mu$ according to the renormalization-group equations~\cite{MachacekVaughn}:
+\[
+  \frac{d g_a}{d\ln\mu} \;=\; \frac{g_a^3}{16\pi^2}\,b_a \;+\; \frac{g_a^3}{(16\pi^2)^2} \sum_b B_{ab}\,g_b^2 \;+\; \cdots,
+\]
+where $b_a < 0$ corresponds to asymptotic freedom. We formalize a general exact rational Machacek--Vaughn engine that takes \emph{any} compact reductive gauge algebra and \emph{any} list of Weyl fermions, complex scalars, and real scalars, and computes $b_a$ and $B_{ab}$ from first principles using adjoint Casimirs, representation Dynkin indices, and quadratic Casimirs.
+
+Evaluated on the Standard Model matter content (three chiral generations and one complex Higgs doublet), the engine reproduces the exact textbook one-loop vector
+\[
+  (b_3,\, b_2,\, b_1) \;=\; \left(-7,\; -\frac{19}{6},\; \frac{41}{10}\right)
+\]
+and the exact two-loop gauge-contribution matrix $B_{\mathrm{SM}}$ (gauge-only, omitting Yukawa couplings, in factor order $\SU(3)_c, \SU(2)_L, \U(1)_Y$):
+\[
+  B_{\mathrm{SM},\,3\bullet} = \left(-26,\; \frac{9}{2},\; \frac{11}{10}\right), \qquad
+  B_{\mathrm{SM},\,2\bullet} = \left(12,\; \frac{35}{6},\; \frac{9}{10}\right), \qquad
+  B_{\mathrm{SM},\,1\bullet} = \left(\frac{44}{5},\; \frac{27}{10},\; \frac{199}{50}\right).
+\]
+The same engine certifies the exact one- and two-loop beta coefficients for three-generation $\SU(5)$ ($b = -43/3$, $B = -2156/15$), $\SO(10)$ ($b = -76/3$, $B = -2987/6$), $E_6$ ($b = -38$, $B = -1116$), and Pati--Salam (verifying exact $\SU(2)_L \leftrightarrow \SU(2)_R$ symmetry).
+
+For couplings that grow with energy, we also prove an exact two-loop finite-scale blowup bound using real calculus and the Mean Value Theorem.
+
+\begin{theorem}[Two-loop Lyapunov Landau-pole bound]
+\label{thm:lyapunov}
+Let $y(t) = \alpha(t)^{-1} > 0$ be a $C^1$ solution on $[0, \Delta t]$ obeying the two-loop inequality $y'(t) \le -C_0 - C_1 / y(t)$ with $C_0, C_1 > 0$. Defining the Lyapunov time functional
+\[
+  T(y) \;=\; \frac{y}{C_0} \;-\; \frac{C_1}{C_0^2}\,\ln\!\left(1 + \frac{C_0 y}{C_1}\right),
+\]
+we have $0 < T(y(\Delta t)) \le T(y(0)) - \Delta t$, forcing a Landau pole strictly before renormalization-group time $T(y(0))$.
+\end{theorem}
+
+Returning to grand unification, the one-loop $B$-ratio $B(b_3, b_2, b_1) = (b_1 - b_2)/(b_2 - b_3)$ separates the Standard Model's prediction ($218/115 \approx 1.896$) from the measured range ($B < 71/50 = 1.42$). Because every complete $\SU(5)$ representation contributes an equal Dynkin index shift $\Delta$ to all three Standard Model beta functions, $B$ is strictly invariant under adding any number of complete multiplets.
+
+\begin{theorem}[Complete-multiplet invariance and threshold criterion]
+\label{thm:b-ratio}
+For any rational shift $\Delta \in \Q$,
+\[
+  B(b_3 + \Delta,\; b_2 + \Delta,\; b_1 + \Delta) \;=\; B(b_3, b_2, b_1).
+\]
+In particular, adding any complete $\SU(5)$ multiplet ($\mathbf{5}, \mathbf{10}, \mathbf{15}, \mathbf{24}$) leaves $B_{\mathrm{SM}} = 218/115$ unchanged. For a general split-multiplet beta shift $(\delta_3, \delta_2, \delta_1)$ preserving $(b_2 + \delta_2) - (b_3 + \delta_3) > 0$, reaching $B < 71/50 = 1.42$ holds if and only if
+\[
+  121\,\delta_2 \;-\; 71\,\delta_3 \;-\; 50\,\delta_1 \;>\; \frac{547}{6}.
+\]
+Achieving this with pure complex scalar $\SU(2)_L$ doublets ($Y = 1/2$) requires at least $7$ extra Higgs doublets. By contrast, the minimal supersymmetric Standard Model shift $(\delta_3, \delta_2, \delta_1) = (4, 25/6, 5/2)$ yields $B_{\mathrm{MSSM}} = 7/5 = 1.40$ with linear value $571/6 > 547/6$.
+\end{theorem}
+
+This algebra ties directly back to Section~\ref{sec:models}: rescuing $\SU(5)$ unification requires splitting multiplets across new mass thresholds, which introduces at least one extra continuous scale and converts the 2-parameter model into a 3-parameter one with 0 tested predictions on the three measured gauge couplings.
+
+\subsection{Higher-Dimensional Consistency Conditions}
+\label{sec:higher-dim}
+
+Moving beyond four dimensions imposes sharp algebraic consistency conditions: orbifold boundary projections in five dimensions, gravitational box-anomaly cancellation in six dimensions, and the dimension-496 Green--Schwarz uniqueness theorem in ten dimensions.
+
+\paragraph{Five-dimensional orbifold projection.}
+In Kawamura's five-dimensional $\SU(5)$ orbifold on $S^1/(\Z_2 \times \Z_2')$~\cite{Kawamura}, symmetry breaking is enforced by the two diagonal parity matrices $P = I_5$ and $P' = \operatorname{diag}(-1, -1, -1, 1, 1)$ ($P'^2 = I_5$, $\det P' = -1$). We prove directly that:
+\begin{itemize}
+  \item on a fundamental Higgs multiplet $v \in \mathbf{5}_H$, the zero-mode condition $P' v = v$ holds if and only if the color triplet vanishes ($v_1 = v_2 = v_3 = 0$), leaving the electroweak doublet $(v_4, v_5)$ completely free;
+  \item on the adjoint gauge algebra $\mathfrak{su}(5)$, the zero-mode condition $P' X P' = X$ eliminates all 12 off-diagonal $(X, Y)$ leptoquark generators while preserving the exact $8 + 3 + 1 = 12$ generators of $\mathfrak{g}_{\mathrm{SM}}$ (including the traceless hypercharge generator).
+\end{itemize}
+Universal shifts to the three couplings still preserve $B = 218/115$, so matching the measured low-energy couplings requires non-universal brane-localized kinetic terms or split Kaluza--Klein thresholds.
+
+\paragraph{Six-dimensional anomaly cancellation.}
+In six-dimensional $\mathcal{N}=(1,0)$ supergravity with $n_H$ hypermultiplets, $n_V$ vector multiplets, and $n_T$ tensor multiplets, cancelling the irreducible $\mathrm{tr}\,R^4$ gravitational anomaly requires
+\[
+  n_H - n_V + 29\,n_T \;=\; 273.
+\]
+For $n_T = 1$ (standard K3 compactifications), gravitational cancellation reduces to $n_H - n_V = 244$, realized by the anomaly-free $(24, 0)$ $E_7 \times E_8$ spectrum ($10 \times (\mathbf{56}, \mathbf{1}) + 65$ neutral, $(n_H, n_V) = (625, 381)$) and the $(12 + 2m, 12 - 2m)$ $E_7 \times E_7$ family ($(4+m) \times (\mathbf{56}, \mathbf{1}) + (4-m) \times (\mathbf{1}, \mathbf{56}) + 62$ neutral, $(n_H, n_V) = (510, 266)$, including $(12, 12)$ and $(18, 6)$). Evaluating the Alvarez-Gaum\'e--Witten eight-form anomaly polynomial $I_8$ directly from the $E_7$ and $E_8$ quartic trace identities proves exact Green--Schwarz factorization: $I_8 = \frac{1}{4}(r_2 - f_1 - f_2)(r_2 - 6f_1 + 6f_2)$ for $(24, 0)$ $E_7 \times E_8$, and $I_8 = \frac{1}{4}(r_2 - f_1 - f_2)(r_2 - m f_1 + m f_2)$ for $(12 + 2m, 12 - 2m)$ $E_7 \times E_7$.
+
+\paragraph{Ten-dimensional Green--Schwarz uniqueness.}
+In ten-dimensional $\mathcal{N}=1$ supergravity coupled to Yang--Mills theory~\cite{GreenSchwarz}, cancelling the pure gravitational $\mathrm{tr}\,R^6$ anomaly forces $\dim(G) = 496$. Searching exhaustively across the entire Killing--Cartan classification of compact simple Lie algebras proves the classic string-theory uniqueness result.
+
+\begin{theorem}[Ten-dimensional Green--Schwarz dimension-496 classification]
+\label{thm:green-schwarz}
+Over all compact simple Lie algebras $(A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8)$:
+\begin{enumerate}
+  \item \emph{Simple uniqueness:} A compact simple Lie algebra has dimension $496$ if and only if it is $D_{16} = \SO(32)$. It has dimension $248$ if and only if it is $E_8$.
+  \item \emph{Semisimple uniqueness:} A finite list of compact simple Lie algebras has dual Coxeter number $h^\vee = 30$ on every factor and total dimension $496$ if and only if the list is $[\SO(32)]$ or $[E_8, E_8]$.
+  \item \emph{Exact twelve-form factorization:} Both $\SO(32)$ and $E_8 \times E_8$ have rank $16$, satisfy $h^\vee \cdot \dim(G) = 30 \times 496 = 14880$, and obey the exact sextic trace identity
+  \[
+    \mathrm{Tr}_{\mathrm{adj}} F^6 \;=\; \frac{1}{48}\,\mathrm{Tr}_{\mathrm{adj}} F^2\,\mathrm{Tr}_{\mathrm{adj}} F^4 \;-\; \frac{1}{14400}\,\big(\mathrm{Tr}_{\mathrm{adj}} F^2\big)^3,
+  \]
+  which causes the twelve-form anomaly polynomial to factor identically as $I_{12} = X_4 \wedge X_8$ with $X_4 = \mathrm{tr}\,R^2 - \frac{1}{30}\mathrm{Tr}_{\mathrm{adj}} F^2$.
+  \item \emph{Abelian contrast:} Perturbative Abelian combinations $\U(1)^{496}$ and $E_8 \times \U(1)^{248}$ also satisfy $\dim(G) = 496$ via neutral gauginos, but are non-semisimple and violate the rank-$16$ bound (having ranks $496$ and $256$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Spacetime Symmetry: Wigner's Momentum Orbits and Little Groups}
+\label{sec:wigner}
+
+Every Minkowski four-momentum lies in a unique $\mathrm{SL}(2, \C)$ orbit determined by its invariant mass squared and energy sign, and the little group fixing its standard representative explains why massive particles carry $\SU(2)$ spin while massless particles carry $\mathrm{ISO}(2)$ helicity.
+
+To formalize stage one of Wigner's spacetime classification without coordinate ambiguity, we identify each four-momentum $p = (p_0, p_1, p_2, p_3) \in \R^4$ bijectively with a $2 \times 2$ complex Hermitian matrix $P(p)$ obeying $\det P(p) = p_0^2 - p_1^2 - p_2^2 - p_3^2 = p^2$ and $\mathrm{Tr}\,P(p) = 2 p_0$. The spinor double cover $\mathrm{SL}(2, \C)$ acts by $P \mapsto A P A^\dagger$ with kernel $\{\pm 1\}$, preserving $p^2$ and both the future and past causal cones.
+
+We prove constructive transitivity onto canonical representatives across all four momentum regimes---massive ($p^2 > 0$, future and past), massless ($p^2 = 0, p \neq 0$, future and past), tachyonic ($p^2 < 0$), and zero ($p = 0$)---so two momenta share an $\mathrm{SL}(2, \C)$ orbit if and only if they share the same representative. For each canonical momentum, we characterize the exact stabilizing little group:
+\begin{itemize}
+  \item \emph{Massive ($m \neq 0$):} the stabilizer of $(m, 0, 0, 0)$ is $\SU(2)$, explaining discrete particle spin;
+  \item \emph{Massless:} the stabilizer of $(1, 0, 0, 1)$ is the double cover of the planar Euclidean group $\mathrm{ISO}(2) = \U(1) \ltimes \C$ with its exact semidirect-product law, explaining helicity;
+  \item \emph{Tachyonic ($\mu \neq 0$):} the stabilizer of $(0, 0, 0, \mu)$ is $\SU(1, 1)$;
+  \item \emph{Zero momentum:} the stabilizer of $0$ is all of $\mathrm{SL}(2, \C)$.
+\end{itemize}
+We further formalize the double-cover Poincar\'e group $\mathrm{SL}(2, \C) \ltimes \R^{1,3}$, the Poincar\'e algebra of 4D spacetime (10 generators), $\mathfrak{iso}(1, 3) = \mathfrak{so}(1, 3) \ltimes \R^{1,3}$, and the finite-dimensional unitary representations of both physical little groups. On the Lie algebra, we construct the Pauli--Lubanski pseudovector $W_\mu = \frac{1}{2}\varepsilon_{\mu\nu\rho\sigma} M^{\nu\rho} P^\sigma$, prove $P \cdot W = 0$ and Casimir centrality, establish $W^2 = -m^2 s(s + 1)$ on massive spin-$s$ representations (where $-1 \in \SU(2)$ acts as $(-1)^{2s}$), and prove $W^\mu = h P^\mu$ with $W^2 = 0$ and quantized half-integer helicity $h \in \frac{1}{2}\Z$ for every finite-dimensional continuous unitary representation of $\mathrm{ISO}(2)$ (acting trivially on null-plane translations). Beyond the identity component, we prove the spinor double cover $\mathrm{SL}(2, \C) \to \SO^+(1, 3)$, the four-component quotient $\mathrm{O}(1, 3)/\SO^+(1, 3) \cong \Z_2 \times \Z_2$, discrete $P, C, CPT$ covariance on 4D Dirac spinors, an $\mathrm{SL}(2, \C)$-equivariant real isomorphism between 4D Majorana and Weyl spinors ($\dim_{\R} = 4$), and non-existence of nonzero 4D Majorana--Weyl spinors.
+
+For stage two, we construct Wigner's unitary representations across all four momentum regimes via Mathlib's \texttt{Lp}: massive spin-$j$ ($m > 0$) on $L^2(\R^3, d^3p/(2E_m))$ and massless helicity-$(k/2)$ on $L^2(\R^3 \setminus \{0\}, d^3p/(2|\vec{p}|))$ with Lorentz-invariant measure (explicit boost Jacobian $\det = E(Aq)/E(q)$), separable complete Hilbert spaces, global $L^2$ unitarity, $(-1)^{2j}$ boson--fermion parity, full strong continuity on the entire double-cover Poincar\'e group $\mathrm{SL}(2, \C) \ltimes \R^{1,3}$, $L^2$ Schur's lemma and topological irreducibility, and pairwise unitary inequivalence; zero-momentum ($p = 0$) trivial vacuum, the no-go theorem that every finite-dimensional continuous unitary representation of $\mathrm{SL}(2, \C)$ is trivial, and infinite-dimensional $L^2(\C)$ principal-series unitary representations (with exact M\"obius Jacobian $|cz + d|^{-4}$); and tachyonic ($p^2 = -\mu^2 < 0$) $\mathrm{SU}(1, 1) \cong \mathrm{SL}(2, \R)$ little group and sheet-crossing Lorentz-invariant measure on the two-branch hyperboloid; together with massless continuous-spin ($\rho > 0$, parity $\epsilon \in \{0, 1\}$) on $L^2(C_0^+; L^2(S^1))$ (proved topologically irreducible with full $(\rho, \epsilon)$ uniqueness), all five families are proved to have full strong continuity on $\mathrm{SL}(2, \C) \ltimes \R^{1,3}$ (\leancite{EverythingIsALie.Spacetime.wigner_other_orbits_strong_continuity_master}) and pairwise unitary inequivalence across all 10 pairs (\leancite{EverythingIsALie.Spacetime.wigner_all_five_families_pairwise_inequivalent}). For exhaustiveness from first principles, we prove Bochner's theorem on $\R^4$ (\leancite{EverythingIsALie.Spacetime.bochner_momentum}) and SNAG existence and uniqueness of the covariant momentum PVM on $\R^{1,3}$ (\leancite{EverythingIsALie.Spacetime.exists_unique_covariantMomentumPVM}), Stone-linked single-orbit concentration (\leancite{EverythingIsALie.Spacetime.wigner_translation_spectral_measure_master}), universal arbitrary-multiplicity Lorentz absolute continuity on the massive and massless orbits, Mackey's commutant theorem (\leancite{EverythingIsALie.Spacetime.wigner_induced_system_commutant_master}), separable constant-rank direct-integral fiber models (\leancite{EverythingIsALie.Spacetime.direct_integral_model_massive}), elementary $\SU(2)$ Peter--Weyl classification (\leancite{EverythingIsALie.Spacetime.su2_irred_unitary_classification}), complete $\mathrm{ISO}(2)$ irreducible unitary classification (\leancite{EverythingIsALie.Spacetime.iso2_irred_unitary_classification}), and non-abelian unitary-operator cocycle reduction yielding hypothesis-free exhaustiveness on the nonzero causal cone ($p^2 \ge 0, p \ne 0$) for any separable complex Hilbert space: positive- and past-energy massive across all spins $j/2$ (\leancite{EverythingIsALie.Spacetime.wigner_massive_pos_exhaustiveness}, \leancite{EverythingIsALie.Spacetime.wigner_massive_neg_exhaustiveness}), and positive- and past-energy massless into unique finite helicity $k/2$ ($d = 1$) or unique continuous-spin $(\rho > 0, \epsilon \in \{0, 1\})$ ($d = \infty$, ruling out every finite $1 < d < \infty$) (\leancite{EverythingIsALie.Spacetime.wigner_massless_pos_full_exhaustiveness}). At zero momentum ($p = 0$), translations act trivially and the representation factors through an irreducible $\mathrm{SL}(2,\C)$ representation (classified as the trivial vacuum whenever finite-dimensional), assembled alongside the nonzero causal-cone sectors in the Stage~2 master theorem (\leancite{EverythingIsALie.Spacetime.wigner_causal_cone_full_exhaustiveness}). Alongside Wigner's classification, we prove the algebraic last step of Coleman--Mandula (direct-sum splitting for Lorentz-invariant internal subalgebras plus the 11-generator Weyl dilatation loophole), the 4D $\mathcal{N}=1$ super-Poincar\'e algebra with all four $\Z_2$-graded super-Jacobi identities, energy positivity, Witten index, and the $\mathcal{N}=2$ BPS bound $M \ge |Z|$, and the 15-generator 4D conformal algebra $\mathfrak{so}(2, 4) \cong \mathfrak{su}(2, 2)$. Infinite-dimensional $p = 0$ $\mathrm{SL}(2,\C)$ and tachyonic $\mathrm{SU}(1,1)$ classifications, full S-matrix no-go theorems, and independent physicist review remain open.
+
+% ==============================================================================
+\section{What Is Not Claimed}
+\label{sec:not-claimed}
+% ==============================================================================
+
+A formal proof guarantees that a conclusion follows deductively from its stated definitions and hypotheses; it does not validate external measurements or unmodeled physics. Five boundaries apply to everything in this paper:
+
+\begin{enumerate}
+  \item \textbf{Experimental numbers are inputs, not theorems.} Measurements from the Particle Data Group~\cite{PDG2024}, NuFIT~\cite{NuFIT60}, Planck and ACT~DR6~\cite{Planck2018,ACTDR6}, and DESI~DR2~\cite{DESIDR2} enter as explicitly stated rational intervals. Lean verifies the mathematical consequences \emph{given} those intervals; it does not verify the experiments themselves.
+  \item \textbf{We do not explain the Standard Model's numerical values.} Nothing here derives the observed masses of quarks and leptons, the fine-structure constant, the electroweak scale, or the cosmological constant from pure mathematics.
+  \item \textbf{We do not construct interacting four-dimensional quantum field theory.} We do not solve the four-dimensional Yang--Mills existence and mass-gap problem, nor do we build a continuum non-perturbative path integral.
+  \item \textbf{Literature tables are marked encoded, never proved.} Where a consistency check relies on a topological classification quoted from the literature rather than computed inside Lean---specifically the five-dimensional spin-bordism groups used to check non-perturbative global anomalies such as the $\Z_{16}$ anomaly under $\mathrm{Spin}\text{-}\Z_4$~\cite{WangWenWitten}---the corresponding module is explicitly labeled \textbf{encoded}, not \textbf{proved}.
+  \item \textbf{Whole-catalog conclusions apply to the compiled catalog.} Theorem~\ref{thm:catalog-ceiling} covers all 108 compiled beyond-the-Standard-Model multi-sector combinations analyzed in Section~\ref{sec:catalog-verdict}. The Standard Model's own internal tested relations ($\rho = 1$, fermion Yukawa proportionality) and isolated single-sector flavor textures (Gatto--Sartori--Tonin and Koide) sit outside that catalog, and the theorem does not rule out a future complete extension outside the catalog achieving a confirmed tested prediction.
+\end{enumerate}
+
+% ==============================================================================
+\section{Outlook}
+\label{sec:outlook}
+% ==============================================================================
+
+The long-term goal of this project is a machine-checked reference for the symmetry layer of four-dimensional physics: which symmetry groups and particle spectra are consistent, what spacetime symmetry allows particles to be, and how many genuine predictions a model makes. Success is measured by external adoption---accepted contributions to Mathlib~\cite{Mathlib4} and independent review by physicists---never by line or theorem counts. Four concrete milestones define the path ahead.
+
+\paragraph{1. Representation theory contributed upstream to Mathlib.}
+Finite-dimensional representation theory is the foundation for formalizing particle physics cleanly. Automatic Cartan triangularizability, complete all-rank highest-weight classification with a \texttt{WithWeightOrder} \texttt{PartialOrder} instance (unconditional over $\C$ and over every split characteristic-zero field), all-rank Weyl character, dimension, and unconditional Brauer--Klimyk multiplicity formulas, universal quadratic Dynkin traces, universal arbitrary-weight $\SU(N)$ ($N \ge 3$) off-Cartan cubic anomaly traces and master soundness across every simple family, all-rank $\SO(n)$ spinors with unified mod-8 Bott periodicity, concrete $G_2$, $F_4$, $E_6$, and 56-dimensional $E_7$ module bridges, actual commuting Lie subalgebras and internal direct-sum module branchings inside Mathlib's 248-dimensional $E_8$ algebra, Weyl integration formulas and Schur character orthogonality with Mathlib's Haar measure at all ranks across all four classical compact families---$\SU(N)$, $\U(N)$, and $\mathrm{PSU}(N)$ ($N \ge 2$), $\Sp(k)$ and $\mathrm{PSp}(k)$ ($k \ge 1$), $\SO(2k+1)$ ($k \ge 1$), and $\SO(2k)$ and $\mathrm{PSO}(2k)$ ($k \ge 2$), plus $\mathrm{Spin}(4)$ and $\mathrm{Spin}(5)$---and maximal-torus character orthogonality for $G_2$ and $F_4$ are proved in Section~\ref{sec:anomalies}. The remaining goals are Haar-measure Weyl integration for general $\mathrm{Spin}(n \ge 7)$ double covers and the five exceptional compact groups, plus upstream integration into Mathlib (Zulip coordination and opening PRs).
+
+\paragraph{2. A provably complete anomaly calculator.}
+The certified reductive calculator and automatic dimension-bounded enumerators of Section~\ref{sec:sm-rigidity} cover every simple type and arbitrary compact reductive products. Every dominant weight builds an irreducible module realizing the Weyl dimension, quadratic Dynkin trace, and full off-Cartan cubic anomaly trace simultaneously---unconditionally over $\C$ and over every split characteristic-zero algebra---so symbolic anomaly cancellation holds if and only if actual off-Cartan cubic traces vanish across every simple Killing--Cartan family, reproducing Standard Model hypercharge uniqueness, unified and reductive benchmarks, and the five-fermion single-$\U(1)$ solution. Independent physicist review remains open.
+
+\paragraph{3. Particles from spacetime symmetry (Wigner's classification).}
+Elementary particles are classified by projective unitary representations of the Poincar\'e group. Stage one---the Lorentz momentum orbits, exact little groups, double-cover Poincar\'e group, the Poincar\'e algebra of 4D spacetime (10 generators), Pauli--Lubanski Casimirs, quantized half-integer helicity, unitary $\SU(2)$ spin-$j$ representations, the four-component quotient $\mathrm{O}(1, 3)/\SO^+(1, 3) \cong \Z_2 \times \Z_2$, Dirac $P/C/CPT$, and 4D Majorana--Weyl equivalence and no-go---stage-two $L^2$ unitary representations across all four momentum regimes (five families with full strong continuity and pairwise unitary inequivalence across all 10 pairs, Bochner's theorem on $\R^4$ and SNAG covariant momentum PVM existence and uniqueness, separable constant-rank direct-integral fiber models, $\SU(2)$ Peter--Weyl, complete $\mathrm{ISO}(2)$ unitary classification, and non-abelian cocycle reduction giving unconditional exhaustiveness on the nonzero causal cone ($p^2 \ge 0, p \ne 0$): positive/past massive across all spins $j/2$ and positive/past massless into unique helicity $k/2$ or irreducible continuous-spin $(\rho, \epsilon)$ with no $1 < d < \infty$, together with zero-momentum factorization into $\mathrm{SL}(2,\C)$ (finite-dimensional irreps trivial)), the algebraic last step of Coleman--Mandula (plus the 11-generator dilatation loophole), 4D $\mathcal{N}=1$ super-Poincar\'e with $\mathcal{N}=2$ BPS bounds, and conformal $\mathfrak{so}(2, 4) \cong \mathfrak{su}(2, 2)$ are proved. Infinite-dimensional $p = 0$ $\mathrm{SL}(2,\C)$ and tachyonic $\mathrm{SU}(1,1)$ classifications, full S-matrix no-go theorems, and independent physicist review remain open.
+
+\paragraph{4. An Occam's-razor predictivity compiler and topology from scratch.}
+The long-term goal of the predictivity compiler is to take measured central values with a covariance matrix $\Sigma$ and a $\chi^2$ goodness-of-fit threshold $\alpha$, search the anomaly calculator's dimension-bounded menu by output-side parameter count (\texttt{Parameter.paramsOn}) with the $M \cdot (\varepsilon/\Delta)^{n - r}$ union-bound trials penalty across $M$ models, and output ranked surviving models with held-out future predictions or a completeness proof that none beats an unconstrained fit of the same parameter count. Beyond our parameter and prediction counts across the 108-model compiled catalog, certified model menu, arbitrary-generation quark/lepton compilers, gauge-invariant Yukawa operator and flavor-orbit tangent compiler, explicit Lie-invariant trilinear Yukawa tensors for $\SU(3)$ $8^3$, $\SO(10)$ $16\cdot 16\cdot \{10_H, 120_H, \overline{126}_H\}$, and $E_6$ $27^3$ with arbitrary-$N_g$ $\SO(10)/E_6$ parameter counts, formally refined executable Freudenthal--Racah--Speiser singlet engine proved sound against abstract \texttt{RootPairing}/\texttt{IsKilling} modules (instantiated on $\mathfrak{sl}(2, \C)$ and kernel-checked via \texttt{decide} across 10 simple algebras), and shared-dial coupled multi-sector predictivity compiler, concrete \texttt{RootSysModel} bridges for the remaining 9 algebras, quartic potentials and symmetry breaking, deriving observables automatically from interacting four-dimensional Lagrangians, and bounded-menu covariance-based search remain open. On generalized symmetries, topology, and lattice gauge theory, 1-form center symmetries ($\sigma_1(N)$), discrete 2-groups ($H^3(B\Z_2, \Z_2) \neq 0$), Tambara--Yamagami fusion categories, finite Abelian SymTFT $Z(\mathrm{Vec}_{\Z_N})$ bosonic Lagrangian algebras (count $d(N)$, $(e, m) \mapsto (m, e)$), first-principles 5D ($\mathbb{R}\mathbb{P}^5$ $\mp 1/8$, Dai--Freed $\mp 1/16$, $\Z_{16}$ phase condition, $L_5(4)$), 4D ($\mathbb{R}\mathbb{P}^4$ $\mathrm{Cl}(5)$ Kramers-halved $\mathrm{Pin}^+$ Abel limit $\pm 1/8$ and $\Z_{16}$ Dai--Freed phase periodicity; bordism invariance on $\Omega_4^{\mathrm{Pin}^+}$ from the literature), and 3D ($L(m; 1) = -(m^2 - 1)/(6m)$) Dirac $\eta$-invariants, and all-$N$ finite-volume 4D $\SU(N)$ ($N \ge 2$, with explicit $\SU(2)$ and $\SU(3)$ QCD checks) Osterwalder--Schrader reflection positivity, complete OS Hilbert space reconstruction, symmetric positive-semidefinite transfer operators, unique gauge-invariant Perron--Frobenius vacua, finite-volume Doeblin spectral-gap lower bounds, exact $1 \times 1$ single-plaquette bounds, and decoupled $R \times T$ strong-coupling area-law bounds are proved, while abelian ABJ rational-rotation arithmetic is encoded; full Spin/$\mathrm{Pin}^+$-bordism completeness, general categorical symmetries, 4D thermodynamic/continuum lattice limits, and the Yang--Mills mass gap remain open.
+
+% ==============================================================================
+\appendix
+\section{Formalization Index}
+\label{app:index}
+% ==============================================================================
+
+Every mathematical theorem in Sections~\ref{sec:parameter}--\ref{sec:symmetry} is verified in Lean~4 (\texttt{v4.33.1}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly inside \texttt{[propext, Classical.choice, Quot.sound]}. Tables~\ref{tab:app-foundations}--\ref{tab:app-symmetry} map each paper result to its source file and exact declaration name (checked automatically against \texttt{catalog.json}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lean~4 declarations for Section~\ref{sec:parameter} (output-side parameter dimension and finite-precision bounds).}
+  \label{tab:app-foundations}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Paper Result} & \textbf{Lean File} & \textbf{Verified Declaration(s)} \\
+    \midrule
+    Def.~\ref{def:swept-by}--\ref{def:param-dim} ($p(S)$, $p(f)$, $\Pi(f)$) & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.SweptBy}, \leancite{EverythingIsALie.Parameter.paramDim} \\
+    Domain-restricted $p(f|_D), \Pi(f|_D)$ & \texttt{Foundations/ParameterBridge.lean} & \leancite{EverythingIsALie.Parameter.paramsOn}, \leancite{EverythingIsALie.Parameter.predictionsOn} \\
+    Product subadditivity & \texttt{Foundations/ParameterBridge.lean} & \leancite{EverythingIsALie.Parameter.paramDim_prod_le} \\
+    Prop.~\ref{prop:gut-worked} (2 dials, 3 numbers) & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.gutHidden_params}, \leancite{EverythingIsALie.Parameter.gutHidden_predictions} \\
+    Thm.~\ref{thm:reparam} (input/output invariance) & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.params_comp_surjective}, \leancite{EverythingIsALie.Parameter.paramDim_image_eq_of_inverse} \\
+    Thm.~\ref{thm:factor-and-rank} (factorization) & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.params_le_of_factor}, \leancite{EverythingIsALie.Parameter.predictions_ge_of_factor} \\
+    Thm.~\ref{thm:factor-and-rank} (Jacobian rank) & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.finrank_range_le_paramDim}, \leancite{EverythingIsALie.Parameter.predictions_le_jacobianPredCount} \\
+    \texttt{Matrix.rank} domain bridge & \texttt{Foundations/ParameterBridge.lean} & \leancite{EverythingIsALie.Parameter.matrix_rank_le_paramsOn}, \leancite{EverythingIsALie.Parameter.predictionsOn_le_sub_matrix_rank} \\
+    Constant vs.\ arbitrary oracle & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.paramDim_singleton}, \leancite{EverythingIsALie.Parameter.params_id} \\
+    Thm.~\ref{thm:countable-menu} (countable menus) & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.paramDim_iUnion_le} \\
+    Thm.~\ref{thm:sard} (Sard \& positive volume) & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.volume_eq_zero_of_paramDim_lt}, \leancite{EverythingIsALie.Parameter.paramDim_eq_of_volume_ne_zero} \\
+    Thm.~\ref{thm:ift} (implicit function bound) & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.paramDim_le_of_regular_zeros}, \leancite{EverythingIsALie.Parameter.predictions_ge_of_regular_zeros} \\
+    Exact two-sided IFT sandwich & \texttt{Foundations/ParameterBridge.lean} & \leancite{EverythingIsALie.Parameter.paramDim_and_volume_of_regular_zeros_and_proj_nhds} \\
+    Unification relation bound & \texttt{Foundations/Parameter.lean} & \leancite{EverythingIsALie.Parameter.gut_predictions_via_relation} \\
+    Thm.~\ref{thm:finite-precision} ($O((\varepsilon/\Delta)^{n-r})$) & \texttt{Foundations/ParameterBridge.lean} & \leancite{EverythingIsALie.Parameter.occam_box_fraction_le_pow_codim} \\
+    Thm.~\ref{thm:finite-precision} ($N$-model menu) & \texttt{Foundations/ParameterBridge.lean} & \leancite{EverythingIsALie.Parameter.finite_menu_occam_box_fraction_le} \\
+    One-loop unification linear bound & \texttt{Foundations/ParameterBridge.lean} & \leancite{EverythingIsALie.Parameter.gut_occam_box_fraction_linear} \\
+    Typed tested vs.\ future split & \texttt{Foundations/ParameterBridge.lean} & \leancite{EverythingIsALie.Parameter.predictionsOn_eq_tested_add_future}, \leancite{EverythingIsALie.Parameter.futurePredictionsOn_le_future_dim} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lean~4 declarations for Section~\ref{sec:models} (real models and exhaustive catalog ceiling).}
+  \label{tab:app-models}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Paper Result} & \textbf{Lean File} & \textbf{Verified Declaration(s)} \\
+    \midrule
+    Thm.~\ref{thm:su5-model} (simplest $\SU(5)$) & \texttt{Foundations/CorePhysicsParameters.lean} & \leancite{EverythingIsALie.Parameter.su5_measured_exact_params_volume_and_falsification} \\
+    Positive-volume SM / Majorana contrast & \texttt{Foundations/CorePhysicsParameters.lean} & \leancite{EverythingIsALie.Parameter.unconstrained_majorana_and_sm_gauge_contrast} \\
+    Thm.~\ref{thm:a1-model} ($A_1$ regularity) & \texttt{Foundations/CorePhysicsParameters.lean} & \leancite{EverythingIsALie.Parameter.a1ConstraintMap_regular_on_physRegion} \\
+    Thm.~\ref{thm:a1-model} ($A_1$ exact count) & \texttt{Foundations/CorePhysicsParameters.lean} & \leancite{EverythingIsALie.Parameter.a1_physical_locus_exact_params_and_volume} \\
+    Two-zero $A_2$ exact count \& DESI~DR2 witness & \texttt{Foundations/TwoZeroA2Parameters.lean} & \leancite{EverythingIsALie.Parameter.a2_physical_locus_exact_params_and_volume}, \leancite{EverythingIsALie.Parameter.a2DR2PhysWitness_clears_desi_dr2_and_dr1}, \leancite{EverythingIsALie.Parameter.both_surviving_twoZero_exact_params} \\
+    Thm.~\ref{thm:a1-tests} (DESI DR2 witness \& squeeze) & \texttt{Foundations/CorePhysicsParameters.lean}, \texttt{Gauge/FutureTestabilityOfPredictiveModels.lean} & \leancite{EverythingIsALie.Parameter.a1_desi_dr2_surviving_witness_and_window_cut}, \leancite{EverythingIsALie.Gauge.a1_a2_desi_dr2_squeeze} \\
+    Thm.~\ref{thm:a1-tests} (sharp $A_1$ window \& $>88\%$ cut) & \texttt{Foundations/A1SharpMassBound.lean} & \leancite{EverythingIsALie.Parameter.a1_exact_m1_sq_identity}, \leancite{EverythingIsALie.Parameter.a1_nufit60_ic24_sharp_m1_and_sum_lower_bound}, \leancite{EverythingIsALie.Parameter.a1_desi_dr2_sliver_fraction} \\
+    Sharp $A_2$ window, $>81\%$ cut \& $A_1 \cup A_2$ & \texttt{Foundations/A2SharpMassBound.lean} & \leancite{EverythingIsALie.Parameter.a2_nufit60_ic24_sharp_m1_and_sum_bound}, \leancite{EverythingIsALie.Parameter.a2_desi_dr2_sliver_fraction}, \leancite{EverythingIsALie.Parameter.both_surviving_twoZero_sharp_windows_and_desi_dr2} \\
+    Thm.~\ref{thm:a1-tests} (2025/2045 texture scan) & \texttt{statements/MultiSectorMeasuredPredictivity.lean} & \leancite{EverythingIsALie.Statements.MultiSectorMeasuredPredictivity.positive_predictivity_landscape_2025_proved} \\
+    2026--2045 future-closure dichotomy & \texttt{statements/MultiSectorMeasuredPredictivity.lean} & \leancite{EverythingIsALie.Statements.MultiSectorMeasuredPredictivity.closure_dichotomy_2026_2045_proved} \\
+    Thm.~\ref{thm:starobinsky} ($R^2$ vs.\ $\lambda\phi^4$) & \texttt{Gauge/CosmoAndAxionJacobianRank.lean} & \leancite{EverythingIsALie.Gauge.starobinsky_twoParam_jacobian_predCount}, \leancite{EverythingIsALie.Gauge.quartic_inflation_jacobian_predCount_and_falsification} \\
+    Generic slow-roll rank 3 & \texttt{statements/MultiSectorMeasuredPredictivity.lean} & \leancite{EverythingIsALie.Statements.MultiSectorMeasuredPredictivity.genericSlowRoll_jacobian_rank_eq_three} \\
+    Thm.~\ref{thm:axion} (QCD axion \& Strong CP) & \texttt{Gauge/CosmoAndAxionJacobianRank.lean} & \leancite{EverythingIsALie.Gauge.pqAxion_without_strongCP_naturalness_predCount_eq_one}, \leancite{EverythingIsALie.Gauge.pqAxion_jacobian_predCount_and_predictions} \\
+    ALP \& scalar-singlet WIMP contrasts & \texttt{Gauge/CosmoAndAxionJacobianRank.lean} & \leancite{EverythingIsALie.Gauge.alp_unconstrained_jacobian_rank_four}, \leancite{EverythingIsALie.Gauge.singletDM_heavy_vs_resonant_jacobian} \\
+    Future-test output-side sandwiches & \texttt{statements/MultiSectorMeasuredPredictivity.lean} & \leancite{EverythingIsALie.Statements.MultiSectorMeasuredPredictivity.future_test_predictions_sandwich} \\
+    Coupled SMASH upper-bound scoping & \texttt{statements/MultiSectorMeasuredPredictivity.lean} & \leancite{EverythingIsALie.Statements.MultiSectorMeasuredPredictivity.coupled_smash_local_rank_is_upper_bound_only} \\
+    Thm.~\ref{thm:catalog-ceiling} (108-spec ceiling) & \texttt{statements/MultiSectorMeasuredPredictivity.lean} & \leancite{EverythingIsALie.Statements.MultiSectorMeasuredPredictivity.outputSide_measured_ceiling_on_compiled_catalog_proved} \\
+    Constant-oracle exclusion & \texttt{statements/MultiSectorMeasuredPredictivity.lean} & \leancite{EverythingIsALie.Statements.MultiSectorMeasuredPredictivity.compiled_class_excludes_constant_oracles} \\
+    Electroweak, GJ tension, flavor, SM ledger \& cosmo/axion models & \texttt{Foundations/ElectroweakAndFlavorParameters.lean}, \texttt{StandardModelFullParameterCount.lean}, \texttt{QuarkAndUVSeesawParameters.lean}, \texttt{CosmologyAndAxionParameters.lean} & \leancite{EverythingIsALie.Parameter.su5_georgi_jarlskog_tree_level_tension}, \leancite{EverythingIsALie.Parameter.sm_bosonic_and_yukawa_ledger_master}, \leancite{EverythingIsALie.Parameter.electroweak_and_flavor_predictions_master}, \leancite{EverythingIsALie.Parameter.quark_and_uv_seesaw_predictions_master}, \leancite{EverythingIsALie.Parameter.cosmology_and_axion_predictions_master} \\
+    Certified model menu \& sector composition & \texttt{Foundations/PredictivityCompiler.lean} & \leancite{EverythingIsALie.Parameter.compileReport_sound}, \leancite{EverythingIsALie.Parameter.compiled_benchmarks_certified} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lean~4 declarations for Section~\ref{sec:symmetry} (symmetry library) and Section~\ref{sec:not-claimed} (encoded bordism note).}
+  \label{tab:app-symmetry}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Paper Result} & \textbf{Lean File} & \textbf{Verified Declaration(s)} \\
+    \midrule
+    Thm.~\ref{thm:anomaly-master} (all-rep master) & \texttt{Lie/MathlibClassicalAndG2AnomalyMaster.lean} & \leancite{EverythingIsALie.Lie.mathlib_classical_and_g2_all_fin_dim_reps_anomaly_master} \\
+    Thm.~\ref{thm:anomaly-master} ($F_4$ root \& Geck) & \texttt{Lie/ExceptionalF4.lean} & \leancite{EverythingIsALie.Lie.f4Base_cartanMatrix_eq}, \leancite{EverythingIsALie.Lie.f4_all_fin_dim_reps_anomaly_free} \\
+    Thm.~\ref{thm:anomaly-master} ($E_8, E_7$ Geck) & \texttt{Lie/ExceptionalE8E7E6.lean} & \leancite{EverythingIsALie.Lie.e8_all_fin_dim_reps_anomaly_free}, \leancite{EverythingIsALie.Lie.e7_all_fin_dim_reps_anomaly_free} \\
+    Thm.~\ref{thm:anomaly-master} ($E_6$ Geck) & \texttt{Lie/ExceptionalE8E7E6.lean} & \leancite{EverythingIsALie.Lie.e6_all_fin_dim_reps_anomaly_free} \\
+    Highest-weight existence \& 1D top & \texttt{Lie/HighestWeight.lean} & \leancite{EverythingIsALie.Lie.HighestWeight.exists_isHighestWeightVector}, \leancite{EverythingIsALie.Lie.HighestWeight.cyclic_inf_genWeightSpace_eq_span_singleton} \\
+    Highest-weight uniqueness & \texttt{Lie/HighestWeight.lean} & \leancite{EverythingIsALie.Lie.HighestWeight.equivOfIsHighestWeightVector}, \leancite{EverythingIsALie.Lie.HighestWeight.isIrreducible_highestWeight_unique} \\
+    All-rank Cartan--Weyl existence \& classification & \texttt{Lie/VermaModuleExistence.lean}, \texttt{Lie/CartanWeylExistence.lean} & \leancite{EverythingIsALie.Lie.VermaModuleExistence.exists_irreducible_highestWeight}, \leancite{EverythingIsALie.Lie.CartanWeylExistence.cartan_weyl_classification_charZero}, \leancite{EverythingIsALie.Lie.CartanWeylExistence.cartan_weyl_classification_complex}, \leancite{EverythingIsALie.Lie.CartanWeylExistence.sl3_simpleHighestWeight_check} \\
+    Auto.\ Cartan triang.\ \& uncond.\ char-$0$ Weyl & \texttt{Lie/SplitTriangularizability.lean} & \leancite{EverythingIsALie.Lie.SplitTriangularizability.isTriangularizable_of_isKilling}, \leancite{EverythingIsALie.Lie.SplitTriangularizability.unconditional_charZero_weyl_character_and_dimension_formula}, \leancite{EverythingIsALie.Lie.SplitTriangularizability.unconditional_charZero_cartan_weyl_classification} \\
+    Weyl $\rho$, alternator \& dimension expression & \texttt{Lie/WeylDimensionFormula.lean} & \leancite{EverythingIsALie.Lie.WeylDimension.weylRho_pairing_simple}, \leancite{EverythingIsALie.Lie.WeylDimension.weylDenom_refl}, \leancite{EverythingIsALie.Lie.WeylDimension.weylDimFromPosRoots_eq_weylDim} \\
+    General Weyl character \& dim ($\Q/\R$, rank 1--2) & \texttt{Lie/FreudenthalMultiplicity.lean}, \texttt{Lie/GeneralWeylDimensionTheorem.lean} & \leancite{EverythingIsALie.Lie.FreudenthalMultiplicity.general_weyl_character_formula}, \leancite{EverythingIsALie.Lie.GeneralWeylDimensionTheorem.general_weyl_dimension_formula}, \leancite{EverythingIsALie.Lie.GeneralWeylDimensionTheorem.sl3_rat_adjoint_weyl_dimension_check} \\
+    All-rank Weyl char/dim (char $0$; uncond.\ $\C$) & \texttt{Lie/ComplexWeylCharacterTheorem.lean} & \leancite{EverythingIsALie.Lie.ComplexWeylCharacterTheorem.charZero_weyl_character_and_dimension_formula}, \leancite{EverythingIsALie.Lie.ComplexWeylCharacterTheorem.complex_weyl_character_and_dimension_formula}, \leancite{EverythingIsALie.Lie.ComplexWeylCharacterTheorem.sl3_complex_harmonic_weyl_check} \\
+    Universal quadratic Dynkin trace & \texttt{Lie/UniversalDynkinIndexBridge.lean} & \leancite{EverythingIsALie.Lie.universal_dynkin_trace_formula} \\
+    Arb.-wt.\ $\SU(N)$ cubic trace \& master soundness & \texttt{Lie/UniversalSUNCubicAnomalyBridge.lean}, \texttt{UniversalAnomalySoundnessMaster.lean} & \leancite{EverythingIsALie.Lie.UniversalSUNCubicAnomalyBridge.universal_sun_cubic_anomaly_trace}, \leancite{EverythingIsALie.Lie.UniversalAnomalySoundnessMaster.suN_arbitrary_weight_real_module_soundness}, \leancite{EverythingIsALie.Lie.UniversalAnomalySoundnessMaster.suN_spectrum_anomaly_cancellation_iff_real_modules}, \leancite{EverythingIsALie.Lie.UniversalAnomalySoundnessMaster.universal_anomaly_soundness_master} \\
+    $\SU(2)$/$\mathfrak{sl}_2(\C)$ Weyl character, trace \& CG & \texttt{Lie/SU2SpinRepBridge.lean}, \texttt{Lie/SU2ClebschGordan.lean} & \leancite{EverythingIsALie.Lie.SU2SpinRepBridge.sl2_weyl_character_formula}, \leancite{EverythingIsALie.Lie.SU2SpinRepBridge.sl2_weyl_dimension_formula}, \leancite{EverythingIsALie.Lie.su2_clebsch_gordan_master} \\
+    Complete $\SU(3)$ classification \& bridge & \texttt{Lie/SL3IrredClassification.lean}, \texttt{Lie/SL3AllIrredsBridge.lean} & \leancite{EverythingIsALie.Lie.SL3IrredClassification.sl3_irred_classification_bridge_master}, \leancite{EverythingIsALie.Lie.SL3AllIrredsBridge.sl3Harmonic_weyl_character} \\
+    All-$N$ $\SU(N)$ std., $\bigwedge^k$, $\operatorname{Sym}^p$ bridges & \texttt{Lie/SUNRepBridge.lean}, \texttt{Lie/SUNExteriorAndSymRepBridge.lean} & \leancite{EverythingIsALie.Lie.SUNRepBridge.su5_georgi_glashow_trace_cubic_cancels}, \leancite{EverythingIsALie.Lie.SUNRepBridge.sun_standard_reps_bridge_master}, \leancite{EverythingIsALie.Lie.SUNExteriorAndSymRepBridge.sun_ext_and_sym_bridge_master} \\
+    All-rank $\SO(n)$ spinors \& mod-8 Bott & \texttt{Lie/SOEvenSpinorRepBridge.lean}, \texttt{SOOddSpinorRepBridge.lean}, \texttt{SpinorBottPeriodicity.lean} & \leancite{EverythingIsALie.Lie.SOEvenSpinorRepBridge.so_even_all_rank_spinor_master}, \leancite{EverythingIsALie.Lie.SOOddSpinorRepBridge.so_odd_all_rank_spinor_master}, \leancite{EverythingIsALie.Lie.SpinorBottPeriodicity.spinor_bott_periodicity_all_dim}, \leancite{EverythingIsALie.Lie.SpinorBottPeriodicity.physics_spinor_bott_benchmarks} \\
+    Classical $\mathfrak{so}/\mathfrak{sp}$, $\SO(10)$ $\mathbf{16}$, $G_2$, $F_4$, $E_6$ bridges & \texttt{Lie/ClassicalRepBridge.lean}, \texttt{SO10SpinorRepBridge.lean}, \texttt{G2OctonionRepBridge.lean}, \texttt{F4JordanRepBridge.lean}, \texttt{E6TrinificationRepBridge.lean} & \leancite{EverythingIsALie.Lie.ClassicalRepBridge.classical_so_sp_rep_bridge_master}, \leancite{EverythingIsALie.Lie.SO10SpinorRepBridge.so10Spin16_chiral_not_self_dual}, \leancite{EverythingIsALie.Lie.G2OctonionRepBridge.g2_octonion_rep_bridge_master}, \leancite{EverythingIsALie.Lie.F4JordanRepBridge.f4_jordan_rep_bridge_master}, \leancite{EverythingIsALie.Lie.E6TrinificationRepBridge.e6_trinification_rep_bridge_master} \\
+    248-dim $E_8$ adjoint, root decomp.\ \& sum rules & \texttt{Lie/E8AdjointRepBridge.lean} & \leancite{EverythingIsALie.Lie.E8AdjointRepBridge.e8LieAlgebra_finrank}, \leancite{EverythingIsALie.Lie.E8AdjointRepBridge.e8_e6_su3_root_partition}, \leancite{EverythingIsALie.Lie.E8AdjointRepBridge.e8_adjoint_rep_bridge_master} \\
+    Compact $\SU(n)$, $\SO(n)$, $\Sp(k)$, $\mathrm{Spin}(4\text{--}6)$ & \texttt{Lie/CompactGroupCharacters.lean}, \texttt{CompactSpAndSOCharacters.lean}, \texttt{CompactSpin5Sp2.lean}, \texttt{CompactSp2Characters.lean}, \texttt{CompactSpin6SU4.lean} & \leancite{EverythingIsALie.Lie.compact_group_characters_master}, \leancite{EverythingIsALie.Lie.compact_sp_so_spin4_characters_master}, \leancite{EverythingIsALie.Lie.compact_spin5_sp2_master}, \leancite{EverythingIsALie.Lie.compact_sp2_characters_master}, \leancite{EverythingIsALie.Lie.compact_spin6_su4_master} \\
+    Compact Haar Weyl integration (all four classical families: $\SU/\U/\mathrm{PSU}$, $\Sp/\mathrm{PSp}$, $\SO(2k+1)$, $\SO/\mathrm{PSO}(2k)$) & \texttt{Lie/CompactSU2HaarWeylIntegration.lean}, \texttt{CompactSUNHaarWeylIntegration.lean}, \texttt{CompactUNPSUNHaarWeylIntegration.lean}, \texttt{CompactSpKHaarWeylIntegration.lean}, \texttt{CompactPSpKHaarWeylIntegration.lean}, \texttt{CompactSOOddHaarWeylIntegration.lean}, \texttt{CompactSOEvenHaarWeylIntegration.lean}, \texttt{CompactPSOEvenHaarWeylIntegration.lean} & \leancite{EverythingIsALie.Lie.compact_su2_haar_weyl_integration_master}, \leancite{EverythingIsALie.Lie.compact_suN_haar_weyl_integration_master}, \leancite{EverythingIsALie.Lie.compact_uN_psuN_haar_weyl_integration_master}, \leancite{EverythingIsALie.Lie.compact_spK_haar_weyl_integration_master}, \leancite{EverythingIsALie.Lie.compact_soOdd_haar_weyl_integration_master}, \leancite{EverythingIsALie.Lie.compact_soEven_haar_weyl_integration_master} \\
+    Compact $\SU(3)$ \& rank-3 $\SU(4)$ 3D Weyl orthog. & \texttt{Lie/CompactSU3Characters.lean}, \texttt{SU3ClebschGordan.lean}, \texttt{CompactSU4Characters.lean} & \leancite{EverythingIsALie.Lie.su3_weyl_character_orthogonality}, \leancite{EverythingIsALie.Lie.su3_clebsch_gordan_master}, \leancite{EverythingIsALie.Lie.su4_weyl_character_orthogonality}, \leancite{EverythingIsALie.Lie.compact_su4_characters_master} \\
+    All-$N$ $\SU(N)$ anomaly \& Witten parity & \texttt{Lie/HighestWeightAnomalyIndices.lean} & \leancite{EverythingIsALie.Lie.HighestWeightAnomaly.suCubicAnomaly_conj}, \leancite{EverythingIsALie.Lie.HighestWeightAnomaly.suCubicAnomaly_antisym2}, \leancite{EverythingIsALie.Lie.HighestWeightAnomaly.su2_witten_parity_iff} \\
+    $\mathfrak{sl}_m$ iff $m=2$ & \texttt{Lie/MathlibClassicalAndG2AnomalyMaster.lean} & \leancite{EverythingIsALie.Lie.sl_all_fin_dim_reps_anomaly_free_iff_eq_two} \\
+    $-1 \in W$ odd-power Cartan zero & \texttt{Lie/MathlibClassicalAndG2AnomalyMaster.lean} & \leancite{EverythingIsALie.Lie.mathlib_weyl_neg_one_odd_pow_master} \\
+    SM \& GUT anomaly corollary & \texttt{Lie/MathlibClassicalAndG2AnomalyMaster.lean} & \leancite{EverythingIsALie.Lie.mathlib_sm_and_gut_anomaly_master} \\
+    Whitehead $H^1 = H^2 = 0$ & \texttt{Lie/UniversalWhiteheadIsKilling.lean} & \leancite{EverythingIsALie.Lie.isKilling_whitehead_rigidity} \\
+    Bargmann splitting vs.\ Heisenberg & \texttt{Lie/BargmannCentralExtensions.lean} & \leancite{EverythingIsALie.Lie.isKilling_central_extension_splits}, \leancite{EverythingIsALie.Lie.heisenberg_central_extension_nonsplit} \\
+    Weyl reducibility vs.\ Jordan 2D & \texttt{Lie/WeylCompleteReducibility.lean} & \leancite{EverythingIsALie.Lie.weyl_submodule_has_complement_of_casimir_inj}, \leancite{EverythingIsALie.Lie.abelian_non_split_2d_rep_counterexample} \\
+    Cartan 3-cocycle ($H^3 \neq 0$) & \texttt{Lie/UniversalCartan3Cocycle.lean} & \leancite{EverythingIsALie.Lie.isKilling_H3_nontrivial} \\
+    Thm.~\ref{thm:sm-rigidity} (hypercharge) & \texttt{Gauge/StandardModelRigidity.lean} & \leancite{EverythingIsALie.Gauge.SMChiralHypercharges.general_nc_hypercharge_uniqueness}, \leancite{EverythingIsALie.Gauge.SMChiralHypercharges.sm_hypercharge_uniqueness} \\
+    Thm.~\ref{thm:sm-rigidity} (Witten \& $B-L$) & \texttt{Gauge/StandardModelRigidity.lean} & \leancite{EverythingIsALie.Gauge.SMChiralHypercharges.witten_parity_iff_odd_nc}, \leancite{EverythingIsALie.Gauge.SMChiralHypercharges.smPlusBMinusL_anomaly_free} \\
+    Thm.~\ref{thm:sm-rigidity} ($\Z_6$ quotient) & \texttt{Gauge/StandardModelRigidity.lean} & \leancite{EverythingIsALie.Gauge.sm_z6_kernel_characterization}, \leancite{EverythingIsALie.Gauge.valid_sm_global_quotient_orders} \\
+    1-form, 2-group, non-invertible \& SymTFT symmetries & \texttt{Gauge/HigherFormOneFormSymmetries.lean}, \texttt{GeneralizedTwoGroupAndNonInvertible.lean} & \leancite{EverythingIsALie.Gauge.ast_global_form_count}, \leancite{EverythingIsALie.Gauge.sm_four_global_forms_one_form_table}, \leancite{EverythingIsALie.Gauge.higher_form_one_form_symmetries_master}, \leancite{EverythingIsALie.Gauge.generalized_twogroup_noninvertible_symtft_master} \\
+    Certified SM / $\nu_R$ enumerator & \texttt{Gauge/CertifiedAnomalyEnumerator.lean} & \leancite{EverythingIsALie.Gauge.CertifiedAnomalyEnumerator.mem_enumerateSMHypercharges_iff}, \leancite{EverythingIsALie.Gauge.CertifiedAnomalyEnumerator.mem_enumerateSMWithNuR_iff} \\
+    Certified $\U(1)$ box \& threshold & \texttt{Gauge/CertifiedAnomalyEnumerator.lean} & \leancite{EverythingIsALie.Gauge.CertifiedAnomalyEnumerator.mem_enumerateU1Spectra_iff}, \leancite{EverythingIsALie.Gauge.CertifiedAnomalyEnumerator.minimal_chiral_u1_fermion_count} \\
+    5-fermion $\U(1)$ completeness & \texttt{Gauge/CertifiedAnomalyEnumerator.lean} & \leancite{EverythingIsALie.Gauge.CertifiedAnomalyEnumerator.agts_chiral_fin5_complete} \\
+    Arbitrary reductive enumerator & \texttt{Gauge/CertifiedReductiveEnumerator.lean} & \leancite{EverythingIsALie.Gauge.CertifiedReductive.mem_enumerateFullReductiveSpectra_iff}, \leancite{EverythingIsALie.Gauge.CertifiedReductive.lrsm_bMinusL_uniquely_forced}, \leancite{EverythingIsALie.Gauge.CertifiedReductive.so12_spinor_32_dim_and_anomaly_free} \\
+    Bounded $\SU$-product enumerator & \texttt{Gauge/BoundedWeightEnumerator.lean} & \leancite{EverythingIsALie.Gauge.BoundedWeightEnumerator.dynkin_label_add_one_le_weylDim}, \leancite{EverythingIsALie.Gauge.BoundedWeightEnumerator.mem_enumerateSUProductSpectraUpToDim_iff}, \leancite{EverythingIsALie.Gauge.BoundedWeightEnumerator.su5_two_multiplet_chiral_dim_le_ten} \\
+    All-simple \& reductive bounded enumerators & \texttt{Gauge/ClassicalBoundedEnumerator.lean}, \texttt{ReductiveBoundedEnumerator.lean} & \leancite{EverythingIsALie.Gauge.ClassicalBoundedEnumerator.so10_discover_dim_le_fortyfive}, \leancite{EverythingIsALie.Gauge.ClassicalBoundedEnumerator.e8_discover_dim_le_248}, \leancite{EverythingIsALie.Gauge.ReductiveBoundedEnumerator.enumerateSemisimpleSpectraUpToDim_sound_complete}, \leancite{EverythingIsALie.Gauge.ReductiveBoundedEnumerator.patiSalam_discover_dim_le_eight}, \leancite{EverythingIsALie.Gauge.ReductiveBoundedEnumerator.trinification_discover_dim_le_nine} \\
+    Thm.~\ref{thm:gut-chain} (GUT embeddings) & \texttt{Lie/MathlibGUTChain.lean} & \leancite{EverythingIsALie.Lie.smToSL5Hom_injective}, \leancite{EverythingIsALie.Lie.patiSalamToTypeD5Hom_injective}, \leancite{EverythingIsALie.Lie.gg_and_patiSalam_commute_on_sm} \\
+    $A_3 \cong D_3$ \& $G_2 = D_4^\tau$ & \texttt{Lie/SU4SO6Isomorphism.lean}, \texttt{Lie/SO8TrialityAut.lean} & \leancite{EverythingIsALie.Lie.a3_iso_mathlib_typeD}, \leancite{EverythingIsALie.Lie.g2InsideD4_finrank} \\
+    Thm.~\ref{thm:gut-chain} ($\mathrm{Cl}(5,5)$ $\mathbf{16}_+$) & \texttt{Lie/SO10SpinorClifford.lean} & \leancite{EverythingIsALie.Lie.so10_16_su5_branching_from_fock_hamming}, \leancite{EverythingIsALie.Lie.so10_16_cubic_anomaly_zero_from_clifford_weights} \\
+    1- and 2-loop SM/GUT beta engine & \texttt{Gauge/MachacekVaughnRG.lean} & \leancite{EverythingIsALie.Gauge.sm_one_loop_beta_exact}, \leancite{EverythingIsALie.Gauge.sm_two_loop_beta_matrix_exact} \\
+    Thm.~\ref{thm:lyapunov} (2-loop pole bound) & \texttt{Gauge/MachacekVaughnRG.lean} & \leancite{EverythingIsALie.Gauge.two_loop_lyapunov_pole_bound} \\
+    Thm.~\ref{thm:b-ratio} ($B$-ratio invariance) & \texttt{Gauge/ExtensionsAndRG.lean} & \leancite{EverythingIsALie.Gauge.complete_gut_multiplet_b_ratio_invariant}, \leancite{EverythingIsALie.Gauge.BetaShift.universal_b_ratio_threshold_criterion} \\
+    5D Kawamura orbifold projection & \texttt{Gauge/OrbifoldAnd6DAnomalies.lean} & \leancite{EverythingIsALie.Gauge.kawamura_orbifold_doublet_triplet_projection} \\
+    6D gravitational \& box anomalies & \texttt{Gauge/OrbifoldAnd6DAnomalies.lean} & \leancite{EverythingIsALie.Gauge.six_d_grav_anomaly_canonical_solutions} \\
+    Thm.~\ref{thm:green-schwarz} (10D dim 496) & \texttt{Gauge/HigherDimAndGreenSchwarz.lean} & \leancite{EverythingIsALie.Gauge.green_schwarz_10d_496_classification}, \leancite{EverythingIsALie.Gauge.green_schwarz_496_factorization_identities} \\
+    Sec.~\ref{sec:wigner} (Wigner orbits) & \texttt{Spacetime/WignerOrbits.lean} & \leancite{EverythingIsALie.Spacetime.sl2Act_orbit_transitivity}, \leancite{EverythingIsALie.Spacetime.sl2Act_same_orbit_iff} \\
+    Sec.~\ref{sec:wigner} (little groups) & \texttt{Spacetime/WignerOrbits.lean} & \leancite{EverythingIsALie.Spacetime.stabilizer_massive_iff}, \leancite{EverythingIsALie.Spacetime.stabilizer_massless_iff}, \leancite{EverythingIsALie.Spacetime.stabilizer_tachyonic_iff} \\
+    Sec.~\ref{sec:wigner} (spin, helicity, $W^\mu$, Dirac) & \texttt{Spacetime/WignerRepresentations.lean}, \texttt{Spacetime/LorentzSL2CSpinorBridge.lean} & \leancite{EverythingIsALie.Spacetime.iso2_finite_dim_unitary_trivial_translations}, \leancite{EverythingIsALie.Spacetime.su2SpinRep_neg_one}, \leancite{EverythingIsALie.Spacetime.massivePauliLubanski_casimir}, \leancite{EverythingIsALie.Spacetime.lorentz_sl2c_spinor_bridge_master} \\
+    Sec.~\ref{sec:wigner} ($\mathfrak{iso}(1,3)$ \& Pauli--Lubanski) & \texttt{Spacetime/PoincarePauliLubanski.lean} & \leancite{EverythingIsALie.Spacetime.finrank_poincareAlg}, \leancite{EverythingIsALie.Spacetime.massive_casimir_spinRep}, \leancite{EverythingIsALie.Spacetime.massless_discrete_helicity} \\
+    Sec.~\ref{sec:wigner} (algebraic induced Poincar\'e model) & \texttt{Spacetime/WignerInducedRepresentations.lean} & \leancite{EverythingIsALie.Spacetime.wignerMassiveFinsupp_inner}, \leancite{EverythingIsALie.Spacetime.wignerMasslessRep_inner}, \leancite{EverythingIsALie.Spacetime.wigner_induced_representations_master} \\
+    Sec.~\ref{sec:wigner} ($L^2$ Wigner reps, Bochner/SNAG PVM, direct-integral model \& nonzero causal-cone Stage~2 exhaustiveness) & \texttt{Spacetime/BochnerTheoremR4.lean}, \texttt{WignerSNAGExistence.lean}, \texttt{WignerMackeyDirectIntegral.lean}, \texttt{SU2PeterWeylClassification.lean}, \texttt{ISO2IrredClassification.lean}, \texttt{WignerFullExhaustiveness.lean}, \texttt{WignerPastEnergyExhaustiveness.lean}, \texttt{WignerMasslessFullExhaustiveness.lean} & \leancite{EverythingIsALie.Spacetime.bochner_momentum}, \leancite{EverythingIsALie.Spacetime.exists_unique_covariantMomentumPVM}, \leancite{EverythingIsALie.Spacetime.direct_integral_model_massive}, \leancite{EverythingIsALie.Spacetime.su2_irred_unitary_classification}, \leancite{EverythingIsALie.Spacetime.iso2_irred_unitary_classification}, \leancite{EverythingIsALie.Spacetime.wigner_massive_pos_exhaustiveness}, \leancite{EverythingIsALie.Spacetime.wigner_massive_neg_exhaustiveness}, \leancite{EverythingIsALie.Spacetime.wigner_massless_pos_full_exhaustiveness}, \leancite{EverythingIsALie.Spacetime.wigner_causal_cone_full_exhaustiveness} \\
+    Structural Yukawa, GUT trilinear, certified Racah--Speiser \& coupled compilers & \texttt{Foundations/QuarkYukawaArbitraryGenCompiler.lean}, \texttt{LeptonSeesawArbitraryGenCompiler.lean}, \texttt{GeneralYukawaFlavorCompiler.lean}, \texttt{GUTTrilinearYukawaInvariants.lean}, \texttt{SO10AndE6YukawaParameterCompiler.lean}, \texttt{CertifiedFreudenthalRefinement.lean}, \texttt{CertifiedTrilinearSingletRefinement.lean}, \texttt{CoupledSectorPredictivityCompiler.lean} & \leancite{EverythingIsALie.Parameter.quark_yukawa_arbitrary_gen_compiler_master}, \leancite{EverythingIsALie.Parameter.lepton_seesaw_arbitrary_gen_compiler_master}, \leancite{EverythingIsALie.Parameter.general_yukawa_flavor_compiler_master}, \leancite{EverythingIsALie.Foundations.GUTTrilinearYukawaInvariants.gut_trilinear_yukawa_invariants_master}, \leancite{EverythingIsALie.Parameter.so10_e6_yukawa_parameter_compiler_master}, \leancite{EverythingIsALie.Parameter.freudenthalCharCert_refines_formalChar}, \leancite{EverythingIsALie.Parameter.certifiedTrilinearSingletMult_eq_true_mult}, \leancite{EverythingIsALie.Parameter.coupled_sector_predictivity_compiler_master} \\
+    Sec.~\ref{sec:wigner} ($\mathrm{O}(1,3)$, $P/C/CPT$, Majorana--Weyl) & \texttt{Spacetime/DiscreteLorentzAndDiracCPT.lean} & \leancite{EverythingIsALie.Spacetime.discrete_lorentz_dirac_cpt_master} \\
+    5D, 4D $\mathrm{Pin}^+$ \& 3D Dirac $\eta$-invariants & \texttt{Lie/SpinBordismAnomalies.lean}, \texttt{Lie/LensSpaceDiracEtaZ16.lean}, \texttt{Lie/RP4PinPlusDiracEtaZ16.lean}, \texttt{Lie/LensSpace3DDiracEta.lean} & \leancite{EverythingIsALie.Lie.www_z16_anomaly_cancellation}, \leancite{EverythingIsALie.Lie.lens_space_dirac_eta_z16_master}, \leancite{EverythingIsALie.Lie.RP4PinPlusDiracEta.rp4_pin_plus_dirac_eta_z16_master}, \leancite{EverythingIsALie.Lie.LensSpace3DDiracEta.lens_space_3d_dirac_eta_master} \\
+    All-$N$ finite-volume 4D $\SU(N)$ lattice OS, Hilbert space, strong coupling \& transfer gap & \texttt{Bridge/LatticeSUND4ReflectionPositivity.lean}, \texttt{Bridge/LatticeSUND4OSHilbertSpace.lean}, \texttt{Bridge/LatticeSUND4StrongCoupling.lean}, \texttt{Bridge/LatticeSUND4TransferGap.lean} & \leancite{EverythingIsALie.Bridge.SUND4.suN_4d_os_reflection_positivity}, \leancite{EverythingIsALie.Bridge.SUND4.lattice_suN_d4_os_hilbert_space_master}, \leancite{EverythingIsALie.Bridge.SUND4.lattice_suN_d4_strong_coupling_master}, \leancite{EverythingIsALie.Bridge.SUND4.lattice_suN_d4_transfer_gap_master} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Reproducing the Proofs}
+\label{app:reproduce}
+% ==============================================================================
+
+Every theorem listed in Appendix~\ref{app:index} can be rebuilt and audited locally from source.
+
+\paragraph{Requirements.}
+\begin{enumerate}
+  \item \textbf{Lean~4 toolchain:} Lean~4 version \texttt{v4.33.1} (pinned automatically in \texttt{lean-toolchain} via \texttt{elan}) together with its matching Mathlib cache.
+  \item \textbf{Python~3:} Standard library only, used by the verification and citation-checking scripts.
+\end{enumerate}
+
+\paragraph{Commands.}
+From the repository root (where \texttt{lakefile.toml} resides), run:
+\begin{itemize}
+  \item \texttt{nice -n 19 lake build EverythingIsALie} --- compiles the entire Lean~4 library (the first run downloads precompiled Mathlib binaries).
+  \item \texttt{python3 scripts/verify\_all.py} --- runs the static anti-cheat linter (forbidding \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, and metaprogramming shortcuts), checks axiom footprints strictly inside \texttt{[propext, Classical.choice, Quot.sound]}, and validates every citation in Appendix~\ref{app:index}.
+  \item \texttt{python3 scripts/check\_paper\_citations.py} --- confirms verbatim against \texttt{catalog.json} that every verified Lean declaration citation in this paper exists in the compiled library.
+  \item \texttt{python3 scripts/build\_paper\_pdf.py} --- builds the formatted PDF of this paper.
+\end{itemize}
+
+% ==============================================================================
+\begin{thebibliography}{25}
+
+\bibitem{PDG2024}
+S.~Navas et al.\ (Particle Data Group), \emph{Review of Particle Physics}, Phys.\ Rev.\ D \textbf{110} (2024) 030001.
+
+\bibitem{NuFIT60}
+I.~Esteban, M.~C. Gonzalez-Garcia, M.~Maltoni, I.~Martinez-Soler, J.~P. Pinheiro, and T.~Schwetz, \emph{NuFit-6.0: updated global analysis of three-flavor neutrino oscillations}, JHEP \textbf{12} (2024) 216, arXiv:2410.05380.
+
+\bibitem{DESIDR2}
+M.~Abdul~Karim et al.\ (DESI Collaboration), \emph{DESI DR2 Results II: Measurements of baryon acoustic oscillations and cosmological constraints}, arXiv:2503.14744 (2025).
+
+\bibitem{ACTDR6}
+E.~Calabrese et al.\ (ACT Collaboration), \emph{The Atacama Cosmology Telescope: DR6 constraints on extended cosmological models}, arXiv:2511.06640 (2025).
+
+\bibitem{Planck2018}
+Y.~Akrami et al.\ (Planck Collaboration), \emph{Planck 2018 results.\ X.\ Constraints on inflation}, Astron.\ Astrophys.\ \textbf{641} (2020) A10; P.~A.~R. Ade et al.\ (BICEP/Keck Collaboration), Phys.\ Rev.\ Lett.\ \textbf{127} (2021) 151301.
+
+\bibitem{GeorgiGlashow}
+H.~Georgi and S.~L. Glashow, \emph{Unity of all elementary-particle forces}, Phys.\ Rev.\ Lett.\ \textbf{32} (1974) 438.
+
+\bibitem{PatiSalam}
+J.~C. Pati and A.~Salam, \emph{Lepton number as the fourth ``color''}, Phys.\ Rev.\ D \textbf{10} (1974) 275.
+
+\bibitem{FritzschMinkowski}
+H.~Fritzsch and P.~Minkowski, \emph{Unified interactions of leptons and hadrons}, Ann.\ Phys.\ \textbf{93} (1975) 193.
+
+\bibitem{FramptonGlashowMarfatia}
+P.~H. Frampton, S.~L. Glashow, and D.~Marfatia, \emph{Zeroes of the neutrino mass matrix}, Phys.\ Lett.\ B \textbf{536} (2002) 79.
+
+\bibitem{GrimusLavoura}
+W.~Grimus, A.~S. Joshipura, L.~Lavoura, and M.~Tanimoto, \emph{Symmetry realization of texture zeros}, Eur.\ Phys.\ J.\ C \textbf{36} (2004) 227.
+
+\bibitem{Starobinsky}
+A.~A. Starobinsky, \emph{A new type of isotropic cosmological models without singularity}, Phys.\ Lett.\ B \textbf{91} (1980) 99.
+
+\bibitem{PecceiQuinn}
+R.~D. Peccei and H.~R. Quinn, \emph{CP conservation in the presence of pseudoparticles}, Phys.\ Rev.\ Lett.\ \textbf{38} (1977) 1440.
+
+\bibitem{KimKSVZ}
+J.~E. Kim, \emph{Weak-interaction singlet and strong CP invariance}, Phys.\ Rev.\ Lett.\ \textbf{43} (1979) 103.
+
+\bibitem{SVZ}
+M.~A. Shifman, A.~I. Vainshtein, and V.~I. Zakharov, \emph{Can confinement ensure natural CP invariance of strong interactions?}, Nucl.\ Phys.\ B \textbf{166} (1980) 493.
+
+\bibitem{SMASH}
+G.~Ballesteros, J.~Redondo, A.~Ringwald, and C.~Tamarit, \emph{Unifying inflation with the axion, dark matter, baryogenesis and the seesaw mechanism}, Phys.\ Rev.\ Lett.\ \textbf{118} (2017) 071802.
+
+\bibitem{WittenSU2}
+E.~Witten, \emph{An $\SU(2)$ anomaly}, Phys.\ Lett.\ B \textbf{117} (1982) 324.
+
+\bibitem{GengMarshak}
+C.~Q. Geng and R.~E. Marshak, \emph{Uniqueness of quark and lepton representations in the standard model from the anomalies viewpoint}, Phys.\ Rev.\ D \textbf{39} (1989) 693.
+
+\bibitem{MRW}
+J.~A. Minahan, P.~Ramond, and R.~C. Warner, \emph{A comment on anomaly cancellation in the standard model}, Phys.\ Rev.\ D \textbf{41} (1990) 715.
+
+\bibitem{MachacekVaughn}
+M.~E. Machacek and M.~T. Vaughn, \emph{Two-loop renormalization group equations in a general quantum field theory.\ I.\ Wave function renormalization}, Nucl.\ Phys.\ B \textbf{222} (1983) 83.
+
+\bibitem{Kawamura}
+Y.~Kawamura, \emph{Triplet-doublet splitting, proton stability and extra dimension}, Prog.\ Theor.\ Phys.\ \textbf{105} (2001) 999.
+
+\bibitem{GreenSchwarz}
+M.~B. Green and J.~H. Schwarz, \emph{Anomaly cancellations in supersymmetric $D=10$ gauge theory and superstring theory}, Phys.\ Lett.\ B \textbf{149} (1984) 117.
+
+\bibitem{WangWenWitten}
+J.~Wang, X.-G. Wen, and E.~Witten, \emph{A new $\SU(2)$ anomaly}, J.\ Math.\ Phys.\ \textbf{60} (2019) 052301; I.~Garc\'ia-Etxebarria and M.~Montero, \emph{Dai--Freed anomalies in particle physics}, JHEP \textbf{08} (2019) 003.
+
+\bibitem{Mathlib4}
+The mathlib Community, \emph{The Lean Mathematical Library}, in Proc.\ CPP 2020, ACM (2020) 367--381.
+
+\end{thebibliography}
+
+\end{document}

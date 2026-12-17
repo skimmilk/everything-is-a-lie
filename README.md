@@ -1,0 +1,135 @@
+# Everything Is a Lie
+
+**How many knobs does a theory of physics really have?**
+This project gives that question a precise, machine-checked answer. It then uses the answer to sort theories beyond the Standard Model into the ones that genuinely predict something and the ones that only fit.
+
+Everything here is proved in [Lean 4](https://lean-lang.org/), a proof assistant that checks every step. You do not have to trust us: you can rebuild it and the computer will either accept the proofs or refuse them.
+
+---
+
+## The question
+
+The Standard Model of particle physics works astonishingly well, but it has about 19 numbers that must be measured and typed in by hand. It also leaves real things unexplained: neutrinos have mass, dark matter exists, the universe has more matter than antimatter, and something drove inflation.
+
+Every proposed fix adds new physics. The suspicion behind this project's name was blunt: maybe every fix is a lie, in the sense that it always adds at least as many new knobs as the facts it claims to explain. If so, no extension of the Standard Model could ever be more than a curve fit.
+
+To test that, you have to count knobs. And it turns out nobody had a precise definition of one.
+
+## The surprise: what is a "parameter"?
+
+The usual count looks at the equations and counts the adjustable constants in them. That count is fragile. Rewrite the same theory with different variables and the number changes. Hide a knob inside a "choice of model" and it disappears from the count.
+
+We count on the other side instead, at what the theory lets you *see*.
+
+> **A theory's parameter count is the smallest number of dials that could sweep out every outcome the theory allows.**
+> **Its prediction count is the number of measurable quantities minus that.**
+
+A worked example. The simplest grand unified theory says that the strengths of the three forces of nature meet at a single high energy. You measure three numbers, but the theory only has two dials: the energy where they meet and the strength they share there. As you turn the dials, the allowed outcomes trace out a two-dimensional surface inside the three-dimensional space of possible measurements. That theory has **2 parameters and makes 1 prediction**.
+
+We proved that this definition behaves the way a fair count should:
+
+- **You can't cheat by rewriting.** Relabeling or reshuffling a theory's internal variables never changes its count.
+- **You can't hide knobs.** Any way of sweeping out the outcomes counts, including ways the authors did not intend.
+- **A menu doesn't help.** Keeping a list of variants of a theory (even an infinite list) adds no freedom.
+- **A prediction is a real risk.** A theory with fewer dials than measurable quantities allows only a zero-volume sliver of the possible outcomes. At finite precision, each prediction shrinks the fraction of outcomes the theory can accommodate by another factor of (measurement precision ÷ range of plausible values). Landing on that sliver is evidence; fitting is not.
+
+This is the precise difference between curve fitting and explaining.
+
+## What we found
+
+Using that definition, the original suspicion is **false**. Theories that genuinely predict do exist. Among the 108 beyond-the-Standard-Model extensions in our compiled multi-sector catalog, every one has either already failed a measurement or makes only future predictions.
+
+The Standard Model's own tested relations (ρ = 1, fermion Yukawa proportionality) are internal to the Standard Model, and single-sector flavor textures such as Gatto–Sartori–Tonin (sin²θ_C = m_d/m_s) and Koide are isolated three-observable formulas rather than complete beyond-the-Standard-Model extensions.
+
+| Theory | Dials | Things you can measure | Predictions | Status |
+| --- | :-: | :-: | :-: | --- |
+| Simplest grand unification (SU(5), one scale) | 2 | 3 force strengths | **1** | **Ruled out.** The measured strengths do not meet at one point. |
+| A specific pattern of neutrino masses (two-zero "A₁" and "A₂" textures) | 5 | 9 neutrino properties | **4** | **Nearly excluded by cosmology (ΛCDM);** double-beta decay is the clean test. |
+| Starobinsky inflation | 2 | 3 features of the early-universe ripples | **1** | **Future test, already under pressure.** It locks r = 3(1 − nₛ)². The newest CMB data¹ prefer a tilt that needs more inflation than usual (about 78 e-folds instead of 55–60). |
+| The QCD axion (a dark-matter candidate) | 1 | its mass and its coupling to light | **1** | **Not yet tested.** Mass and coupling are locked together. |
+
+¹ ACT DR6 + Planck + lensing + DESI BAO (`arXiv:2503.14452`, 2025) reports nₛ = 0.9743 ± 0.0034; LiteBIRD and CMB-S4 will test r = 3(1 − nₛ)² directly.
+
+In the Occam's-razor runs below, every model that beats the free-number baseline — whether Standard Model or grand unified — does so through one reading: electric-charge neutrality (`q_n, q_p + q_e, q_ν`).
+
+The neutrino pattern is the most interesting entry, because its tests are close:
+
+- **It says neutrinoless double-beta decay should not happen** at the leading level. Any experiment that sees it rules both A₁ and its partner A₂ out, independent of cosmology.
+- **It says the three neutrino masses add up to 0.0631–0.0724 eV** for A₁ and **0.0625–0.0716 eV** for A₂ (both proved in Lean). The latest galaxy survey (DESI, 2025)² caps the total at 0.0642 eV under ΛCDM. We prove that bound cuts strictly more than 88% of A₁'s window and more than 81% of A₂'s window, squeezing both surviving patterns into 0.0625–0.0642 eV. Checked 0.0640 eV witnesses for both A₁ and A₂ sit inside the DESI limit, while A₁'s 0.0671 eV witness is excluded.
+
+² DESI DR2 + CMB (`arXiv:2503.14744`, 2025) sets Σm_ν < 0.0642 eV at 95% CL in ΛCDM. Under NuFIT 6.0 oscillation bounds, Lean proves 0.00369 < m₁ < 0.00838 eV (0.0631–0.0724 eV) for A₁ and 0.00331 < m₁ < 0.00808 eV (0.0625–0.0716 eV) for A₂ (0.0594–0.0727 eV for M_ee = 0 alone). Because the cosmological bound assumes ΛCDM, double-beta decay is the clean model-independent test.
+
+The bottom line: among the 108 beyond-the-Standard-Model extensions in our compiled multi-sector catalog, **none has yet passed a test on quantities that are already measured.** We proved this across every extension in the catalog.
+
+We also ran an Occam's-razor compiler at `α = 0.05` across a one-generation structural box of 546 anomaly-free Standard Model–like theories (at most 6 fermion multiplets and at most 2 color-singlet scalars). Multi-generation models, vector-like or uncharged spectra, colored or larger scalar sectors, and other gauge groups lie outside this box and are covered by the leftover `α`.
+
+On direct laboratory readings alone (proved group-theory verdicts, two-sided Abelian symmetry certificates, and the GEMMA reactor `q_ν` limit), 312 models are scored and 25 beat a structureless free-number baseline under a single combined raw and run-length prefix-free code (`171`-bit horizon; `103` bits for one-dial Dirac), led by Majorana Standard Model plus `ν_R` and Higgs at 128 bits. Adding the computed two-loop W mass (`182`-bit `modelInferred` horizon) narrows the minimum-parameter tie to 10 custodial models. Electric-charge neutrality carries every win, and this holds for this box rather than all Lie models.
+
+For three generations, the run-length option was added after a rough 300-bit estimate showed three-generation SM spectra would exceed the direct-reading bit budget under the raw code, and was fixed before computing exact lengths. Under the raw code alone, no three-generation SM beats the baseline (285–371 bits). Direct readings alone cannot distinguish broken `SU(5)` from the SM.
+
+When every model faces all readings its translator predicts under one joint `χ²` test at `α = 0.05` (adding model-inferred gauge couplings, running-derived `M_X` proton decay, `Y_d = Y_e` mass ratios, 2-loop `M_W`, and CKM first-row unitarity), minimal broken `SU(5)` (`107` bits, even with light `24_H` thresholds) and single-`10_H` Witten `SO(10)` (`159` bits) are ruled out.
+
+CKM first-row unitarity alone gives `χ² ≈ 5.12` (`p ≈ 0.024`, sensitive to `|V_ud|` radiative corrections). Under the pre-registered joint test, both three-generation SM plus 2 or 3 `ν_R` (`147` bits, `χ² ≈ 6.20` on 4 dof, `p ≈ 0.19`) and two-scale `SO(10)` with `10_H + 126̄_H` (`147–151` bits, `χ² ≈ 5.26` on 3 dof, `p ≈ 0.15`, one extra tested dial, assuming the SM-preserving vacuum) pass and beat the baseline in every view.
+
+Adding direct KATRIN (`m_β < 0.45 eV`) and KamLAND-Zen 800 (nuclear-matrix-element band `0.028–0.122 eV`) passes every surviving three-generation model and leaves the laboratory headline unchanged. Under flat `ΛCDM`, DESI DR2 (`Σm_ν < 0.0642 eV`) removes the inverted-ordering dial region (`Σm_ν > 0.097 eV`) while all four winners survive in normal ordering. `SM_3 + 2 ν_R` and `3 ν_R` tie on every current reading; rank-2 has one fewer mass dial (`m_lightest = 0`, future tests `0.0579 < Σm_ν < 0.0601 eV` and `0.0009 < m_{ββ} < 0.0043 eV`), whereas free-`m₁` models receive only a parameter constraint `m₁ < 0.0049 eV`.
+
+## The other half: a checked library of symmetry facts
+
+To count knobs, the project first had to build the mathematics of the symmetries that particle physics is made of. Some highlights, all machine-checked:
+
+- **Which symmetry groups are automatically safe.** For SU(2), SO(3), SO(5) and SO(n) for n ≥ 7, Sp(2n), and all five exceptional groups (G₂, F₄, E₆, E₇, E₈), every finite-dimensional representation is free of the cubic gauge anomaly (a quantum inconsistency). SU(n) for n ≥ 3 is not.
+- **Complete highest-weight classification and all-rank spinors.** Every dominant integral weight of a semisimple Lie algebra gives exactly one irreducible representation, with the dimension and character Weyl predicted. Lean proves this at every rank, over ℂ and over any characteristic-zero field where the algebra is split. All-rank SO(n) spinors satisfy unified mod-8 Bott periodicity.
+- **Why the Standard Model's charges are fixed, and what its line operators can be.** Once the quark doublet carries hypercharge, anomaly cancellation fixes one generation's hypercharges up to an overall scale (and a u↔d relabelling), while a right-handed neutrino opens one extra direction (B − L). Across all four global forms (SU(3) × SU(2) × U(1))/Γ, the discrete electric 1-form symmetry is ℤ₆/Γ and the magnetic 1-form symmetry is U(1).
+- **How the Standard Model fits inside bigger theories.** Explicit embeddings into SU(5), Pati–Salam, and SO(10), universal arbitrary-weight SU(N) cubic anomaly traces, unconditional Brauer–Klimyk tensor multiplicities, concrete module bridges for G₂, F₄, E₆, E₇ (56-dim), and actual commuting subalgebras and internal direct-sum branchings inside E₈ (so(16), e₆ ⊕ su(3), so(10) ⊕ su(4)), Weyl integration formulas with Mathlib's Haar measure for compact SU(2), SO(3), U(2), Spin(4), and SO(4), and maximal-torus character orthogonality with the Weyl density for any Weyl group with a strict chamber (all ranks for SU(N), Sp(k), and SO(n), plus G₂ and F₄).
+- **Running couplings, spacetime symmetry, and ten dimensions.** A one- and two-loop gauge beta-function engine (omitting Yukawa terms), the Poincaré algebra of 4D spacetime (10 generators) with Wigner orbits and Pauli–Lubanski Casimirs, strongly continuous, irreducible, pairwise inequivalent massive and massless unitary Wigner representations on L²(orbit, d³p/2E), Dirac P/C/CPT, the algebraic last step of Coleman–Mandula, 4D 𝒩 = 1 super-Poincaré with 𝒩 = 2 BPS bounds, 4D conformal so(2,4) ≅ su(2,2), and the ten-dimensional Green–Schwarz dimension-496 theorem.
+
+## Where this is going
+
+The direction is to become **the machine-checked reference for the symmetry layer of four-dimensional physics**: which symmetries and particle contents are consistent, what spacetime symmetry allows, and how many real predictions a model makes. The plan, in three steps:
+
+1. **Get small and sharp.** Retire superseded material and keep the library focused on the active results.
+2. **Give the foundations away.** Contribute the representation theory to [Mathlib](https://github.com/leanprover-community/mathlib4), Lean's shared mathematics library, so anyone can build on it.
+3. **Build tools physicists can use.** A calculator that provably finds *every* anomaly-free set of particles for a given symmetry, the classification of particles by how they move through spacetime, and a "predictivity compiler" that takes a model and reports its true knob count.
+
+Success means other people use it: accepted contributions to Mathlib, and physicists who have read and agreed with the statements. Line counts don't count. The details are in [ROADMAP.md](ROADMAP.md).
+
+## What this project does *not* claim
+
+- It does not explain why the Standard Model's numbers have the values they do.
+- It does not solve the Yang–Mills mass-gap problem or build a rigorous interacting quantum field theory.
+- Experimental numbers (from the Particle Data Group, NuFIT, Planck, ACT DR6 and DESI DR2) enter as stated inputs. Lean checks the mathematics *given* those numbers; it does not check the experiments.
+
+## Check it yourself
+
+You need [Lean 4](https://lean-lang.org/install/) (version pinned in `lean-toolchain`) and Python 3.
+
+```bash
+lake build EverythingIsALie         # compile every proof (first build fetches Mathlib)
+python3 scripts/verify_all.py       # also confirms no proof uses a shortcut or an extra axiom
+```
+
+"Checked" means: no unfinished proofs, no unverified computation shortcuts, and no axioms beyond the three standard ones Lean's mathematics library uses.
+
+Where to find the main results:
+
+| Result | File |
+| --- | --- |
+| The definition of a parameter, and why it is fair | [`Foundations/Parameter.lean`](lean/EverythingIsALie/Foundations/Parameter.lean) |
+| The finite-precision "each prediction is a real risk" bound | [`Foundations/ParameterBridge.lean`](lean/EverythingIsALie/Foundations/ParameterBridge.lean) |
+| The neutrino patterns (A₁ and A₂), sharp A₁/A₂ mass windows, and simplest grand unification | [`Foundations/CorePhysicsParameters.lean`](lean/EverythingIsALie/Foundations/CorePhysicsParameters.lean), [`Foundations/A1SharpMassBound.lean`](lean/EverythingIsALie/Foundations/A1SharpMassBound.lean), [`Foundations/TwoZeroA2Parameters.lean`](lean/EverythingIsALie/Foundations/TwoZeroA2Parameters.lean), [`Foundations/A2SharpMassBound.lean`](lean/EverythingIsALie/Foundations/A2SharpMassBound.lean) |
+| Inflation and the axion | [`Gauge/CosmoAndAxionJacobianRank.lean`](lean/EverythingIsALie/Gauge/CosmoAndAxionJacobianRank.lean) |
+| Which symmetry groups are anomaly-safe | [`Lie/MathlibClassicalAndG2AnomalyMaster.lean`](lean/EverythingIsALie/Lie/MathlibClassicalAndG2AnomalyMaster.lean), [`Lie/ExceptionalF4.lean`](lean/EverythingIsALie/Lie/ExceptionalF4.lean), [`Lie/ExceptionalE8E7E6.lean`](lean/EverythingIsALie/Lie/ExceptionalE8E7E6.lean) |
+| All-rank highest-weight classification, universal SU(N) anomaly soundness, spinors, and mod-8 Bott periodicity | [`Lie/CartanWeylExistence.lean`](lean/EverythingIsALie/Lie/CartanWeylExistence.lean), [`Lie/SplitTriangularizability.lean`](lean/EverythingIsALie/Lie/SplitTriangularizability.lean), [`Lie/UniversalAnomalySoundnessMaster.lean`](lean/EverythingIsALie/Lie/UniversalAnomalySoundnessMaster.lean), [`Lie/SpinorBottPeriodicity.lean`](lean/EverythingIsALie/Lie/SpinorBottPeriodicity.lean) |
+| Why the Standard Model's charges are fixed, and what its line operators can be | [`Gauge/StandardModelRigidity.lean`](lean/EverythingIsALie/Gauge/StandardModelRigidity.lean), [`Gauge/HigherFormOneFormSymmetries.lean`](lean/EverythingIsALie/Gauge/HigherFormOneFormSymmetries.lean) |
+| Spacetime symmetry (Poincaré algebra, Wigner orbits, strongly continuous massive & massless L²(d³p/2E) unitary Wigner reps, Dirac P/C/CPT, algebraic last step of Coleman–Mandula, 4D SUSY & conformal so(2,4) ≅ su(2,2)) | [`Spacetime/PoincarePauliLubanski.lean`](lean/EverythingIsALie/Spacetime/PoincarePauliLubanski.lean), [`Spacetime/WignerL2Representations.lean`](lean/EverythingIsALie/Spacetime/WignerL2Representations.lean), [`Spacetime/WignerMasslessL2Representations.lean`](lean/EverythingIsALie/Spacetime/WignerMasslessL2Representations.lean), [`Spacetime/WignerL2StrongContinuity.lean`](lean/EverythingIsALie/Spacetime/WignerL2StrongContinuity.lean), [`Spacetime/DiscreteLorentzAndDiracCPT.lean`](lean/EverythingIsALie/Spacetime/DiscreteLorentzAndDiracCPT.lean), [`Spacetime/ColemanMandulaAlgebra.lean`](lean/EverythingIsALie/Spacetime/ColemanMandulaAlgebra.lean), [`Spacetime/HaagLopuszanskiSohniusSUSY.lean`](lean/EverythingIsALie/Spacetime/HaagLopuszanskiSohniusSUSY.lean), [`Spacetime/ConformalAlgebraSO24.lean`](lean/EverythingIsALie/Spacetime/ConformalAlgebraSO24.lean) |
+| Occam's-razor compiler, unified prefix-free code, two-sided Abelian certificates, branching-gated GUTs, running/mass gates, and 1-gen/3-gen/cosmology runs | [`Foundations/OccamMenuContract.lean`](lean/EverythingIsALie/Foundations/OccamMenuContract.lean), [`Foundations/IntegerRowDuality.lean`](lean/EverythingIsALie/Foundations/IntegerRowDuality.lean), [`Foundations/LeptonNumberSolver.lean`](lean/EverythingIsALie/Foundations/LeptonNumberSolver.lean), [`Foundations/GUTBreakingAndYukawa.lean`](lean/EverythingIsALie/Foundations/GUTBreakingAndYukawa.lean), [`Foundations/GUTRunningAndMassGates.lean`](lean/EverythingIsALie/Foundations/GUTRunningAndMassGates.lean), [`Foundations/SMOneGenStructuralOccamRun.lean`](lean/EverythingIsALie/Foundations/SMOneGenStructuralOccamRun.lean), [`Foundations/ThreeGenOccamBenchmark.lean`](lean/EverythingIsALie/Foundations/ThreeGenOccamBenchmark.lean), [`Foundations/CosmologyOccamRun.lean`](lean/EverythingIsALie/Foundations/CosmologyOccamRun.lean) |
+
+## Read further
+
+- **The paper:** [`paper/`](paper/) (build the PDF with `python3 scripts/build_paper_pdf.py`).
+- **The visual atlas:** open [`atlas/index.html`](atlas/index.html) in a browser. It works offline.
+- **Background chapters:** [`docs/`](docs/README.md).
+
+## License
+
+Copyright 2026 William DeGraaf. Licensed under the [Apache License, Version 2.0](LICENSE).
