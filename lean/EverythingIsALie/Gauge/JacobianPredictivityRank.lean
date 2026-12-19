@@ -51,7 +51,7 @@ theorem matrix_rank_reindex {K : Type*} [Field K] {ι₁ ι₂ κ₁ κ₂ : Typ
       _ ≤ (P' * Matrix.reindex e₁ e₂ J).rank := Matrix.rank_mul_le_left _ Q'
       _ ≤ (Matrix.reindex e₁ e₂ J).rank := Matrix.rank_mul_le_right P' _)
 
-/-- **Bias #2 Elimination:** appending `k` zero columns leaves `Matrix.rank` and `jacobianPredCount` invariant. -/
+/-- Appending `k` zero columns leaves `Matrix.rank` and `jacobianPredCount` invariant. -/
 theorem jacobianPredCount_append_zero_cols {K : Type*} [Field K] {ι : Type*} [Fintype ι] {n k : ℕ}
     (J : Matrix ι (Fin n) K) (J' : Matrix ι (Fin (n + k)) K)
     (hLeft : ∀ i (j : Fin n), J' i (Fin.castAdd k j) = J i j) (hZero : ∀ i (j : Fin k), J' i (Fin.natAdd n j) = 0) :
@@ -68,7 +68,7 @@ theorem jacobianPredCount_append_zero_cols {K : Type*} [Field K] {ι : Type*} [F
       _ ≤ J'.rank := Matrix.rank_mul_le_left J' Q)
   exact ⟨hRk, by unfold jacobianPredCount; rw [hRk]⟩
 
-/-- **Bias #1 Elimination:** block-diagonal Jacobians `fromBlocks J₁ 0 0 J₂` add rank and prediction counts cleanly. -/
+/-- Block-diagonal Jacobians `fromBlocks J₁ 0 0 J₂` preserve additivity of `Matrix.rank` and `jacobianPredCount`. -/
 theorem jacobianPredCount_blockDiag_add {K : Type*} [Field K] {ι₁ ι₂ κ₁ κ₂ : Type*}
     [Fintype ι₁] [Fintype ι₂] [Fintype κ₁] [Fintype κ₂] (J₁ : Matrix ι₁ κ₁ K) (J₂ : Matrix ι₂ κ₂ K) :
     Matrix.rank (Matrix.fromBlocks J₁ 0 0 J₂) = Matrix.rank J₁ + Matrix.rank J₂ ∧

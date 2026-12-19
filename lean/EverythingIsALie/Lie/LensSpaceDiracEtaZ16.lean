@@ -322,11 +322,13 @@ private lemma diracChiral_ker_inv (s : Bool) {ζ : ℂ} (hζ : ζ ≠ 0) (u : �
 def harmAction (s : Bool) {ζ : ℂ} (hζ : ζ ≠ 0) (u : ℂ) : (k : ℕ) → harmSpinor s k →ₗ[ℂ] harmSpinor s k
   | 0 => (actionChiral s ζ u 0).restrict (fun _ _ => trivial)
   | k + 1 => (actionChiral s ζ u (k + 1)).restrict (diracChiral_ker_inv s hζ u k)
-private lemma harmAction_pow (s : Bool) {ζ : ℂ} (hζ : ζ ≠ 0) (u : ℂ) (k n : ℕ) : harmAction s hζ u k ^ n = harmAction s (pow_ne_zero n hζ) (u ^ n) k := by
+/-- The power of the harmonic-spinor action raises both phases to that power. -/
+lemma harmAction_pow (s : Bool) {ζ : ℂ} (hζ : ζ ≠ 0) (u : ℂ) (k n : ℕ) : harmAction s hζ u k ^ n = harmAction s (pow_ne_zero n hζ) (u ^ n) k := by
   induction n with
   | zero => cases k <;> (refine LinearMap.ext fun ⟨x, hx⟩ => Subtype.ext <| funext fun p => ?_; simp [harmAction, actionChiral, polyPhase, spinPhase])
   | succ n ih => rw [pow_succ, ih]; cases k <;> (refine LinearMap.ext fun ⟨x, hx⟩ => Subtype.ext <| funext fun p => ?_; simp [harmAction, actionChiral, polyPhase, spinPhase, pow_succ, mul_zpow]; ring)
-private lemma harmAction_neg_one (s : Bool) (k : ℕ) : harmAction s (neg_ne_zero.mpr one_ne_zero) (-1) k = 1 := by
+/-- The two minus signs from the spin lift and auxiliary phase cancel. -/
+lemma harmAction_neg_one (s : Bool) (k : ℕ) : harmAction s (neg_ne_zero.mpr one_ne_zero) (-1) k = 1 := by
   have h1 : ∀ (α : MultiIdx6 k) (b : Fock3), (-1 : ℂ) * polyPhase (-1) α * spinPhase (-1) b = 1 := fun α b => by
     unfold polyPhase spinPhase; rw [zpow_mul, show (3 - 2 * (hammingWeight3 b : ℤ)) = 1 + 2 * (1 - (hammingWeight3 b : ℤ)) by ring, zpow_add₀ (by norm_num), zpow_mul]; norm_num
   cases k <;> (refine LinearMap.ext fun ⟨x, hx⟩ => Subtype.ext <| funext fun p => ?_; change (_ * x p) = x p; rw [h1, one_mul])
