@@ -36,7 +36,7 @@ variable {N Lx Ly Lz T : ℕ}
 
 /-! ### 1. Symmetric-Slab `SU(N)` Haar Measure & Gauge-Shift Helpers -/
 
-private lemma mp_pi_coordwiseW {α : Type*} [Fintype α] (φ : α → CompactSU N → CompactSU N)
+lemma mp_pi_coordwiseW {α : Type*} [Fintype α] (φ : α → CompactSU N → CompactSU N)
     (hφ : ∀ a, MeasurePreserving (φ a) (suNHaarMeasure N) (suNHaarMeasure N)) :
     MeasurePreserving (fun (U : α → CompactSU N) a => φ a (U a))
       (Measure.pi fun _ : α => suNHaarMeasure N) (Measure.pi fun _ : α => suNHaarMeasure N) := by
@@ -48,7 +48,7 @@ private lemma mp_pi_coordwiseW {α : Type*} [Fintype α] (φ : α → CompactSU 
       Set.univ.pi (fun a => φ a ⁻¹' s a) from by ext U; simp [Set.mem_pi], Measure.pi_pi]
   exact Finset.prod_congr rfl fun a _ => (hφ a).measure_preimage (hs a).nullMeasurableSet
 
-private lemma mergeW_cont : Continuous (fun t : CrossConfigSUN4D N Lx Ly Lz T ×
+lemma mergeW_cont : Continuous (fun t : CrossConfigSUN4D N Lx Ly Lz T ×
     PosConfigSUN4D N Lx Ly Lz T × PosConfigSUN4D N Lx Ly Lz T => mergeConfigSUN4D t.1 t.2.1 t.2.2) :=
   continuous_pi fun e => by
     unfold mergeConfigSUN4D; split_ifs
@@ -57,13 +57,13 @@ private lemma mergeW_cont : Continuous (fun t : CrossConfigSUN4D N Lx Ly Lz T ×
     · exact ((continuous_apply _).comp (continuous_snd.comp continuous_snd)).inv
     · exact (continuous_apply _).comp (continuous_snd.comp continuous_snd)
 
-private lemma mergeW_pos_cont :
+lemma mergeW_pos_cont :
     Continuous (fun uP : PosConfigSUN4D N Lx Ly Lz T => mergeConfigSUN4D (fun _ => 1) uP (fun _ => 1)) :=
   mergeW_cont.comp (show Continuous (fun uP : PosConfigSUN4D N Lx Ly Lz T =>
     ((fun _ : CrossLink4D Lx Ly Lz T => (1 : CompactSU N)), uP, (fun _ : PosLink4D Lx Ly Lz T => (1 : CompactSU N)))) from
       continuous_const.prodMk (continuous_id.prodMk continuous_const))
 
-private lemma posWeightW_cont (β : ℝ) : Continuous (posWeightSUN4D (N := N) (Lx := Lx) (Ly := Ly) (Lz := Lz) (T := T) β) :=
+lemma posWeightW_cont (β : ℝ) : Continuous (posWeightSUN4D (N := N) (Lx := Lx) (Ly := Ly) (Lz := Lz) (T := T) β) :=
   Real.continuous_exp.comp (continuous_const.mul (continuous_finsetSum _ fun p _ => by
     split_ifs
     · exact (suNReTr_continuous N).comp ((plaqSUN_4D_continuous p).comp mergeW_pos_cont)
@@ -90,7 +90,7 @@ private def linkSplitW :
       · rw [dif_neg hc, dif_pos hp]
       · rw [dif_neg hc, dif_neg hp]; exact reflectLink4D_invol e
 
-private lemma mp_mergeW :
+lemma mp_mergeW :
     MeasurePreserving (fun t : CrossConfigSUN4D N Lx Ly Lz T × PosConfigSUN4D N Lx Ly Lz T × PosConfigSUN4D N Lx Ly Lz T =>
       mergeConfigSUN4D t.1 t.2.1 t.2.2)
       ((muCrossSUN4D N Lx Ly Lz T).prod ((muPosSUN4D N Lx Ly Lz T).prod (muPosSUN4D N Lx Ly Lz T)))
@@ -123,7 +123,7 @@ private lemma mp_mergeW :
     fun e => by simp only [sM]; split_ifs; exact (measurePreserving_inv_suN N).measure_preimage (hs _).nullMeasurableSet; rfl]
   rw [← Equiv.prod_comp (linkSplitW (Lx := Lx) (Ly := Ly) (Lz := Lz) (T := T)), Fintype.prod_sum_type, Fintype.prod_sum_type]; rfl
 
-private lemma cont_paramW {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [FirstCountableTopology X]
+lemma cont_paramW {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [FirstCountableTopology X]
     [CompactSpace X] [CompactSpace Y] [SecondCountableTopology Y] [MeasurableSpace Y] [BorelSpace Y]
     {μ : Measure Y} [IsFiniteMeasure μ] {f : X → Y → ℝ}
     (hf : Continuous (fun p : X × Y => f p.1 p.2)) : Continuous (fun x => ∫ y, f x y ∂μ) := by
@@ -132,7 +132,7 @@ private lemma cont_paramW {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y
     (fun x => Filter.Eventually.of_forall fun y => hB (x, y) (Set.mem_univ _)) (integrable_const B)
     (Filter.Eventually.of_forall fun _ => hf.comp (continuous_id.prodMk continuous_const))
 
-private lemma crossPlaq_gauge_traceW (g h : CrossConfigSUN4D N Lx Ly Lz T) (uP uM : PosConfigSUN4D N Lx Ly Lz T)
+lemma crossPlaq_gauge_traceW (g h : CrossConfigSUN4D N Lx Ly Lz T) (uP uM : PosConfigSUN4D N Lx Ly Lz T)
     (p : CrossPlaq4D Lx Ly Lz T) :
     suNReTr N (uM (crossPlaqTopLink p) * ((g (crossPlaqRightLink p))⁻¹ * h (crossPlaqRightLink p)) *
       (uP (crossPlaqTopLink p))⁻¹ * ((g (crossPlaqLeftLink p))⁻¹ * h (crossPlaqLeftLink p))⁻¹) =
@@ -150,7 +150,7 @@ private lemma crossPlaq_gauge_traceW (g h : CrossConfigSUN4D N Lx Ly Lz T) (uP u
       · simp only [step4D, Function.update_of_ne hρμ, Function.update_of_ne hρ]
   simp only [gaugePosW, hSrc, hDst]; set gl := g (crossPlaqLeftLink p); rw [← suNReTr_conj N gl]; congr 1; group
 
-private lemma posAction_gauge_invW (g : CrossConfigSUN4D N Lx Ly Lz T) (u : PosConfigSUN4D N Lx Ly Lz T) :
+lemma posAction_gauge_invW (g : CrossConfigSUN4D N Lx Ly Lz T) (u : PosConfigSUN4D N Lx Ly Lz T) :
     posActionSUN4D (gaugePosW g u) = posActionSUN4D u := by
   let g4 : Site4D (symL4 Lx Ly Lz T) → CompactSU N := fun v => g (crossLinkOf v)
   refine Finset.sum_congr rfl fun p _ => ?_; split_ifs with hp

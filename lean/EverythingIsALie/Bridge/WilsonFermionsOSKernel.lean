@@ -28,11 +28,11 @@ def gaugePosW (k : CrossConfigSUN4D N Lx Ly Lz T) (u : PosConfigSUN4D N Lx Ly Lz
     PosConfigSUN4D N Lx Ly Lz T :=
   fun e => k (crossLinkOf (linkSrc4D e.1)) * u e * (k (crossLinkOf (linkDst4D e.1)))⁻¹
 
-private def posGaugeOp (k : CrossConfigSUN4D N Lx Ly Lz T) :
+def posGaugeOp (k : CrossConfigSUN4D N Lx Ly Lz T) :
     Matrix (PosFermionIdx Lx Ly Lz T N) (PosFermionIdx Lx Ly Lz T N) ℂ :=
   fun ⟨x, α, a⟩ ⟨y, β, b⟩ => if x = y ∧ α = β then (k (crossLinkOf x.1)).1 a b else 0
 
-private lemma posWilsonDirac_gauge_covariant (k : CrossConfigSUN4D N Lx Ly Lz T)
+lemma posWilsonDirac_gauge_covariant (k : CrossConfigSUN4D N Lx Ly Lz T)
     (u : PosConfigSUN4D N Lx Ly Lz T) (κ : ℝ) :
     posWilsonDirac (gaugePosW k u) κ = posGaugeOp k * posWilsonDirac u κ * (posGaugeOp k)ᴴ := by
   let g4 : Site4D (symL4 Lx Ly Lz T) → CompactSU N := fun v => k (crossLinkOf v)
@@ -64,7 +64,7 @@ private lemma posWilsonDirac_gauge_covariant (k : CrossConfigSUN4D N Lx Ly Lz T)
       Finset.sum_eq_single_of_mem α (Finset.mem_univ _) (fun γ _ hγ => by simp [Ne.symm hγ])]; simp
   · rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun c _ => by rw [Finset.sum_mul]
 
-private lemma posGaugeOp_unit (k : CrossConfigSUN4D N Lx Ly Lz T) :
+lemma posGaugeOp_unit (k : CrossConfigSUN4D N Lx Ly Lz T) :
     posGaugeOp k * (posGaugeOp k)ᴴ = 1 ∧ (posGaugeOp k)ᴴ * posGaugeOp k = 1 := by
   refine ⟨?_, ?_⟩ <;> ext ⟨x, α, a⟩ ⟨y, β, b⟩ <;>
     simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, posGaugeOp, Fintype.sum_prod_type]
@@ -87,7 +87,7 @@ private lemma crossLinkOf_linkDst_cross (e : CrossLink4D Lx Ly Lz T) : crossLink
   · subst hρ; apply Fin.ext; simp [linkDst4D, ht]
   · simp [linkDst4D, step4D_apply_ne _ _ hρ, Function.update_of_ne hρ]
 
-private lemma bdryInj_intertwine (f : Fin 2 → Fin 4) (k : CrossConfigSUN4D N Lx Ly Lz T) :
+lemma bdryInj_intertwine (f : Fin 2 → Fin 4) (k : CrossConfigSUN4D N Lx Ly Lz T) :
     posGaugeOp k * bdryInj f = bdryInj f * crossGaugeMat k := by
   ext ⟨x, α, a⟩ ⟨e, σ, b⟩; simp only [Matrix.mul_apply, posGaugeOp, bdryInj, crossGaugeMat, Fintype.sum_prod_type]
   rw [Finset.sum_eq_single_of_mem x (Finset.mem_univ _) (fun z _ hz => by simp [Ne.symm hz]),
@@ -98,7 +98,7 @@ private lemma bdryInj_intertwine (f : Fin 2 → Fin 4) (k : CrossConfigSUN4D N L
     Finset.sum_eq_single_of_mem a (Finset.mem_univ _) (fun c _ hc => by simp [Ne.symm hc])]
   by_cases hx : x.1 = linkDst4D e.1 <;> by_cases hα : α = f σ <;> simp [hx, hα, crossLinkOf_linkDst_cross]
 
-private lemma posGaugeOp_inv (k : CrossConfigSUN4D N Lx Ly Lz T) :
+lemma posGaugeOp_inv (k : CrossConfigSUN4D N Lx Ly Lz T) :
     posGaugeOp (fun e => (k e)⁻¹) = (posGaugeOp k)ᴴ := by
   ext ⟨x, α, a⟩ ⟨y, β, b⟩; simp only [Matrix.conjTranspose_apply, posGaugeOp]
   by_cases h0 : x = y ∧ α = β

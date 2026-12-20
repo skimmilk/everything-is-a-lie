@@ -143,7 +143,7 @@ def posWilsonDirac (uP : PosConfigSUN4D N Lx Ly Lz T) (κ : ℝ) :
     Matrix (PosFermionIdx Lx Ly Lz T N) (PosFermionIdx Lx Ly Lz T N) ℂ :=
   (wilsonDirac (mergeConfigSUN4D (fun _ => 1) uP (fun _ => 1)) κ).submatrix posEmbed posEmbed
 
-private def gamma3PosOp : Matrix (PosFermionIdx Lx Ly Lz T N) (PosFermionIdx Lx Ly Lz T N) ℂ :=
+def gamma3PosOp : Matrix (PosFermionIdx Lx Ly Lz T N) (PosFermionIdx Lx Ly Lz T N) ℂ :=
   fun ⟨x, α, a⟩ ⟨y, β, b⟩ => if x = y ∧ a = b then γE 3 α β else 0
 def bdryInj (f : Fin 2 → Fin 4) : Matrix (PosFermionIdx Lx Ly Lz T N) (BdryIdx Lx Ly Lz T N) ℂ :=
   fun ⟨x, α, a⟩ ⟨e, σ, b⟩ => if x.1 = linkDst4D e.1 ∧ α = f σ ∧ a = b then 1 else 0
@@ -370,7 +370,7 @@ private lemma one_sub_gamma3_eq (α β : Fin 4) :
       2 * (if (∃ σ : Fin 2, α = σ.addNat 2) ∧ α = β then (1 : ℂ) else 0) := by
   fin_cases α <;> fin_cases β <;> simp [γE] <;> norm_num
 
-private lemma wilsonDirac_merge_fromBlocks (uC : CrossConfigSUN4D N Lx Ly Lz T)
+lemma wilsonDirac_merge_fromBlocks (uC : CrossConfigSUN4D N Lx Ly Lz T)
     (uP uM : PosConfigSUN4D N Lx Ly Lz T) (κ : ℝ) :
     (wilsonDirac (mergeConfigSUN4D uC uP uM) κ).submatrix fermionHalfSplit fermionHalfSplit =
       Matrix.fromBlocks (posWilsonDirac uP κ)
