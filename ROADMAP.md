@@ -95,7 +95,7 @@ Details live in [the symmetry library](docs/03-the-symmetry-library.md#the-globa
 
 ## Rules for all of this
 
-- **Count on the output side.** Parameters and predictions are always counted by what a theory lets you see, using [the definition in Lean](lean/EverythingIsALie/Foundations/Parameter.lean). Tested and future predictions are reported separately.
+- **Count on the output side.** Parameters and predictions are always counted by what a theory lets you see, using [the definition in Lean](lean/EverythingIsALie/Foundations/Parameters/Parameter.lean). Tested and future predictions are reported separately.
 - **No tables in place of theorems.** If a hand-entered table is unavoidable for now, the result is marked "encoded", never "proved".
 - **Statements before proofs.** Every new statement is reviewed before anyone tries to prove it. Most of this project's past mistakes were in what was stated, not in the proofs.
 - **Smaller is better.** Prefer deleting to adding.

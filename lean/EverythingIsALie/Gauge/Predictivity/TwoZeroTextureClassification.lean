@@ -35,7 +35,7 @@ analyses based directly on matrix rank and `U(1)_L³` phase-weight orbits:
    together with sharp algebraic predictions (`M_{ee} = 0` for `A1, A2`; `Tr M = M_{ee}` for `C`).
    (Scope: this file proves algebraic rank-3 non-decoupling existence and equation-side parameter
    bookkeeping. Numerical fitting of oscillation splittings and mixing angles is separate; genuine
-   output-side `Parameter.paramsOn = 5`, `predictionsOn = 4`, `volume = 0` proofs measuring
+   output-side `Foundations.Parameters.paramsOn = 5`, `predictionsOn = 4`, `volume = 0` proofs measuring
    observable-space dimension without counting equation constants are proved for `A₁` in
    `Foundations/CorePhysicsParameters.lean` (`a1_physical_locus_exact_params_and_volume`) and for
    `A₂` in `Foundations/TwoZeroA2Parameters.lean` (`a2_physical_locus_exact_params_and_volume`).)
@@ -313,7 +313,7 @@ theorem fgm_phase_action_faithful (c : TwoZeroClass) (hFGM : c.isFGMViable = tru
 
 /-- Equation-side (naive) real parameter-counting bookkeeping for an FGM two-zero texture:
 `dim(M_ν) - #phase_redefinitions = 8 - 3 = 5` (`4` complex entries minus `3` faithfully absorbed
-`U(1)_L³` charged-lepton phases). For genuine output-side `Parameter.paramsOn = 5` proofs
+`U(1)_L³` charged-lepton phases). For genuine output-side `Foundations.Parameters.paramsOn = 5` proofs
 (measuring observable-space dimension without counting equation constants), see
 `Foundations/CorePhysicsParameters.lean` (`a1_physical_locus_exact_params_and_volume`) and
 `Foundations/TwoZeroA2Parameters.lean` (`a2_physical_locus_exact_params_and_volume`). -/
@@ -355,7 +355,7 @@ For every `c ∈ {A1, A2, B1, B2, B3, B4, C}`, `fgmWitnessMatrix c` satisfies `S
 does not decouple any generation, and has `det ≠ 0` and `rank = 3`. The final conjunct records
 the equation-side parameter-counting bookkeeping `lowEnergyNeutrinoObsOfRank 3 - fgmDerivedParams =
 9 - 5 = 4` (`dim(M_ν) - #phase_redefinitions = 8 - 3 = 5`); genuine output-side
-`Parameter.paramsOn = 5` (`predictionsOn = 4`, `volume = 0`) proofs live in
+`Foundations.Parameters.paramsOn = 5` (`predictionsOn = 4`, `volume = 0`) proofs live in
 `Foundations/CorePhysicsParameters.lean` (`A₁`) and `Foundations/TwoZeroA2Parameters.lean` (`A₂`). -/
 theorem fgm_all_seven_positive_prediction_margin (c : TwoZeroClass)
     (hFGM : c.isFGMViable = true) :
@@ -477,7 +477,7 @@ theorem fgyA1_phase_action_faithful :
 - UV bookkeeping count: `2` real heavy Majorana masses `(M₁, M₂)` plus `5` Yukawa constants
   = `7` real UV constants (`11 - 4` vs. unconstrained `2 ν_R` seesaw; the 2 heavy scales enter
   UV physics but do not appear in low-energy `M_ν` alone).
-These are equation-side algebraic counts, distinct from output-side `Parameter.paramsOn`. -/
+These are equation-side algebraic counts, distinct from output-side `Foundations.Parameters.paramsOn`. -/
 def fgyA1EffectiveLowEnergyParams : ℕ := dimComplexMat 1 4 - 3
 def fgyA1UVParams : ℕ := 2 + fgyA1EffectiveLowEnergyParams
 
@@ -498,7 +498,7 @@ def fgyA1Witness : FGYSeesawA1 := ⟨1, 1, 1, 1, 1, 1⟩
    `fgyA1EffectiveLowEnergyParams = 5` (`7 - 5 = 2`) and against the UV count
    `fgyA1UVParams = 7` (`7 - 7 = 0`, counting the 2 unobservable heavy-sector scales `M₁, M₂`).
    These arithmetic differences are equation-side bookkeeping rather than output-side
-   `Parameter.paramsOn` proofs. -/
+   `Foundations.Parameters.paramsOn` proofs. -/
 theorem fgyA1_effective_prediction_margin :
     fgyA1Witness.massMatrix.rank = 2 ∧
     fgyA1Witness.massMatrix.det = 0 ∧

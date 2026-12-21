@@ -3,8 +3,8 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Foundations.MeasurementUncertainty
-import EverythingIsALie.Foundations.DataProvenanceAndLimits
+import EverythingIsALie.Foundations.RGAndLikelihood.MeasurementUncertainty
+import EverythingIsALie.Foundations.RGAndLikelihood.DataProvenanceAndLimits
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.Order.Star.Real
 
@@ -20,8 +20,8 @@ correlated experimental datasets:
    and strictly positive diagonal `D`, deriving exact symmetry, exact inverse `Σ⁻¹`, real positive
    definiteness (`Matrix.PosDef`), rational quadratic form `ratChi2Cov`, nonnegativity,
    zero-iff-mean, and exact equality with `CovMeasurement.chi2Cov`.
-2. **Whitening Invariance and Theory-Error Addition:** proves invariance of `Parameter.paramsOn`
-   and `Parameter.predictionsOn` under correlated whitening, plus preservation of positive
+2. **Whitening Invariance and Theory-Error Addition:** proves invariance of `Foundations.Parameters.paramsOn`
+   and `Foundations.Parameters.predictionsOn` under correlated whitening, plus preservation of positive
    definiteness and quadratic-form monotonicity `χ²(Σ_meas + Σ_th) ≤ χ²(Σ_meas)` for any
    positive-semidefinite theory-error covariance `Σ_th`.
 3. **Published Correlated Datasets & Rare-Process Limits:**
@@ -36,10 +36,12 @@ correlated experimental datasets:
    covariance (`χ²_cov > 40`), while the SM passes all three correlated datasets at 95% CL.
 -/
 
-open Matrix EverythingIsALie.Parameter
+open Matrix
 open scoped Matrix
 
 namespace EverythingIsALie.Data
+open EverythingIsALie.Foundations.RGAndLikelihood
+open EverythingIsALie.Foundations.Parameters
 
 /-! ## 1. Exact Rational `L D Lᵀ` Covariance Structure and Positive Definiteness -/
 

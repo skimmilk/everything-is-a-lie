@@ -107,10 +107,10 @@ Among the 108 beyond-the-Standard-Model extensions in our compiled multi-sector 
 
 | Result | Lean file |
 | --- | --- |
-| Exact output-side counts for $A_1$ neutrinos (including DESI DR2 witness), simplest SU(5), and full-volume contrasts | [`CorePhysicsParameters.lean`](../lean/EverythingIsALie/Foundations/CorePhysicsParameters.lean) |
-| Exact output-side count, $\mu \leftrightarrow \tau$ diffeomorphism, and DESI DR2 witness for $A_2$ neutrinos | [`TwoZeroA2Parameters.lean`](../lean/EverythingIsALie/Foundations/TwoZeroA2Parameters.lean) |
-| Certified model menu with exact independent-sector composition | [`PredictivityCompiler.lean`](../lean/EverythingIsALie/Foundations/PredictivityCompiler.lean) |
-| Sharp two-zero $A_1$ and $A_2$ mass windows ($(0.0631, 0.0724)$ and $(0.0625, 0.0716)\;\mathrm{eV}$) and DESI DR2 cuts ($> 88\%$ and $> 81\%$) | [`A1SharpMassBound.lean`](../lean/EverythingIsALie/Foundations/A1SharpMassBound.lean), [`A2SharpMassBound.lean`](../lean/EverythingIsALie/Foundations/A2SharpMassBound.lean) |
+| Exact output-side counts for $A_1$ neutrinos (including DESI DR2 witness), simplest SU(5), and full-volume contrasts | [`CorePhysicsParameters.lean`](../lean/EverythingIsALie/Foundations/Parameters/CorePhysicsParameters.lean) |
+| Exact output-side count, $\mu \leftrightarrow \tau$ diffeomorphism, and DESI DR2 witness for $A_2$ neutrinos | [`TwoZeroA2Parameters.lean`](../lean/EverythingIsALie/Foundations/Parameters/TwoZeroA2Parameters.lean) |
+| Certified model menu with exact independent-sector composition | [`PredictivityCompiler.lean`](../lean/EverythingIsALie/Foundations/Translators/PredictivityCompiler.lean) |
+| Sharp two-zero $A_1$ and $A_2$ mass windows ($(0.0631, 0.0724)$ and $(0.0625, 0.0716)\;\mathrm{eV}$) and DESI DR2 cuts ($> 88\%$ and $> 81\%$) | [`A1SharpMassBound.lean`](../lean/EverythingIsALie/Foundations/Parameters/A1SharpMassBound.lean), [`A2SharpMassBound.lean`](../lean/EverythingIsALie/Foundations/Parameters/A2SharpMassBound.lean) |
 | Starobinsky inflation, quartic inflation, QCD axion, and ALP counts | [`CosmoAndAxionJacobianRank.lean`](../lean/EverythingIsALie/Gauge/Predictivity/CosmoAndAxionJacobianRank.lean) |
 | DESI DR2 window squeeze and future-closure bounds for $A_1/A_2$ and Starobinsky | [`FutureTestabilityOfPredictiveModels.lean`](../lean/EverythingIsALie/Gauge/Predictivity/FutureTestabilityOfPredictiveModels.lean) |
 | Classification of all 15 two-zero Majorana neutrino patterns under NuFIT 6.0 and DESI | [`TwoZeroDESIClassification.lean`](../lean/EverythingIsALie/Gauge/Predictivity/TwoZeroDESIClassification.lean) |
