@@ -30,6 +30,8 @@ First-principles Chern–Weil evaluations of `eulerDensity4D`, `pontryagin1Densi
 noncomputable section
 
 namespace EverythingIsALie.Topology.Curvature4D
+open EverythingIsALie.Gauge.StandardModel
+open EverythingIsALie.Gauge.RG
 
 open EverythingIsALie.Gauge.BPSTInstanton4D EverythingIsALie.Topology.VanDerBlij
 open EverythingIsALie.Topology.Hirzebruch Matrix Real PowerSeries

@@ -6,8 +6,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import EverythingIsALie.Foundations.OccamMenuContract
 import EverythingIsALie.Foundations.LeptonNumberSolver
 import EverythingIsALie.Foundations.PrefixFreeKraft
-import EverythingIsALie.Gauge.CertifiedReductiveEnumerator
-import EverythingIsALie.Gauge.BoundedWeightEnumerator
+import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
+import EverythingIsALie.Gauge.StandardModel.BoundedWeightEnumerator
 import EverythingIsALie.Foundations.CustodialRhoAndHiggsReps
 import EverythingIsALie.Foundations.ParameterBridge
 import EverythingIsALie.Lie.UniversalCartan3Cocycle

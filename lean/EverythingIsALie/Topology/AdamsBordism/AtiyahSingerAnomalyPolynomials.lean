@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.Topology.Cobordism.HirzebruchMultiplicativeSequences
-import EverythingIsALie.Gauge.OrbifoldAnd6DAnomalies
-import EverythingIsALie.Gauge.HigherDimAndGreenSchwarz
+import EverythingIsALie.Gauge.StandardModel.OrbifoldAnd6DAnomalies
+import EverythingIsALie.Gauge.StandardModel.HigherDimAndGreenSchwarz
 import EverythingIsALie.Topology.DiracEta.VanDerBlijSpinCIndex
 
 /-!
@@ -21,12 +21,12 @@ directly from the Hirzebruch multiplicative sequences (`Q_L`, `Q_Ahat`, `Q_Td`) 
 2. **6D `𝒩 = (1, 0)` Gravitational Anomaly Cancellation (`n_H - n_V + 29 n_T = 273`):**
    - Exact derivation from `I_{3/2}`, `I_A`, `I_{1/2}` on `6D` Pontryagin roots (`length = 3`).
    - Exact cancellation equivalence `sixDGravAnomaly nH nV nT = 0`, residual `((9 - nT)/128) (tr R²)²`,
-     vanishing at `nT = 9`, and exact bridge to `Gauge.sixDTwoFactorI8` at `nT = 1`.
+     vanishing at `nT = 9`, and exact bridge to `Gauge.StandardModel.sixDTwoFactorI8` at `nT = 1`.
 3. **10D `𝒩 = 1` Gravitational Anomaly Cancellation (`dim(G) = 496`):**
    - Exact derivation from `I_{3/2} - I_{1/2} + ch_adj(F) Â(R)` on `10D` Pontryagin roots
      (`length = 5`).
    - Exact irreducible `tr R⁶` cancellation equivalence `dimG = 496` and exact bridge
-     `48 * tenDFullI12 = Gauge.tenDI12`.
+     `48 * tenDFullI12 = Gauge.StandardModel.tenDI12`.
 4. **Concrete Geometric & Rokhlin Benchmarks:**
    - `ℂℙ^n` signatures (`L₁(ℂℙ²) = L₂(ℂℙ⁴) = L₃(ℂℙ⁶) = 1`) and Todd genera
      (`Td₁(ℂℙ¹) = Td₂(ℂℙ²) = Td₃(ℂℙ³) = Td₄(ℂℙ⁴) = 1`).
@@ -37,6 +37,8 @@ directly from the Hirzebruch multiplicative sequences (`Q_L`, `Q_Ahat`, `Q_Td`) 
 -/
 
 namespace EverythingIsALie.Topology.Hirzebruch
+open EverythingIsALie.Gauge.StandardModel
+open EverythingIsALie.Gauge.RG
 
 open PowerSeries EverythingIsALie.Gauge EverythingIsALie.Topology.VanDerBlij
 open scoped BigOperators
@@ -187,7 +189,7 @@ def sixDFullTwoFactorI8 (xs : List ℚ) (nH nV nT : ℕ)
 3. On the cancellation slice, `sixDPureGravI8 xs nH nV nT = ((9 - nT) / 128) * (tr R²)²`,
    vanishing identically at `nT = 9`.
 4. At `nT = 1` and `nH - nV = 244`, the full gauge + gravitational Atiyah–Singer 8-form equals
-   `Gauge.sixDTwoFactorI8 ((1 / 2) * tr R²) ...` identically. -/
+   `Gauge.StandardModel.sixDTwoFactorI8 ((1 / 2) * tr R²) ...` identically. -/
 theorem sixD_gravitational_anomaly_273_from_index :
     (∀ (xs : List ℚ) (nH nV nT : ℕ), xs.length = 3 →
       sixDPureGravI8 xs nH nV nT =
@@ -288,11 +290,11 @@ def tenDFullI12 (xs : List ℚ) (dimG : ℕ) (f2 f4 f6 : ℚ) : ℚ :=
 /-- **First-Principles 10D Gravitational Anomaly Theorem (`dim(G) = 496`):**
 1. Exact 12-form expansion from `Q_Ahat` and `ch(T_ℂ) - 1` on any 10D curvature roots (`length = 5`).
 2. The irreducible `tr R⁶` anomaly cancels (so `I₁₂` factors through `tr R²`) **if and only if**
-   `dimG = 496` (equivalently `Gauge.tenDGravAnomaly dimG = 0`).
+   `dimG = 496` (equivalently `Gauge.StandardModel.tenDGravAnomaly dimG = 0`).
 3. At `dimG = 496`, the pure gravitational 12-form factors identically as
    `(1/48) * tr R² * ((1/8) tr R⁴ + (1/32) (tr R²)²)`.
 4. Including the adjoint gaugino Chern character `ch_adj(F)`, `48 * tenDFullI12 xs 496 f2 f4 f6`
-   equals `Gauge.tenDI12 (tr R²) (tr R⁴) f2 f4 f6` identically. -/
+   equals `Gauge.StandardModel.tenDI12 (tr R²) (tr R⁴) f2 f4 f6` identically. -/
 theorem tenD_gravitational_anomaly_496_from_index :
     (∀ (xs : List ℚ) (dimG : ℕ), xs.length = 5 →
       tenDPureGravI12 xs dimG =
@@ -558,7 +560,7 @@ theorem hypersurface_rokhlin_benchmarks :
 Packages the complete first-principles formal-power-series derivation of Hirzebruch's `L`, `Â`,
 and `Td` multiplicative sequences, the exact `Spinᶜ` identity `Q_Td = exp(x/2) * Q_Ahat`,
 the 6D (`n_H - n_V + 29 n_T = 273`) and 10D (`dim(G) = 496`) Alvarez-Gaumé–Witten gravitational
-anomaly cancellation theorems with exact bridges to `Gauge.sixDTwoFactorI8` and `Gauge.tenDI12`,
+anomaly cancellation theorems with exact bridges to `Gauge.StandardModel.sixDTwoFactorI8` and `Gauge.StandardModel.tenDI12`,
 and the `ℂℙ^n` / degree-`d` hypersurface / Rokhlin `K3` geometric benchmarks. -/
 theorem hirzebruch_atiyah_singer_anomaly_master :
     (Q_L * sinhcSeries 1 = coshSeries 1 ∧

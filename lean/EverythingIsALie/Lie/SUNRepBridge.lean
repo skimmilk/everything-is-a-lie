@@ -6,7 +6,7 @@ import Mathlib.Algebra.Lie.Classical
 import Mathlib.LinearAlgebra.Trace
 import EverythingIsALie.Lie.HighestWeightAnomalyIndices
 import EverythingIsALie.Lie.IsKillingChevalleyBridge
-import EverythingIsALie.Gauge.CertifiedReductiveEnumerator
+import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
 
 /-!
 # Concrete `SU(N)` / `sl_N(ℂ)` Representation-to-Formula Bridge

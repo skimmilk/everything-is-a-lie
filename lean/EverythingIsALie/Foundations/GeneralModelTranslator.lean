@@ -31,6 +31,7 @@ open EverythingIsALie.Gauge.CertifiedAnomalyEnumerator EverythingIsALie.Gauge.Ce
 open EverythingIsALie.Foundations
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.RG
 
 /-! ## 1. General Selection Rules, Rare-Process Classifiers, and Massless-Fermion Predictor -/
 

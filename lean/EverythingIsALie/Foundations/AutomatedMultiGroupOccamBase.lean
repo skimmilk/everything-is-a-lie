@@ -33,6 +33,8 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Foundations
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.StandardModel
+open EverythingIsALie.Gauge.RG
 
 /-! ## 1. Unified Automated Pipeline (`AutomatedModelSummary`, `evaluateAutomatedModel`) -/
 

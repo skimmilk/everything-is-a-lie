@@ -52,15 +52,15 @@ def pmnsW2 (θ₁₂ θ₂₃ θ₁₃ δ : ℝ) : ℂ :=
 def pmnsW3 (θ₂₃ θ₁₃ : ℝ) : ℂ := ((Real.cos θ₂₃ * Real.cos θ₁₃ : ℝ) : ℂ)
 
 /-- Consistency check: `(pmnsW1, pmnsW2, pmnsW3)` agrees entrywise with row 2 (`τ` row) of
-`Gauge.stdPMNS`. -/
+`Gauge.Predictivity.stdPMNS`. -/
 theorem pmnsW_eq_stdPMNS_row2 (θ₁₂ θ₂₃ θ₁₃ δ : ℝ) :
-    let U := Gauge.stdPMNS (Real.cos θ₁₂) (Real.sin θ₁₂) (Real.cos θ₂₃) (Real.sin θ₂₃)
+    let U := Gauge.Predictivity.stdPMNS (Real.cos θ₁₂) (Real.sin θ₁₂) (Real.cos θ₂₃) (Real.sin θ₂₃)
       (Real.cos θ₁₃) (Real.sin θ₁₃) (Real.cos δ) (Real.sin δ)
     pmnsW1 θ₁₂ θ₂₃ θ₁₃ δ = U 2 0 ∧
     pmnsW2 θ₁₂ θ₂₃ θ₁₃ δ = U 2 1 ∧
     pmnsW3 θ₂₃ θ₁₃ = U 2 2 := by
   dsimp only
-  rw [Gauge.stdPMNS_explicit]
+  rw [Gauge.Predictivity.stdPMNS_explicit]
   refine ⟨?_, ?_, ?_⟩ <;>
     simp only [pmnsW1, pmnsW2, pmnsW3, cis, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val] <;> push_cast <;> ring
@@ -308,7 +308,7 @@ theorem a2_physRegion_unconstrained_contrast :
   exact ⟨hpar, hpred, hVol⟩
 
 /-- **Both Surviving Two-Zero Majorana Textures (`A₁` and `A₂`) Have Output-Side `paramsOn = 5`:**
-Together with `Gauge.twoZeroClass_viable_nufit60_desi_iff`, both viable FGM textures have
+Together with `Gauge.Predictivity.twoZeroClass_viable_nufit60_desi_iff`, both viable FGM textures have
 genuine output-side `5` parameters, `4` predictions, and zero Lebesgue volume in `Obs 9`. -/
 theorem both_surviving_twoZero_exact_params :
     (paramsOn id A1PhysicalLocus = 5 ∧ predictionsOn id A1PhysicalLocus = 4 ∧

@@ -37,6 +37,7 @@ open scoped Matrix
 open EverythingIsALie.Parameter EverythingIsALie.Data EverythingIsALie.Gauge.CertifiedReductive
 
 namespace EverythingIsALie.Foundations.AutomatedTheorySearch
+open EverythingIsALie.Gauge.RG
 
 /-! ### 1. First-Principles 2-Loop Top-Yukawa Coefficients & PDG 2024 Inputs -/
 

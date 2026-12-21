@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Matrix.Block
 import EverythingIsALie.Lie.IsKillingChevalleyBridge
 import EverythingIsALie.Lie.SimpleLieData
-import EverythingIsALie.Gauge.CertifiedReductiveEnumerator
+import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
 
 /-!
 # Concrete Exceptional `E₇(ℚ)` Freudenthal Symplectic Representation Bridge

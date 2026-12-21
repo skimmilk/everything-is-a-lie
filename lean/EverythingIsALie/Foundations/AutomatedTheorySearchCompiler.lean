@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.Foundations.AutomatedTheoryBoxSolver
-import EverythingIsALie.Gauge.CertifiedReductiveEnumerator
+import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
 
 /-!
 # Automated 4D Anomaly-Free BSM Theory Generator, RG Compiler & Occam Search Engine

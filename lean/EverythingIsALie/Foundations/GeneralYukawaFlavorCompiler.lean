@@ -7,7 +7,7 @@ import EverythingIsALie.Foundations.Parameter
 import EverythingIsALie.Foundations.ParameterBridge
 import EverythingIsALie.Foundations.QuarkYukawaArbitraryGenCompiler
 import EverythingIsALie.Foundations.LeptonSeesawArbitraryGenCompiler
-import EverythingIsALie.Gauge.CertifiedReductiveEnumerator
+import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
 
 /-!
 # General Gauge-Invariant Yukawa Operator & Flavor-Orbit Parameter Compiler

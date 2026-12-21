@@ -35,6 +35,8 @@ three-generation Occam report separating direct laboratory limits from model-inf
 open EverythingIsALie.Gauge.CertifiedAnomalyEnumerator EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Foundations EverythingIsALie.Data
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.RG
+open EverythingIsALie.Gauge.Predictivity
 
 /-! ## 1. Provenance-Separated Neutrino-Mass One-Sided Limits -/
 

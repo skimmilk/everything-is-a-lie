@@ -6,9 +6,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import EverythingIsALie.Foundations.Parameter
 import EverythingIsALie.Foundations.ParameterBridge
 import EverythingIsALie.Foundations.CorePhysicsParameters
-import EverythingIsALie.Gauge.JacobianPredictivityRank
-import EverythingIsALie.Gauge.CosmoAndAxionJacobianRank
-import EverythingIsALie.Gauge.FutureTestabilityOfPredictiveModels
+import EverythingIsALie.Gauge.Predictivity.JacobianPredictivityRank
+import EverythingIsALie.Gauge.Predictivity.CosmoAndAxionJacobianRank
+import EverythingIsALie.Gauge.Predictivity.FutureTestabilityOfPredictiveModels
 
 /-!
 # Output-Side Parameter Counts, Multi-Sector Predictivity, and What Experiments Through 2045 Can Decide
@@ -25,6 +25,8 @@ import EverythingIsALie.Gauge.FutureTestabilityOfPredictiveModels
 -/
 
 namespace EverythingIsALie.Statements.MultiSectorMeasuredPredictivity
+open EverythingIsALie.Gauge.RG
+open EverythingIsALie.Gauge.Predictivity
 open EverythingIsALie.Gauge Matrix EverythingIsALie.Data
 noncomputable section
 

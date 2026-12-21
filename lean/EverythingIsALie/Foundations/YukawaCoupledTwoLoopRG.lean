@@ -8,7 +8,7 @@ import Mathlib.Data.Rat.Floor
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Tactic
-import EverythingIsALie.Gauge.MachacekVaughnRG
+import EverythingIsALie.Gauge.RG.MachacekVaughnRG
 import EverythingIsALie.Data.PDG2024
 
 /-!
@@ -35,6 +35,7 @@ coupled ODE `ds/dt = β₁(s) + β₂(s)` (`t = ln(μ / M_t)`), yielding an exac
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.RG
 
 open EverythingIsALie.Gauge EverythingIsALie.Lie EverythingIsALie.Data
 
@@ -204,7 +205,7 @@ theorem gauge_betas_eq_matrix_form (s : CoupledSMState) :
 
 /-- **Exact Consistency with `MachacekVaughnRG`:**
 1. Every 1-loop and 2-loop pure-gauge coefficient in `smGaugeB1`, `smGaugeB2` agrees identically
-   with `Gauge.reductiveBeta1` and `Gauge.reductiveBeta2` on `smAlgebra` / `smFields`
+   with `Gauge.RG.reductiveBeta1` and `Gauge.RG.reductiveBeta2` on `smAlgebra` / `smFields`
    (index reversal `(U(1), SU(2), SU(3)) ↔ (SU(3), SU(2), U(1))`).
 2. When `y_t = y_b = y_τ = 0`, `beta2G1Sq`, `beta2G2Sq`, `beta2G3Sq` reduce identically to the
    pure-gauge 2-loop Machacek–Vaughn beta functions. -/

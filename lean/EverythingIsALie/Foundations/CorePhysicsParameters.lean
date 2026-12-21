@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import EverythingIsALie.Foundations.Parameter
 import EverythingIsALie.Foundations.ParameterBridge
-import EverythingIsALie.Gauge.DataCompatibleA1Witness
-import EverythingIsALie.Gauge.SMAndGUTJacobianRank
-import EverythingIsALie.Gauge.FutureTestabilityOfPredictiveModels
+import EverythingIsALie.Gauge.Predictivity.DataCompatibleA1Witness
+import EverythingIsALie.Gauge.Predictivity.SMAndGUTJacobianRank
+import EverythingIsALie.Gauge.Predictivity.FutureTestabilityOfPredictiveModels
 import EverythingIsALie.Data.PDG2024
 import EverythingIsALie.Data.NeutrinoOscillation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
@@ -239,7 +239,7 @@ def a1Z3 (w : Obs 5) : ℂ :=
 def a1Solve (w : Obs 5) : Obs 9 := ![w 0, ‖a1Z2 w‖, ‖a1Z3 w‖, w 1, w 2, w 3, w 4, (a1Z2 w).arg, (a1Z3 w).arg]
 def a1Proj5 (y : Obs 9) : Obs 5 := ![y 0, y 3, y 4, y 5, y 6]
 def a1FreeWitness : Obs 5 :=
-  ![Real.sqrt (Gauge.m1sqA1 : ℝ), Real.arcsin (60 / 109), Real.arcsin (20 / 29), Real.arcsin (13 / 85), -Real.pi + Real.arcsin (3 / 5)]
+  ![Real.sqrt (Gauge.Predictivity.m1sqA1 : ℝ), Real.arcsin (60 / 109), Real.arcsin (20 / 29), Real.arcsin (13 / 85), -Real.pi + Real.arcsin (3 / 5)]
 def a1PhysWitness : Obs 9 := a1Solve a1FreeWitness
 
 private lemma a1Solve_mem_iff (w : Obs 5) :
@@ -264,76 +264,76 @@ private lemma a1ConstraintMap_a1Solve_eq_zero {w : Obs 5} (hw : a1Solve w ∈ A1
 private lemma a1PhysWitness_props :
     a1PhysWitness ∈ A1PhysRegion ∧ a1PhysWitness ∈ A1PhysicalLocus ∧ ClearsNuFIT60IC24DESIPhys a1PhysWitness ∧
     a1PhysWitness 0 + a1PhysWitness 1 + a1PhysWitness 2 =
-      Real.sqrt (Gauge.m1sqA1 : ℝ) + Real.sqrt (Gauge.m2sqA1 : ℝ) + Real.sqrt (Gauge.m3sqA1 : ℝ) := by
+      Real.sqrt (Gauge.Predictivity.m1sqA1 : ℝ) + Real.sqrt (Gauge.Predictivity.m2sqA1 : ℝ) + Real.sqrt (Gauge.Predictivity.m3sqA1 : ℝ) := by
   have hcos : ∀ (s c : ℝ), -1 ≤ s → s ≤ 1 → 0 ≤ c → s ^ 2 + c ^ 2 = 1 → Real.sin (Real.arcsin s) = s ∧ Real.cos (Real.arcsin s) = c :=
     fun s c h1 h2 hc hpy => ⟨Real.sin_arcsin h1 h2, by rw [Real.cos_arcsin, show 1 - s ^ 2 = c ^ 2 by linarith, Real.sqrt_sq hc]⟩
   have h12 := hcos (60 / 109) (91 / 109) (by norm_num) (by norm_num) (by norm_num) (by norm_num); have h23 := hcos (20 / 29) (21 / 29) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have h13 := hcos (13 / 85) (84 / 85) (by norm_num) (by norm_num) (by norm_num) (by norm_num); have hd := hcos (3 / 5) (4 / 5) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hs12 : Real.sin (a1FreeWitness 1) = (Gauge.s12A1 : ℝ) := by simp [a1FreeWitness, Gauge.s12A1, h12.1]
-  have hc12 : Real.cos (a1FreeWitness 1) = (Gauge.c12A1 : ℝ) := by simp [a1FreeWitness, Gauge.c12A1, h12.2]
-  have hs23 : Real.sin (a1FreeWitness 2) = (Gauge.s23A1 : ℝ) := by simp [a1FreeWitness, Gauge.s23A1, h23.1]
-  have hc23 : Real.cos (a1FreeWitness 2) = (Gauge.c23A1 : ℝ) := by simp [a1FreeWitness, Gauge.c23A1, h23.2]
-  have hs13 : Real.sin (a1FreeWitness 3) = (Gauge.s13A1 : ℝ) := by simp [a1FreeWitness, Gauge.s13A1, h13.1]
-  have hc13 : Real.cos (a1FreeWitness 3) = (Gauge.c13A1 : ℝ) := by simp [a1FreeWitness, Gauge.c13A1, h13.2]
-  have hcd : Real.cos (a1FreeWitness 4) = (Gauge.cosDeltaA1 : ℝ) := by simp [a1FreeWitness, Gauge.cosDeltaA1, show -Real.pi + Real.arcsin (3 / 5) = Real.arcsin (3 / 5) - Real.pi by ring, Real.cos_sub_pi, hd.2]; norm_num
-  have hsd : Real.sin (a1FreeWitness 4) = (Gauge.sinDeltaA1 : ℝ) := by simp [a1FreeWitness, Gauge.sinDeltaA1, show -Real.pi + Real.arcsin (3 / 5) = Real.arcsin (3 / 5) - Real.pi by ring, Real.sin_sub_pi, hd.1]; norm_num
-  have h60 := Gauge.massA1_clears_nufit60_ic24_and_desi; have hr1ne : Gauge.r1A1 ≠ 0 := fun h => by have := congrArg Complex.re h; simp [Gauge.r1A1, Gauge.r1A1Re] at this
-  have hm3pos : (0 : ℝ) < (Gauge.m3A1 : ℝ) := by unfold Gauge.m3A1; norm_num
-  have hm3ne : (Gauge.m3A1 : ℂ) ≠ 0 := by exact_mod_cast hm3pos.ne'
-  have hU := Gauge.stdPMNS_explicit (Gauge.c12A1 : ℝ) (Gauge.s12A1 : ℝ) (Gauge.c23A1 : ℝ) (Gauge.s23A1 : ℝ) (Gauge.c13A1 : ℝ) (Gauge.s13A1 : ℝ) (Gauge.cosDeltaA1 : ℝ) (Gauge.sinDeltaA1 : ℝ)
-  have hu : pmnsU1 (a1FreeWitness 1) (a1FreeWitness 3) = Gauge.pmnsA1 0 0 ∧ pmnsU2 (a1FreeWitness 1) (a1FreeWitness 3) = Gauge.pmnsA1 0 1 ∧
-      pmnsU3 (a1FreeWitness 3) (a1FreeWitness 4) = Gauge.pmnsA1 0 2 ∧ pmnsV1 (a1FreeWitness 1) (a1FreeWitness 2) (a1FreeWitness 3) (a1FreeWitness 4) = Gauge.pmnsA1 1 0 ∧
-      pmnsV2 (a1FreeWitness 1) (a1FreeWitness 2) (a1FreeWitness 3) (a1FreeWitness 4) = Gauge.pmnsA1 1 1 ∧ pmnsV3 (a1FreeWitness 2) (a1FreeWitness 3) = Gauge.pmnsA1 1 2 := by
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [Gauge.pmnsA1, hU, pmnsU1, pmnsU2, pmnsU3, pmnsV1, pmnsV2, pmnsV3, cis, Real.cos_neg, Real.sin_neg,
+  have hs12 : Real.sin (a1FreeWitness 1) = (Gauge.Predictivity.s12A1 : ℝ) := by simp [a1FreeWitness, Gauge.Predictivity.s12A1, h12.1]
+  have hc12 : Real.cos (a1FreeWitness 1) = (Gauge.Predictivity.c12A1 : ℝ) := by simp [a1FreeWitness, Gauge.Predictivity.c12A1, h12.2]
+  have hs23 : Real.sin (a1FreeWitness 2) = (Gauge.Predictivity.s23A1 : ℝ) := by simp [a1FreeWitness, Gauge.Predictivity.s23A1, h23.1]
+  have hc23 : Real.cos (a1FreeWitness 2) = (Gauge.Predictivity.c23A1 : ℝ) := by simp [a1FreeWitness, Gauge.Predictivity.c23A1, h23.2]
+  have hs13 : Real.sin (a1FreeWitness 3) = (Gauge.Predictivity.s13A1 : ℝ) := by simp [a1FreeWitness, Gauge.Predictivity.s13A1, h13.1]
+  have hc13 : Real.cos (a1FreeWitness 3) = (Gauge.Predictivity.c13A1 : ℝ) := by simp [a1FreeWitness, Gauge.Predictivity.c13A1, h13.2]
+  have hcd : Real.cos (a1FreeWitness 4) = (Gauge.Predictivity.cosDeltaA1 : ℝ) := by simp [a1FreeWitness, Gauge.Predictivity.cosDeltaA1, show -Real.pi + Real.arcsin (3 / 5) = Real.arcsin (3 / 5) - Real.pi by ring, Real.cos_sub_pi, hd.2]; norm_num
+  have hsd : Real.sin (a1FreeWitness 4) = (Gauge.Predictivity.sinDeltaA1 : ℝ) := by simp [a1FreeWitness, Gauge.Predictivity.sinDeltaA1, show -Real.pi + Real.arcsin (3 / 5) = Real.arcsin (3 / 5) - Real.pi by ring, Real.sin_sub_pi, hd.1]; norm_num
+  have h60 := Gauge.Predictivity.massA1_clears_nufit60_ic24_and_desi; have hr1ne : Gauge.Predictivity.r1A1 ≠ 0 := fun h => by have := congrArg Complex.re h; simp [Gauge.Predictivity.r1A1, Gauge.Predictivity.r1A1Re] at this
+  have hm3pos : (0 : ℝ) < (Gauge.Predictivity.m3A1 : ℝ) := by unfold Gauge.Predictivity.m3A1; norm_num
+  have hm3ne : (Gauge.Predictivity.m3A1 : ℂ) ≠ 0 := by exact_mod_cast hm3pos.ne'
+  have hU := Gauge.Predictivity.stdPMNS_explicit (Gauge.Predictivity.c12A1 : ℝ) (Gauge.Predictivity.s12A1 : ℝ) (Gauge.Predictivity.c23A1 : ℝ) (Gauge.Predictivity.s23A1 : ℝ) (Gauge.Predictivity.c13A1 : ℝ) (Gauge.Predictivity.s13A1 : ℝ) (Gauge.Predictivity.cosDeltaA1 : ℝ) (Gauge.Predictivity.sinDeltaA1 : ℝ)
+  have hu : pmnsU1 (a1FreeWitness 1) (a1FreeWitness 3) = Gauge.Predictivity.pmnsA1 0 0 ∧ pmnsU2 (a1FreeWitness 1) (a1FreeWitness 3) = Gauge.Predictivity.pmnsA1 0 1 ∧
+      pmnsU3 (a1FreeWitness 3) (a1FreeWitness 4) = Gauge.Predictivity.pmnsA1 0 2 ∧ pmnsV1 (a1FreeWitness 1) (a1FreeWitness 2) (a1FreeWitness 3) (a1FreeWitness 4) = Gauge.Predictivity.pmnsA1 1 0 ∧
+      pmnsV2 (a1FreeWitness 1) (a1FreeWitness 2) (a1FreeWitness 3) (a1FreeWitness 4) = Gauge.Predictivity.pmnsA1 1 1 ∧ pmnsV3 (a1FreeWitness 2) (a1FreeWitness 3) = Gauge.Predictivity.pmnsA1 1 2 := by
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [Gauge.Predictivity.pmnsA1, hU, pmnsU1, pmnsU2, pmnsU3, pmnsV1, pmnsV2, pmnsV3, cis, Real.cos_neg, Real.sin_neg,
       hs12, hc12, hs23, hc23, hs13, hc13, hcd, hsd, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;> push_cast <;> ring
-  have hM00 : Gauge.pmnsA1 0 0 ^ 2 * (Gauge.r1A1 * (Gauge.m3A1 : ℂ)) + Gauge.pmnsA1 0 1 ^ 2 * (Gauge.r2A1 * (Gauge.m3A1 : ℂ)) + Gauge.pmnsA1 0 2 ^ 2 * (Gauge.m3A1 : ℂ) = 0 := by
-    have h := Gauge.massA1_symm_and_twoZeroA1.2.1; simp [Gauge.massA1, Gauge.diagA1, Matrix.mul_apply, Fin.sum_univ_three] at h; linear_combination h
-  have hM01 : Gauge.pmnsA1 0 0 * Gauge.pmnsA1 1 0 * (Gauge.r1A1 * (Gauge.m3A1 : ℂ)) + Gauge.pmnsA1 0 1 * Gauge.pmnsA1 1 1 * (Gauge.r2A1 * (Gauge.m3A1 : ℂ)) + Gauge.pmnsA1 0 2 * Gauge.pmnsA1 1 2 * (Gauge.m3A1 : ℂ) = 0 := by
-    have h := Gauge.massA1_symm_and_twoZeroA1.2.2.1; simp [Gauge.massA1, Gauge.diagA1, Matrix.mul_apply, Fin.sum_univ_three] at h; linear_combination h
+  have hM00 : Gauge.Predictivity.pmnsA1 0 0 ^ 2 * (Gauge.Predictivity.r1A1 * (Gauge.Predictivity.m3A1 : ℂ)) + Gauge.Predictivity.pmnsA1 0 1 ^ 2 * (Gauge.Predictivity.r2A1 * (Gauge.Predictivity.m3A1 : ℂ)) + Gauge.Predictivity.pmnsA1 0 2 ^ 2 * (Gauge.Predictivity.m3A1 : ℂ) = 0 := by
+    have h := Gauge.Predictivity.massA1_symm_and_twoZeroA1.2.1; simp [Gauge.Predictivity.massA1, Gauge.Predictivity.diagA1, Matrix.mul_apply, Fin.sum_univ_three] at h; linear_combination h
+  have hM01 : Gauge.Predictivity.pmnsA1 0 0 * Gauge.Predictivity.pmnsA1 1 0 * (Gauge.Predictivity.r1A1 * (Gauge.Predictivity.m3A1 : ℂ)) + Gauge.Predictivity.pmnsA1 0 1 * Gauge.Predictivity.pmnsA1 1 1 * (Gauge.Predictivity.r2A1 * (Gauge.Predictivity.m3A1 : ℂ)) + Gauge.Predictivity.pmnsA1 0 2 * Gauge.Predictivity.pmnsA1 1 2 * (Gauge.Predictivity.m3A1 : ℂ) = 0 := by
+    have h := Gauge.Predictivity.massA1_symm_and_twoZeroA1.2.2.1; simp [Gauge.Predictivity.massA1, Gauge.Predictivity.diagA1, Matrix.mul_apply, Fin.sum_univ_three] at h; linear_combination h
   have hAng : 0 < a1FreeWitness 1 ∧ a1FreeWitness 1 < Real.pi / 2 ∧ 0 < a1FreeWitness 2 ∧ a1FreeWitness 2 < Real.pi / 2 ∧
       0 < a1FreeWitness 3 ∧ a1FreeWitness 3 < Real.pi / 2 ∧ Real.cos (a1FreeWitness 1) * Real.cos (a1FreeWitness 2) * Real.sin (a1FreeWitness 3) ≠ Real.sin (a1FreeWitness 1) * Real.sin (a1FreeWitness 2) :=
     ⟨Real.arcsin_pos.mpr (by norm_num), Real.arcsin_lt_pi_div_two.mpr (by norm_num), Real.arcsin_pos.mpr (by norm_num), Real.arcsin_lt_pi_div_two.mpr (by norm_num),
-      Real.arcsin_pos.mpr (by norm_num), Real.arcsin_lt_pi_div_two.mpr (by norm_num), by rw [hs12, hc12, hs23, hc23, hs13]; unfold Gauge.c12A1 Gauge.s12A1 Gauge.c23A1 Gauge.s23A1 Gauge.s13A1; norm_num⟩
+      Real.arcsin_pos.mpr (by norm_num), Real.arcsin_lt_pi_div_two.mpr (by norm_num), by rw [hs12, hc12, hs23, hc23, hs13]; unfold Gauge.Predictivity.c12A1 Gauge.Predictivity.s12A1 Gauge.Predictivity.c23A1 Gauge.Predictivity.s23A1 Gauge.Predictivity.s13A1; norm_num⟩
   have ⟨_, _, _, hu2ne, hu3ne, hdetne⟩ := a1_phys_nondeg
     (show (![1, 1, 1, a1FreeWitness 1, a1FreeWitness 2, a1FreeWitness 3, a1FreeWitness 4, 0, 0] : Obs 9) ∈ A1PhysRegion by simp [A1PhysRegion, hAng])
-  dsimp only [Matrix.cons_val] at hu2ne hu3ne hdetne; set m1 : ℂ := ((Real.sqrt (Gauge.m1sqA1 : ℝ) : ℝ) : ℂ)
-  have hCram := cramer2x2_unique (u1 := Gauge.pmnsA1 0 0) (u2 := Gauge.pmnsA1 0 1) (u3 := Gauge.pmnsA1 0 2)
-    (v1 := Gauge.pmnsA1 1 0) (v2 := Gauge.pmnsA1 1 1) (v3 := Gauge.pmnsA1 1 2) (m1 := m1) (z2 := Gauge.r2A1 / Gauge.r1A1 * m1) (z3 := 1 / Gauge.r1A1 * m1)
+  dsimp only [Matrix.cons_val] at hu2ne hu3ne hdetne; set m1 : ℂ := ((Real.sqrt (Gauge.Predictivity.m1sqA1 : ℝ) : ℝ) : ℂ)
+  have hCram := cramer2x2_unique (u1 := Gauge.Predictivity.pmnsA1 0 0) (u2 := Gauge.Predictivity.pmnsA1 0 1) (u3 := Gauge.Predictivity.pmnsA1 0 2)
+    (v1 := Gauge.Predictivity.pmnsA1 1 0) (v2 := Gauge.Predictivity.pmnsA1 1 1) (v3 := Gauge.Predictivity.pmnsA1 1 2) (m1 := m1) (z2 := Gauge.Predictivity.r2A1 / Gauge.Predictivity.r1A1 * m1) (z3 := 1 / Gauge.Predictivity.r1A1 * m1)
     (hu.2.1 ▸ hu2ne) (hu.2.2.1 ▸ hu3ne) (hu.2.1 ▸ hu.2.2.1 ▸ hu.2.2.2.2.1 ▸ hu.2.2.2.2.2 ▸ hdetne)
-    (by have := congrArg (fun z => m1 / (Gauge.r1A1 * (Gauge.m3A1 : ℂ)) * z) hM00; simp only [mul_zero] at this; field_simp [hr1ne, hm3ne] at this ⊢; linear_combination this)
-    (by have := congrArg (fun z => m1 / (Gauge.r1A1 * (Gauge.m3A1 : ℂ)) * z) hM01; simp only [mul_zero] at this; field_simp [hr1ne, hm3ne] at this ⊢; linear_combination this)
-  have hz2eq : a1Z2 a1FreeWitness = Gauge.r2A1 / Gauge.r1A1 * m1 := by
+    (by have := congrArg (fun z => m1 / (Gauge.Predictivity.r1A1 * (Gauge.Predictivity.m3A1 : ℂ)) * z) hM00; simp only [mul_zero] at this; field_simp [hr1ne, hm3ne] at this ⊢; linear_combination this)
+    (by have := congrArg (fun z => m1 / (Gauge.Predictivity.r1A1 * (Gauge.Predictivity.m3A1 : ℂ)) * z) hM01; simp only [mul_zero] at this; field_simp [hr1ne, hm3ne] at this ⊢; linear_combination this)
+  have hz2eq : a1Z2 a1FreeWitness = Gauge.Predictivity.r2A1 / Gauge.Predictivity.r1A1 * m1 := by
     simp only [a1Z2, hu.1, hu.2.1, hu.2.2.1, hu.2.2.2.1, hu.2.2.2.2.1, hu.2.2.2.2.2]; simpa only [a1FreeWitness, Matrix.cons_val_zero, m1] using hCram.1.symm
-  have hz3eq : a1Z3 a1FreeWitness = 1 / Gauge.r1A1 * m1 := by
+  have hz3eq : a1Z3 a1FreeWitness = 1 / Gauge.Predictivity.r1A1 * m1 := by
     simp only [a1Z3, hu.1, hu.2.1, hu.2.2.1, hu.2.2.2.1, hu.2.2.2.2.1, hu.2.2.2.2.2]; simpa only [a1FreeWitness, Matrix.cons_val_zero, m1] using hCram.2.symm
-  have hnorm : ∀ (a b : ℚ), ‖((a : ℂ) + (b : ℂ) * Complex.I)‖ = Real.sqrt (((a ^ 2 + b ^ 2) * Gauge.m3A1 ^ 2 : ℚ) : ℝ) / (Gauge.m3A1 : ℝ) := fun a b => by
-    rw [eq_div_iff hm3pos.ne', ← Real.sqrt_sq (mul_nonneg (norm_nonneg _) hm3pos.le), mul_pow, Complex.sq_norm, Complex.normSq_apply]; congr 1; simp [Gauge.m3A1]; ring
-  have hm1pos : 0 < Real.sqrt (Gauge.m1sqA1 : ℝ) := Real.sqrt_pos.mpr (by exact_mod_cast h60.1.1)
-  have hm2eq : ‖a1Z2 a1FreeWitness‖ = Real.sqrt (Gauge.m2sqA1 : ℝ) := by
+  have hnorm : ∀ (a b : ℚ), ‖((a : ℂ) + (b : ℂ) * Complex.I)‖ = Real.sqrt (((a ^ 2 + b ^ 2) * Gauge.Predictivity.m3A1 ^ 2 : ℚ) : ℝ) / (Gauge.Predictivity.m3A1 : ℝ) := fun a b => by
+    rw [eq_div_iff hm3pos.ne', ← Real.sqrt_sq (mul_nonneg (norm_nonneg _) hm3pos.le), mul_pow, Complex.sq_norm, Complex.normSq_apply]; congr 1; simp [Gauge.Predictivity.m3A1]; ring
+  have hm1pos : 0 < Real.sqrt (Gauge.Predictivity.m1sqA1 : ℝ) := Real.sqrt_pos.mpr (by exact_mod_cast h60.1.1)
+  have hm2eq : ‖a1Z2 a1FreeWitness‖ = Real.sqrt (Gauge.Predictivity.m2sqA1 : ℝ) := by
     rw [hz2eq, norm_mul, norm_div, Complex.norm_real, Real.norm_of_nonneg hm1pos.le,
-      show ‖Gauge.r1A1‖ = Real.sqrt (Gauge.m1sqA1 : ℝ) / (Gauge.m3A1 : ℝ) from hnorm _ _,
-      show ‖Gauge.r2A1‖ = Real.sqrt (Gauge.m2sqA1 : ℝ) / (Gauge.m3A1 : ℝ) from hnorm _ _]; field_simp [hm1pos.ne', hm3pos.ne']
-  have hm3eq : ‖a1Z3 a1FreeWitness‖ = Real.sqrt (Gauge.m3sqA1 : ℝ) := by
+      show ‖Gauge.Predictivity.r1A1‖ = Real.sqrt (Gauge.Predictivity.m1sqA1 : ℝ) / (Gauge.Predictivity.m3A1 : ℝ) from hnorm _ _,
+      show ‖Gauge.Predictivity.r2A1‖ = Real.sqrt (Gauge.Predictivity.m2sqA1 : ℝ) / (Gauge.Predictivity.m3A1 : ℝ) from hnorm _ _]; field_simp [hm1pos.ne', hm3pos.ne']
+  have hm3eq : ‖a1Z3 a1FreeWitness‖ = Real.sqrt (Gauge.Predictivity.m3sqA1 : ℝ) := by
     rw [hz3eq, norm_mul, norm_div, norm_one, Complex.norm_real, Real.norm_of_nonneg hm1pos.le,
-      show ‖Gauge.r1A1‖ = Real.sqrt (Gauge.m1sqA1 : ℝ) / (Gauge.m3A1 : ℝ) from hnorm _ _,
-      show Real.sqrt (Gauge.m3sqA1 : ℝ) = (Gauge.m3A1 : ℝ) by unfold Gauge.m3sqA1; push_cast; exact Real.sqrt_sq hm3pos.le]; field_simp [hm1pos.ne', hm3pos.ne']
+      show ‖Gauge.Predictivity.r1A1‖ = Real.sqrt (Gauge.Predictivity.m1sqA1 : ℝ) / (Gauge.Predictivity.m3A1 : ℝ) from hnorm _ _,
+      show Real.sqrt (Gauge.Predictivity.m3sqA1 : ℝ) = (Gauge.Predictivity.m3A1 : ℝ) by unfold Gauge.Predictivity.m3sqA1; push_cast; exact Real.sqrt_sq hm3pos.le]; field_simp [hm1pos.ne', hm3pos.ne']
   have hReg : a1PhysWitness ∈ A1PhysRegion := by
     rw [show a1PhysWitness = a1Solve a1FreeWitness from rfl, a1Solve_mem_iff]
     exact ⟨hm1pos, hm2eq ▸ Real.sqrt_pos.mpr (by exact_mod_cast lt_trans h60.1.1 h60.1.2.1),
       hm3eq ▸ Real.sqrt_pos.mpr (by exact_mod_cast lt_trans h60.1.1 (lt_trans h60.1.2.1 h60.1.2.2)), hAng⟩
   have hClears : ClearsNuFIT60IC24DESIPhys a1PhysWitness := by
     have hq : ∀ {x y : ℚ}, x ≤ y → (x : ℝ) ≤ (y : ℝ) := fun h => (Rat.cast_le (K := ℝ)).mpr h
-    have hm1sq : Real.sqrt (Gauge.m1sqA1 : ℝ) ^ 2 = (Gauge.m1sqA1 : ℝ) := Real.sq_sqrt (by exact_mod_cast le_of_lt h60.1.1)
-    have hm2sq : Real.sqrt (Gauge.m2sqA1 : ℝ) ^ 2 = (Gauge.m2sqA1 : ℝ) := Real.sq_sqrt (by exact_mod_cast le_of_lt (lt_trans h60.1.1 h60.1.2.1))
-    have hm3sq : Real.sqrt (Gauge.m3sqA1 : ℝ) ^ 2 = (Gauge.m3sqA1 : ℝ) := Real.sq_sqrt (by exact_mod_cast le_of_lt (lt_trans h60.1.1 (lt_trans h60.1.2.1 h60.1.2.2)))
+    have hm1sq : Real.sqrt (Gauge.Predictivity.m1sqA1 : ℝ) ^ 2 = (Gauge.Predictivity.m1sqA1 : ℝ) := Real.sq_sqrt (by exact_mod_cast le_of_lt h60.1.1)
+    have hm2sq : Real.sqrt (Gauge.Predictivity.m2sqA1 : ℝ) ^ 2 = (Gauge.Predictivity.m2sqA1 : ℝ) := Real.sq_sqrt (by exact_mod_cast le_of_lt (lt_trans h60.1.1 h60.1.2.1))
+    have hm3sq : Real.sqrt (Gauge.Predictivity.m3sqA1 : ℝ) ^ 2 = (Gauge.Predictivity.m3sqA1 : ℝ) := Real.sq_sqrt (by exact_mod_cast le_of_lt (lt_trans h60.1.1 (lt_trans h60.1.2.1 h60.1.2.2)))
     simp only [ClearsNuFIT60IC24DESIPhys, a1PhysWitness, a1Solve, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hm2eq, hm3eq, hs12, hs23, hs13]
     refine ⟨⟨hm1pos, Real.sqrt_lt_sqrt (by exact_mod_cast le_of_lt h60.1.1) (by exact_mod_cast h60.1.2.1),
         Real.sqrt_lt_sqrt (by exact_mod_cast le_of_lt (lt_trans h60.1.1 h60.1.2.1)) (by exact_mod_cast h60.1.2.2)⟩,
       ?_, ?_, ⟨by simpa using hq h60.2.2.2.1.1, by simpa using hq h60.2.2.2.1.2⟩,
       ⟨by simpa using hq h60.2.2.2.2.1.1, by simpa using hq h60.2.2.2.2.1.2⟩,
       ⟨by simpa using hq h60.2.2.2.2.2.1.1, by simpa using hq h60.2.2.2.2.2.1.2⟩, h60.2.2.2.2.2.2.2.1⟩
-    · rw [show a1FreeWitness 0 = Real.sqrt (Gauge.m1sqA1 : ℝ) from rfl, hm1sq, hm2sq]; exact ⟨by simpa using hq h60.2.1.1, by simpa using hq h60.2.1.2⟩
-    · rw [show a1FreeWitness 0 = Real.sqrt (Gauge.m1sqA1 : ℝ) from rfl, hm1sq, hm3sq]; exact ⟨by simpa using hq h60.2.2.1.1, by simpa using hq h60.2.2.1.2⟩
+    · rw [show a1FreeWitness 0 = Real.sqrt (Gauge.Predictivity.m1sqA1 : ℝ) from rfl, hm1sq, hm2sq]; exact ⟨by simpa using hq h60.2.1.1, by simpa using hq h60.2.1.2⟩
+    · rw [show a1FreeWitness 0 = Real.sqrt (Gauge.Predictivity.m1sqA1 : ℝ) from rfl, hm1sq, hm3sq]; exact ⟨by simpa using hq h60.2.2.1.1, by simpa using hq h60.2.2.1.2⟩
   exact ⟨hReg, ⟨hReg, a1ConstraintMap_a1Solve_eq_zero hReg⟩, hClears,
     by simp only [a1PhysWitness, a1Solve, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hm2eq, hm3eq]; rfl⟩
 
@@ -373,7 +373,7 @@ theorem a1_physical_locus_exact_params_and_volume :
 
 /-- **Measured / Partially-Tested / Future Split for `A₁` (DESI DR1 baseline):**
 DESI DR1 (`Σm_ν < 0.072 eV`) strictly cuts into `A₁`'s oscillation-predicted window `(0.0594, 0.0727) eV`
-(`Gauge.mee_zero_nufit60_ic24_sharp_mass_window`), while `m_{ββ} = 0`, `δ`, and `α_{ij}` remain future tests.
+(`Gauge.Predictivity.mee_zero_nufit60_ic24_sharp_mass_window`), while `m_{ββ} = 0`, `δ`, and `α_{ij}` remain future tests.
 For the tighter 2025 DESI DR2 + CMB ΛCDM cut (`< 0.0642 eV`) and surviving witness, see
 `a1_desi_dr2_surviving_witness_and_window_cut`. -/
 theorem a1_desi_partially_tests_mass_sum_prediction :
@@ -382,8 +382,8 @@ theorem a1_desi_partially_tests_mass_sum_prediction :
       Real.sqrt (m1sq : ℝ) + Real.sqrt (m2sq : ℝ) + Real.sqrt (m3sq : ℝ) < 727 / 10000) ∧
     ((594 / 10000 : ℝ) < 72 / 1000 ∧ (72 / 1000 : ℝ) < 727 / 10000) ∧
     a1PhysWitness 0 + a1PhysWitness 1 + a1PhysWitness 2 < 72 / 1000 :=
-  ⟨fun _ _ _ _ _ hOsc h00 => ⟨(Gauge.mee_zero_nufit60_ic24_sharp_mass_window hOsc h00).2.2.1,
-      (Gauge.mee_zero_nufit60_ic24_sharp_mass_window hOsc h00).2.2.2⟩,
+  ⟨fun _ _ _ _ _ hOsc h00 => ⟨(Gauge.Predictivity.mee_zero_nufit60_ic24_sharp_mass_window hOsc h00).2.2.1,
+      (Gauge.Predictivity.mee_zero_nufit60_ic24_sharp_mass_window hOsc h00).2.2.2⟩,
     by norm_num, a1PhysWitness_props.2.2.1.2.2.2.2.2.2⟩
 
 /-- Free coordinates `(m₁, θ₁₂, θ₂₃, θ₁₃, δ)` of a DESI DR2-surviving rational Pythagorean `A₁`
@@ -477,10 +477,10 @@ theorem a1_desi_dr2_surviving_witness_and_window_cut :
     · simp only [a1DR2PhysWitness, a1Solve, Matrix.cons_val, hs23]; norm_num
     · simp only [a1DR2PhysWitness, a1Solve, Matrix.cons_val, hs13]; norm_num
   have hOldGt : desiDR2MassSumBoundEv < a1PhysWitness 0 + a1PhysWitness 1 + a1PhysWitness 2 := by
-    rw [a1PhysWitness_props.2.2.2]; exact Gauge.a1_a2_desi_dr2_squeeze.2.2.1
+    rw [a1PhysWitness_props.2.2.2]; exact Gauge.Predictivity.a1_a2_desi_dr2_squeeze.2.2.1
   exact ⟨⟨hReg, a1ConstraintMap_a1Solve_eq_zero hReg⟩, hClearsDR2, hSumDR2,
     ⟨hOldGt, fun h => by linarith [h.2.2.2.2.2.2]⟩,
-    ⟨Gauge.a1_a2_desi_dr2_squeeze.1.1, Gauge.a1_a2_desi_dr2_squeeze.1.2, Gauge.a1_a2_desi_dr2_squeeze.2.1⟩⟩
+    ⟨Gauge.Predictivity.a1_a2_desi_dr2_squeeze.1.1, Gauge.Predictivity.a1_a2_desi_dr2_squeeze.1.2, Gauge.Predictivity.a1_a2_desi_dr2_squeeze.2.1⟩⟩
 
 /-! ## 3. Model 2 — Single-Scale `SU(5)` GUT on Measured Gauge Couplings `Obs 3` -/
 
@@ -532,8 +532,8 @@ theorem su5_measured_exact_params_volume_and_falsification :
     have haem : 0 < aem := by linarith
     have ha2_eq : a2 = aem * (a2 / aem) := by field_simp [haem.ne']
     have ha1_eq : a1 = (3 / 5 : ℝ) * aem * (1 - a2 / aem) := by field_simp [haem.ne']; ring
-    refine Gauge.gutGauge_jacobian_predCount_vs_pdg_box.1.2.2.2.2 x ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨h2lo, h2hi⟩⟩ <;>
-      simp only [Gauge.gutSingleScaleMap, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
+    refine Gauge.Predictivity.gutGauge_jacobian_predCount_vs_pdg_box.1.2.2.2.2 x ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨h2lo, h2hi⟩⟩ <;>
+      simp only [Gauge.Predictivity.gutSingleScaleMap, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
       first | (change (5897 / 100 : ℝ) ≤ a1; rw [ha1_eq]; nlinarith) | (change a1 ≤ 5907 / 100; rw [ha1_eq]; nlinarith)
             | (change (2955 / 100 : ℝ) ≤ a2; rw [ha2_eq]; nlinarith) | (change a2 ≤ 2963 / 100; rw [ha2_eq]; nlinarith)
   exact ⟨hPar, hPred, volume_image_eq_zero_of_predictionsOn_pos (by omega), hFals⟩

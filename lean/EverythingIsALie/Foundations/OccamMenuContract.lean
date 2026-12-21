@@ -8,8 +8,8 @@ import EverythingIsALie.Foundations.RlePrefixCode
 import EverythingIsALie.Foundations.MeasurementUncertainty
 import EverythingIsALie.Foundations.GeneralYukawaFlavorCompiler
 import EverythingIsALie.Foundations.ScalarPotentialCompiler
-import EverythingIsALie.Gauge.CertifiedReductiveEnumerator
-import EverythingIsALie.Gauge.BoundedWeightEnumerator
+import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
+import EverythingIsALie.Gauge.StandardModel.BoundedWeightEnumerator
 
 /-!
 # Occam's-Razor Compiler Contract: Prefix-Free Lie Model Menu, Signature Grouping, and Two-Stage Scoring

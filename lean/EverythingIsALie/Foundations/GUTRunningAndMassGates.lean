@@ -28,6 +28,7 @@ open EverythingIsALie.Data EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Foundations.AutomatedTheorySearch
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.RG
 
 /-! ## 1. Fixed Uniform Reading-Set Policy -/
 

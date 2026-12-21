@@ -6,7 +6,7 @@ import Mathlib.Algebra.Lie.Classical
 import Mathlib.Algebra.Lie.Prod
 import Mathlib.LinearAlgebra.Trace
 import EverythingIsALie.Lie.IsKillingChevalleyBridge
-import EverythingIsALie.Gauge.CertifiedReductiveEnumerator
+import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
 
 /-!
 # Concrete Exceptional `E₆(ℂ)` Trinification Representation-to-Formula Bridge

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.LinearAlgebra.Trace
 import EverythingIsALie.Lie.IsKillingChevalleyBridge
-import EverythingIsALie.Gauge.CertifiedReductiveEnumerator
+import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
 
 /-!
 # Concrete `SO(10)` Chiral Weyl Spinor Representation (`16` and `16̄`)

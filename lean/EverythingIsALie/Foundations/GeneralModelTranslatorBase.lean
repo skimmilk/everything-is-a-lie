@@ -34,6 +34,7 @@ open EverythingIsALie.Gauge.CertifiedAnomalyEnumerator EverythingIsALie.Gauge.Ce
 open EverythingIsALie.Foundations
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.RG
 
 /-! ## 1. Algorithmic Lagrangian Inventory, Species Grouping, and Flavor-Orbit Budget -/
 

@@ -34,6 +34,8 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Lie
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.StandardModel
+open EverythingIsALie.Gauge.RG
 open EverythingIsALie.CompactLie
 open EverythingIsALie.Topology
 

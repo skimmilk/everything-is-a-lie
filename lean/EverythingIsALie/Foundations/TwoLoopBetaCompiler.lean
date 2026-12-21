@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.Foundations.AutomatedTheorySearchCompiler
-import EverythingIsALie.Gauge.MachacekVaughnRG
+import EverythingIsALie.Gauge.RG.MachacekVaughnRG
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -37,6 +37,7 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Gauge
 
 namespace EverythingIsALie.Foundations.AutomatedTheorySearch
+open EverythingIsALie.Gauge.RG
 
 /-! ### 1. Exact Rational Casimir & 2-Loop Machacek–Vaughn Matrix Compiler -/
 
@@ -199,7 +200,7 @@ def revSMIdx (a : Fin 3) :
     Fin EverythingIsALie.Lie.ReductiveGaugeAlgebra.smAlgebra.minGaugeCouplingCount :=
   ⟨2 - a.val, by change 2 - a.val < 3; omega⟩
 
-/-- Exact agreement between `compileBeta2 smTheory` and `Gauge.reductiveBeta2`. -/
+/-- Exact agreement between `compileBeta2 smTheory` and `Gauge.RG.reductiveBeta2`. -/
 theorem compileBeta2_sm_eq_machacekVaughn (a b : Fin 3) :
     compileBeta2 smTheory a b =
       reductiveBeta2 EverythingIsALie.Lie.ReductiveGaugeAlgebra.smAlgebra smFields

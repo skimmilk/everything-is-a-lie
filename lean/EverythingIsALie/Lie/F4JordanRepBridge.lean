@@ -7,7 +7,7 @@ import Mathlib.Algebra.Lie.Prod
 import Mathlib.LinearAlgebra.Trace
 import EverythingIsALie.Lie.IsKillingChevalleyBridge
 import EverythingIsALie.Lie.SimpleLieData
-import EverythingIsALie.Gauge.CertifiedReductiveEnumerator
+import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
 
 /-!
 # Concrete Exceptional `F₄ = Der(J₃(𝕆))` Jordan Representation-to-Formula Bridge

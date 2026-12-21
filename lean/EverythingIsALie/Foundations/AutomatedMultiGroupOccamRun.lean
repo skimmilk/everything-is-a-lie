@@ -36,6 +36,8 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Foundations
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.StandardModel
+open EverythingIsALie.Gauge.RG
 
 /-! ## 1. Per-Family Kernel Certifications (`Pati–Salam`, `SU(5)`, `SO(10)`, `U(1)_X`) -/
 

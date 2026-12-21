@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import EverythingIsALie.Foundations.Parameter
 import EverythingIsALie.Foundations.ParameterBridge
-import EverythingIsALie.Gauge.SMAndGUTJacobianRank
-import EverythingIsALie.Gauge.JacobianPredictivityRank
+import EverythingIsALie.Gauge.Predictivity.SMAndGUTJacobianRank
+import EverythingIsALie.Gauge.Predictivity.JacobianPredictivityRank
 
 /-!
 # Output-Side Parameter Counts for Quark-Flavor, `SO(10)` Yukawa, and Seesaw Models
@@ -32,7 +32,7 @@ future predictions (unmeasured neutrino observables):
    `predictionsOn = 0` (no tested predictions), and nonzero volume in `ℝ⁵`.
 4. **UV-Complete 11-Input Grimus–Lavoura `A₁` Seesaw (`Fin 11 → Obs 9`):**
    On the open physical stratum `D_GJL` around the NuFIT 6.0 IC24 + DESI witness
-   `Gauge.gjlMassA1Preimage`, `paramsOn = 5`, `predictionsOn = 4` (future), `volume = 0`,
+   `Gauge.Predictivity.gjlMassA1Preimage`, `paramsOn = 5`, `predictionsOn = 4` (future), `volume = 0`,
    proving `11 - 5 = 6` UV input parameters are output-side redundancies.
 -/
 
@@ -176,35 +176,35 @@ def so10Min10HChargedMap (y : Fin 1 → ℝ) : Obs 3 := ![y 0, y 0, y 0]
 3. Full `10_H + 126_H` on `Obs 4`: `paramsOn = 4`, `predictionsOn = 0`, nonzero volume in `ℝ⁴`,
    with an explicit PDG-compatible witness. -/
 theorem so10_yukawa_10H_vs_126H_params_and_volume :
-    (paramsOn Gauge.so10Min10HYukawaMap D_SO10_10H = 1 ∧
-      predictionsOn Gauge.so10Min10HYukawaMap D_SO10_10H = 3 ∧
-      volume (Gauge.so10Min10HYukawaMap '' D_SO10_10H) = 0 ∧
-      (∀ y ∈ D_SO10_10H, ¬ (Gauge.so10Min10HYukawaMap y 0 = (pdg2024TopMassGeV : ℝ) ∧
-        Gauge.so10Min10HYukawaMap y 1 = (pdg2024BottomMassGeV : ℝ)))) ∧
+    (paramsOn Gauge.Predictivity.so10Min10HYukawaMap D_SO10_10H = 1 ∧
+      predictionsOn Gauge.Predictivity.so10Min10HYukawaMap D_SO10_10H = 3 ∧
+      volume (Gauge.Predictivity.so10Min10HYukawaMap '' D_SO10_10H) = 0 ∧
+      (∀ y ∈ D_SO10_10H, ¬ (Gauge.Predictivity.so10Min10HYukawaMap y 0 = (pdg2024TopMassGeV : ℝ) ∧
+        Gauge.Predictivity.so10Min10HYukawaMap y 1 = (pdg2024BottomMassGeV : ℝ)))) ∧
     (paramsOn so10Min10HChargedMap D_SO10_10H = 1 ∧
       predictionsOn so10Min10HChargedMap D_SO10_10H = 2 ∧
       volume (so10Min10HChargedMap '' D_SO10_10H) = 0) ∧
-    (paramsOn Gauge.so10Ext126HYukawaMap D_SO10_126H = 4 ∧
-      predictionsOn Gauge.so10Ext126HYukawaMap D_SO10_126H = 0 ∧
-      volume (Gauge.so10Ext126HYukawaMap '' D_SO10_126H) ≠ 0 ∧
+    (paramsOn Gauge.Predictivity.so10Ext126HYukawaMap D_SO10_126H = 4 ∧
+      predictionsOn Gauge.Predictivity.so10Ext126HYukawaMap D_SO10_126H = 0 ∧
+      volume (Gauge.Predictivity.so10Ext126HYukawaMap '' D_SO10_126H) ≠ 0 ∧
       (![17257 / 100, 4183 / 1000, 1777 / 1000, 100] : Obs 4) ∈
-        Gauge.so10Ext126HYukawaMap '' D_SO10_126H) := by
+        Gauge.Predictivity.so10Ext126HYukawaMap '' D_SO10_126H) := by
   have h10Nhds : D_SO10_10H ∈ 𝓝 (![1] : Fin 1 → ℝ) :=
     (isOpen_lt continuous_const (continuous_apply 0)).mem_nhds (by simp)
-  have hDiff10 : Differentiable ℝ Gauge.so10Min10HYukawaMap := by
+  have hDiff10 : Differentiable ℝ Gauge.Predictivity.so10Min10HYukawaMap := by
     let L : (Fin 1 → ℝ) →L[ℝ] Obs 4 := ContinuousLinearMap.pi fun _ => ContinuousLinearMap.proj 0
-    rw [show Gauge.so10Min10HYukawaMap = L by funext y i; fin_cases i <;> rfl]; exact L.differentiable
+    rw [show Gauge.Predictivity.so10Min10HYukawaMap = L by funext y i; fin_cases i <;> rfl]; exact L.differentiable
   let π0 : Obs 4 →L[ℝ] Obs 1 := ContinuousLinearMap.pi fun _ => ContinuousLinearMap.proj 0
-  have hPar10 : paramsOn Gauge.so10Min10HYukawaMap D_SO10_10H = 1 :=
+  have hPar10 : paramsOn Gauge.Predictivity.so10Min10HYukawaMap D_SO10_10H = 1 :=
     paramsOn_eq_of_left_proj hDiff10.differentiableOn π0 π0.differentiable
       (fun y _ => by funext i; fin_cases i; rfl) h10Nhds
-  have hPred10 : predictionsOn Gauge.so10Min10HYukawaMap D_SO10_10H = 3 := by
+  have hPred10 : predictionsOn Gauge.Predictivity.so10Min10HYukawaMap D_SO10_10H = 3 := by
     unfold predictionsOn; omega
   have hFals10 : ∀ y ∈ D_SO10_10H,
-      ¬ (Gauge.so10Min10HYukawaMap y 0 = (pdg2024TopMassGeV : ℝ) ∧
-        Gauge.so10Min10HYukawaMap y 1 = (pdg2024BottomMassGeV : ℝ)) := by
+      ¬ (Gauge.Predictivity.so10Min10HYukawaMap y 0 = (pdg2024TopMassGeV : ℝ) ∧
+        Gauge.Predictivity.so10Min10HYukawaMap y 1 = (pdg2024BottomMassGeV : ℝ)) := by
     intro y _ ⟨ht, hb⟩
-    simp only [Gauge.so10Min10HYukawaMap, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Gauge.Predictivity.so10Min10HYukawaMap, Matrix.cons_val_zero, Matrix.cons_val_one,
       pdg2024TopMassGeV, pdg2024BottomMassGeV] at ht hb
     norm_num [ht] at hb
   have hDiffCh : Differentiable ℝ so10Min10HChargedMap := by
@@ -217,12 +217,12 @@ theorem so10_yukawa_10H_vs_126H_params_and_volume :
   have hPredCh : predictionsOn so10Min10HChargedMap D_SO10_10H = 2 := by
     unfold predictionsOn; omega
   let Pos4 : Set (Obs 4) := {y | 0 < y 0 ∧ 0 < y 1 ∧ 0 < y 2 ∧ 0 < y 3}
-  have hImg126 : Gauge.so10Ext126HYukawaMap '' D_SO10_126H = Pos4 := by
+  have hImg126 : Gauge.Predictivity.so10Ext126HYukawaMap '' D_SO10_126H = Pos4 := by
     ext y; constructor
     · rintro ⟨p, ⟨h0, h1, h2, h3⟩, rfl⟩; exact ⟨h0, h1, h2, h3⟩
     · rintro ⟨h0, h1, h2, h3⟩
       refine ⟨![(3 * y 0 + y 3) / 4, (3 * y 1 + y 2) / 4, (y 1 - y 2) / 4, (y 0 - y 3) / 4],
-        ?_, funext fun i => by fin_cases i <;> simp [Gauge.so10Ext126HYukawaMap] <;> ring⟩
+        ?_, funext fun i => by fin_cases i <;> simp [Gauge.Predictivity.so10Ext126HYukawaMap] <;> ring⟩
       simp only [D_SO10_126H, mem_ofPred_eq, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val]
       exact ⟨by linarith, by linarith, by linarith, by linarith⟩
@@ -233,9 +233,9 @@ theorem so10_yukawa_10H_vs_126H_params_and_volume :
       (isOpen_lt continuous_const (continuous_apply 3))
   let yPDG : Obs 4 := ![17257 / 100, 4183 / 1000, 1777 / 1000, 100]
   have hyPDG : yPDG ∈ Pos4 := by simp [Pos4, yPDG]
-  have h126Nhds : Gauge.so10Ext126HYukawaMap '' D_SO10_126H ∈ 𝓝 yPDG := by
+  have h126Nhds : Gauge.Predictivity.so10Ext126HYukawaMap '' D_SO10_126H ∈ 𝓝 yPDG := by
     rw [hImg126]; exact hOpenPos4.mem_nhds hyPDG
-  have hPar126 : paramsOn Gauge.so10Ext126HYukawaMap D_SO10_126H = 4 :=
+  have hPar126 : paramsOn Gauge.Predictivity.so10Ext126HYukawaMap D_SO10_126H = 4 :=
     paramDim_eq_of_mem_nhds h126Nhds
   exact ⟨⟨hPar10, hPred10, volume_image_eq_zero_of_predictionsOn_pos (by omega), hFals10⟩,
     ⟨hParCh, hPredCh, volume_image_eq_zero_of_predictionsOn_pos (by omega)⟩,
@@ -376,8 +376,8 @@ def D_GJL : Set (Fin 11 → ℝ) := {p | p 0 ≠ 0 ∧ p 1 ≠ 0 ∧ p 2 ≠ 0 �
 /-- Linear embedding of the `5` nonzero rephasing-invariant `A₁` coordinates into `Obs 9`. -/
 def embedA1FiveToNine (q : Fin 5 → ℝ) : Obs 9 := ![0, 0, 0, 0, q 0, q 1, q 2, q 3, q 4]
 
-/-- Projection of `Gauge.gjlInvObsMap` onto its `5` nonzero invariant coordinates. -/
-def gjlInvProj5 (p : Fin 11 → ℝ) : Fin 5 → ℝ := fun j => Gauge.gjlInvObsMap p ⟨j.1 + 4, by omega⟩
+/-- Projection of `Gauge.Predictivity.gjlInvObsMap` onto its `5` nonzero invariant coordinates. -/
+def gjlInvProj5 (p : Fin 11 → ℝ) : Fin 5 → ℝ := fun j => Gauge.Predictivity.gjlInvObsMap p ⟨j.1 + 4, by omega⟩
 
 theorem isOpen_D_GJL : IsOpen D_GJL :=
   isOpen_and (isOpen_ne.preimage (continuous_apply 0)) <|
@@ -385,31 +385,31 @@ theorem isOpen_D_GJL : IsOpen D_GJL :=
   isOpen_and (isOpen_ne.preimage (continuous_apply 2)) <|
   isOpen_and (isOpen_ne.preimage (continuous_apply 5)) (isOpen_ne.preimage (continuous_apply 6))
 
-theorem gjlMassA1Preimage_mem_D_GJL : Gauge.gjlMassA1Preimage ∈ D_GJL := by
-  have hBr := Gauge.gjl_data_compatible_massA1_seesaw_bridge
-  have hDetMR := (Gauge.gjl_seesaw_A1_iff_MR_zeros (fun _ => (1 : ℂ)) (fun _ => one_ne_zero)
-    Gauge.gjlMassA1MR hBr.1 hBr.2.1).2.2 ⟨hBr.2.2.1, hBr.2.2.2.1⟩
-  refine ⟨by simp [Gauge.gjlMassA1Preimage], by simp [Gauge.gjlMassA1Preimage],
-    by simp [Gauge.gjlMassA1Preimage], ?_, ?_⟩
-  · change ‖Gauge.gjlMassA1MR 0 2‖ ≠ 0; exact norm_ne_zero_iff.mpr hDetMR.2.1
-  · change ‖Gauge.gjlMassA1MR 1 1‖ ≠ 0; exact norm_ne_zero_iff.mpr hDetMR.2.2
+theorem gjlMassA1Preimage_mem_D_GJL : Gauge.Predictivity.gjlMassA1Preimage ∈ D_GJL := by
+  have hBr := Gauge.Predictivity.gjl_data_compatible_massA1_seesaw_bridge
+  have hDetMR := (Gauge.Predictivity.gjl_seesaw_A1_iff_MR_zeros (fun _ => (1 : ℂ)) (fun _ => one_ne_zero)
+    Gauge.Predictivity.gjlMassA1MR hBr.1 hBr.2.1).2.2 ⟨hBr.2.2.1, hBr.2.2.2.1⟩
+  refine ⟨by simp [Gauge.Predictivity.gjlMassA1Preimage], by simp [Gauge.Predictivity.gjlMassA1Preimage],
+    by simp [Gauge.Predictivity.gjlMassA1Preimage], ?_, ?_⟩
+  · change ‖Gauge.Predictivity.gjlMassA1MR 0 2‖ ≠ 0; exact norm_ne_zero_iff.mpr hDetMR.2.1
+  · change ‖Gauge.Predictivity.gjlMassA1MR 1 1‖ ≠ 0; exact norm_ne_zero_iff.mpr hDetMR.2.2
 
 private lemma gjlInvObsMap_factors_on_D_GJL (p : Fin 11 → ℝ) (hp : p ∈ D_GJL) :
-    Gauge.gjlInvObsMap p = embedA1FiveToNine (gjlInvProj5 p) := by
+    Gauge.Predictivity.gjlInvObsMap p = embedA1FiveToNine (gjlInvProj5 p) := by
   rcases hp with ⟨h0, h1, h2, h5, h6⟩
-  have hConv := Gauge.gjl_seesaw_converse_A1 (Gauge.gjlDiracD p)
-    (fun i => by fin_cases i <;> simp [Gauge.gjlDiracD, h0, h1, h2])
-    (Gauge.gjlMajoranaMR p)
-    (by ext i j; fin_cases i <;> fin_cases j <;> simp [Gauge.gjlMajoranaMR])
-    (by simp [Gauge.gjlMajoranaMR]) (by simp [Gauge.gjlMajoranaMR])
-    (by simp [Gauge.gjlMajoranaMR, h5]) (by simp [Gauge.gjlMajoranaMR, h6])
+  have hConv := Gauge.Predictivity.gjl_seesaw_converse_A1 (Gauge.Predictivity.gjlDiracD p)
+    (fun i => by fin_cases i <;> simp [Gauge.Predictivity.gjlDiracD, h0, h1, h2])
+    (Gauge.Predictivity.gjlMajoranaMR p)
+    (by ext i j; fin_cases i <;> fin_cases j <;> simp [Gauge.Predictivity.gjlMajoranaMR])
+    (by simp [Gauge.Predictivity.gjlMajoranaMR]) (by simp [Gauge.Predictivity.gjlMajoranaMR])
+    (by simp [Gauge.Predictivity.gjlMajoranaMR, h5]) (by simp [Gauge.Predictivity.gjlMajoranaMR, h6])
   have h00 := hConv.2.2.2.2.1
   have h01 := hConv.2.2.2.2.2.1
   funext i; fin_cases i <;>
-    simp [Gauge.gjlInvObsMap, Gauge.invObsChart9, embedA1FiveToNine, gjlInvProj5, h00, h01]
+    simp [Gauge.Predictivity.gjlInvObsMap, Gauge.Predictivity.invObsChart9, embedA1FiveToNine, gjlInvProj5, h00, h01]
 
 private lemma gjlInvObsMap_contDiffAt_of_mem_D_GJL (p : Fin 11 → ℝ) (hp : p ∈ D_GJL) :
-    ContDiffAt ℝ 1 Gauge.gjlInvObsMap p := by
+    ContDiffAt ℝ 1 Gauge.Predictivity.gjlInvObsMap p := by
   rcases hp with ⟨_, _, _, h5, h6⟩
   have hP : ∀ k : Fin 11, ContDiff ℝ 1 (fun q : Fin 11 → ℝ => q k) := fun k =>
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 11 => ℝ) k).contDiff
@@ -419,27 +419,27 @@ private lemma gjlInvObsMap_contDiffAt_of_mem_D_GJL (p : Fin 11 → ℝ) (hp : p 
       (q 4 : ℂ) * ((Real.cos (q 7) : ℂ) + (Real.sin (q 7) : ℂ) * Complex.I)) :=
     (hC 4).mul ((Complex.ofRealCLM.contDiff.comp (Real.contDiff_cos.comp (hP 7))).add
       ((Complex.ofRealCLM.contDiff.comp (Real.contDiff_sin.comp (hP 7))).mul contDiff_const))
-  have hMR : ∀ i j : Fin 3, ContDiff ℝ 1 (fun q : Fin 11 → ℝ => Gauge.gjlMajoranaMR q i j) := by
+  have hMR : ∀ i j : Fin 3, ContDiff ℝ 1 (fun q : Fin 11 → ℝ => Gauge.Predictivity.gjlMajoranaMR q i j) := by
     intro i j; fin_cases i <;> fin_cases j <;>
       first | exact hC 3 | exact hC 5 | exact hC 6 | exact hZ | exact contDiff_const
-  have hDetNe : (Gauge.gjlMajoranaMR p).det ≠ 0 := by
-    have hDetF : (Gauge.gjlMajoranaMR p).det = -((p 5 : ℂ) ^ 2) * (p 6 : ℂ) := by
-      rw [Matrix.det_fin_three]; simp [Gauge.gjlMajoranaMR]; ring
+  have hDetNe : (Gauge.Predictivity.gjlMajoranaMR p).det ≠ 0 := by
+    have hDetF : (Gauge.Predictivity.gjlMajoranaMR p).det = -((p 5 : ℂ) ^ 2) * (p 6 : ℂ) := by
+      rw [Matrix.det_fin_three]; simp [Gauge.Predictivity.gjlMajoranaMR]; ring
     rw [hDetF]
     exact mul_ne_zero (neg_ne_zero.mpr (pow_ne_zero 2 (Complex.ofReal_ne_zero.mpr h5)))
       (Complex.ofReal_ne_zero.mpr h6)
-  have hInvDet : ContDiffAt ℝ 1 (fun q : Fin 11 → ℝ => (Gauge.gjlMajoranaMR q).det⁻¹) p :=
+  have hInvDet : ContDiffAt ℝ 1 (fun q : Fin 11 → ℝ => (Gauge.Predictivity.gjlMajoranaMR q).det⁻¹) p :=
     (contDiff_det_fin3 hMR).contDiffAt.inv hDetNe
-  have hD : ∀ i : Fin 3, ContDiff ℝ 1 (fun q : Fin 11 → ℝ => Gauge.gjlDiracD q i) := fun i => by
+  have hD : ∀ i : Fin 3, ContDiff ℝ 1 (fun q : Fin 11 → ℝ => Gauge.Predictivity.gjlDiracD q i) := fun i => by
     fin_cases i <;> first | exact hC 0 | exact hC 1 | exact hC 2
   have hM : ∀ i j : Fin 3,
       ContDiffAt ℝ 1 (fun q : Fin 11 → ℝ =>
-        Gauge.gjlSeesawMass (Gauge.gjlDiracD q) (Gauge.gjlMajoranaMR q) i j) p := fun i j => by
-    have hEq : (fun q => Gauge.gjlSeesawMass (Gauge.gjlDiracD q) (Gauge.gjlMajoranaMR q) i j) =
-        fun q => -(Gauge.gjlDiracD q i *
-          ((Gauge.gjlMajoranaMR q).det⁻¹ * (Gauge.gjlMajoranaMR q).adjugate i j) *
-          Gauge.gjlDiracD q j) := funext fun q => by
-      simp only [Gauge.gjlSeesawMass, Matrix.neg_apply, Matrix.diagonal_transpose,
+        Gauge.Predictivity.gjlSeesawMass (Gauge.Predictivity.gjlDiracD q) (Gauge.Predictivity.gjlMajoranaMR q) i j) p := fun i j => by
+    have hEq : (fun q => Gauge.Predictivity.gjlSeesawMass (Gauge.Predictivity.gjlDiracD q) (Gauge.Predictivity.gjlMajoranaMR q) i j) =
+        fun q => -(Gauge.Predictivity.gjlDiracD q i *
+          ((Gauge.Predictivity.gjlMajoranaMR q).det⁻¹ * (Gauge.Predictivity.gjlMajoranaMR q).adjugate i j) *
+          Gauge.Predictivity.gjlDiracD q j) := funext fun q => by
+      simp only [Gauge.Predictivity.gjlSeesawMass, Matrix.neg_apply, Matrix.diagonal_transpose,
         Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.inv_def, Matrix.smul_apply, smul_eq_mul,
         Ring.inverse_eq_inv']
     rw [hEq]
@@ -468,31 +468,31 @@ private lemma gjlInvObsMap_contDiffAt_of_mem_D_GJL (p : Fin 11 → ℝ) (hp : p 
 /-- **Model 4 Main Theorem (`gjl_uv_seesaw_output_side_redundancy`):**
 Even though the UV-complete Grimus–Lavoura `A₁` seesaw has `11` continuous Lagrangian inputs,
 on `D_GJL` (and on every neighborhood `U ⊆ D_GJL` of the NuFIT 6.0 IC24 + DESI witness
-`Gauge.gjlMassA1Preimage`): `paramsOn = 5` (upper bound via `paramsOn_le_of_factorOn`, lower
+`Gauge.Predictivity.gjlMassA1Preimage`): `paramsOn = 5` (upper bound via `paramsOn_le_of_factorOn`, lower
 bound via `matrix_rank_le_paramsOn` and the rank-5 Jacobian from `JacobianPredictivityRank.lean`),
 `predictionsOn = 4` (future predictions on `Obs 9`), `11 - 5 = 6` UV input parameters are
 output-side redundancies, and `volume = 0`. -/
 theorem gjl_uv_seesaw_output_side_redundancy :
-    Gauge.gjlMassA1Preimage ∈ D_GJL ∧
+    Gauge.Predictivity.gjlMassA1Preimage ∈ D_GJL ∧
     MatchesNuFIT60IC24DESI
-      (Gauge.gjlSeesawMass (Gauge.gjlDiracD Gauge.gjlMassA1Preimage)
-        (Gauge.gjlMajoranaMR Gauge.gjlMassA1Preimage))
-      Gauge.pmnsA1Rephased Gauge.m1sqA1 Gauge.m2sqA1 Gauge.m3sqA1 ∧
-    (∀ U : Set (Fin 11 → ℝ), U ⊆ D_GJL → U ∈ 𝓝 Gauge.gjlMassA1Preimage →
-      paramsOn Gauge.gjlInvObsMap U = 5 ∧ predictionsOn Gauge.gjlInvObsMap U = 4 ∧
-      11 - paramsOn Gauge.gjlInvObsMap U = 6 ∧ volume (Gauge.gjlInvObsMap '' U) = 0) ∧
-    (paramsOn Gauge.gjlInvObsMap D_GJL = 5 ∧ predictionsOn Gauge.gjlInvObsMap D_GJL = 4 ∧
-      11 - paramsOn Gauge.gjlInvObsMap D_GJL = 6 ∧ volume (Gauge.gjlInvObsMap '' D_GJL) = 0) := by
-  have hA1 := Gauge.gjlObsMap_massA1_hasFDerivAt_and_rank_five
-  have hMem : Gauge.gjlMassA1Preimage ∈ D_GJL := gjlMassA1Preimage_mem_D_GJL
-  have hStrict : HasStrictFDerivAt Gauge.gjlInvObsMap
+      (Gauge.Predictivity.gjlSeesawMass (Gauge.Predictivity.gjlDiracD Gauge.Predictivity.gjlMassA1Preimage)
+        (Gauge.Predictivity.gjlMajoranaMR Gauge.Predictivity.gjlMassA1Preimage))
+      Gauge.Predictivity.pmnsA1Rephased Gauge.Predictivity.m1sqA1 Gauge.Predictivity.m2sqA1 Gauge.Predictivity.m3sqA1 ∧
+    (∀ U : Set (Fin 11 → ℝ), U ⊆ D_GJL → U ∈ 𝓝 Gauge.Predictivity.gjlMassA1Preimage →
+      paramsOn Gauge.Predictivity.gjlInvObsMap U = 5 ∧ predictionsOn Gauge.Predictivity.gjlInvObsMap U = 4 ∧
+      11 - paramsOn Gauge.Predictivity.gjlInvObsMap U = 6 ∧ volume (Gauge.Predictivity.gjlInvObsMap '' U) = 0) ∧
+    (paramsOn Gauge.Predictivity.gjlInvObsMap D_GJL = 5 ∧ predictionsOn Gauge.Predictivity.gjlInvObsMap D_GJL = 4 ∧
+      11 - paramsOn Gauge.Predictivity.gjlInvObsMap D_GJL = 6 ∧ volume (Gauge.Predictivity.gjlInvObsMap '' D_GJL) = 0) := by
+  have hA1 := Gauge.Predictivity.gjlObsMap_massA1_hasFDerivAt_and_rank_five
+  have hMem : Gauge.Predictivity.gjlMassA1Preimage ∈ D_GJL := gjlMassA1Preimage_mem_D_GJL
+  have hStrict : HasStrictFDerivAt Gauge.Predictivity.gjlInvObsMap
       (LinearMap.toContinuousLinearMap
-        (Matrix.mulVecLin (Gauge.gjlNuJacobianAt Gauge.gjlMassA1Preimage)))
-      Gauge.gjlMassA1Preimage := by
-    have hS := (gjlInvObsMap_contDiffAt_of_mem_D_GJL Gauge.gjlMassA1Preimage hMem).hasStrictFDerivAt
+        (Matrix.mulVecLin (Gauge.Predictivity.gjlNuJacobianAt Gauge.Predictivity.gjlMassA1Preimage)))
+      Gauge.Predictivity.gjlMassA1Preimage := by
+    have hS := (gjlInvObsMap_contDiffAt_of_mem_D_GJL Gauge.Predictivity.gjlMassA1Preimage hMem).hasStrictFDerivAt
       one_ne_zero
     rwa [hA1.2.2.2.2.2.2.1] at hS
-  have hRk5 : Matrix.rank (Gauge.gjlNuJacobianAt Gauge.gjlMassA1Preimage) = 5 :=
+  have hRk5 : Matrix.rank (Gauge.Predictivity.gjlNuJacobianAt Gauge.Predictivity.gjlMassA1Preimage) = 5 :=
     hA1.2.2.2.2.2.2.2.2.1
   have hEmbDiff : Differentiable ℝ embedA1FiveToNine := by
     let L : (Fin 5 → ℝ) →L[ℝ] Obs 9 := ContinuousLinearMap.pi fun i =>
@@ -502,20 +502,20 @@ theorem gjl_uv_seesaw_output_side_redundancy :
       | ⟨6, _⟩ => ContinuousLinearMap.proj 2 | ⟨7, _⟩ => ContinuousLinearMap.proj 3
       | ⟨8, _⟩ => ContinuousLinearMap.proj 4
     rw [show embedA1FiveToNine = L by funext q i; fin_cases i <;> rfl]; exact L.differentiable
-  have hOn : ∀ U : Set (Fin 11 → ℝ), U ⊆ D_GJL → U ∈ 𝓝 Gauge.gjlMassA1Preimage →
-      paramsOn Gauge.gjlInvObsMap U = 5 ∧ predictionsOn Gauge.gjlInvObsMap U = 4 ∧
-      11 - paramsOn Gauge.gjlInvObsMap U = 6 ∧ volume (Gauge.gjlInvObsMap '' U) = 0 := by
+  have hOn : ∀ U : Set (Fin 11 → ℝ), U ⊆ D_GJL → U ∈ 𝓝 Gauge.Predictivity.gjlMassA1Preimage →
+      paramsOn Gauge.Predictivity.gjlInvObsMap U = 5 ∧ predictionsOn Gauge.Predictivity.gjlInvObsMap U = 4 ∧
+      11 - paramsOn Gauge.Predictivity.gjlInvObsMap U = 6 ∧ volume (Gauge.Predictivity.gjlInvObsMap '' U) = 0 := by
     intro U hUD hUnhds
-    have hLow : 5 ≤ paramsOn Gauge.gjlInvObsMap U := by
+    have hLow : 5 ≤ paramsOn Gauge.Predictivity.gjlInvObsMap U := by
       rw [← hRk5]; exact matrix_rank_le_paramsOn hStrict hUnhds
-    have hUp : paramsOn Gauge.gjlInvObsMap U ≤ 5 := by
-      have hImg : Gauge.gjlInvObsMap '' U = (embedA1FiveToNine ∘ gjlInvProj5) '' U :=
+    have hUp : paramsOn Gauge.Predictivity.gjlInvObsMap U ≤ 5 := by
+      have hImg : Gauge.Predictivity.gjlInvObsMap '' U = (embedA1FiveToNine ∘ gjlInvProj5) '' U :=
         Set.image_congr fun p hp => gjlInvObsMap_factors_on_D_GJL p (hUD hp)
       unfold paramsOn; rw [hImg]
       exact paramsOn_le_of_factorOn embedA1FiveToNine hEmbDiff.differentiableOn gjlInvProj5
         (fun _ _ => mem_univ _)
-    have hPar : paramsOn Gauge.gjlInvObsMap U = 5 := le_antisymm hUp hLow
-    have hPred : predictionsOn Gauge.gjlInvObsMap U = 4 := by unfold predictionsOn; omega
+    have hPar : paramsOn Gauge.Predictivity.gjlInvObsMap U = 5 := le_antisymm hUp hLow
+    have hPred : predictionsOn Gauge.Predictivity.gjlInvObsMap U = 4 := by unfold predictionsOn; omega
     exact ⟨hPar, hPred, by omega, volume_image_eq_zero_of_predictionsOn_pos (by omega)⟩
   exact ⟨hMem, hA1.2.2.1, hOn, hOn D_GJL Subset.rfl (isOpen_D_GJL.mem_nhds hMem)⟩
 
@@ -528,23 +528,23 @@ theorem quark_and_uv_seesaw_predictions_master :
     -- Tested predictions (already-measured observables)
     ((paramsOn gstMap D_GST = 2 ∧ predictionsOn gstMap D_GST = 1 ∧
         volume (gstMap '' D_GST) = 0) ∧
-      (paramsOn Gauge.so10Min10HYukawaMap D_SO10_10H = 1 ∧
-        predictionsOn Gauge.so10Min10HYukawaMap D_SO10_10H = 3 ∧
-        volume (Gauge.so10Min10HYukawaMap '' D_SO10_10H) = 0 ∧
+      (paramsOn Gauge.Predictivity.so10Min10HYukawaMap D_SO10_10H = 1 ∧
+        predictionsOn Gauge.Predictivity.so10Min10HYukawaMap D_SO10_10H = 3 ∧
+        volume (Gauge.Predictivity.so10Min10HYukawaMap '' D_SO10_10H) = 0 ∧
         paramsOn so10Min10HChargedMap D_SO10_10H = 1 ∧
         predictionsOn so10Min10HChargedMap D_SO10_10H = 2) ∧
-      (paramsOn Gauge.so10Ext126HYukawaMap D_SO10_126H = 4 ∧
-        predictionsOn Gauge.so10Ext126HYukawaMap D_SO10_126H = 0 ∧
-        volume (Gauge.so10Ext126HYukawaMap '' D_SO10_126H) ≠ 0) ∧
+      (paramsOn Gauge.Predictivity.so10Ext126HYukawaMap D_SO10_126H = 4 ∧
+        predictionsOn Gauge.Predictivity.so10Ext126HYukawaMap D_SO10_126H = 0 ∧
+        volume (Gauge.Predictivity.so10Ext126HYukawaMap '' D_SO10_126H) ≠ 0) ∧
       (paramsOn twoRHNMeasuredMap D_2RHN = 5 ∧ predictionsOn twoRHNMeasuredMap D_2RHN = 0 ∧
         volume (twoRHNMeasuredMap '' D_2RHN) ≠ 0)) ∧
     -- Future predictions (full 9-observable Majorana neutrino space)
     ((paramsOn twoRHNFullMap D_2RHN = 7 ∧ predictionsOn twoRHNFullMap D_2RHN = 2 ∧
         volume (twoRHNFullMap '' D_2RHN) = 0) ∧
-      (paramsOn Gauge.gjlInvObsMap D_GJL = 5 ∧ predictionsOn Gauge.gjlInvObsMap D_GJL = 4 ∧
-        11 - paramsOn Gauge.gjlInvObsMap D_GJL = 6 ∧
-        volume (Gauge.gjlInvObsMap '' D_GJL) = 0 ∧
-        Gauge.gjlMassA1Preimage ∈ D_GJL)) := by
+      (paramsOn Gauge.Predictivity.gjlInvObsMap D_GJL = 5 ∧ predictionsOn Gauge.Predictivity.gjlInvObsMap D_GJL = 4 ∧
+        11 - paramsOn Gauge.Predictivity.gjlInvObsMap D_GJL = 6 ∧
+        volume (Gauge.Predictivity.gjlInvObsMap '' D_GJL) = 0 ∧
+        Gauge.Predictivity.gjlMassA1Preimage ∈ D_GJL)) := by
   have hGST := gst_exact_params_predictions_and_witness
   have hSO10 := so10_yukawa_10H_vs_126H_params_and_volume
   have h2RHN := two_rhn_seesaw_full_vs_measured_predictions

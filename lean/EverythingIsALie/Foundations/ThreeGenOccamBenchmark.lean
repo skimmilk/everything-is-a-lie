@@ -38,6 +38,7 @@ view** (`passesJointStage1`) with true one-sided limits kept as hard bounds outs
 
 open MeasureTheory Set EverythingIsALie.Gauge.CertifiedAnomalyEnumerator EverythingIsALie.Gauge.CertifiedReductive EverythingIsALie.Foundations
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.RG
 
 /-! ## 1. Three-Generation SM and Broken `SU(5)` / `SO(10)` Benchmark Models -/
 

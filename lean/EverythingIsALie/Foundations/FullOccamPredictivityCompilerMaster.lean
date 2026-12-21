@@ -55,6 +55,9 @@ open EverythingIsALie.Gauge.CertifiedAnomalyEnumerator EverythingIsALie.Gauge.Ce
 open scoped Matrix
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Gauge.StandardModel
+open EverythingIsALie.Gauge.RG
+open EverythingIsALie.Gauge.Predictivity
 
 /-! ## 1. Cross-Layer Provenance & Scope Separation Record (`CompilerLayerSummary`) -/
 

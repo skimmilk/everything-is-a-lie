@@ -30,36 +30,36 @@ END_NS_RE = re.compile(r"^end\s+([A-Za-z0-9_.]+)")
 
 PARAMETER_AND_PREDICTIVITY_GAUGE_FILES = frozenset(
     {
-        "lean/EverythingIsALie/Gauge/UVFixedPoints.lean",
+        "lean/EverythingIsALie/Gauge/RG/UVFixedPoints.lean",
         "lean/EverythingIsALie/Gauge/EmpiricalParamFloors.lean",
-        "lean/EverythingIsALie/Gauge/LagrangianParameterCount.lean",
-        "lean/EverythingIsALie/Gauge/ConstrainedSeesawPredictivity.lean",
-        "lean/EverythingIsALie/Gauge/TwoZeroTextureClassification.lean",
-        "lean/EverythingIsALie/Gauge/DataCompatibleA1Witness.lean",
-        "lean/EverythingIsALie/Gauge/TwoZeroDESIClassification.lean",
-        "lean/EverythingIsALie/Gauge/ThreeZeroTextureNoGo.lean",
-        "lean/EverythingIsALie/Gauge/UVFlavonPredictivity.lean",
-        "lean/EverythingIsALie/Gauge/GrimusLavouraSeesawUV.lean",
-        "lean/EverythingIsALie/Gauge/SMAndGUTJacobianRank.lean",
-        "lean/EverythingIsALie/Gauge/CKMAndQuarkJacobianRank.lean",
-        "lean/EverythingIsALie/Gauge/JacobianPredictivityRank.lean",
-        "lean/EverythingIsALie/Gauge/CosmoAndAxionJacobianRank.lean",
-        "lean/EverythingIsALie/Gauge/FutureTestabilityOfPredictiveModels.lean",
-        "lean/EverythingIsALie/Gauge/CosmologicalObstructions.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/LagrangianParameterCount.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/ConstrainedSeesawPredictivity.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/TwoZeroTextureClassification.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/DataCompatibleA1Witness.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/TwoZeroDESIClassification.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/ThreeZeroTextureNoGo.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/UVFlavonPredictivity.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/GrimusLavouraSeesawUV.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/SMAndGUTJacobianRank.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/CKMAndQuarkJacobianRank.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/JacobianPredictivityRank.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/CosmoAndAxionJacobianRank.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/FutureTestabilityOfPredictiveModels.lean",
+        "lean/EverythingIsALie/Gauge/Predictivity/CosmologicalObstructions.lean",
         "lean/EverythingIsALie/Gauge/Perturbative4DEFT.lean",
         "lean/EverythingIsALie/Gauge/RedTeamLoopholes.lean",
         "lean/EverythingIsALie/Gauge/ParetoViableWitnesses.lean",
         "lean/EverythingIsALie/Gauge/SharedSectorRedTeam.lean",
-        "lean/EverythingIsALie/Gauge/PDGCouplingBox.lean",
+        "lean/EverythingIsALie/Gauge/RG/PDGCouplingBox.lean",
     }
 )
 
 STANDARD_MODEL_GAUGE_FILES = frozenset(
     {
-        "lean/EverythingIsALie/Gauge/StandardModelRigidity.lean",
-        "lean/EverythingIsALie/Gauge/CertifiedAnomalyEnumerator.lean",
-        "lean/EverythingIsALie/Gauge/CertifiedReductiveEnumerator.lean",
-        "lean/EverythingIsALie/Gauge/BoundedWeightEnumerator.lean",
+        "lean/EverythingIsALie/Gauge/StandardModel/StandardModelRigidity.lean",
+        "lean/EverythingIsALie/Gauge/StandardModel/CertifiedAnomalyEnumerator.lean",
+        "lean/EverythingIsALie/Gauge/StandardModel/CertifiedReductiveEnumerator.lean",
+        "lean/EverythingIsALie/Gauge/StandardModel/BoundedWeightEnumerator.lean",
     }
 )
 
