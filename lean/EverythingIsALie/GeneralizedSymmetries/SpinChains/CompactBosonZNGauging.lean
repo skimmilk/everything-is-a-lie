@@ -26,7 +26,7 @@ Building directly on `CompactBosonNarainBase` and `MaxwellSDuality4Manifold`, th
 
 namespace EverythingIsALie.GeneralizedSymmetries.CompactBoson
 
-open Complex Real EverythingIsALie.GeneralizedSymmetries.MaxwellSDuality EverythingIsALie.Lie.VanDerBlij
+open Complex Real EverythingIsALie.GeneralizedSymmetries.MaxwellSDuality EverythingIsALie.Topology.VanDerBlij
 open scoped Matrix BigOperators Real
 
 noncomputable section

@@ -26,7 +26,7 @@ the master summary theorem:
 
 namespace EverythingIsALie.GeneralizedSymmetries.CompactBoson
 
-open Complex Real EverythingIsALie.GeneralizedSymmetries.MaxwellSDuality EverythingIsALie.Lie.VanDerBlij
+open Complex Real EverythingIsALie.GeneralizedSymmetries.MaxwellSDuality EverythingIsALie.Topology.VanDerBlij
 open scoped BigOperators Real
 
 noncomputable section

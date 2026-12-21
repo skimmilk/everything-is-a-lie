@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.Foundations.ThreeGenOccamBenchmark
-import EverythingIsALie.Lie.GlobalAnomalyBordismMaster
+import EverythingIsALie.Topology.AdamsBordism.GlobalAnomalyBordismMaster
 
 /-!
 # Global-Anomaly Bordism Filters and Generic Multi-Group Menu Infrastructure
@@ -34,6 +34,7 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Lie
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Topology
 
 /-! ## 1. Global-Anomaly Consistency Filter (Witten `ℤ₂` & Wang–Wen–Witten `Spin-ℤ₄`) -/
 

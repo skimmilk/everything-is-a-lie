@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.GaussianPoissonSummation
+import EverythingIsALie.Topology.DiracEta.GaussianPoissonSummation
 import Mathlib.Analysis.Normed.Group.Tannery
 
 /-!
@@ -31,7 +31,7 @@ heat-kernel (Villain) gauge theory from first principles:
 namespace EverythingIsALie.YangMills2D.U1ThetaVacuum
 
 open scoped Real BigOperators
-open Filter Topology EverythingIsALie.Lie.VanDerBlij
+open Filter Topology EverythingIsALie.Topology.VanDerBlij
 
 noncomputable section
 

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.GeneralizedSymmetries.HigherForm.WittenEffectSL2Z
-import EverythingIsALie.Lie.VanDerBlijSpinCIndex
+import EverythingIsALie.Topology.DiracEta.VanDerBlijSpinCIndex
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
@@ -28,7 +28,7 @@ four-dimensional Abelian Maxwell S-duality on closed oriented 4-manifolds:
 
 namespace EverythingIsALie.GeneralizedSymmetries.MaxwellSDuality
 
-open Matrix Complex Real MeasureTheory EverythingIsALie.Lie.VanDerBlij
+open Matrix Complex Real MeasureTheory EverythingIsALie.Topology.VanDerBlij
 open scoped Matrix BigOperators Real
 
 noncomputable section
@@ -410,12 +410,12 @@ lemma maxwellMat_isSymm {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℤ}
 
 lemma realPart_maxwellMat {n : ℕ} (Q : Matrix (Fin n) (Fin n) ℤ)
     (G : Matrix (Fin n) (Fin n) ℝ) (τ : UHP) :
-    EverythingIsALie.Lie.VanDerBlij.realPart (maxwellMat Q G τ) = τ.1.im • G := by
-  ext i j; simp [EverythingIsALie.Lie.VanDerBlij.realPart, maxwellMat, Complex.mul_re]
+    EverythingIsALie.Topology.VanDerBlij.realPart (maxwellMat Q G τ) = τ.1.im • G := by
+  ext i j; simp [EverythingIsALie.Topology.VanDerBlij.realPart, maxwellMat, Complex.mul_re]
 
 lemma realPart_maxwellMat_posDef {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℤ}
     {G : Matrix (Fin n) (Fin n) ℝ} (hG : IsHodgeMetric Q G) (τ : UHP) :
-    (EverythingIsALie.Lie.VanDerBlij.realPart (maxwellMat Q G τ)).PosDef := by
+    (EverythingIsALie.Topology.VanDerBlij.realPart (maxwellMat Q G τ)).PosDef := by
   rw [realPart_maxwellMat]; exact hG.1.smul τ.2
 
 /-- Evaluates `quadC (maxwellMat Q G τ) x` in terms of `xᵀ G x` and `xᵀ Q x`. -/

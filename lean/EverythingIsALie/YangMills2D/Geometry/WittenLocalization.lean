@@ -33,7 +33,7 @@ open Filter Topology MeasureTheory
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.SUN
 open EverythingIsALie.YangMills2D.WittenSymplecticVolume
-open EverythingIsALie.Lie.VanDerBlij
+open EverythingIsALie.Topology.VanDerBlij
 
 noncomputable section
 

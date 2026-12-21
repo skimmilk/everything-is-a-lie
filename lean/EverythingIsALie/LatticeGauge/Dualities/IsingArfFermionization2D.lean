@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.LatticeGauge.Dualities.Torus2DIsingDuality
-import EverythingIsALie.Lie.ArfBrownKervaireZ8
+import EverythingIsALie.Topology.DiracEta.ArfBrownKervaireZ8
 
 /-!
 # Exact 2D Ising Gaiotto–Kapustin Arf Fermionization and Critical Majorana Zero-Mode Vanishing

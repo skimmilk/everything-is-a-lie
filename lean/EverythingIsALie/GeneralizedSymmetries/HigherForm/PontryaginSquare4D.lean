@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Lie.VanDerBlijSpinCIndex
+import EverythingIsALie.Topology.DiracEta.VanDerBlijSpinCIndex
 import EverythingIsALie.LatticeGauge.Dualities.Torus4DCohomologyAndHodge
 
 /-!
@@ -31,7 +31,7 @@ closed oriented 4-manifold intersection forms `(ℤʳ, Q)` (`Qᵀ = Q`), proving
 
 namespace EverythingIsALie.GeneralizedSymmetries.GKKSAnomaly4D
 
-open Matrix EverythingIsALie.Lie.VanDerBlij EverythingIsALie.LatticeGauge.WegnerDuality4D
+open Matrix EverythingIsALie.Topology.VanDerBlij EverythingIsALie.LatticeGauge.WegnerDuality4D
 open scoped Matrix BigOperators
 
 /-! ### 1. Intersection Pairing, Integer-Lift Pontryagin Square, and Evenness -/

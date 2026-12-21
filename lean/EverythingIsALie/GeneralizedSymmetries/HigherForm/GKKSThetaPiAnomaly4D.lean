@@ -36,7 +36,7 @@ pure 4D `SU(N)` Yang–Mills theory at `θ = π` (Gaiotto–Kapustin–Komargods
 
 namespace EverythingIsALie.GeneralizedSymmetries.GKKSAnomaly4D
 
-open Matrix Complex Real EverythingIsALie.Lie.VanDerBlij EverythingIsALie.Gauge
+open Matrix Complex Real EverythingIsALie.Topology.VanDerBlij EverythingIsALie.Gauge
 open EverythingIsALie.GeneralizedSymmetries.MaxwellSDuality
 open scoped Matrix BigOperators Real
 

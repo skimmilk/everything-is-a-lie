@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import EverythingIsALie.Gauge.BPSTInstantonZeroMode4D
 import EverythingIsALie.Lie.CompactSp2Characters
-import EverythingIsALie.Lie.RP4PinPlusDiracEtaZ16
+import EverythingIsALie.Topology.DiracEta.RP4PinPlusDiracEtaZ16
 
 /-!
 # First-Principles `S⁴ = Spin(5)/Spin(4)` Equivariant Free Dirac Spectrum & Master Theorem
@@ -38,7 +38,7 @@ noncomputable section
 namespace EverythingIsALie.Gauge.Sphere4Dirac
 
 open scoped BigOperators Matrix
-open EverythingIsALie.Lie EverythingIsALie.Lie.RP4PinPlusDiracEta
+open EverythingIsALie.Lie EverythingIsALie.Topology.RP4PinPlusDiracEta
 open EverythingIsALie.Gauge.BPSTInstanton4D EverythingIsALie.Gauge.WeylDirac4D
 open EverythingIsALie.Gauge.BPSTZeroMode4D
 

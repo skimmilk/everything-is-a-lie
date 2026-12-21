@@ -67,6 +67,7 @@ SECTION_ORDER = [
     "Foundations and parameter counting",
     "Experimental datasets and benchmarks",
     "Lie algebras and representations",
+    "Topology, bordism, and global anomalies",
     "Spacetime symmetry",
     "The Standard Model and anomaly enumeration",
     "Gauge extensions, unification, and running couplings",
@@ -101,7 +102,9 @@ def section_for_lean_path(rel: str) -> str:
         return "2D continuum Yang-Mills theory"
     if rel.startswith("lean/EverythingIsALie/QFT2D/"):
         return "Constructive 2D QFT"
-    if rel.startswith(("lean/EverythingIsALie/LatticeGauge/", "lean/EverythingIsALie/Bridge/", "lean/EverythingIsALie/Topology")):
+    if rel.startswith("lean/EverythingIsALie/Topology/"):
+        return "Topology, bordism, and global anomalies"
+    if rel.startswith("lean/EverythingIsALie/LatticeGauge/"):
         return "Lattice gauge theory and experimental bridge"
     if rel.startswith("statements/"):
         return "Open problem statements"

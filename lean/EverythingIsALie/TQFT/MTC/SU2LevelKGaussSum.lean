@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import Mathlib.Tactic
-import EverythingIsALie.Lie.GaussianPoissonSummation
+import EverythingIsALie.Topology.DiracEta.GaussianPoissonSummation
 
 /-!
 # Exact All-Even Quadratic Gauss Sum and Shifted Gauss Sum
@@ -23,7 +23,7 @@ namespace EverythingIsALie.TQFT.SU2LevelK
 
 open scoped BigOperators
 open Complex Real Filter Topology
-open EverythingIsALie.Lie.VanDerBlij
+open EverythingIsALie.Topology.VanDerBlij
 
 private lemma ofReal_mul_cpow {r : ℝ} (hr : 0 < r) {z : ℂ} (hz : z ≠ 0) (w : ℂ) :
     ((r : ℂ) * z) ^ w = (r : ℂ) ^ w * z ^ w := by

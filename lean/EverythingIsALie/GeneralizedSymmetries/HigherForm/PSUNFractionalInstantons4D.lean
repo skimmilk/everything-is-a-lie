@@ -29,7 +29,7 @@ with symmetric integer intersection form `Q` and background center 2-form flux `
 
 namespace EverythingIsALie.GeneralizedSymmetries.GKKSAnomaly4D
 
-open Matrix Complex Real EverythingIsALie.Lie.VanDerBlij
+open Matrix Complex Real EverythingIsALie.Topology.VanDerBlij
 open scoped Matrix BigOperators Real
 
 noncomputable section

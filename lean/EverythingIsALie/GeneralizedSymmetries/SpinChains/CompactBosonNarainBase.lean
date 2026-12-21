@@ -32,7 +32,7 @@ compactification radius `R > 0`, directly on top of the 4D Abelian Maxwell S-dua
 
 namespace EverythingIsALie.GeneralizedSymmetries.CompactBoson
 
-open Matrix Complex Real EverythingIsALie.GeneralizedSymmetries.MaxwellSDuality EverythingIsALie.Lie.VanDerBlij
+open Matrix Complex Real EverythingIsALie.GeneralizedSymmetries.MaxwellSDuality EverythingIsALie.Topology.VanDerBlij
 open scoped Matrix BigOperators Real
 
 noncomputable section

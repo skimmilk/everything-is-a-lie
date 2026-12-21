@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.YangMills2D.Geometry.WittenSymplecticVolume
-import EverythingIsALie.Lie.GaussianPoissonSummation
+import EverythingIsALie.Topology.DiracEta.GaussianPoissonSummation
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.MeasureTheory.Function.JacobianOneDim
@@ -33,7 +33,7 @@ open scoped Matrix Real ENNReal BigOperators
 open Filter Topology MeasureTheory
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.WittenSymplecticVolume
-open EverythingIsALie.Lie.VanDerBlij
+open EverythingIsALie.Topology.VanDerBlij
 
 noncomputable section
 

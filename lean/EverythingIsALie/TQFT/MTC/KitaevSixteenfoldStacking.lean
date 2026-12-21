@@ -6,9 +6,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Tactic
 import EverythingIsALie.TQFT.MTC.KitaevSixteenfoldWay
 import EverythingIsALie.TQFT.MTC.IsingMTC
-import EverythingIsALie.Lie.RP4PinPlusDiracEtaZ16
-import EverythingIsALie.Lie.LensSpaceDiracEtaZ16
-import EverythingIsALie.Lie.SmithCascadePinDiracEta
+import EverythingIsALie.Topology.DiracEta.RP4PinPlusDiracEtaZ16
+import EverythingIsALie.Topology.DiracEta.LensSpaceDiracEtaZ16
+import EverythingIsALie.Topology.DiracEta.SmithCascadePinDiracEta
 
 /-!
 # Kitaev's 16-Fold Way: Fermion-Condensation Stacking (`ℤ₁₆`), `Ising` / Toric Code & `ℝℙ⁴`/`ℝℙ⁵` Bridges
@@ -538,30 +538,30 @@ For every `ν : ZMod 16`, the 2+1D chiral central charge phase `exp(2πi ν / 16
 Dai–Freed phase `rp4PinPlusDaiFreedPhase ν` identically and equals the conjugate (orientation-reversed)
 5D `ℝℙ⁵` `Spin-ℤ₄` Dai–Freed phase `rp5DaiFreedPhase (-ν)` = `star (rp5DaiFreedPhase ν)`. -/
 theorem kitaev16_chiral_phase_eq_rp4_and_rp5 (ν : ZMod 16) :
-    kitaev16ChiralPhase ν = Lie.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) ∧
-    kitaev16ChiralPhase ν = Lie.SmithCascadePin.rp5DaiFreedPhase (-(ν.val : ℤ)) ∧
-    star (kitaev16ChiralPhase ν) = Lie.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ) ∧
-    star (kitaev16ChiralPhase ν) = Complex.exp (2 * Real.pi * Complex.I * (Lie.wwwDaiFreedPhase ν.val : ℂ)) ∧
+    kitaev16ChiralPhase ν = Topology.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) ∧
+    kitaev16ChiralPhase ν = Topology.SmithCascadePin.rp5DaiFreedPhase (-(ν.val : ℤ)) ∧
+    star (kitaev16ChiralPhase ν) = Topology.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ) ∧
+    star (kitaev16ChiralPhase ν) = Complex.exp (2 * Real.pi * Complex.I * (Topology.wwwDaiFreedPhase ν.val : ℂ)) ∧
     (kitaev16ChiralPhase ν = 1 ↔ ν = 0) ∧
-    (Lie.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) = 1 ↔ ν = 0) ∧
-    (Lie.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ) = 1 ↔ ν = 0) := by
-  have hrp4 : kitaev16ChiralPhase ν = Lie.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) := by
-    unfold kitaev16ChiralPhase zeta16Pow Lie.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase
-    rw [Lie.RP4PinPlusDiracEta.etaPinPlusRP4_eq]; congr 1; push_cast; ring
-  have hrp5_neg : kitaev16ChiralPhase ν = Lie.SmithCascadePin.rp5DaiFreedPhase (-(ν.val : ℤ)) := by
-    unfold kitaev16ChiralPhase zeta16Pow Lie.SmithCascadePin.rp5DaiFreedPhase
-    rw [Lie.etaDaiFreedRP5_eq]; congr 1; push_cast; ring
-  have hrp5_star : star (kitaev16ChiralPhase ν) = Lie.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ) := by
+    (Topology.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) = 1 ↔ ν = 0) ∧
+    (Topology.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ) = 1 ↔ ν = 0) := by
+  have hrp4 : kitaev16ChiralPhase ν = Topology.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) := by
+    unfold kitaev16ChiralPhase zeta16Pow Topology.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase
+    rw [Topology.RP4PinPlusDiracEta.etaPinPlusRP4_eq]; congr 1; push_cast; ring
+  have hrp5_neg : kitaev16ChiralPhase ν = Topology.SmithCascadePin.rp5DaiFreedPhase (-(ν.val : ℤ)) := by
+    unfold kitaev16ChiralPhase zeta16Pow Topology.SmithCascadePin.rp5DaiFreedPhase
+    rw [Topology.etaDaiFreedRP5_eq]; congr 1; push_cast; ring
+  have hrp5_star : star (kitaev16ChiralPhase ν) = Topology.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ) := by
     rw [kitaev16ChiralPhase, zeta16Pow_star, zeta16Pow, ← Complex.exp_neg,
-      Lie.SmithCascadePin.rp5DaiFreedPhase, Lie.etaDaiFreedRP5_eq]
+      Topology.SmithCascadePin.rp5DaiFreedPhase, Topology.etaDaiFreedRP5_eq]
     congr 1; push_cast; ring
-  have hwww : star (kitaev16ChiralPhase ν) = Complex.exp (2 * Real.pi * Complex.I * (Lie.wwwDaiFreedPhase ν.val : ℂ)) := by
-    rw [hrp5_star, Lie.SmithCascadePin.rp5DaiFreedPhase, Lie.wwwDaiFreedPhase]
+  have hwww : star (kitaev16ChiralPhase ν) = Complex.exp (2 * Real.pi * Complex.I * (Topology.wwwDaiFreedPhase ν.val : ℂ)) := by
+    rw [hrp5_star, Topology.SmithCascadePin.rp5DaiFreedPhase, Topology.wwwDaiFreedPhase]
     congr 1; push_cast; ring
   have h0 : kitaev16ChiralPhase ν = 1 ↔ ν = 0 := zeta16Pow_eq_one_iff ν
-  have h0_rp4 : Lie.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) = 1 ↔ ν = 0 := by
+  have h0_rp4 : Topology.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) = 1 ↔ ν = 0 := by
     rw [← hrp4]; exact h0
-  have h0_rp5 : Lie.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ) = 1 ↔ ν = 0 := by
+  have h0_rp5 : Topology.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ) = 1 ↔ ν = 0 := by
     rw [← hrp5_star, show star (kitaev16ChiralPhase ν) = 1 ↔ kitaev16ChiralPhase ν = 1 from
       ⟨fun h => by simpa using congrArg star h, fun h => by rw [h, star_one]⟩]
     exact h0
@@ -593,8 +593,8 @@ theorem kitaev_sixteenfold_way_master :
           (kitaev16N (ν₁ + ν₂) a b c : ℂ)) ∧
       kitaev16ChiralPhase ν₁ * kitaev16ChiralPhase ν₂ = kitaev16ChiralPhase (ν₁ + ν₂)) ∧
     (∀ ν : ZMod 16,
-      kitaev16ChiralPhase ν = Lie.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) ∧
-      star (kitaev16ChiralPhase ν) = Lie.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ)) :=
+      kitaev16ChiralPhase ν = Topology.RP4PinPlusDiracEta.rp4PinPlusDaiFreedPhase (ν.val : ℤ) ∧
+      star (kitaev16ChiralPhase ν) = Topology.SmithCascadePin.rp5DaiFreedPhase (ν.val : ℤ)) :=
   ⟨fun ν => ⟨kitaev16S_symm ν, kitaev16S_unitary ν, kitaev16S_sq_eq_chargeConj ν,
       kitaev16_modular_ST3 ν, kitaev16_verlinde ν, kitaev16_lagrangian_iff ν⟩,
    kitaev16_fermion_condensation_stacking,

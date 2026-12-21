@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.YangMills2D.Geometry.SU2MigdalWitten
-import EverythingIsALie.Lie.GaussianPoissonSummation
+import EverythingIsALie.Topology.DiracEta.GaussianPoissonSummation
 import Mathlib.Analysis.Calculus.SmoothSeries
 
 /-!
@@ -27,7 +27,7 @@ instanton Poisson summation formula:
 
 namespace EverythingIsALie.YangMills2D.SU2
 open scoped Matrix Real ENNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.Lie.VanDerBlij EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.Lie EverythingIsALie.Topology.VanDerBlij EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory Filter Topology
 noncomputable section
 

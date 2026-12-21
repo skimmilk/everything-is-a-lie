@@ -38,6 +38,7 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Lie
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Topology
 
 /-! ## 1. Five Algorithmic Multi-Group & Multi-Generation Structural Families -/
 

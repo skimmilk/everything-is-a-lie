@@ -48,7 +48,7 @@ open scoped Real ENNReal BigOperators
 open MeasureTheory EverythingIsALie.LatticeGauge.WegnerDuality4D EverythingIsALie.LatticeGauge.U1D4Strong
 open EverythingIsALie.LatticeGauge.U1D4Gap EverythingIsALie.LatticeGauge.U1D4SpinWave
 open EverythingIsALie.YangMills2D.U1Wilson EverythingIsALie.YangMills2D.U1ThetaVacuum
-open EverythingIsALie.Lie.VanDerBlij
+open EverythingIsALie.Topology.VanDerBlij
 
 noncomputable section
 

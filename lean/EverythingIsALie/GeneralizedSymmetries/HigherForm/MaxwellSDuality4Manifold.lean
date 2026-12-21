@@ -32,7 +32,7 @@ any compatible positive-definite Hodge period metric `G : Matrix (Fin n) (Fin n)
 
 namespace EverythingIsALie.GeneralizedSymmetries.MaxwellSDuality
 
-open Matrix Complex Real MeasureTheory EverythingIsALie.Lie.VanDerBlij
+open Matrix Complex Real MeasureTheory EverythingIsALie.Topology.VanDerBlij
 open scoped Matrix BigOperators Real
 
 noncomputable section
@@ -76,7 +76,7 @@ theorem maxwellZTwisted_S_duality {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℤ}
         maxwellZTwisted Q G τ B E := by
   let A := maxwellMat Q G τ
   have hAsymm : A.IsSymm := maxwellMat_isSymm hSymm hG τ
-  have hApos : (EverythingIsALie.Lie.VanDerBlij.realPart A).PosDef := realPart_maxwellMat_posDef hG τ
+  have hApos : (EverythingIsALie.Topology.VanDerBlij.realPart A).PosDef := realPart_maxwellMat_posDef hG τ
   have hQT : (latticeReal Q)ᵀ = latticeReal Q := transpose_latticeReal hSymm
   let C_BE : ℂ := Complex.exp (-π * quadC A B + 2 * π * I * (((E ⬝ᵥ (latticeReal Q *ᵥ B)) : ℝ) : ℂ))
   let b_BE : Fin n → ℂ := fun i =>
