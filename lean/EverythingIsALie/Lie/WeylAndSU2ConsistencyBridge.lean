@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.Gauge.ClassicalBoundedEnumerator
 import EverythingIsALie.Lie.CompactGroupCharacters
-import EverythingIsALie.Spacetime.WignerRepresentations
+import EverythingIsALie.Spacetime.Wigner.Representations
 
 /-!
 # Consistency Bridges for `SU(2)` Spin Representations and Weyl Dimension Evaluators
@@ -12,7 +12,7 @@ import EverythingIsALie.Spacetime.WignerRepresentations
 Unifies the two `SU(2)` spin-`j` representation constructions and all four Weyl dimension
 evaluators in the library:
 1. **Explicit `SU(2)` Representation Equivalence:** Group isomorphism
-   `compactSU2EquivSU2 : CompactSU 2 ≃* Spacetime.SU2` and linear equivalence
+   `compactSU2EquivSU2 : CompactSU 2 ≃* Spacetime.Wigner.SU2` and linear equivalence
    `su2SpinRepEquiv n : SpinRep n ≃ₗ[ℂ] SU2SpinSpace n` mapping the standard basis to
    `su2SpinBasis n` and intertwining `su2SpinRep n` with `su2SpinGroupRep n` on all of `SU(2)`,
    transferring full group characters, the Weyl character formula, and Weyl-measure orthogonality.
@@ -24,6 +24,7 @@ evaluators in the library:
 -/
 
 namespace EverythingIsALie.Lie.WeylAndSU2ConsistencyBridge
+open EverythingIsALie.Spacetime.Wigner
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Spacetime EverythingIsALie.Lie
@@ -34,8 +35,8 @@ open EverythingIsALie.Gauge.ClassicalBoundedEnumerator
 /-! ### 1. Explicit `SU(2)` Representation Equivalence (`su2SpinRep` ↔ `su2SpinGroupRep`) -/
 section SU2Equiv
 
-/-- Group isomorphism between `CompactSU 2` and `Spacetime.SU2`. -/
-def compactSU2EquivSU2 : CompactSU 2 ≃* Spacetime.SU2 where
+/-- Group isomorphism between `CompactSU 2` and `Spacetime.Wigner.SU2`. -/
+def compactSU2EquivSU2 : CompactSU 2 ≃* Spacetime.Wigner.SU2 where
   toFun U := ⟨⟨U.1, U.2.2⟩, by change U.1 * U.1ᴴ = 1; simpa [Matrix.star_eq_conjTranspose] using U.2.1.2⟩
   invFun A := ⟨A.1.1, ⟨Matrix.mem_unitaryGroup_iff.mpr (by rw [Matrix.star_eq_conjTranspose]; exact A.2), A.1.2⟩⟩
   left_inv _ := Subtype.ext rfl
@@ -43,7 +44,7 @@ def compactSU2EquivSU2 : CompactSU 2 ≃* Spacetime.SU2 where
   map_mul' _ _ := Subtype.ext (Subtype.ext rfl)
 
 lemma compactSU2EquivSU2_val (U : CompactSU 2) : (compactSU2EquivSU2 U).1.1 = U.1 := rfl
-lemma compactSU2EquivSU2_negOne : compactSU2EquivSU2 Lie.su2NegOne = Spacetime.su2NegOne := Subtype.ext (Subtype.ext rfl)
+lemma compactSU2EquivSU2_negOne : compactSU2EquivSU2 Lie.su2NegOne = Spacetime.Wigner.su2NegOne := Subtype.ext (Subtype.ext rfl)
 /-- Explicit `ℂ`-linear equivalence `SpinRep n ≃ₗ[ℂ] SU2SpinSpace n` built from `su2SpinBasis n`. -/
 noncomputable def su2SpinRepEquiv (n : ℕ) : SpinRep n ≃ₗ[ℂ] SU2SpinSpace n := (su2SpinBasis n).equivFun.symm
 /-- `su2SpinRepEquiv n` sends the standard basis vector `e_k` to `su2SpinBasis n k`. -/

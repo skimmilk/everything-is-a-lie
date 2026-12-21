@@ -7,7 +7,7 @@ import EverythingIsALie.Lie.HighestWeight
 import EverythingIsALie.Lie.HighestWeightAnomalyIndices
 import EverythingIsALie.Lie.IsKillingWeylAnomalyComplete
 import EverythingIsALie.Lie.WeylDimensionFormula
-import EverythingIsALie.Spacetime.WignerRepresentations
+import EverythingIsALie.Spacetime.Wigner.Representations
 
 /-!
 # Concrete `SU(2)` / `sl₂(ℂ)` Representation-to-Formula Bridge
@@ -26,6 +26,7 @@ highest-weight formulas in `WeylDimensionFormula`, `HighestWeightAnomalyIndices`
 -/
 
 namespace EverythingIsALie.Lie.SU2SpinRepBridge
+open EverythingIsALie.Spacetime.Wigner
 
 open scoped Matrix BigOperators
 open LieAlgebra EverythingIsALie.Spacetime EverythingIsALie.Lie

@@ -23,6 +23,7 @@ Establishes the Clebsch–Gordan decomposition for all spin pairs `(m, n) : ℕ 
 -/
 
 namespace EverythingIsALie.Lie
+open EverythingIsALie.Spacetime.Wigner
 open scoped Matrix BigOperators TensorProduct DirectSum
 open LieAlgebra EverythingIsALie.Lie.SU2SpinRepBridge EverythingIsALie.Lie.HighestWeight
 open EverythingIsALie.Lie.HighestWeightAnomaly EverythingIsALie.Gauge.CertifiedReductive
