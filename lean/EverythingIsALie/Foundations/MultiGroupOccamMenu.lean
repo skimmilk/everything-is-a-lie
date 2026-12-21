@@ -38,6 +38,9 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Lie
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Gauge.StandardModel
 open EverythingIsALie.Gauge.RG
 open EverythingIsALie.CompactLie

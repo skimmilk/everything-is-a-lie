@@ -18,6 +18,7 @@ on `SU(2)`, and bridges the induced center actions to twisted Postnikov cohomolo
 -/
 
 namespace EverythingIsALie.CompactLie.CenterOuterAut
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix

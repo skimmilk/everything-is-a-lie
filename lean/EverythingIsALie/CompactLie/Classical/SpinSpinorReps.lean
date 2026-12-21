@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import EverythingIsALie.CompactLie.Classical.SpinHaarMeasure
 import EverythingIsALie.CompactLie.Classical.SOOddHaarWeylIntegration
 import EverythingIsALie.CompactLie.Classical.SOEvenHaarWeylIntegration
-import EverythingIsALie.Lie.SOOddSpinorRepBridge
+import EverythingIsALie.Lie.Representations.SOOddSpinorRepBridge
 
 /-!
 # All-Rank `Spin(n)` Lifted Tori, Haar-Measure Weyl Integration, and Clifford Spinor Representations

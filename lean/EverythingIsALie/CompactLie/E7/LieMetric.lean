@@ -15,6 +15,9 @@ Builds on `CompactE7LieAlgebra` to prove:
 -/
 
 namespace EverythingIsALie.CompactLie.E7Lie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

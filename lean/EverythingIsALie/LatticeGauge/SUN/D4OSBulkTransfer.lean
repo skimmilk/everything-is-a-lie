@@ -30,6 +30,9 @@ for coupled 4D pure `SU(N)` Yang–Mills lattice gauge theory for all `N ≥ 2` 
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4OSBulk
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators InnerProductSpace
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.Z2D4

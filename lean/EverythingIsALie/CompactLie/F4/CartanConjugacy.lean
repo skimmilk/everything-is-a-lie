@@ -22,6 +22,9 @@ Builds on `CompactF4LieExp` (`52D` real derivation algebra `f₄ = Der(J₃(𝕆
 -/
 
 namespace EverythingIsALie.CompactLie.F4Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group EverythingIsALie.CompactLie.F4Weyl

@@ -22,6 +22,9 @@ four-face crossing in an arbitrary planar graph for every gauge group `SU(N)` (`
 -/
 
 namespace EverythingIsALie.YangMills2D.GeneralMakeenkoMigdal
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology

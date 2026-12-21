@@ -3,10 +3,10 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.Foundations.CertifiedTrilinearSingletRefinement
-import EverythingIsALie.Lie.UniversalSUNCubicAnomalyBridge
-import EverythingIsALie.Lie.Sp2kComplexRootSystem
-import EverythingIsALie.Lie.SOOddComplexRootSystem
-import EverythingIsALie.Lie.SOEvenComplexRootSystem
+import EverythingIsALie.Lie.Anomalies.UniversalSUNCubicAnomalyBridge
+import EverythingIsALie.Lie.Algebras.Sp2kComplexRootSystem
+import EverythingIsALie.Lie.Algebras.SOOddComplexRootSystem
+import EverythingIsALie.Lie.Algebras.SOEvenComplexRootSystem
 
 /-!
 # Universal `RootSysModel` / `CertifiedPosRoots` Constructors and Classical Algebra Bridges
@@ -30,6 +30,9 @@ remaining classical algebras (`SU(3)`, `SU(4)`, `SU(5)`, `Sp(2)`, `SO(7)`, `SO(8
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 /-! ### 1. Universal Decidable Constructors for `RootSysModel` and `CertifiedPosRoots` -/

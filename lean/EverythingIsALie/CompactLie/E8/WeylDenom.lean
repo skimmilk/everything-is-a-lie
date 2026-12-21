@@ -23,6 +23,9 @@ Foundational root-system and group-ring infrastructure for the all-weight `E₈`
 -/
 
 namespace EverythingIsALie.CompactLie.E8Chars
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.E8 EverythingIsALie.CompactLie.E8Group

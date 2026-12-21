@@ -27,6 +27,9 @@ trace powers `Tr(W^k)` (`k ≥ 1`) and arbitrary multi-trace products indexed by
 -/
 
 namespace EverythingIsALie.YangMills2D.BianeAllK
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Matrix Real ENNReal BigOperators

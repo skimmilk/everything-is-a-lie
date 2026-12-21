@@ -40,6 +40,9 @@ Yang–Mills theory for both Abelian `U(1)` and non-Abelian `SU(2)`:
 -/
 
 namespace EverythingIsALie.YangMills2D.WilsonToContinuumLimit
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Real BigOperators

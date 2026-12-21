@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import Mathlib.Tactic
-import EverythingIsALie.Lie.SimpleLieData
+import EverythingIsALie.Lie.Algebras.SimpleLieData
 
 /-!
 # First-Principles Lagrangian Moduli-Space Parameter Counting
@@ -21,6 +21,7 @@ content and compiles a data-only `GaugeLagrangianSpec` into a `ParamBudget`:
 -/
 
 namespace EverythingIsALie.Gauge.Predictivity
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 
 /-! ### 1. Lie-Group & Matrix Representation Real Dimensions -/

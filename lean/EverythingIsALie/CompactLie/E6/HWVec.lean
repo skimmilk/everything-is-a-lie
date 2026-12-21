@@ -15,6 +15,9 @@ blocks (`27`, `78`, `351 = Λ² 27`, `2925 = Λ³ 27`, `351̄ = Λ² 27̄`, and 
 -/
 
 namespace EverythingIsALie.CompactLie.E6Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing EverythingIsALie.Lie EverythingIsALie.CompactLie.E6Group

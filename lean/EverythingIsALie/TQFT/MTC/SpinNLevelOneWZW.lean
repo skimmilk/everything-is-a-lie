@@ -27,6 +27,7 @@ Kac–Moody WZW / Chern–Simons modular data:
 -/
 
 namespace EverythingIsALie.TQFT.SpinNLevelOne
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Matrix BigOperators

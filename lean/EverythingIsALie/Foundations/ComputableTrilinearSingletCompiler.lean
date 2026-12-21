@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.BrauerKlimykTensorFormula
+import EverythingIsALie.Lie.Representations.BrauerKlimykTensorFormula
 
 /-!
 # Computable Racah–Speiser Trilinear Singlet Engine and Abstract `RootPairing` Theorems
@@ -30,6 +30,9 @@ Racah–Speiser identities on any `RootPairing` / split `[LieAlgebra.IsKilling K
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ### 1. General Computable Weight-System, Freudenthal, and Racah–Speiser Engine -/
 

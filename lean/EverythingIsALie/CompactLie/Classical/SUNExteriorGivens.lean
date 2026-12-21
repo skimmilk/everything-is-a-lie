@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.Classical.SUNGeneralWeyl
-import EverythingIsALie.Lie.UniversalSUNCubicAnomalyBridge
+import EverythingIsALie.Lie.Anomalies.UniversalSUNCubicAnomalyBridge
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
@@ -18,6 +18,9 @@ and `2 × 2`-block rotations `suNRot i j hij t`.
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule EverythingIsALie.Lie.SUNRepBridge
 open EverythingIsALie.Lie.SUNExteriorAndSymRepBridge EverythingIsALie.Lie.UniversalSUNCubicAnomalyBridge

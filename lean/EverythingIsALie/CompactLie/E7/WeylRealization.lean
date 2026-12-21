@@ -21,6 +21,9 @@ the normalizer `N_{CompactE7}(T⁷)`:
 -/
 
 namespace EverythingIsALie.CompactLie.E7Weyl
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

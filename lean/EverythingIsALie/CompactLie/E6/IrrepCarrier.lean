@@ -20,6 +20,9 @@ with simultaneous:
 -/
 
 namespace EverythingIsALie.CompactLie.E6Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule EverythingIsALie.Lie EverythingIsALie.CompactLie.E6Group

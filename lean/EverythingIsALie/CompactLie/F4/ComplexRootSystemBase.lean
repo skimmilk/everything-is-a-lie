@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.F4.DominantUniqueness
 import EverythingIsALie.CompactLie.F4.WeylDenom
-import EverythingIsALie.Lie.ComplexWeylCharacterTheorem
+import EverythingIsALie.Lie.Representations.ComplexWeylCharacterTheorem
 
 /-!
 # Complex Exceptional Lie Algebra `𝔣₄(ℂ)`: Killing Form, Cartan Subalgebra, and 27D Witt Basis
@@ -22,6 +22,9 @@ Complexifies the concrete 52-dimensional compact Lie algebra `F4LieAlg = Der(J�
 -/
 
 namespace EverythingIsALie.CompactLie.F4Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module EverythingIsALie.Lie EverythingIsALie.CompactLie.F4Group

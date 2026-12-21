@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.CompactLie.Classical.SUNGeneralWeyl
-import EverythingIsALie.Lie.SL3AllIrredsBridge
+import EverythingIsALie.Lie.Representations.SL3AllIrredsBridge
 
 /-!
 # Compact `SU(3)` Representations, Weyl Character Formula, and 2D Weyl-Measure Orthogonality
@@ -16,6 +16,9 @@ and exact 2D Weyl-measure `intervalIntegral` character orthogonality on `[0, 2π
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie.SL3AllIrredsBridge
 noncomputable section

@@ -22,6 +22,9 @@ Constructs the maximal grand-unification subgroup `Spin(10) × U(1)` directly in
 -/
 
 namespace EverythingIsALie.CompactLie.E6GUT
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

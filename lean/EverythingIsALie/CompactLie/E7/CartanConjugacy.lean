@@ -20,6 +20,9 @@ Builds on `CompactE7LieCartan`, `CompactE7TorusOrthogonality`, and `HuntCartanCo
 -/
 
 namespace EverythingIsALie.CompactLie.E7Lie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.E7

@@ -49,6 +49,9 @@ modules in the library into a single verified architecture:
 -/
 
 namespace EverythingIsALie.Topology.GlobalAnomalyBordismMaster
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped BigOperators

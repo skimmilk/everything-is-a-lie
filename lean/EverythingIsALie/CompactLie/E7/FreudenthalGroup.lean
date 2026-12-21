@@ -18,6 +18,9 @@ Builds on `CompactE7FreudenthalBase` and `CompactE7FreudenthalTorus` to establis
 -/
 
 namespace EverythingIsALie.CompactLie.E7Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open MeasureTheory TopologicalSpace EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

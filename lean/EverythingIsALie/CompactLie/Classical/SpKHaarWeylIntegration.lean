@@ -27,6 +27,9 @@ checks, and unified master theorem live in `CompactPSpKHaarWeylIntegration.lean`
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators ENNReal Topology
 open MeasureTheory Set

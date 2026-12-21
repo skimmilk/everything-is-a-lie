@@ -20,6 +20,9 @@ and proves:
 -/
 
 namespace EverythingIsALie.CompactLie.E8Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.Lie.E8AdjointRepBridge

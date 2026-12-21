@@ -26,6 +26,9 @@ Builds on `LatticeSUNTemporalKernel` to prove for every `N ≥ 2` and `β ≥ 0`
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUNTemporal
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal

@@ -33,6 +33,9 @@ of connected meson correlators in dynamical `N_f = 2m` `SU(N)` Wilson Lattice QC
 -/
 
 namespace EverythingIsALie.LatticeGauge.WilsonFermions4D
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.LatticeGauge.SUND4

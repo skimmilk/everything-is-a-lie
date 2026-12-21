@@ -23,6 +23,9 @@ the concrete compact exceptional Lie group `CompactE8 = Aut(e₈^{comp}) ⊂ O(2
 -/
 
 namespace EverythingIsALie.CompactLie.E8Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.Lie.E8AdjointRepBridge

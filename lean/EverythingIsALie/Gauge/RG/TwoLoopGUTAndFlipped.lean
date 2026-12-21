@@ -7,8 +7,8 @@ import Mathlib.Data.Rat.Defs
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
-import EverythingIsALie.Lie.SimpleLieData
-import EverythingIsALie.Lie.BranchingTables
+import EverythingIsALie.Lie.Algebras.SimpleLieData
+import EverythingIsALie.Lie.Representations.BranchingTables
 import EverythingIsALie.Gauge.RG.ExtensionsAndRG
 import EverythingIsALie.Gauge.RG.MachacekVaughnRG
 
@@ -47,6 +47,8 @@ and dimension-5 gauge-kinetic operators using the computable `ℚ`-exact Machace
 -/
 
 namespace EverythingIsALie.Gauge.RG
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 
 /-! ### 1. 2-Loop Complete vs. Split `SU(5)` Unification via `MachacekVaughnRG` -/

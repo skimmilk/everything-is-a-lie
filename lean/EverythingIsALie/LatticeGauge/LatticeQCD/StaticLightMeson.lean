@@ -13,6 +13,9 @@ across the temporal cut by factorizable crossing-link matrices (`osCrossPairingN
 evaluates the exact Grassmann–Berezin Wick contraction for the flavor-non-singlet two-meson
 broken-string state in 4D `SU(N)` Wilson-fermion Lattice QCD (`osCrossPairingNum_twoMeson_eq`). -/
 namespace EverythingIsALie.LatticeGauge.WilsonFermions4D
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.LatticeGauge.SUND4
 open EverythingIsALie.LatticeGauge.SUNTemporal EverythingIsALie.LatticeGauge.SUND4Coupled

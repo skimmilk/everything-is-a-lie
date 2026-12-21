@@ -20,6 +20,9 @@ Foundational layer for the compact exceptional Lie group `CompactF4 = Aut(Jâ‚ƒ(ð
 -/
 
 namespace EverythingIsALie.CompactLie.F4Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open MeasureTheory TopologicalSpace EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

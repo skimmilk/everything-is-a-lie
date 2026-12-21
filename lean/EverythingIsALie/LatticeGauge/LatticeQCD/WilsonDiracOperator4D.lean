@@ -30,6 +30,9 @@ of the 4D gauged Wilson Dirac operator `D_W(U, κ) = 1 - κ H_W(U)`:
 -/
 
 namespace EverythingIsALie.LatticeGauge.WilsonFermions4D
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.LatticeGauge.SUND4

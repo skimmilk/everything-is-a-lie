@@ -197,13 +197,13 @@ theorem compileBeta2_sm : compileBeta2 smTheory = smBeta2Matrix := by
 
 /-- Factor index map from GUT order `(U(1)_Y, SU(2)_L, SU(3)_c)` to `smAlgebra` order. -/
 def revSMIdx (a : Fin 3) :
-    Fin EverythingIsALie.Lie.ReductiveGaugeAlgebra.smAlgebra.minGaugeCouplingCount :=
+    Fin EverythingIsALie.Lie.Algebras.ReductiveGaugeAlgebra.smAlgebra.minGaugeCouplingCount :=
   ⟨2 - a.val, by change 2 - a.val < 3; omega⟩
 
 /-- Exact agreement between `compileBeta2 smTheory` and `Gauge.RG.reductiveBeta2`. -/
 theorem compileBeta2_sm_eq_machacekVaughn (a b : Fin 3) :
     compileBeta2 smTheory a b =
-      reductiveBeta2 EverythingIsALie.Lie.ReductiveGaugeAlgebra.smAlgebra smFields
+      reductiveBeta2 EverythingIsALie.Lie.Algebras.ReductiveGaugeAlgebra.smAlgebra smFields
         (revSMIdx a) (revSMIdx b) := by
   have hsm := sm_two_loop_beta_matrix_exact
   rw [compileBeta2_sm]; fin_cases a <;> fin_cases b

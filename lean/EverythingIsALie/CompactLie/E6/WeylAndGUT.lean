@@ -25,6 +25,9 @@ Realizes the entire `51,840`-element Weyl group `W(E₆)` concretely inside the 
 -/
 
 namespace EverythingIsALie.CompactLie.E6GUT
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

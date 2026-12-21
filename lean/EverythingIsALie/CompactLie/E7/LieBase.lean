@@ -22,6 +22,9 @@ Foundational layer for the 133-dimensional compact exceptional Lie algebra `e₇
 -/
 
 namespace EverythingIsALie.CompactLie.E7Lie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

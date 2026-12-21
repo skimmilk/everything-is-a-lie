@@ -7,15 +7,15 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic
-import EverythingIsALie.Lie.SimpleLieData
-import EverythingIsALie.Lie.BranchingTables
+import EverythingIsALie.Lie.Algebras.SimpleLieData
+import EverythingIsALie.Lie.Representations.BranchingTables
 import EverythingIsALie.Gauge.RG.ExtensionsAndRG
 
 /-!
 # Generalized Machacek–Vaughn 1- & 2-Loop Gauge RG Engine & Lyapunov Pole Bound
 
 Formalizes two core renormalization-group engines over arbitrary compact reductive gauge
-algebras `G : EverythingIsALie.Lie.ReductiveGaugeAlgebra`:
+algebras `G : EverythingIsALie.Lie.Algebras.ReductiveGaugeAlgebra`:
 
 1. **Computable `ℚ`-Exact Machacek–Vaughn 1- & 2-Loop Gauge Beta Engine:**
    - Generalized to arbitrary `G = (⨁_i 𝔤_i) ⊕ 𝔲(1)^k` with factor index
@@ -41,6 +41,8 @@ algebras `G : EverythingIsALie.Lie.ReductiveGaugeAlgebra`:
 -/
 
 namespace EverythingIsALie.Gauge.RG
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 
 /-! ### 1. Computable Machacek–Vaughn 1- & 2-Loop Engine on Arbitrary `ReductiveGaugeAlgebra` -/

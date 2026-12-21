@@ -21,6 +21,9 @@ Builds on `CompactE8AllWeightChars` to prove:
 -/
 
 namespace EverythingIsALie.CompactLie.E8Chars
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.E6 EverythingIsALie.CompactLie.E7

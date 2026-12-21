@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.E6.ComplexWitt78
-import EverythingIsALie.Lie.ComplexWeylCharacterTheorem
+import EverythingIsALie.Lie.Representations.ComplexWeylCharacterTheorem
 
 /-!
 # Complex Root System of `𝔢₆(ℂ)`: 72 Roots, Uniform Coroots, and Positive Base `e6PosBase`
@@ -18,6 +18,9 @@ Builds on `E6ComplexWitt78` to establish:
 -/
 
 namespace EverythingIsALie.CompactLie.E6Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing EverythingIsALie.Lie EverythingIsALie.CompactLie.E6Group

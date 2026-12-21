@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import EverythingIsALie.Gauge.StandardModel.BoundedWeightEnumerator
 import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
-import EverythingIsALie.Lie.WeylDimensionFormula
+import EverythingIsALie.Lie.Representations.WeylDimensionFormula
 
 /-!
 # Bounded Dominant-Weight Enumeration for Classical and Exceptional Simple Lie Algebras

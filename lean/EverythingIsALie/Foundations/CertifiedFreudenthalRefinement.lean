@@ -25,6 +25,9 @@ formal characters:
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 section RefinementProof
 noncomputable section

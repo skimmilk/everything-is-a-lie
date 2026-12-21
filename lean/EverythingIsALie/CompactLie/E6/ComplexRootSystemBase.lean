@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.E6.DominantUniqueness
-import EverythingIsALie.Lie.ComplexWeylCharacterTheorem
+import EverythingIsALie.Lie.Representations.ComplexWeylCharacterTheorem
 
 /-!
 # Complex Exceptional Lie Algebra `𝔢₆(ℂ)`: Killing Form, Cartan Subalgebra, and 27D Trinification Basis
@@ -21,6 +21,9 @@ Complexifies the concrete 78-dimensional compact Lie algebra `E6LieAlg ⊂ u(27)
 -/
 
 namespace EverythingIsALie.CompactLie.E6Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module EverythingIsALie.Lie EverythingIsALie.CompactLie.E6Group

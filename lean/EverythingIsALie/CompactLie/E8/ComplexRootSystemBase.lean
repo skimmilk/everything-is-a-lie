@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.E8.DominantUniqueness
-import EverythingIsALie.Lie.ComplexWeylCharacterTheorem
+import EverythingIsALie.Lie.Representations.ComplexWeylCharacterTheorem
 
 /-!
 # Complex Exceptional Lie Algebra `𝔢₈(ℂ)`: Killing Form and 8D Cartan Subalgebra
@@ -22,6 +22,9 @@ via its faithful adjoint representation `e8AdMat : E8LieAlg ↪ so(248)` into
 -/
 
 namespace EverythingIsALie.CompactLie.E8Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module EverythingIsALie.Lie

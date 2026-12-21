@@ -22,6 +22,9 @@ wound Wilson loops `Tr(U^k)` (`k = 2, 3`) on `CompactSU N`:
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped BigOperators Topology Matrix

@@ -24,6 +24,9 @@ to establish the full-group structural theorems unconditionally on all of `Compa
 -/
 
 namespace EverythingIsALie.CompactLie.E7Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

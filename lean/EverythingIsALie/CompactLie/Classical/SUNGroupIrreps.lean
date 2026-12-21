@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.Classical.SUNExteriorGivens
-import EverythingIsALie.Lie.ComplexWeylCharacterTheorem
+import EverythingIsALie.Lie.Representations.ComplexWeylCharacterTheorem
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
@@ -19,6 +19,9 @@ equals `groupChar (suNGroupIrrep N hN lam hlam) (suNTorus N θ)`.
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.WeylDimension

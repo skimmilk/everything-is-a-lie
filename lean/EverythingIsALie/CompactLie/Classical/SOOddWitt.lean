@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.SOOddComplexRootSystem
+import EverythingIsALie.Lie.Algebras.SOOddComplexRootSystem
 import EverythingIsALie.CompactLie.Classical.SUNExteriorGivens
 
 /-!
@@ -21,6 +21,9 @@ Constructs uniformly for every `k : ℕ`:
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule EverythingIsALie.Lie.SUNRepBridge
 

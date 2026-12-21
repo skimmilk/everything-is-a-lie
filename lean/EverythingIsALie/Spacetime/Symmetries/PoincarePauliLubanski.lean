@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Lie.SU2SpinRepBridge
+import EverythingIsALie.Lie.Representations.SU2SpinRepBridge
 import EverythingIsALie.Spacetime.Symmetries.LorentzSL2CSpinorBridge
 import Mathlib.Algebra.Lie.Quotient
 import Mathlib.Algebra.Lie.Semisimple.Basic
@@ -24,6 +24,9 @@ import Mathlib.Tactic
 -/
 
 namespace EverythingIsALie.Spacetime.Symmetries
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Spacetime.Wigner
 open Complex Matrix EverythingIsALie.Lie.SU2SpinRepBridge
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.HighestWeightAnomaly

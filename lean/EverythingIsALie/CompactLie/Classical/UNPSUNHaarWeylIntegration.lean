@@ -17,6 +17,9 @@ for `CompactU N`, and concrete `N = 2, 3, 4, 5` sanity checks.
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators Real ENNReal
 open MeasureTheory Set

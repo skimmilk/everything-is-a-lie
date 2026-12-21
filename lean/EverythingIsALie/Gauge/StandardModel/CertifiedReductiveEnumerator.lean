@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.Gauge.StandardModel.CertifiedAnomalyEnumerator
-import EverythingIsALie.Lie.HighestWeightAnomalyIndices
-import EverythingIsALie.Lie.WeylDimensionFormula
+import EverythingIsALie.Lie.Anomalies.HighestWeightAnomalyIndices
+import EverythingIsALie.Lie.Representations.WeylDimensionFormula
 
 /-!
 # Highest-Weight Certified Chiral-Anomaly Enumerator for Arbitrary Reductive Gauge Groups

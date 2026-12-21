@@ -35,6 +35,9 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Lie.WeylDimension (toRatVec)
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ### 1. Exact Euclidean-to-Dynkin Bridge Across All Ten Certified Algebras -/
 

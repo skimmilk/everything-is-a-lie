@@ -18,6 +18,9 @@ Lie algebra `F4LieAlg = Der(J₃(𝕆))`:
 -/
 
 namespace EverythingIsALie.CompactLie.F4Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group EverythingIsALie.CompactLie.F4Weyl

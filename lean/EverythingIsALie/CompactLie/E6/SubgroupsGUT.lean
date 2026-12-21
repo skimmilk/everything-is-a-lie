@@ -23,6 +23,9 @@ unitary equivalence between the complexified Albert algebra `J₃(𝕆)_ℂ ≅ 
 -/
 
 namespace EverythingIsALie.CompactLie.E6GUT
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

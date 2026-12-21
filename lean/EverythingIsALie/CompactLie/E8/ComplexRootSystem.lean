@@ -22,6 +22,9 @@ Builds on `E8ComplexWitt248` and `CompactE8AllWeightChars` to establish:
 -/
 
 namespace EverythingIsALie.CompactLie.E8Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing EverythingIsALie.Lie

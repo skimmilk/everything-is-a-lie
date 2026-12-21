@@ -27,6 +27,9 @@ to the all-`N` `SU(N)` Fierz identity from `YangMills2DFierzIdentities`:
 -/
 
 namespace EverythingIsALie.YangMills2D.MakeenkoMigdal
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal

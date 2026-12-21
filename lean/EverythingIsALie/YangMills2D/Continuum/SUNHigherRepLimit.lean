@@ -23,6 +23,9 @@ For every `N ≥ 2` and every irreducible representation `lam : SUNDomPart N`:
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal

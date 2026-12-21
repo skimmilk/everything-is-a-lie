@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import Mathlib.Tactic
-import EverythingIsALie.Lie.SimpleLieData
+import EverythingIsALie.Lie.Algebras.SimpleLieData
 
 /-!
 # Killing–Cartan Root Systems, Weyl Reflections, and the Long-Root `A₂` Dichotomy
@@ -25,6 +25,7 @@ Proves from first principles across the entire Killing–Cartan classification
 -/
 
 namespace EverythingIsALie.Topology
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 /-- Adjacency predicate for the `D_n` Dynkin diagram (`n ≥ 4`) on `0, ..., n - 1`,
 with the fork at node `n - 3` connected to `n - 2` and `n - 1`. -/

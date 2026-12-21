@@ -29,6 +29,9 @@ and the strong-coupling ungapped phase `λ ≥ 2`):
 -/
 
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open MeasureTheory Set Filter Topology Real

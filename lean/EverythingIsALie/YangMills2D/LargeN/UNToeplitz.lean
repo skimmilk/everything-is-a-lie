@@ -25,6 +25,9 @@ in `YangMills2DUNChamberPaths.lean` and `YangMills2DUNStrongBound.lean`.
 -/
 
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal

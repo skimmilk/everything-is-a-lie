@@ -25,6 +25,9 @@ boxes `[lo, lo + L] ⊂ ℤ⁴` with free boundary conditions into the ambient `
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4Bulk
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal

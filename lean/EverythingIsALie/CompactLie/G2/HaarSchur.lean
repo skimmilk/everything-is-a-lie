@@ -23,6 +23,9 @@ For every dominant weight `(a, b) : ℕ × ℕ` of compact exceptional `G₂ = C
 -/
 
 namespace EverythingIsALie.CompactLie.G2Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing MeasureTheory EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

@@ -16,6 +16,9 @@ exact `U(2)`-singlet (`cp2SingletSpace p q y ≃ₗ[ℂ] ℂ` iff `y = 2(q - p)`
 -/
 
 namespace EverythingIsALie.Topology.HomogeneousDiracIndex
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Matrix BigOperators

@@ -24,6 +24,9 @@ Laplace–Beltrami heat equation on `CompactSU N` for every `N ≥ 2`:
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Matrix Real BigOperators Topology

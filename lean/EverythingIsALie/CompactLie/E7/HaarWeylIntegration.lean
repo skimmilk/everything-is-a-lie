@@ -28,6 +28,9 @@ and packages everything in `compact_e7_haar_weyl_integration_master`.
 -/
 
 namespace EverythingIsALie.CompactLie.E7Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open MeasureTheory Module EverythingIsALie.Lie

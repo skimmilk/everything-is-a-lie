@@ -21,6 +21,9 @@ Builds on `CompactE7WeylDenom` and `CompactE7SeventhRefl` to establish:
 -/
 
 namespace EverythingIsALie.CompactLie.E7Chars
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.E6

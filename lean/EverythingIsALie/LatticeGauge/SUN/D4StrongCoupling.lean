@@ -32,6 +32,9 @@ continuum scaling `β → ∞`, and 4D Yang–Mills mass gap remain open.
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.Lie MeasureTheory
 open scoped BigOperators Matrix Real

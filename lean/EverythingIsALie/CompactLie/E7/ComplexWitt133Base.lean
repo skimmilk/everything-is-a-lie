@@ -17,6 +17,9 @@ Builds the structural foundation for the 133D Witt diagonalization of `𝔢₇(�
 -/
 
 namespace EverythingIsALie.CompactLie.E7Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.E6 EverythingIsALie.CompactLie.E6Group EverythingIsALie.CompactLie.E6GUT

@@ -32,6 +32,9 @@ and packages everything in `compact_f4_haar_weyl_integration_master`.
 -/
 
 namespace EverythingIsALie.CompactLie.F4Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open MeasureTheory Module EverythingIsALie.Lie EverythingIsALie.CompactLie.F4Group

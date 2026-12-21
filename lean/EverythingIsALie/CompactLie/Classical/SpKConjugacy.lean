@@ -26,6 +26,9 @@ compact `Sp(k)`:
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators InnerProductSpace ENNReal Topology
 open MeasureTheory TopologicalSpace

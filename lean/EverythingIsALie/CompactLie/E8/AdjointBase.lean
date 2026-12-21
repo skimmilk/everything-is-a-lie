@@ -23,6 +23,9 @@ and compact exceptional Lie group `CompactE8`:
 -/
 
 namespace EverythingIsALie.CompactLie.E8Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open MeasureTheory TopologicalSpace EverythingIsALie.Lie

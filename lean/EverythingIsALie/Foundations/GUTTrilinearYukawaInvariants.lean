@@ -2,8 +2,8 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.SO10SpinorClifford
-import EverythingIsALie.Lie.E6TrinificationRepBridge
+import EverythingIsALie.Lie.Representations.SO10SpinorClifford
+import EverythingIsALie.Lie.Representations.E6TrinificationRepBridge
 import EverythingIsALie.Foundations.GeneralYukawaFlavorCompiler
 
 /-!
@@ -17,6 +17,9 @@ Real-module Lie-algebra-invariant trilinear Yukawa tensors beyond Pieri/bilinear
 -/
 
 namespace EverythingIsALie.Foundations.GUTTrilinearYukawaInvariants
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra EverythingIsALie.Lie EverythingIsALie.Lie.E6TrinificationRepBridge
 open EverythingIsALie.Parameter EverythingIsALie.Gauge.CertifiedReductive

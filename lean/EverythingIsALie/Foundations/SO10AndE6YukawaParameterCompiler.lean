@@ -27,6 +27,9 @@ open EverythingIsALie.Foundations.GUTTrilinearYukawaInvariants
 open EverythingIsALie.Lie EverythingIsALie.Lie.E6TrinificationRepBridge
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 noncomputable section
 
 /-! ## 1. Symmetric & Antisymmetric Complex Generation-Space Subspaces -/

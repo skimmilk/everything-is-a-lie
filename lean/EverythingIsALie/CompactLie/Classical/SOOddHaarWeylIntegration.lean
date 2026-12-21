@@ -19,6 +19,9 @@ Haar-measure Schur vanishing on `CompactSO (2 * k + 1)` (`B_k`, `k ≥ 1`):
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators Topology
 open MeasureTheory

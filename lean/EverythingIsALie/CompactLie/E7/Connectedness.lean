@@ -21,6 +21,9 @@ Proves unconditionally that `CompactE7 ⊂ USp(56)` is connected (`compactE7_isC
 -/
 
 namespace EverythingIsALie.CompactLie.E7Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

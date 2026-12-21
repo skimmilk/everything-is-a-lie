@@ -26,6 +26,9 @@ Instantiates `CompactLieGeneralHaar.burnside_brauer_exists_irrep` and
 -/
 
 namespace EverythingIsALie.CompactLie.E8Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module MeasureTheory EverythingIsALie.Lie

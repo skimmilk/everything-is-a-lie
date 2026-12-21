@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import Mathlib.Tactic
 import Mathlib.Data.Fintype.Card
-import EverythingIsALie.Lie.SimpleLieData
+import EverythingIsALie.Lie.Algebras.SimpleLieData
 import EverythingIsALie.Gauge.StandardModel.OrbifoldAnd6DAnomalies
 
 /-!
@@ -19,6 +19,7 @@ compactification complexity re-entry (moduli vs. `406`-bit flux discretuum).
 -/
 
 namespace EverythingIsALie.Gauge.StandardModel
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Gauge.RG
 open EverythingIsALie.Lie
 

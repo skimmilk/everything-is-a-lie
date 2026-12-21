@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.Foundations.CertifiedTrilinearSingletRefinement
-import EverythingIsALie.Lie.UniversalAnomalySoundnessMaster
+import EverythingIsALie.Lie.Anomalies.UniversalAnomalySoundnessMaster
 
 /-!
 # All-Rank `SU(N)` Root-System Model and Concrete Positive-Root Certification
@@ -26,6 +26,9 @@ upper-triangular base `slNPosBase N hN`:
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ### 1. Algorithmic `A_{N-1}` Root Datum and Canonical Positive Roots -/
 

@@ -28,6 +28,9 @@ Defines complex-valued shifted rectangular `(0, 3)` Wilson-loop expectations
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4Bulk
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal

@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.SOEvenComplexRootSystem
+import EverythingIsALie.Lie.Algebras.SOEvenComplexRootSystem
 import EverythingIsALie.CompactLie.Classical.SUNExteriorGivens
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
@@ -23,6 +23,9 @@ Establishes uniformly for every `k : ℕ` (and `n ≥ 2`):
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule EverythingIsALie.Lie.SUNRepBridge
 

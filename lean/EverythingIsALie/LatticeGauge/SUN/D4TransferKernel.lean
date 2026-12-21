@@ -36,6 +36,9 @@ The thermodynamic limit `L → ∞`, continuum scaling `β → ∞`, and 4D Yang
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.Lie MeasureTheory

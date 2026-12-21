@@ -19,6 +19,9 @@ Constructs 2D `SU(N)` Wilson lattice gauge theory on an arbitrary finite open gr
 -/
 
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal

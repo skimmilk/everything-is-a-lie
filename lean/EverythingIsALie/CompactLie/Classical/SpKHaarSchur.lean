@@ -20,6 +20,9 @@ For every `k ≥ 1` and every dominant weight `lam : Fin k → ℕ` (`Antitone l
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing MeasureTheory
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.WeylDimension

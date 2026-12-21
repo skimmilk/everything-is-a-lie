@@ -20,6 +20,9 @@ for all `(p, q, k)` representations of `U(3)` (`k ≡ p - q (mod 3)`) and all tr
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators Real ENNReal
 open MeasureTheory Set EverythingIsALie.Lie.SL3AllIrredsBridge
 noncomputable section

@@ -34,6 +34,7 @@ Connects the root-system `Spin(N)_1` (`N ≥ 3`) Kac–Moody WZW / Chern–Simon
 -/
 
 namespace EverythingIsALie.TQFT.SpinNLevelOne
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Topology
 
 open scoped Matrix BigOperators

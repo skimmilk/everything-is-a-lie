@@ -25,6 +25,9 @@ For EVERY dominant weight label `lam : Fin 4 → ℕ` of compact exceptional `F�
 -/
 
 namespace EverythingIsALie.CompactLie.F4Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module MeasureTheory EverythingIsALie.Lie EverythingIsALie.CompactLie.F4Group

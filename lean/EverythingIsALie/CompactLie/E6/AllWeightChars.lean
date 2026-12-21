@@ -21,6 +21,9 @@ Builds on `CompactE6WeylDenom` and `CompactE6Spin10U1` to establish:
 -/
 
 namespace EverythingIsALie.CompactLie.E6Chars
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.E6

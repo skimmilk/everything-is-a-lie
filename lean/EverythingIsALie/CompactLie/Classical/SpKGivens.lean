@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.General.ClassicalGeneralWeyl
 import EverythingIsALie.CompactLie.Classical.SUNExteriorGivens
-import EverythingIsALie.Lie.Sp2kComplexKilling
+import EverythingIsALie.Lie.Algebras.Sp2kComplexKilling
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 /-!
@@ -17,6 +17,9 @@ Proves that for every `k : ℕ`, the compact symplectic group `CompactSp k` is g
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie.SUNExteriorAndSymRepBridge
 

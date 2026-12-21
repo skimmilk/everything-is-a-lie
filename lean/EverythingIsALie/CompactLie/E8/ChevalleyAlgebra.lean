@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.E8AdjointRepBridge
+import EverythingIsALie.Lie.Representations.E8AdjointRepBridge
 import EverythingIsALie.CompactLie.E8.TorusOrthogonality
 
 /-!
@@ -20,6 +20,9 @@ Algebraic foundation for the compact real Lie algebra `e₈^{comp}` and compact 
 -/
 
 namespace EverythingIsALie.CompactLie.E8Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.Lie.E8AdjointRepBridge

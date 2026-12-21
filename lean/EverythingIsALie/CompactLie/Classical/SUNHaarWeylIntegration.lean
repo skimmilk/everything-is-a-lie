@@ -24,6 +24,9 @@ character averaging on `CompactSU N` (`N ≥ 2`) to prove:
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators Topology
 open MeasureTheory

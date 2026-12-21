@@ -7,7 +7,7 @@ import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Fin.VecNotation
-import EverythingIsALie.Lie.SimpleLieData
+import EverythingIsALie.Lie.Algebras.SimpleLieData
 import EverythingIsALie.Gauge.RG.ExtensionsAndRG
 
 /-!
@@ -40,6 +40,7 @@ Machine-checked formalization of higher-dimensional orbifold gauge symmetry brea
 -/
 
 namespace EverythingIsALie.Gauge.StandardModel
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Gauge.RG
 open scoped Matrix
 open EverythingIsALie.Lie

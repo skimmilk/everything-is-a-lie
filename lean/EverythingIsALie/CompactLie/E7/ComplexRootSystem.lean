@@ -25,6 +25,9 @@ Builds on `E7ComplexRootSystemCore`, `CompactE7MaximalTorusConjugacy`, and `E6Co
 -/
 
 namespace EverythingIsALie.CompactLie.E7Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing EverythingIsALie.Lie EverythingIsALie.CompactLie.E6

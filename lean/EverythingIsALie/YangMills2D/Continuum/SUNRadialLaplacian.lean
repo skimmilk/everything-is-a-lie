@@ -24,6 +24,9 @@ Establishes the differential-operator and character-eigenfunction layer on the m
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Matrix Real BigOperators

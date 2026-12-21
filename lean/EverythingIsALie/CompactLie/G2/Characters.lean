@@ -18,6 +18,9 @@ non-centrality of `su3CenterOmega`), exact 2D Weyl-measure `intervalIntegral` or
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie.SL3AllIrredsBridge
 noncomputable section

@@ -14,6 +14,9 @@ flow identity (`crossing_flow1_v_deriv`) around any simple four-valent crossing 
 -/
 
 namespace EverythingIsALie.YangMills2D.GeneralMakeenkoMigdal
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology

@@ -31,6 +31,9 @@ open-boundary boxes `L : Fin 4 → ℕ`:
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4Gap
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal

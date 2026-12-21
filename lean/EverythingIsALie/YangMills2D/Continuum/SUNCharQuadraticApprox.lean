@@ -23,6 +23,9 @@ irreducible representation `lam : SUNDomPart N` of `CompactSU N` (`N ≥ 2`):
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal

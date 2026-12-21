@@ -27,6 +27,9 @@ faithful 56-dimensional unitary Freudenthal representation to establish:
 -/
 
 namespace EverythingIsALie.CompactLie.E7Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module MeasureTheory EverythingIsALie.Lie

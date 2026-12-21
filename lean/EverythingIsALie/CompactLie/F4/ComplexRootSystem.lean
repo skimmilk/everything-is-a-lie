@@ -20,6 +20,9 @@ Builds on `F4ComplexWitt52` and `CompactF4AllWeightChars` to establish:
 -/
 
 namespace EverythingIsALie.CompactLie.F4Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing EverythingIsALie.Lie EverythingIsALie.CompactLie.F4Group

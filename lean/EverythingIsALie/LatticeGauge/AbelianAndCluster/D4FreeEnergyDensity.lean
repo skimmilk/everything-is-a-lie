@@ -39,6 +39,9 @@ conditions and nonzero isotropic coupling `β`:
 -/
 
 namespace EverythingIsALie.LatticeGauge.LatticeFreeEnergy
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open EverythingIsALie.LatticeGauge.Z2D4 EverythingIsALie.LatticeGauge.Z2D4Thermo
 open EverythingIsALie.LatticeGauge.Z2D4Bulk EverythingIsALie.LatticeGauge.PolymerCluster

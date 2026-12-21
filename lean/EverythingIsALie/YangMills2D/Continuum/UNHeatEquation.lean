@@ -15,6 +15,9 @@ bounds `uN_heatKernel_laplacian_norm_le`.
 -/
 
 namespace EverythingIsALie.YangMills2D.UNHeatEquation
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology LieAlgebra LieModule

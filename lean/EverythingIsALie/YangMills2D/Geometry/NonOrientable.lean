@@ -22,6 +22,9 @@ establishing exact partition functions on `ℝℙ²`, the Klein bottle `K`, and 
 -/
 
 namespace EverythingIsALie.YangMills2D.NonOrientable
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology

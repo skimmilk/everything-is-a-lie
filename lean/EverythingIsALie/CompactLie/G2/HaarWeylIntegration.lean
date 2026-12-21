@@ -25,6 +25,9 @@ character density, and Haar-measure Schur vanishing on compact exceptional `G₂
 -/
 
 namespace EverythingIsALie.CompactLie.G2Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra MeasureTheory Module EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

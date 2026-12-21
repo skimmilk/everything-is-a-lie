@@ -3,8 +3,8 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.Foundations.CertifiedRootSysModelsBridge
-import EverythingIsALie.Lie.G2IsKillingAllRepsAnomalyFree
-import EverythingIsALie.Lie.ExceptionalE8E7E6
+import EverythingIsALie.Lie.Anomalies.G2IsKillingAllRepsAnomalyFree
+import EverythingIsALie.Lie.Algebras.ExceptionalE8E7E6
 
 /-!
 # Concrete `RootSysModel` and `CertifiedPosRoots` Bridges for Exceptional `G₂` and `E₆`
@@ -26,6 +26,9 @@ algebras (`G₂` and `E₆`) and bundles all nine algebras beyond `sl₂(ℂ)` i
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 section ExceptionalModels

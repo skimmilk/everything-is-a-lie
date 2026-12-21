@@ -30,6 +30,9 @@ and 2-point plaquette observables in coupled 4D pure `SU(N)` Yang–Mills lattic
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4OSBulk
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal

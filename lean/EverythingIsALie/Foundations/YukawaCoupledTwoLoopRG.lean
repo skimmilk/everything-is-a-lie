@@ -35,6 +35,8 @@ coupled ODE `ds/dt = β₁(s) + β₂(s)` (`t = ln(μ / M_t)`), yielding an exac
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Gauge.RG
 
 open EverythingIsALie.Gauge EverythingIsALie.Lie EverythingIsALie.Data

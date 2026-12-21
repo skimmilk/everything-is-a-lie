@@ -28,6 +28,9 @@ on the cylinder `S¹_L × ℝ` from the Euclidean cylinder form `cylOSForm` of
 -/
 
 namespace EverythingIsALie.YangMills2D.CylinderOS
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Matrix Real ENNReal BigOperators InnerProductSpace

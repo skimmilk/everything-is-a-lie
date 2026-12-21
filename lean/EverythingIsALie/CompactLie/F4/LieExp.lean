@@ -23,6 +23,9 @@ Builds on `CompactF4LieAlgebra`, `CompactF4WeylAndSpin9`, and `HuntCartanConjuga
 -/
 
 namespace EverythingIsALie.CompactLie.F4Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group EverythingIsALie.CompactLie.F4Weyl

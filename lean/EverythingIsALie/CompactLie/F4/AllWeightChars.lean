@@ -21,6 +21,9 @@ Builds on `CompactF4WeylDenom` to establish:
 -/
 
 namespace EverythingIsALie.CompactLie.F4Chars
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.F4Group EverythingIsALie.CompactLie.F4Weyl

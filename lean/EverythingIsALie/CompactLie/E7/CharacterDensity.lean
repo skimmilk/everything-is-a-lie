@@ -27,6 +27,9 @@ Builds on `CompactE7WeylDenom`, `CompactE7AllWeightChars`, `CompactE7TensorAndBr
 -/
 
 namespace EverythingIsALie.CompactLie.E7Chars
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.F4Group EverythingIsALie.CompactLie.E6 EverythingIsALie.CompactLie.E6Group

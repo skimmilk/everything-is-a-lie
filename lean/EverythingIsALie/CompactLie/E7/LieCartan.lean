@@ -17,6 +17,9 @@ Builds on `CompactE7LieExp` to establish the four algebraic pillars on the rank-
 -/
 
 namespace EverythingIsALie.CompactLie.E7Lie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

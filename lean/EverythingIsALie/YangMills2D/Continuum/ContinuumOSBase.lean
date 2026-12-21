@@ -28,6 +28,9 @@ reconstruction in 2D Yang–Mills theory on the cylinder `S¹_L × ℝ`:
 -/
 
 namespace EverythingIsALie.YangMills2D.ContinuumOS
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Matrix Real ENNReal BigOperators InnerProductSpace

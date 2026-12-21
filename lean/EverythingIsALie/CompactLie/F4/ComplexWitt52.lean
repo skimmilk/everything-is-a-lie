@@ -17,6 +17,9 @@ Constructs the explicit unitary `52 × 52` Witt change-of-basis matrix `f4WittU5
 -/
 
 namespace EverythingIsALie.CompactLie.F4Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.F4Group EverythingIsALie.CompactLie.F4Weyl

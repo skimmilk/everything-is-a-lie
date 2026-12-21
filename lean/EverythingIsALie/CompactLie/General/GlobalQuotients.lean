@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import Mathlib.Tactic
-import EverythingIsALie.Lie.SimpleLieData
+import EverythingIsALie.Lie.Algebras.SimpleLieData
 
 /-!
 # Global Form Classification of the Standard Model & DSZ Line-Operator Lattice
@@ -28,6 +28,7 @@ Formalizes the exact global topology of the Standard Model gauge group
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 /-! ### 1. The Four Global Quotients `Γ ≤ ℤ₆` -/
 

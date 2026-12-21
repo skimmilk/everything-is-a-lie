@@ -23,6 +23,7 @@ and every odd auxiliary twist `q = 2r + 1` with `0 ≤ r < m`:
 -/
 
 namespace EverythingIsALie.Topology
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open EverythingIsALie.Lie
 open Filter

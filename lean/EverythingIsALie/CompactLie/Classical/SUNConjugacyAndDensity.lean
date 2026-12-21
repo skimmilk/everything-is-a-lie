@@ -24,6 +24,9 @@ compact `SU(N)` at every rank (`N ≥ 2`):
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators InnerProductSpace ENNReal Topology
 open MeasureTheory TopologicalSpace

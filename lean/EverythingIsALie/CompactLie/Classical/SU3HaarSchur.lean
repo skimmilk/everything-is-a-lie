@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.Classical.SU2HaarWeylIntegration
 import EverythingIsALie.CompactLie.Classical.SU3Characters
-import EverythingIsALie.Lie.SL3HarmonicIrreducibility
+import EverythingIsALie.Lie.Representations.SL3HarmonicIrreducibility
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Group.Integral
 
@@ -21,6 +21,9 @@ and proves the exact Haar-measure character averaging theorem:
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open MeasureTheory EverythingIsALie.Lie.SL3AllIrredsBridge
   EverythingIsALie.Lie.SL3HarmonicIrreducibility

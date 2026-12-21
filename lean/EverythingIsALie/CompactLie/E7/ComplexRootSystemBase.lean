@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.E7.KillingForm
-import EverythingIsALie.Lie.ComplexWeylCharacterTheorem
+import EverythingIsALie.Lie.Representations.ComplexWeylCharacterTheorem
 
 /-!
 # Complex Exceptional Lie Algebra `𝔢₇(ℂ)`: Killing Form and Rank-7 Cartan Subalgebra
@@ -21,6 +21,9 @@ Complexifies the concrete 133-dimensional compact Lie algebra `E7LieAlg ⊂ usp(
 -/
 
 namespace EverythingIsALie.CompactLie.E7Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module EverythingIsALie.Lie EverythingIsALie.CompactLie.E7

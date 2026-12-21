@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import Mathlib.Tactic
-import EverythingIsALie.Lie.SimpleLieData
+import EverythingIsALie.Lie.Algebras.SimpleLieData
 
 /-!
 # Root-System Level-1 Classification, Conformal Weights & Central Charges for `B_r`, `D_r`, `A_1`
@@ -26,6 +26,7 @@ coordinates in `ℚ^r`:
 -/
 
 namespace EverythingIsALie.TQFT.SpinNLevelOne
+open EverythingIsALie.Lie.Algebras
 
 open scoped BigOperators
 open EverythingIsALie.Lie

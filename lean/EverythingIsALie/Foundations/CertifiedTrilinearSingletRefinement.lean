@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.Foundations.CertifiedRacahSpeiserCore
-import EverythingIsALie.Lie.SU2SpinRepBridge
+import EverythingIsALie.Lie.Representations.SU2SpinRepBridge
 
 /-!
 # Certified Refinement of the Racah–Speiser and Trilinear Singlet Engine
@@ -35,6 +35,9 @@ each individual algebra.
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ### 1. Exact Refinement of Racah–Speiser and Trilinear Singlet Multiplicities -/
 

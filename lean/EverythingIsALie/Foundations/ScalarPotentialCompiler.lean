@@ -33,6 +33,9 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Lie.WeylDimension (posRootsG2 posRootsE6)
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ## 1. Executable 4D Renormalizable Scalar Potential Operator Compiler -/
 

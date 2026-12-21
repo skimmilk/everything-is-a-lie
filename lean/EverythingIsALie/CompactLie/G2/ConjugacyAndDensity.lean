@@ -21,6 +21,9 @@ Weyl integration on compact exceptional `G₂ = Aut(Im 𝕆) ⊂ SO(7)`:
 -/
 
 namespace EverythingIsALie.CompactLie.G2Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open MeasureTheory TopologicalSpace EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

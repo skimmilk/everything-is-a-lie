@@ -18,6 +18,9 @@ Foundational root-system and group-ring infrastructure for the all-weight `F₄`
 -/
 
 namespace EverythingIsALie.CompactLie.F4Chars
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.F4Group EverythingIsALie.CompactLie.F4Weyl

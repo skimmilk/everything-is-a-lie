@@ -34,6 +34,7 @@ and the Atiyah–Hirzebruch spectral sequence for `Ω̃₅^{Spin}(BG)`:
 -/
 
 namespace EverythingIsALie.Topology
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 /-! ## Exact Killing–Cartan `HasLongRootA2` Dichotomy -/
 

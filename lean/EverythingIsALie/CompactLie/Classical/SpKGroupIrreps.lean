@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.Sp2kComplexRootSystem
+import EverythingIsALie.Lie.Algebras.Sp2kComplexRootSystem
 import EverythingIsALie.CompactLie.Classical.SpKGivens
 import EverythingIsALie.CompactLie.Classical.SUNGroupIrreps
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
@@ -23,6 +23,9 @@ For every `k ≥ 1` and every dominant weight `lam : Fin k → ℕ` (`Antitone l
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.WeylDimension

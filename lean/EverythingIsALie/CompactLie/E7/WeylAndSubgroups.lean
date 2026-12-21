@@ -22,6 +22,9 @@ and exact `(E₆ × U(1)) / ℤ₃` centralizer) to establish:
 -/
 
 namespace EverythingIsALie.CompactLie.E7Weyl
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

@@ -21,6 +21,9 @@ Completes the all-rank (`k ≥ 1`) conjugacy and class-function density infrastr
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators ENNReal Topology
 open MeasureTheory TopologicalSpace

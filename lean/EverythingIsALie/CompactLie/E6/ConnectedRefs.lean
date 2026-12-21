@@ -19,6 +19,9 @@ Foundational layer for `CompactE6Connectedness`:
 -/
 
 namespace EverythingIsALie.CompactLie.E6TorusConj
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group

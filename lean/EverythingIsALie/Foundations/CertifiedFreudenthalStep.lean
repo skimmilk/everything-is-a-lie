@@ -14,6 +14,9 @@ of `rootStringContrib`, `posRootContrib`, `freudMultCert`, and `weightMultCert` 
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ### 1. Certified Executable Freudenthal Engine -/
 

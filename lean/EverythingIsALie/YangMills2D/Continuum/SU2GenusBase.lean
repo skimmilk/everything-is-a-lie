@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.LatticeGauge.SU2.CharacterExpansion
-import EverythingIsALie.Lie.SU2ClebschGordan
+import EverythingIsALie.Lie.Representations.SU2ClebschGordan
 import Mathlib.Topology.ContinuousMap.Weierstrass
 
 /-!
@@ -25,6 +25,9 @@ on closed orientable surfaces `Σ_g` of arbitrary genus `g : ℕ`:
 -/
 
 namespace EverythingIsALie.YangMills2D.SU2
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal

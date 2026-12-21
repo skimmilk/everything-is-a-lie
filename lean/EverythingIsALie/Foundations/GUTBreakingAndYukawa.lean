@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import EverythingIsALie.Foundations.LeptonNumberSolver
 import EverythingIsALie.Foundations.CertifiedYukawaSingletBridge
-import EverythingIsALie.Lie.BranchingTables
+import EverythingIsALie.Lie.Representations.BranchingTables
 
 /-!
 # Branching-Derived GUT Symmetry Breaking, Certified Yukawas, and Cartan Integer-Row Solver
@@ -34,6 +34,9 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Lie.WeylDimension (toRatVec)
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ## 1. Canonical `SU(5)` and `SO(10)` Highest Weights & Branching Predicates -/
 

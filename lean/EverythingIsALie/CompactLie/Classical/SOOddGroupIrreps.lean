@@ -20,6 +20,9 @@ Establishes uniformly for every `k : ℕ` and dominant weight `lam : Fin k → �
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.SUNRepBridge

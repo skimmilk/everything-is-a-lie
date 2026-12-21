@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.G2OctonionRepBridge
+import EverythingIsALie.Lie.Representations.G2OctonionRepBridge
 import EverythingIsALie.CompactLie.G2.Characters
 import EverythingIsALie.CompactLie.Classical.SpAndSOCharacters
 import Mathlib.MeasureTheory.Measure.Haar.Basic
@@ -26,6 +26,9 @@ preserving the 7D Fano-plane octonionic cross product `octCross`:
 -/
 
 namespace EverythingIsALie.CompactLie.G2Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open MeasureTheory TopologicalSpace EverythingIsALie.Lie

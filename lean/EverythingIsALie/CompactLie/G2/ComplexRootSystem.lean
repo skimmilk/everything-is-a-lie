@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.G2.OctonionGroup
-import EverythingIsALie.Lie.ComplexWeylCharacterTheorem
+import EverythingIsALie.Lie.Representations.ComplexWeylCharacterTheorem
 
 /-!
 # Complex Exceptional Lie Algebra `𝔤₂(ℂ)` in the Witt Basis: Killing Form, Cartan, Roots, and `W(G₂)`
@@ -20,6 +20,9 @@ where `g2Torus θ₁ θ₂` is diagonal with weights `(1,1), (1,0), (0,1), (0,0)
 -/
 
 namespace EverythingIsALie.CompactLie.G2Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group
 open EverythingIsALie.Lie.WeylDimension EverythingIsALie.Lie.WeylGroupWeightInvariance

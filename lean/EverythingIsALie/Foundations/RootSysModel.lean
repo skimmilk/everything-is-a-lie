@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.Foundations.ComputableTrilinearSingletCompiler
-import EverythingIsALie.Lie.FreudenthalMultiplicity
+import EverythingIsALie.Lie.Representations.FreudenthalMultiplicity
 
 /-!
 # Root-System Model, Dynkin Embedding, and Highest-Weight Layer Completeness
@@ -24,6 +24,9 @@ Bridges the executable list-based root datum (`RootSys`, `PosRoot`, `Wt`) in
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ### 1. List and Coordinate Helpers -/
 

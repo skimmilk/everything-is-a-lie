@@ -25,6 +25,9 @@ motion on `SU(2)`:
 -/
 
 namespace EverythingIsALie.YangMills2D.DriverBrownian
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal NNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal

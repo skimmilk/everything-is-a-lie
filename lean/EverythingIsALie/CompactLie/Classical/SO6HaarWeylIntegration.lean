@@ -17,6 +17,9 @@ Schur character orthogonality and matrix-trace character integrals for `1`, `6`,
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators Topology
 open MeasureTheory

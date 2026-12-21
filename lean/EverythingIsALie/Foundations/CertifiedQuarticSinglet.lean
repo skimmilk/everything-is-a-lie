@@ -28,6 +28,9 @@ Freudenthal, dominant-chamber reflection, and opposition-dual core:
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ### 1. Certified Brauer–Klimyk Decomposition and Quartic Singlet Engine -/
 

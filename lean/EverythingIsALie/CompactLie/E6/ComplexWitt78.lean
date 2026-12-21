@@ -18,6 +18,9 @@ Builds on `E6ComplexRootSystemBase` to construct:
 -/
 
 namespace EverythingIsALie.CompactLie.E6Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module EverythingIsALie.Lie EverythingIsALie.CompactLie.E6Group

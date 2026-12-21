@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.Classical.SU2HaarWeylIntegration
-import EverythingIsALie.Lie.SU3ClebschGordan
+import EverythingIsALie.Lie.Representations.SU3ClebschGordan
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
@@ -30,6 +30,9 @@ compact `SU(3)`:
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators InnerProductSpace ENNReal
 open MeasureTheory TopologicalSpace

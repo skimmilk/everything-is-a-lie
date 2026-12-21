@@ -10,9 +10,9 @@ import EverythingIsALie.Gauge.StandardModel.CertifiedReductiveEnumerator
 import EverythingIsALie.Gauge.StandardModel.BoundedWeightEnumerator
 import EverythingIsALie.Foundations.CustodialRhoAndHiggsReps
 import EverythingIsALie.Foundations.ParameterBridge
-import EverythingIsALie.Lie.UniversalCartan3Cocycle
-import EverythingIsALie.Lie.UniversalSUNCubicAnomalyBridge
-import EverythingIsALie.Lie.ClassicalRepBridge
+import EverythingIsALie.Lie.Anomalies.UniversalCartan3Cocycle
+import EverythingIsALie.Lie.Anomalies.UniversalSUNCubicAnomalyBridge
+import EverythingIsALie.Lie.Representations.ClassicalRepBridge
 
 /-!
 # Structure-First Anomaly-Complete Menu Enumeration, Bit-Bound Test, and Six Infinite-Class Theorems
@@ -37,6 +37,9 @@ open EverythingIsALie.Gauge.CertifiedAnomalyEnumerator EverythingIsALie.Gauge.Ce
 open EverythingIsALie.Gauge.BoundedWeightEnumerator EverythingIsALie.Foundations
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ## 1. Structure-First Complete Bounded Menu Enumerator -/
 

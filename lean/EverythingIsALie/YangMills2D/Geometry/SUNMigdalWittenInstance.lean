@@ -22,6 +22,9 @@ library to `CompactYM2DSystem` (`YangMills2DCompactGroupBase`, `YangMills2DCompa
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory LieAlgebra LieModule Module RootPairing

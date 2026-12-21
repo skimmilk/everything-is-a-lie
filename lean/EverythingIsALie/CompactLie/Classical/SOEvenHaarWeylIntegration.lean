@@ -30,6 +30,9 @@ The quotient descent to `CompactPSOEven k = CompactSO (2 * k) ⧸ soEvenCenter k
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators ENNReal Topology
 open MeasureTheory Set

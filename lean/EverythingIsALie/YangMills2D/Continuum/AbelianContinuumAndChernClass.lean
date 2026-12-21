@@ -30,6 +30,9 @@ sector decomposition `c₁ ∈ ℤ`, and the exact topological susceptibility `�
 -/
 
 namespace EverythingIsALie.YangMills2D.AbelianContinuum
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Real BigOperators

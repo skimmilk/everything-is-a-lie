@@ -22,6 +22,9 @@ Racah–Speiser and trilinear singlet multiplicity engine:
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 /-! ### 1. Certified Dominant-Chamber Reflection, Opposition Dual, and Executable Equivalence -/
 

@@ -22,6 +22,9 @@ Establishes uniformly for every rank `k ≥ 1` and every dominant `SO(2k + 1)` w
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing MeasureTheory
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.WeylDimension

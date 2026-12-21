@@ -28,6 +28,9 @@ For EVERY dominant weight label `lam : Fin 6 → ℕ` of compact exceptional `E�
 -/
 
 namespace EverythingIsALie.CompactLie.E6Haar
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module MeasureTheory EverythingIsALie.Lie

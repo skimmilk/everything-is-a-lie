@@ -25,6 +25,9 @@ strong-coupling window `InBulkWindow β` (`0 < β` and `2⁴⁵ · e⁵ · (e^{2
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4Bulk
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal

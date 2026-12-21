@@ -27,6 +27,9 @@ their exact `t → 0⁺` Dirac-delta initial conditions for every partition `L :
 -/
 
 namespace EverythingIsALie.YangMills2D.BianeAllK
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Matrix Real ENNReal BigOperators

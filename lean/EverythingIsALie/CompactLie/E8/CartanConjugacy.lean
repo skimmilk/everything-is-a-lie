@@ -21,6 +21,9 @@ Builds directly on `HuntCartanConjugacy`, `CompactE8AdjointBase`, `CompactE8Adjo
 -/
 
 namespace EverythingIsALie.CompactLie.E8Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.Lie.E8AdjointRepBridge

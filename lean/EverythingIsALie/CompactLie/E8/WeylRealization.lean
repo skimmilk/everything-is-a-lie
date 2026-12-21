@@ -18,6 +18,9 @@ Builds directly on `CompactE8AdjointGroup` and `CompactE8TorusOrthogonality` to 
 -/
 
 namespace EverythingIsALie.CompactLie.E8Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.Lie.E8AdjointRepBridge

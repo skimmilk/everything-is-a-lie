@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.CompactLie.Classical.SOEvenGroupIrreps
-import EverythingIsALie.Lie.ComplexWeylCharacterTheorem
+import EverythingIsALie.Lie.Representations.ComplexWeylCharacterTheorem
 import Mathlib.MeasureTheory.Group.Integral
 
 /-!
@@ -20,6 +20,9 @@ Establishes uniformly for every rank `k ≥ 2` and every dominant `SO(2k)` weigh
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing MeasureTheory
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.WeylCharacterRing

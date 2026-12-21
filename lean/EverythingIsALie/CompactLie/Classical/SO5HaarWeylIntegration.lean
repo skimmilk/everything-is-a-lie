@@ -20,6 +20,9 @@ Establishes the complete `SO(5) ≅ Sp(2) / ℤ₂` harmonic analysis pipeline f
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.Lie
 open scoped Matrix BigOperators
 open MeasureTheory

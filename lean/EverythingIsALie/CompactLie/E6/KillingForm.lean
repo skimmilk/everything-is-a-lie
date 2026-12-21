@@ -17,6 +17,9 @@ Builds directly on `CompactE6CartanConjugacy` to prove:
 -/
 
 namespace EverythingIsALie.CompactLie.E6Group
+open EverythingIsALie.Lie.Representations
+open EverythingIsALie.Lie.Anomalies
+open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.G2Group
