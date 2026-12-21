@@ -100,7 +100,9 @@ def evaluateAutomatedModel (m : LieModelSpec) : AutomatedModelSummary :=
   let witt := passesGlobalAnomalyFilter m; let z4 := passesSpinZ4ModelFilter m
   let viable := vac.status.isViable; let scoreable := viable && gOut.isTranslated
   let beats := beatsDirectBaselineOf descBits scoreable witt gOut.toBaseOutcome
-  let clean := beats && !hasTreeLevelFCNC m && !hasColoredScalarProtonDecayRisk m && vac.custodialTreeExact
+  let clean := beats && !hasTreeLevelFCNC m && !hasColoredScalarProtonDecayRisk m &&
+    !hasColoredDiquarkRisk m && !hasSMZ6FractionalScalar m &&
+    !gOut.forcesPSMassRelations && vac.custodialTreeExact
   ⟨descBits, vac, gOut, budget, witt, z4, viable, scoreable, beats, clean⟩
 
 /-- Direct-readings `TranslatorVerdict` gated by the executable vacuum/SSB check and Witten
@@ -189,14 +191,28 @@ def fastBaseOutcome (m : LieModelSpec) : TranslationOutcome :=
           .translated baseSig baseSig.chargeNeutrality.directDials baseSig.extraFreeParamCount
       | none => .cannotScore reason
 
+/-- Fast Pati–Salam mass-relation flag matching `(translateGeneralLieModel m).forcesPSMassRelations`. -/
+def fastForcesPS (m : LieModelSpec) : Bool :=
+  match translateLieModel m with
+  | .translated _ _ _ => false
+  | .cannotScore _ =>
+      match patiSalamGate m with
+      | some ps => ps.forcesDiracMassRelations
+      | none => false
+
 theorem translateGeneralLieModel_base_eq_fast (m : LieModelSpec) :
     (translateGeneralLieModel m).toBaseOutcome = fastBaseOutcome m ∧
-    (translateGeneralLieModel m).isTranslated = (fastBaseOutcome m).isTranslated := by
-  unfold translateGeneralLieModel fastBaseOutcome; dsimp only
+    (translateGeneralLieModel m).isTranslated = (fastBaseOutcome m).isTranslated ∧
+    (translateGeneralLieModel m).forcesPSMassRelations = fastForcesPS m := by
+  unfold translateGeneralLieModel fastBaseOutcome fastForcesPS; dsimp only
   cases translateLieModel m with
-  | translated _ _ _ => simp [GeneralTranslationOutcome.toBaseOutcome, GeneralTranslationOutcome.isTranslated, TranslationOutcome.isTranslated]
+  | translated _ _ _ =>
+      simp [GeneralTranslationOutcome.toBaseOutcome, GeneralTranslationOutcome.isTranslated,
+        GeneralTranslationOutcome.forcesPSMassRelations, TranslationOutcome.isTranslated]
   | cannotScore _ =>
-    cases patiSalamGate m <;> simp [GeneralTranslationOutcome.toBaseOutcome, GeneralTranslationOutcome.isTranslated, TranslationOutcome.isTranslated]
+      cases patiSalamGate m <;>
+        simp [GeneralTranslationOutcome.toBaseOutcome, GeneralTranslationOutcome.isTranslated,
+          GeneralTranslationOutcome.forcesPSMassRelations, TranslationOutcome.isTranslated]
 
 private lemma nodup_length_le_one_of_subset {α : Type*} {l₁ l₂ : List α}
     (hnd : l₁.Nodup) (hsub : ∀ x ∈ l₁, x ∈ l₂) (hlen : l₂.length ≤ 1) : l₁.length ≤ 1 := by
@@ -227,6 +243,15 @@ theorem hasColoredScalarProtonDecayRisk_eq_false_of_no_colored_sm (m : LieModelS
   rw [List.mem_filter] at hj; have hlt : j < m.scalars.length := List.mem_range.mp hj.1
   rw [List.getElem?_eq_getElem hlt] at hj; simpa [hno m.scalars[j] (List.getElem_mem hlt)] using hj.2
 
+/-- Any SM-like model without colored scalars has `hasColoredDiquarkRisk m = false`. -/
+theorem hasColoredDiquarkRisk_eq_false_of_no_colored_sm (m : LieModelSpec)
+    (hF : m.gauge.simpleFactors = [.su 3, .su 2])
+    (hno : ∀ s ∈ m.scalars, isTrivialRep (.su 3) (s.reps ⟨0, by rw [hF]; decide⟩) = true) :
+    hasColoredDiquarkRisk m = false := by
+  unfold hasColoredDiquarkRisk; rw [dif_pos hF]; dsimp only; rw [List.any_eq_false]; intro j hj; exfalso
+  rw [List.mem_filter] at hj; have hlt : j < m.scalars.length := List.mem_range.mp hj.1
+  rw [List.getElem?_eq_getElem hlt] at hj; simpa [hno m.scalars[j] (List.getElem_mem hlt)] using hj.2
+
 /-- Compact pure-data flag record projected from `AutomatedModelSummary` for additive aggregation. -/
 structure AutomatedModelFlags where
   descBits            : ℕ
@@ -254,25 +279,35 @@ def fastFlagsOf (m : LieModelSpec) : AutomatedModelFlags :=
   let z4 := passesSpinZ4ModelFilter m; let scoreable := viable && baseOut.isTranslated
   let beats := beatsDirectBaselineOf db scoreable witt baseOut
   let clean :=
-    if beats && vac.custodialTreeExact && !hasColoredScalarProtonDecayRisk m then
+    if beats && vac.custodialTreeExact && !fastForcesPS m &&
+       !hasSMZ6FractionalScalar m && !hasColoredScalarProtonDecayRisk m &&
+       !hasColoredDiquarkRisk m then
       if (ewHiggsScalarIdxs m).length ≤ 1 then true else !hasTreeLevelFCNC m
     else false
   ⟨db, vac.status, vac.custodialTreeExact, oldTr, witt, z4, viable, scoreable, beats, clean⟩
 
 theorem toFlags_eq_fastFlagsOf (m : LieModelSpec) :
     (evaluateAutomatedModel m).toFlags (translateLieModel m).isTranslated = fastFlagsOf m := by
-  obtain ⟨hbase, histr⟩ := translateGeneralLieModel_base_eq_fast m
-  unfold evaluateAutomatedModel AutomatedModelSummary.toFlags fastFlagsOf; simp only [hbase, histr]; congr 1
+  obtain ⟨hbase, histr, hfps⟩ := translateGeneralLieModel_base_eq_fast m
+  unfold evaluateAutomatedModel AutomatedModelSummary.toFlags fastFlagsOf; simp only [hbase, histr, hfps]; congr 1
   by_cases hb : beatsDirectBaselineOf (descriptionLength m)
       ((compileVacuumSSB m).status.isViable && (fastBaseOutcome m).isTranslated)
       (passesGlobalAnomalyFilter m) (fastBaseOutcome m) = true
   · by_cases hc : (compileVacuumSSB m).custodialTreeExact = true
-    · by_cases hp : hasColoredScalarProtonDecayRisk m = true
-      · simp [hb, hc, hp]
-      · simp only [hb, hc, Bool.eq_false_iff.mpr hp, Bool.not_false, Bool.true_and, Bool.and_true, ↓reduceIte]
-        by_cases h1 : (ewHiggsScalarIdxs m).length ≤ 1
-        · simp [h1, hasTreeLevelFCNC_eq_false_of_ewHiggs_len_le_one m h1]
-        · simp [h1]
+    · by_cases hps : fastForcesPS m = true
+      · simp [hb, hc, hps]
+      · by_cases hz6 : hasSMZ6FractionalScalar m = true
+        · simp [hb, hc, hps, hz6]
+        · by_cases hp : hasColoredScalarProtonDecayRisk m = true
+          · simp [hb, hc, hps, hz6, hp]
+          · by_cases hd : hasColoredDiquarkRisk m = true
+            · simp [hb, hc, hps, hz6, hp, hd]
+            · simp only [hb, hc, Bool.eq_false_iff.mpr hps, Bool.eq_false_iff.mpr hz6,
+                Bool.eq_false_iff.mpr hp, Bool.eq_false_iff.mpr hd,
+                Bool.not_false, Bool.true_and, Bool.and_true, ↓reduceIte]
+              by_cases h1 : (ewHiggsScalarIdxs m).length ≤ 1
+              · simp [h1, hasTreeLevelFCNC_eq_false_of_ewHiggs_len_le_one m h1]
+              · simp [h1]
     · simp [hb, Bool.eq_false_iff.mpr hc]
   · simp [Bool.eq_false_iff.mpr hb]
 
@@ -298,6 +333,7 @@ structure FamilyOccamStats where
   viableVacuumCount         : ℕ
   noEWSBCount               : ℕ
   unbrokenGUTCount          : ℕ
+  unbrokenExtraU1Count      : ℕ
   coloredOrChargedOnlyCount : ℕ
   oldTranslatorScoredCount  : ℕ
   oldViableScoredCount      : ℕ
@@ -313,7 +349,8 @@ def summarizeFlags (name : String) (fs : List AutomatedModelFlags) : FamilyOccam
   ⟨name, fs.length, (fs.filter (·.passesWitten)).length, (fs.filter (·.passesSpinZ4)).length,
    (fs.filter (·.vacuumStatus == .viableSMVacuum)).length, (fs.filter (·.vacuumStatus == .nonCustodialTripletPresent)).length,
    (fs.filter (·.hasViableVacuum)).length, (fs.filter (·.vacuumStatus == .noEWSBScalar)).length,
-   (fs.filter (·.vacuumStatus == .unbrokenGUT)).length, (fs.filter (·.vacuumStatus == .coloredOrChargedOnly)).length,
+   (fs.filter (·.vacuumStatus == .unbrokenGUT)).length, (fs.filter (·.vacuumStatus == .unbrokenExtraU1)).length,
+   (fs.filter (·.vacuumStatus == .coloredOrChargedOnly)).length,
    (fs.filter (·.oldTranslated)).length, (fs.filter fun f => f.hasViableVacuum && f.oldTranslated).length,
    (fs.filter (·.directScoreable)).length, (fs.filter (·.beatsDirectBaseline)).length,
    (fs.filter fun f => f.beatsDirectBaseline && f.passesSpinZ4).length,
@@ -324,13 +361,14 @@ def combineFamilyStats (name : String) (a b : FamilyOccamStats) : FamilyOccamSta
   ⟨name, a.totalModels + b.totalModels, a.wittenSafeCount + b.wittenSafeCount, a.spinZ4SafeCount + b.spinZ4SafeCount,
    a.viableSMVacuumCount + b.viableSMVacuumCount, a.nonCustodialTripletCount + b.nonCustodialTripletCount,
    a.viableVacuumCount + b.viableVacuumCount, a.noEWSBCount + b.noEWSBCount, a.unbrokenGUTCount + b.unbrokenGUTCount,
+   a.unbrokenExtraU1Count + b.unbrokenExtraU1Count,
    a.coloredOrChargedOnlyCount + b.coloredOrChargedOnlyCount, a.oldTranslatorScoredCount + b.oldTranslatorScoredCount,
    a.oldViableScoredCount + b.oldViableScoredCount, a.directScoreableCount + b.directScoreableCount,
    a.beatsDirectBaselineCount + b.beatsDirectBaselineCount, a.spinZ4WinnersCount + b.spinZ4WinnersCount,
    a.cleanPhenoSurvivorCount + b.cleanPhenoSurvivorCount, a.spinZ4CleanSurvivorCount + b.spinZ4CleanSurvivorCount,
    minOptNat a.minWinnerDescBits b.minWinnerDescBits⟩
 
-def emptyFamilyStats (name : String) : FamilyOccamStats := ⟨name, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, none⟩
+def emptyFamilyStats (name : String) : FamilyOccamStats := ⟨name, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, none⟩
 
 def addFlagStats (acc : FamilyOccamStats) (f : AutomatedModelFlags) : FamilyOccamStats :=
   ⟨acc.familyName, acc.totalModels + 1, acc.wittenSafeCount + (if f.passesWitten then 1 else 0),
@@ -338,6 +376,7 @@ def addFlagStats (acc : FamilyOccamStats) (f : AutomatedModelFlags) : FamilyOcca
    acc.nonCustodialTripletCount + (if f.vacuumStatus == .nonCustodialTripletPresent then 1 else 0),
    acc.viableVacuumCount + (if f.hasViableVacuum then 1 else 0), acc.noEWSBCount + (if f.vacuumStatus == .noEWSBScalar then 1 else 0),
    acc.unbrokenGUTCount + (if f.vacuumStatus == .unbrokenGUT then 1 else 0),
+   acc.unbrokenExtraU1Count + (if f.vacuumStatus == .unbrokenExtraU1 then 1 else 0),
    acc.coloredOrChargedOnlyCount + (if f.vacuumStatus == .coloredOrChargedOnly then 1 else 0),
    acc.oldTranslatorScoredCount + (if f.oldTranslated then 1 else 0),
    acc.oldViableScoredCount + (if f.hasViableVacuum && f.oldTranslated then 1 else 0),
@@ -350,11 +389,11 @@ def addFlagStats (acc : FamilyOccamStats) (f : AutomatedModelFlags) : FamilyOcca
 private lemma foldl_addFlagStats_eq_combine (acc : FamilyOccamStats) (fs : List AutomatedModelFlags) :
     fs.foldl addFlagStats acc = combineFamilyStats acc.familyName acc (summarizeFlags "" fs) := by
   induction fs generalizing acc with
-  | nil => cases acc with | mk _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ a17 => cases a17 <;> rfl
+  | nil => cases acc with | mk _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ a18 => cases a18 <;> rfl
   | cons f fs ih =>
     rw [List.foldl_cons, ih]
     cases acc with
-    | mk _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+    | mk _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
       simp only [addFlagStats, combineFamilyStats, summarizeFlags, List.length_cons, List.filter_cons, minWinnerBits]
       congr 1
       · omega
@@ -365,9 +404,9 @@ theorem summarizeFlags_eq_foldl (name : String) (fs : List AutomatedModelFlags) 
     summarizeFlags name fs = fs.foldl addFlagStats (emptyFamilyStats name) := by
   rw [foldl_addFlagStats_eq_combine]
   cases h : summarizeFlags "" fs with
-  | mk _ b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17 =>
+  | mk _ b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17 b18 =>
     have hname : summarizeFlags name fs =
-        ⟨name, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := by
+        ⟨name, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18⟩ := by
       unfold summarizeFlags at h ⊢; cases h; rfl
     rw [hname]; simp [combineFamilyStats, emptyFamilyStats, minOptNat]
 
@@ -418,11 +457,20 @@ lemma fastBaseOutcome_eq_translateLieModel_of_gauge_ne {m : LieModelSpec}
   | translated _ _ _ => rfl
   | cannotScore _ => simp [patiSalamGate_eq_none_of_gauge_ne hne]
 
+lemma fastForcesPS_eq_false_of_gauge_ne {m : LieModelSpec} (hne : m.gauge ≠ patiSalamGroup) :
+    fastForcesPS m = false := by
+  unfold fastForcesPS
+  cases translateLieModel m with
+  | translated _ _ _ => rfl
+  | cannotScore _ => simp [patiSalamGate_eq_none_of_gauge_ne hne]
+
 def mkSM3 (f : SM3FermionTag) (sc : List SMExtScalarTag) : LieModelSpec :=
   ⟨smGroup, 0, f.fermions, [], sc.map SMExtScalarTag.toSpec⟩
 
 private def expectedSM3Gate (f : SM3FermionTag) (sc : List SMExtScalarTag) : Bool :=
-  match f with | .sm3_0 | .sm3VLQuark => sc.contains .tripletY1 | .sm3_1 | .sm3_2 | .sm3_3 | .sm3VLLep => sc != []
+  match f with
+  | .sm3_0 | .sm3VLQuark => sc.contains .tripletY1 || (sc.contains .zeeBabuH && sc.contains .zeeBabuK)
+  | .sm3_1 | .sm3_2 | .sm3_3 | .sm3VLLep => sc != []
 
 private def sm3TrOk (f : SM3FermionTag) (sc : List SMExtScalarTag) (o : TranslationOutcome) : Bool :=
   match o with
@@ -435,58 +483,75 @@ private lemma sm3_af (f : SM3FermionTag) (hf : f ∈ allSM3Fermions) : IsReducti
   multiGroupStructuralMenu.allAnomalyFree (mkSM3 f []) ((mem_multiGroupMenu_iff _).mpr (Or.inl ⟨f, hf, [], by decide, rfl⟩))
 
 private lemma sm3_tr_0 (sc : List SMExtScalarTag) (hsc : sc ∈ sm3ScalarSectors) : sm3TrOk .sm3_0 sc (translateLieModel (mkSM3 .sm3_0 sc)) = true := by
-  have hAF := sm3_af .sm3_0 (by decide); simp only [sm3ScalarSectors, allSMExtScalars, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hsc
+  have hAF := sm3_af .sm3_0 (by decide); simp only [sm3ScalarSectors, List.mem_cons, List.not_mem_nil, or_false] at hsc
   rcases hsc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (unfold mkSM3; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_pos rfl, dif_pos (by decide : 1 ≤ smGroup.numU1)]; clear hAF; decide +kernel)
 private lemma sm3_tr_1 (sc : List SMExtScalarTag) (hsc : sc ∈ sm3ScalarSectors) : sm3TrOk .sm3_1 sc (translateLieModel (mkSM3 .sm3_1 sc)) = true := by
-  have hAF := sm3_af .sm3_1 (by decide); simp only [sm3ScalarSectors, allSMExtScalars, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hsc
+  have hAF := sm3_af .sm3_1 (by decide); simp only [sm3ScalarSectors, List.mem_cons, List.not_mem_nil, or_false] at hsc
   rcases hsc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (unfold mkSM3; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_pos rfl, dif_pos (by decide : 1 ≤ smGroup.numU1)]; clear hAF; decide +kernel)
 private lemma sm3_tr_2 (sc : List SMExtScalarTag) (hsc : sc ∈ sm3ScalarSectors) : sm3TrOk .sm3_2 sc (translateLieModel (mkSM3 .sm3_2 sc)) = true := by
-  have hAF := sm3_af .sm3_2 (by decide); simp only [sm3ScalarSectors, allSMExtScalars, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hsc
+  have hAF := sm3_af .sm3_2 (by decide); simp only [sm3ScalarSectors, List.mem_cons, List.not_mem_nil, or_false] at hsc
   rcases hsc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (unfold mkSM3; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_pos rfl, dif_pos (by decide : 1 ≤ smGroup.numU1)]; clear hAF; decide +kernel)
 private lemma sm3_tr_3 (sc : List SMExtScalarTag) (hsc : sc ∈ sm3ScalarSectors) : sm3TrOk .sm3_3 sc (translateLieModel (mkSM3 .sm3_3 sc)) = true := by
-  have hAF := sm3_af .sm3_3 (by decide); simp only [sm3ScalarSectors, allSMExtScalars, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hsc
+  have hAF := sm3_af .sm3_3 (by decide); simp only [sm3ScalarSectors, List.mem_cons, List.not_mem_nil, or_false] at hsc
   rcases hsc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (unfold mkSM3; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_pos rfl, dif_pos (by decide : 1 ≤ smGroup.numU1)]; clear hAF; decide +kernel)
 private lemma sm3_tr_vlLep (sc : List SMExtScalarTag) (hsc : sc ∈ sm3ScalarSectors) : (translateLieModel (mkSM3 .sm3VLLep sc)).isTranslated = true ∧ (sc ≠ [] → 172 ≤ descriptionLength (mkSM3 .sm3VLLep sc)) := by
-  have hAF := sm3_af .sm3VLLep (by decide); simp only [sm3ScalarSectors, allSMExtScalars, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hsc
+  have hAF := sm3_af .sm3VLLep (by decide); simp only [sm3ScalarSectors, List.mem_cons, List.not_mem_nil, or_false] at hsc
   rcases hsc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (unfold mkSM3; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_pos rfl, dif_pos (by decide : 1 ≤ smGroup.numU1)]; clear hAF; decide +kernel)
 private lemma sm3_tr_vlQuark (sc : List SMExtScalarTag) (hsc : sc ∈ sm3ScalarSectors) : (translateLieModel (mkSM3 .sm3VLQuark sc)).isTranslated = true ∧ (sc ≠ [] → 172 ≤ descriptionLength (mkSM3 .sm3VLQuark sc)) := by
-  have hAF := sm3_af .sm3VLQuark (by decide); simp only [sm3ScalarSectors, allSMExtScalars, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hsc
+  have hAF := sm3_af .sm3VLQuark (by decide); simp only [sm3ScalarSectors, List.mem_cons, List.not_mem_nil, or_false] at hsc
   rcases hsc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (unfold mkSM3; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_pos rfl, dif_pos (by decide : 1 ≤ smGroup.numU1)]; clear hAF; decide +kernel)
 
 def expectedSM3Flags (f : SM3FermionTag) (sc : List SMExtScalarTag) : AutomatedModelFlags :=
   let m := mkSM3 f sc; let db := descriptionLength m; let vac := compileVacuumSSB m
   let viable := vac.status.isViable; let beats := viable && expectedSM3Gate f sc && decide (db ≤ 171)
-  let clean := beats && vac.custodialTreeExact && !sc.contains .leptoquarkS1 && (sc != [.higgs, .higgs])
+  let clean := beats && vac.custodialTreeExact && !sc.contains .leptoquarkS1 &&
+    !sc.contains .diquark6 && (sc != [.higgs, .higgs])
   ⟨db, vac.status, vac.custodialTreeExact, true, true, f == .sm3_3, viable, viable, beats, clean⟩
 
 private lemma sm3_pheno_checks :
-    (∀ f ∈ ([.sm3_1, .sm3_2, .sm3_3] : List SM3FermionTag),
+    (∀ f ∈ ([.sm3_0, .sm3_1, .sm3_2, .sm3_3] : List SM3FermionTag),
       ∀ sc ∈ ([ [.higgs, .leptoquarkS1], [.higgs, .diquark6] ] : List (List SMExtScalarTag)),
-        hasColoredScalarProtonDecayRisk (mkSM3 f sc) = sc.contains .leptoquarkS1) ∧
+        hasColoredScalarProtonDecayRisk (mkSM3 f sc) = sc.contains .leptoquarkS1 ∧
+        hasColoredDiquarkRisk (mkSM3 f sc) = true) ∧
     (∀ f ∈ ([.sm3_1, .sm3_2, .sm3_3] : List SM3FermionTag),
       hasTreeLevelFCNC (mkSM3 f [.higgs, .higgs]) = true) := by
-  refine ⟨fun f hf3 sc hsc2 => ?_, fun f hf3 => ?_⟩
-  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hf3 hsc2
-    rcases hf3 with rfl | rfl | rfl <;> (rcases hsc2 with rfl | rfl <;> decide +kernel)
+  refine ⟨fun f hf4 sc hsc2 => ?_, fun f hf3 => ?_⟩
+  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hf4 hsc2
+    rcases hf4 with rfl | rfl | rfl | rfl <;> (rcases hsc2 with rfl | rfl <;> decide +kernel)
   · simp only [List.mem_cons, List.not_mem_nil, or_false] at hf3
     rcases hf3 with rfl | rfl | rfl <;> decide +kernel
 
-private lemma sm3_aux_props :
-    (∀ f ∈ allSM3Fermions, ∀ sc ∈ sm3ScalarSectors, passesSpinZ4ModelFilter (mkSM3 f sc) = (f == .sm3_3)) ∧
-    (∀ f ∈ allSM3Fermions, ∀ sc ∈ sm3ScalarSectors, (ewHiggsScalarIdxs (mkSM3 f sc)).length ≤ 1 ↔ sc ≠ [.higgs, .higgs]) ∧
-    (∀ f ∈ allSM3Fermions, (compileVacuumSSB (mkSM3 f [])).status.isViable = false) ∧
-    (∀ f ∈ ([.sm3_0, .sm3_1, .sm3_2, .sm3_3] : List SM3FermionTag), ∀ sc ∈ sm3ScalarSectors,
-      ((compileVacuumSSB (mkSM3 f sc)).status.isViable && expectedSM3Gate f sc &&
-        decide (descriptionLength (mkSM3 f sc) ≤ 171) && (compileVacuumSSB (mkSM3 f sc)).custodialTreeExact) = true →
-      f ∈ ([.sm3_1, .sm3_2, .sm3_3] : List SM3FermionTag) ∧
-      (sc ∈ ([ [.higgs], [.higgs, .higgs], [.higgs, .zeeBabuK] ] : List (List SMExtScalarTag)) ∨
-       sc ∈ ([ [.higgs, .leptoquarkS1], [.higgs, .diquark6] ] : List (List SMExtScalarTag)))) := by
+private lemma sm3_aux_z4 :
+    ∀ f ∈ allSM3Fermions, ∀ sc ∈ sm3ScalarSectors, passesSpinZ4ModelFilter (mkSM3 f sc) = (f == .sm3_3) := by
   decide +kernel
 
+private lemma sm3_aux_ew :
+    ∀ f ∈ allSM3Fermions, ∀ sc ∈ sm3ScalarSectors,
+      (ewHiggsScalarIdxs (mkSM3 f sc)).length ≤ 1 ↔ sc ≠ [.higgs, .higgs] := by
+  decide +kernel
+
+private lemma sm3_aux_nil_z6 :
+    (∀ f ∈ allSM3Fermions, (compileVacuumSSB (mkSM3 f [])).status.isViable = false) ∧
+    (∀ f ∈ allSM3Fermions, ∀ sc ∈ sm3ScalarSectors, hasSMZ6FractionalScalar (mkSM3 f sc) = false) := by
+  refine ⟨by decide +kernel, fun f hf sc hsc => ?_⟩
+  simp only [allSM3Fermions, List.mem_cons, List.not_mem_nil, or_false] at hf
+  rcases hf with rfl | rfl | rfl | rfl | rfl | rfl <;> (revert sc hsc; decide +kernel)
+
+private lemma sm3_aux_cust :
+    ∀ f ∈ ([.sm3_0, .sm3_1, .sm3_2, .sm3_3] : List SM3FermionTag), ∀ sc ∈ sm3ScalarSectors,
+      ((compileVacuumSSB (mkSM3 f sc)).status.isViable && expectedSM3Gate f sc &&
+        decide (descriptionLength (mkSM3 f sc) ≤ 171) && (compileVacuumSSB (mkSM3 f sc)).custodialTreeExact) = true →
+      (sc = [.higgs, .higgs] → f ∈ ([.sm3_1, .sm3_2, .sm3_3] : List SM3FermionTag)) ∧
+      (sc ∈ ([ [.higgs], [.higgs, .higgs], [.higgs, .zeeBabuH, .zeeBabuK] ] : List (List SMExtScalarTag)) ∨
+       sc ∈ ([ [.higgs, .leptoquarkS1], [.higgs, .diquark6] ] : List (List SMExtScalarTag))) := by
+  intro f hf
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
+  rcases hf with rfl | rfl | rfl | rfl <;> decide +kernel
+
 private lemma sm3_uncolored_trivial (sc : List SMExtScalarTag)
-    (hUnc : sc ∈ ([ [.higgs], [.higgs, .higgs], [.higgs, .zeeBabuK] ] : List (List SMExtScalarTag))) :
+    (hUnc : sc ∈ ([ [.higgs], [.higgs, .higgs], [.higgs, .zeeBabuH, .zeeBabuK] ] : List (List SMExtScalarTag))) :
     (∀ s ∈ sc.map SMExtScalarTag.toSpec, isTrivialRep (.su 3) (s.reps ⟨0, by decide⟩) = true) ∧
-    sc.contains .leptoquarkS1 = false := by
+    sc.contains .leptoquarkS1 = false ∧ sc.contains .diquark6 = false := by
   revert sc hUnc; decide +kernel
 
 lemma sm3_fastFlags_eq (f : SM3FermionTag) (hf : f ∈ allSM3Fermions)
@@ -495,14 +560,16 @@ lemma sm3_fastFlags_eq (f : SM3FermionTag) (hf : f ∈ allSM3Fermions)
   have hnePS : (mkSM3 f sc).gauge ≠ patiSalamGroup := by show smGroup ≠ patiSalamGroup; decide
   have hW : passesGlobalAnomalyFilter (mkSM3 f sc) = true :=
     multiGroupStructuralMenu_allGlobalAnomalyFree _ ((mem_multiGroupMenu_iff _).mpr (Or.inl ⟨f, hf, sc, hsc, rfl⟩))
-  have hZ4 : passesSpinZ4ModelFilter (mkSM3 f sc) = (f == .sm3_3) := sm3_aux_props.1 f hf sc hsc
-  have hEw : (ewHiggsScalarIdxs (mkSM3 f sc)).length ≤ 1 ↔ sc ≠ [.higgs, .higgs] := sm3_aux_props.2.1 f hf sc hsc
-  have hNilV : (compileVacuumSSB (mkSM3 f [])).status.isViable = false := sm3_aux_props.2.2.1 f hf
+  have hZ4 : passesSpinZ4ModelFilter (mkSM3 f sc) = (f == .sm3_3) := sm3_aux_z4 f hf sc hsc
+  have hEw : (ewHiggsScalarIdxs (mkSM3 f sc)).length ≤ 1 ↔ sc ≠ [.higgs, .higgs] := sm3_aux_ew f hf sc hsc
+  have hNilV : (compileVacuumSSB (mkSM3 f [])).status.isViable = false := sm3_aux_nil_z6.1 f hf
+  have hZ6 : hasSMZ6FractionalScalar (mkSM3 f sc) = false := sm3_aux_nil_z6.2 f hf sc hsc
+  have hFPS : fastForcesPS (mkSM3 f sc) = false := fastForcesPS_eq_false_of_gauge_ne hnePS
   have hLow : f ∈ ([.sm3_0, .sm3_1, .sm3_2, .sm3_3] : List SM3FermionTag) →
       sm3TrOk f sc (translateLieModel (mkSM3 f sc)) = true → fastFlagsOf (mkSM3 f sc) = expectedSM3Flags f sc := by
     intro hf4 hok
     unfold fastFlagsOf expectedSM3Flags
-    rw [fastBaseOutcome_eq_translateLieModel_of_gauge_ne hnePS, hW, hZ4]
+    rw [fastBaseOutcome_eq_translateLieModel_of_gauge_ne hnePS, hW, hZ4, hZ6, hFPS]
     dsimp only [beatsDirectBaselineOf]
     cases htl : translateLieModel (mkSM3 f sc) with
     | cannotScore _ => simp [sm3TrOk, htl] at hok
@@ -516,21 +583,33 @@ lemma sm3_fastFlags_eq (f : SM3FermionTag) (hf : f ∈ allSM3Fermions)
         simp only [hgate, hcn, directMdlBitHorizon, ← Bool.and_assoc]; congr 1
         by_cases hCust : ((compileVacuumSSB (mkSM3 f sc)).status.isViable && expectedSM3Gate f sc &&
             decide (descriptionLength (mkSM3 f sc) ≤ 171) && (compileVacuumSSB (mkSM3 f sc)).custodialTreeExact) = true
-        · have hf3 := sm3_aux_props.2.2.2 f hf4 sc hsc hCust
+        · have hf3 := sm3_aux_cust f hf4 sc hsc hCust
           simp only [Bool.and_eq_true] at hCust
-          have hcp : hasColoredScalarProtonDecayRisk (mkSM3 f sc) = sc.contains .leptoquarkS1 := by
+          have hcp : hasColoredScalarProtonDecayRisk (mkSM3 f sc) = sc.contains .leptoquarkS1 ∧
+              hasColoredDiquarkRisk (mkSM3 f sc) = (sc.contains .leptoquarkS1 || sc.contains .diquark6) := by
             rcases hf3.2 with hUnc | hCol
-            · obtain ⟨hno, hfalse⟩ := sm3_uncolored_trivial sc hUnc
-              rw [hasColoredScalarProtonDecayRisk_eq_false_of_no_colored_sm (mkSM3 f sc) rfl hno, hfalse]
-            · exact sm3_pheno_checks.1 f hf3.1 sc hCol
-          simp only [hCust.1.1.1, hCust.1.1.2, hCust.1.2, hCust.2, hcp, Bool.true_and, Bool.and_true]
+            · obtain ⟨hno, hflq, hfdq⟩ := sm3_uncolored_trivial sc hUnc
+              refine ⟨?_, ?_⟩
+              · rw [hasColoredScalarProtonDecayRisk_eq_false_of_no_colored_sm (mkSM3 f sc) rfl hno, hflq]
+              · rw [hasColoredDiquarkRisk_eq_false_of_no_colored_sm (mkSM3 f sc) rfl hno, hflq, hfdq]; rfl
+            · obtain ⟨hp, hd⟩ := sm3_pheno_checks.1 f hf4 sc hCol
+              have hor : (sc.contains .leptoquarkS1 || sc.contains .diquark6) = true := by
+                simp only [List.mem_cons, List.not_mem_nil, or_false] at hCol
+                rcases hCol with rfl | rfl <;> decide
+              exact ⟨hp, hd.trans hor.symm⟩
+          simp only [hCust.1.1.1, hCust.1.1.2, hCust.1.2, hCust.2, hcp.1, hcp.2, Bool.not_false,
+            Bool.true_and, Bool.and_true]
           by_cases hlp : sc.contains .leptoquarkS1 = true
           · rw [hlp]; simp
-          · simp only [Bool.eq_false_iff.mpr hlp, Bool.not_false, ↓reduceIte, Bool.true_and]
-            by_cases h2h : sc = [.higgs, .higgs]
-            · have hnot : ¬ (ewHiggsScalarIdxs (mkSM3 f sc)).length ≤ 1 := by rw [hEw]; exact not_not.mpr h2h
-              subst h2h; simp [hnot, sm3_pheno_checks.2 f hf3.1]
-            · simp [hEw.mpr h2h, bne_iff_ne.mpr h2h]
+          · by_cases hdq : sc.contains .diquark6 = true
+            · rw [Bool.eq_false_iff.mpr hlp, hdq]; simp
+            · simp only [Bool.eq_false_iff.mpr hlp, Bool.eq_false_iff.mpr hdq,
+                Bool.or_false, Bool.not_false, ↓reduceIte, Bool.true_and]
+              by_cases h2h : sc = [.higgs, .higgs]
+              · have hnot : ¬ (ewHiggsScalarIdxs (mkSM3 f sc)).length ≤ 1 := by rw [hEw]; exact not_not.mpr h2h
+                have hf123 := hf3.1 h2h
+                subst h2h; simp [hnot, sm3_pheno_checks.2 f hf123]
+              · simp [hEw.mpr h2h, bne_iff_ne.mpr h2h]
         · simp [Bool.eq_false_iff.mpr hCust]
   have hHigh : (translateLieModel (mkSM3 f sc)).isTranslated = true →
       (sc ≠ [] → 172 ≤ descriptionLength (mkSM3 f sc)) → fastFlagsOf (mkSM3 f sc) = expectedSM3Flags f sc := by
@@ -565,11 +644,11 @@ lemma sm3_fastFlags_eq (f : SM3FermionTag) (hf : f ∈ allSM3Fermions)
 
 /-- **Certified `SM3` Extended Family Summary (`48` models):** `42` viable vacua (`30` custodial +
 `12` non-custodial triplet), `6` scalar-free `noEWSBScalar`, `48` Witten-safe, `8` `Spin-ℤ₄`-safe,
-`42` direct-scoreable, `22` direct-baseline winners (min `145` bits), `9` clean pheno survivors,
-and `3` `Spin-ℤ₄`-clean survivors. -/
+`42` direct-scoreable, `23` direct-baseline winners (`7` `Spin-ℤ₄`-safe; min `145` bits), `7` clean
+pheno survivors (`0..3 ν_R` Zee–Babu and `1..3 ν_R` minimal SM), and `2` `Spin-ℤ₄`-clean survivors. -/
 theorem sm3Family_stats_certified :
     automatedMultiGroupReport.sm3Stats =
-      ⟨"SM3 Extended", 48, 48, 8, 30, 12, 42, 6, 0, 0, 48, 42, 42, 22, 7, 9, 3, some 145⟩ := by
+      ⟨"SM3 Extended", 48, 48, 8, 30, 12, 42, 6, 0, 0, 0, 48, 42, 42, 23, 7, 7, 2, some 145⟩ := by
   change summarizeAutomatedFamily "SM3 Extended" sm3ExtendedModels = _
   rw [summarizeAutomatedFamily_eq_fast]
   have hmap : sm3ExtendedModels.map fastFlagsOf =

@@ -147,9 +147,50 @@ def hasColoredScalarProtonDecayRisk (m : LieModelSpec) : Bool :=
     m.scalars.any fun s => so10ScalarHasEWDoublet (s.reps i0)
   else false
 
+/-- **Colored-Diquark Risk Classifier:** `true` iff an `SU(3) × SU(2) × U(1)^r` model contains
+a colored scalar with a gauge-invariant diquark (`Q Q`) Yukawa contraction (subject to LHC dijet
+resonance, `ΔF = 2` meson-mixing, and `ΔB = 2` bounds). -/
+def hasColoredDiquarkRisk (m : LieModelSpec) : Bool :=
+  if hF : m.gauge.simpleFactors = [.su 3, .su 2] then
+    let i3 : Fin m.gauge.simpleFactors.length := ⟨0, by rw [hF]; decide⟩
+    let yuks := m.compiledYukawas
+    let colScIdxs := (List.range m.scalars.length).filter fun j =>
+      match m.scalars[j]? with | some s => !isTrivialRep (.su 3) (s.reps i3) | none => false
+    let isQ (i : ℕ) : Bool := match m.fermions[i]? with | some f => !isTrivialRep (.su 3) (f.reps i3) | none => false
+    colScIdxs.any fun sIdx =>
+      let hits (sr : ScalarRef) := sr == .scalar sIdx || sr == .scalarConj sIdx
+      yuks.any (fun t => hits t.scalarRef && isQ t.leftIdx && isQ t.rightIdx)
+  else false
+
+/-- **SM/`ℤ₆` Scalar Charge-Integrality Classifier:** `true` iff an `SU(3) × SU(2) × U(1)^r` model
+contains a scalar multiplet violating the `SM / ℤ₆` congruence `2 t₃ + 3 (2I mod 2) + 6Y ≡ 0 (mod 6)`
+(in units of the lepton-doublet hypercharge `q_L`), producing fractionally charged color-singlet
+bound states. -/
+def hasSMZ6FractionalScalar (m : LieModelSpec) : Bool :=
+  if hF : m.gauge.simpleFactors = [.su 3, .su 2] then
+    if hU : 1 ≤ m.gauge.numU1 then
+      let i3 : Fin m.gauge.simpleFactors.length := ⟨0, by rw [hF]; decide⟩
+      let i2 : Fin m.gauge.simpleFactors.length := ⟨1, by rw [hF]; decide⟩
+      let u0 : Fin m.gauge.numU1 := ⟨0, hU⟩
+      let lIdxs := (smLeptonSolverIndices m hF hU).1
+      let qL : ℤ := match lIdxs.head? with
+        | some i => (match m.fermions[i]? with | some f => f.u1Charges u0 | none => 0)
+        | none => 0
+      if qL == 0 then false
+      else
+        m.scalars.any fun s =>
+          let t3 : ℤ := ((suNormPart 3 (s.reps i3)).sum % 3 : ℕ)
+          let twoI : ℤ := ((suDynkinLabels 2 (s.reps i2)).getD 0 0 % 2 : ℕ)
+          let qY : ℤ := s.u1Charges u0
+          (qL * (2 * t3 + 3 * twoI) - 3 * qY) % (6 * qL) != 0
+    else false
+  else false
+
 /-- **Tree-Level CLFV Classifier:** `true` iff lepton flavor is violated at tree level by `≥ 2`
 scalars coupling to the same charged-lepton species pair, an `SU(2)_L` triplet (or higher
-`twoI ≥ 2`) scalar coupling to leptons, or a coupled vector-like / exotic charged lepton. -/
+`twoI ≥ 2`) scalar coupling to leptons, a doubly-charged `SU(2)_L`-singlet scalar (`|Y| = 2`)
+coupling to right-handed charged leptons (`e^c e^c k⁻⁻`, mediating tree-level `μ → 3e`), or a
+coupled vector-like / exotic charged lepton. -/
 def hasTreeLevelCLFV (m : LieModelSpec) : Bool :=
   if hF : m.gauge.simpleFactors = [.su 3, .su 2] then
     if hU : 1 ≤ m.gauge.numU1 then
@@ -182,10 +223,18 @@ def hasTreeLevelCLFV (m : LieModelSpec) : Bool :=
             | none => false
             | some s => isTrivialRep (.su 3) (s.reps i3) && decide (2 ≤ (suDynkinLabels 2 (s.reps i2)).getD 0 0) &&
                 (stdL t.leftIdx || stdE t.leftIdx) && (stdL t.rightIdx || stdE t.rightIdx)
+      let doublyChargedLep := yuks.any fun t =>
+        match scalarRefIdx? t.scalarRef with
+        | none => false
+        | some j => match m.scalars[j]? with
+            | none => false
+            | some s => isTrivialRep (.su 3) (s.reps i3) && (suDynkinLabels 2 (s.reps i2)).getD 0 0 == 0 &&
+                ((s.u1Charges u0 : ℚ) == -(4 * qL) || (s.u1Charges u0 : ℚ) == 4 * qL) &&
+                stdE t.leftIdx && stdE t.rightIdx
       let vlLepCoupled := yuks.any fun t =>
         (exoticChargedLep t.leftIdx && (stdL t.rightIdx || stdE t.rightIdx)) ||
         (exoticChargedLep t.rightIdx && (stdL t.leftIdx || stdE t.leftIdx))
-      multiDoubletLep || tripletLep || vlLepCoupled
+      multiDoubletLep || tripletLep || doublyChargedLep || vlLepCoupled
     else false
   else hasTreeLevelFCNC m
 
@@ -272,7 +321,10 @@ def PatiSalamGateResult.toGroupTheorySignature (r : PatiSalamGateResult) : Group
 
 /-- **Algorithmic Pati–Salam Translator Gate (`patiSalamGate`):** inspects `SU(4) × SU(2)_L × SU(2)_R`
 anomaly cancellation, `(4, 2, 1) + (4̄, 1, 2)` chiral matter, PS-breaking scalars (`(10, 1, 3)` or
-`(4, 1, 2)`), and EW bidoublet `(1, 2, 2)` without model-name matching. -/
+`(4, 1, 2)`), and EW bidoublets `(1, 2, 2)` / `(15, 2, 2)` without model-name matching. Sets
+`forcesDiracMassRelations := !(hasBidoub && has15Bidoub)` because any number of `(1, 2, 2)`
+bidoublets alone still enforces `M_e = M_d` and `M_ν^D = M_u`, while `(15, 2, 2)` alone enforces
+`M_e = -3 M_d`; breaking the rigid quark–lepton mass ratios requires both `(1, 2, 2)` and `(15, 2, 2)`. -/
 def patiSalamGate (m : LieModelSpec) : Option PatiSalamGateResult :=
   if hPS : m.gauge = patiSalamGroup then
     if !decide (IsReductiveAnomalyFree m.gauge m.fermions) then none
@@ -297,7 +349,7 @@ def patiSalamGate (m : LieModelSpec) : Option PatiSalamGateResult :=
         let rho : CustodialRhoPred :=
           if scs.any isPSLeftTriplet then .allowedExtraVevDial "SU(2)_L triplet VEV v_L"
           else .custodialDoubletsOnly
-        some ⟨.exactZeroDials, true, hasBidoub && !has15Bidoub, hasDeltaR, nuS, .forbidden, rho⟩
+        some ⟨.exactZeroDials, true, !(hasBidoub && has15Bidoub), hasDeltaR, nuS, .forbidden, rho⟩
   else none
 
 /-! ## 3. Extended Algorithmic Translator (`translateGeneralLieModel`) & Signature Invariance -/
@@ -310,6 +362,8 @@ structure GeneralSignature where
   treeLevelFCNC            : Bool
   treeLevelCLFV            : Bool
   coloredScalarProtonDecay : Bool
+  coloredDiquarkRisk       : Bool
+  smZ6FractionalScalar     : Bool
   masslessFermionCount     : ℕ
   isPatiSalam              : Bool
   forcesPSMassRelations    : Bool
@@ -338,24 +392,29 @@ def GeneralTranslationOutcome.toBaseOutcome : GeneralTranslationOutcome → Tran
 def GeneralTranslationOutcome.toTranslatorVerdict (o : GeneralTranslationOutcome) : TranslatorVerdict :=
   o.toBaseOutcome.toTranslatorVerdict
 
+def GeneralTranslationOutcome.forcesPSMassRelations : GeneralTranslationOutcome → Bool
+  | .cannotScore _ _ => false | .translated s => s.forcesPSMassRelations
+
 /-- **Extended Algorithmic General Translator:** preserves every `translateLieModel` verdict,
 adds Pati–Salam (`SU(4) × SU(2)_L × SU(2)_R`), and enriches every model with its compiled
-`LagrangianBudget`, tree-level FCNC/CLFV/proton-decay flags, and massless-fermion count. -/
+`LagrangianBudget`, tree-level FCNC/CLFV/proton-decay/diquark/`SM/ℤ₆` flags, and massless-fermion count. -/
 def translateGeneralLieModel (m : LieModelSpec) : GeneralTranslationOutcome :=
   let budget := compileLagrangianBudget m
   let fcnc := hasTreeLevelFCNC m
   let clfv := hasTreeLevelCLFV m
   let colP := hasColoredScalarProtonDecayRisk m
+  let colD := hasColoredDiquarkRisk m
+  let z6Fr := hasSMZ6FractionalScalar m
   let mless := masslessChiralFermionCount m
   match translateLieModel m with
   | .translated baseSig td ef =>
-      .translated ⟨baseSig, td, ef, fcnc, clfv, colP, mless, false, false, budget⟩
+      .translated ⟨baseSig, td, ef, fcnc, clfv, colP, colD, z6Fr, mless, false, false, budget⟩
   | .cannotScore reason =>
       match patiSalamGate m with
       | some ps =>
           let baseSig := ps.toGroupTheorySignature
           .translated ⟨baseSig, baseSig.chargeNeutrality.directDials, baseSig.extraFreeParamCount,
-            fcnc, clfv, colP, mless, true, ps.forcesDiracMassRelations, budget⟩
+            fcnc, clfv, colP, colD, z6Fr, mless, true, ps.forcesDiracMassRelations, budget⟩
       | none => .cannotScore reason budget
 
 /-- **Universal Compatibility Theorem:** on EVERY `LieModelSpec` scored by `translateLieModel`,
@@ -464,6 +523,30 @@ def smZ2ProtectedLeptoquarkModel : LieModelSpec :=
    [⟨false, ![hwTrivial, hwSUFund], ![3], ![false]⟩,
     ⟨false, ![hwSUAntifund 3, hwTrivial], ![2], ![true]⟩]⟩
 
+/-- 3-generation Pati–Salam with both `(1, 2, 2)` and `(15, 2, 2)` bidoublets plus `Δ_R ~ (10, 1, 3)`
+(splits `M_e ≠ M_d` and `M_ν^D ≠ M_u`, clearing `forcesDiracMassRelations`). -/
+def patiSalam3GenTwoBidoubletModel : LieModelSpec :=
+  ⟨patiSalamGroup, 0, patiSalamSpec ++ patiSalamSpec ++ patiSalamSpec, [],
+   [⟨false, ![hwTrivial, hwSUFund, hwSUFund], Fin.elim0, Fin.elim0⟩,
+    ⟨false, ![hwSUAdjoint 4, hwSUFund, hwSUFund], Fin.elim0, Fin.elim0⟩,
+    ⟨false, ![hwSUSym2, hwTrivial, hwSUSym2], Fin.elim0, Fin.elim0⟩]⟩
+
+/-- 1-generation SM + color-sextet diquark `(6, 1, -2/3)` (`SM/ℤ₆`-clean, `d^c d^c` diquark Yukawa). -/
+def smColoredDiquark6Model : LieModelSpec :=
+  ⟨smGroup, 0, attachSM smHypercharge, [],
+   sm1Higgs ++ [⟨false, ![hwSUSym2, hwTrivial], ![-4], Fin.elim0⟩]⟩
+
+/-- 1-generation SM + fractionally charged color-sextet scalar `(6, 1, +2/3)` (`SM/ℤ₆` violation). -/
+def smFractionalSextetDecoyModel : LieModelSpec :=
+  ⟨smGroup, 0, attachSM smHypercharge, [],
+   sm1Higgs ++ [⟨false, ![hwSUSym2, hwTrivial], ![4], Fin.elim0⟩]⟩
+
+/-- 3-generation SM + Zee–Babu charged scalars `h⁺(1, 1, +1) + k⁺⁺(1, 1, +2)` (tree-level `μ → 3e` CLFV via `e^c e^c k⁻⁻`). -/
+def sm3GenZeeBabuCLFVModel : LieModelSpec :=
+  ⟨smGroup, 0, sm3GenTranslatorModel.fermions, [],
+   sm1Higgs ++ [⟨false, ![hwTrivial, hwTrivial], ![6], Fin.elim0⟩,
+                ⟨false, ![hwTrivial, hwTrivial], ![12], Fin.elim0⟩]⟩
+
 /-- 1-generation SM + vector-like lepton doublet pair `(1, 2, -1/2) ⊕ (1, 2, +1/2)`. -/
 def smVectorLikeLeptonModel : LieModelSpec :=
   ⟨smGroup, 0,
@@ -503,6 +586,7 @@ theorem generalModelTranslator_benchmark_suite :
     (IsReductiveAnomalyFree patiSalam3GenModel.gauge patiSalam3GenModel.fermions ∧
      patiSalamGate patiSalam3GenModel = some ⟨.exactZeroDials, true, true, false, .diracOnly, .forbidden, .custodialDoubletsOnly⟩ ∧
      patiSalamGate patiSalam3GenDeltaRModel = some ⟨.exactZeroDials, true, true, true, .majoranaAllowed, .forbidden, .custodialDoubletsOnly⟩ ∧
+     patiSalamGate patiSalam3GenTwoBidoubletModel = some ⟨.exactZeroDials, true, false, true, .majoranaAllowed, .forbidden, .custodialDoubletsOnly⟩ ∧
      (translateGeneralLieModel patiSalam3GenModel).isTranslated = true ∧
      (translateLieModel patiSalam3GenModel).isTranslated = false ∧
      masslessChiralFermionCount patiSalam3GenModel = 0) ∧
@@ -512,12 +596,23 @@ theorem generalModelTranslator_benchmark_suite :
      hasTreeLevelCLFV smDecoupledSterileModel = false) ∧
     (IsReductiveAnomalyFree smColoredTripletScalarModel.gauge smColoredTripletScalarModel.fermions ∧
      hasColoredScalarProtonDecayRisk smColoredTripletScalarModel = true ∧
+     hasColoredDiquarkRisk smColoredTripletScalarModel = true ∧
+     hasSMZ6FractionalScalar smColoredTripletScalarModel = false ∧
      hasColoredScalarProtonDecayRisk smZ2ProtectedLeptoquarkModel = false ∧
+     hasColoredDiquarkRisk smZ2ProtectedLeptoquarkModel = false ∧
+     hasColoredScalarProtonDecayRisk smColoredDiquark6Model = false ∧
+     hasColoredDiquarkRisk smColoredDiquark6Model = true ∧
+     hasSMZ6FractionalScalar smColoredDiquark6Model = false ∧
+     hasSMZ6FractionalScalar smFractionalSextetDecoyModel = true ∧
      hasColoredScalarProtonDecayRisk sm1GenModel = false ∧
+     hasColoredDiquarkRisk sm1GenModel = false ∧
+     hasSMZ6FractionalScalar sm1GenModel = false ∧
      IsReductiveAnomalyFree smVectorLikeLeptonModel.gauge smVectorLikeLeptonModel.fermions ∧
      hasTreeLevelCLFV smVectorLikeLeptonModel = true ∧
      hasTreeLevelCLFV smTripletHiggsModel = true ∧
      hasTreeLevelCLFV smTypeIIISeesawModel = true ∧
+     hasTreeLevelCLFV sm3GenZeeBabuCLFVModel = true ∧
+     hasTreeLevelCLFV sm1GenChargedSingletTest = false ∧
      hasTreeLevelCLFV sm1GenModel = false) := by
   decide +kernel
 

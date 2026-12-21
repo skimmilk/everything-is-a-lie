@@ -27,9 +27,9 @@ Integrates the four provenance-separated layers of the Occam predictivity compil
    `kraftSum < 1`, `remainingAlpha > 0`, and infinite-tail family-wise chance-fit bounds `< 0.05`.
 2. **SSB, Vacuum Stability, & General Tree-Level Translator (`SSBAndVacuumCompiler`,
    `GeneralModelTranslator`, `AutomatedMultiGroupOccamRun`, `ThreeGenOccamBenchmark`,
-   `CosmologyOccamRun`):** `180 / 360` viable SM-preserving vacua (`168` custodial + `12`
-   non-custodial triplet), `180` scored (`+12` Pati–Salam coverage gain), `115` beating the
-   `rawDirect` baseline, `21` clean-pheno survivors (`15` `Spin-ℤ₄`-clean), Li (1974) `SU(5)`
+   `CosmologyOccamRun`):** `164 / 360` viable SM-preserving vacua (`152` custodial + `12`
+   non-custodial triplet), `164` scored (`+12` Pati–Salam coverage gain), `116` beating the
+   `rawDirect` baseline, `7` clean-pheno survivors (`2` `Spin-ℤ₄`-clean), Li (1974) `SU(5)`
    `24_H` minimization (`V_321 < V_41 ↔ b > 0`), 2HDM copositivity, CCB obstructions, and
    algorithmic 3-gen SM `18` non-`θ` continuous physical parameters.
 3. **Correlated Covariance, Numerical Certificates, & Yukawa-Coupled 2-Loop RG
@@ -157,9 +157,9 @@ theorem fullCompilerLayerSummary_certified :
       0 < remainingAlpha preRegisteredAlpha smStructuralBoxMenu.models ∧
       (multiGroupStructuralMenu.models.map fun m => (2 : ℚ)⁻¹ ^ descriptionLength m).sum < 1 ∧
       0 < remainingAlpha preRegisteredAlpha multiGroupStructuralMenu.models) ∧
-    (s.viableVacuumCount = 180 ∧ s.custodialViableCount = 168 ∧ s.nonCustodialTripletCount = 12 ∧
-      s.directScoreableCount = 180 ∧ s.beatsDirectBaselineCount = 115 ∧
-      s.cleanPhenoSurvivorCount = 21 ∧ s.spinZ4CleanSurvivorCount = 15 ∧
+    (s.viableVacuumCount = 164 ∧ s.custodialViableCount = 152 ∧ s.nonCustodialTripletCount = 12 ∧
+      s.directScoreableCount = 164 ∧ s.beatsDirectBaselineCount = 116 ∧
+      s.cleanPhenoSurvivorCount = 7 ∧ s.spinZ4CleanSurvivorCount = 2 ∧
       s.sm3NonThetaParams = 18 ∧ s.layer2EvalTag = .provedTreeLevel ∧
       (∀ {μSq a b : ℝ}, 0 < μSq → 0 < 15 * a + 7 * b → 0 < 10 * a + 13 * b →
         (su5MinEnergy321 μSq a b < su5MinEnergy41 μSq a b ↔ 0 < b)) ∧
@@ -333,7 +333,7 @@ theorem sm3_consistent_across_all_compiler_layers :
   have hdet := scoreSM3_verdict
   exact ⟨⟨hmem.2.2.1.2.2.1, threeGen_models_anomalyFree.2.2.2.1,
       multiGroupStructuralMenu_allGlobalAnomalyFree _ hmem.1.2.1,
-      hbm.1, hbm.2.1, hbm.2.2.1, hbm.2.2.2.2.1, hbm.2.2.2.2.2.1, hbm.2.2.2.2.2.2,
+      hbm.1, hbm.2.1, hbm.2.2.1, hbm.2.2.2.2.1, hbm.2.2.2.2.2.1, hbm.2.2.2.2.2.2.1,
       generalModelTranslator_benchmark_suite.1.2.2.2.2.2.2.2.2.2.2.1,
       h3g.2.2.2.2.2.2.2.2.2.1, hcosSM3.2.2.2.2.2.2.1, hcosSM3.2.2.2.2.2.2.2⟩,
     ⟨sm_passes_pdg2024_oblique_ST, sm_passes_pdg2024_oblique_STU, sm_passes_atlas_run2_higgs,
@@ -410,7 +410,7 @@ theorem full_occam_predictivity_compiler_master :
         (compileVacuumSSB m).goldstoneCount + (compileVacuumSSB m).dimUnbroken =
           dimReductiveGroup m.gauge) ∧
       automatedMultiGroupReport.overall =
-        ⟨"All 360 Multi-Group Models", 360, 360, 221, 168, 12, 180, 34, 146, 0, 174, 168, 180, 115, 70, 21, 15, some 96⟩ ∧
+        ⟨"All 360 Multi-Group Models", 360, 360, 221, 152, 12, 164, 34, 146, 16, 0, 174, 152, 164, 116, 70, 7, 2, some 96⟩ ∧
       automatedMultiGroupReport.psStats.oldTranslatorScoredCount = 0 ∧
       automatedMultiGroupReport.psStats.directScoreableCount = 12 ∧
       (compileLagrangianBudget sm3GenTranslatorModel).totalNonThetaParams = 18 ∧
@@ -464,7 +464,7 @@ theorem full_occam_predictivity_compiler_master :
   refine ⟨⟨h1g.1.2.2.2.2.2.2.1, multiGroupStructuralMenu_family_counts.2.2.2.2.2,
       by rw [h360.1], smStructuralBoxMenu_kraftSum_lt_one,
       multiGroupStructuralMenu_kraft_and_remainingAlpha.1, ham.2.2.1.1⟩,
-    ⟨fun m => (ham.1 m).2, h360.1, h360.2.2.2.2.2.2.2.2.1, h360.2.2.2.2.2.2.2.2.2.1,
+    ⟨fun m => (ham.1 m).2, h360.1, h360.2.2.2.2.2.2.2.1, h360.2.2.2.2.2.2.2.2.1,
       generalModelTranslator_benchmark_suite.1.2.2.2.2.2.2.2.2.2.2.1,
       fun hμ h1 h2 => (su5_adjoint_minimization_li1974 hμ h1 h2).2.2.2.2.2.2⟩,
     ⟨pdg2024ObliqueST.covReal_posDef, pdg2024ObliqueSTU.covReal_posDef,

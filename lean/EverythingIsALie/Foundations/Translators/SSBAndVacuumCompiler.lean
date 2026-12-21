@@ -75,6 +75,7 @@ inductive VacuumStatus where
   | viableSMVacuum
   | noEWSBScalar
   | unbrokenGUT
+  | unbrokenExtraU1
   | nonCustodialTripletPresent
   | coloredOrChargedOnly
   | unsupportedGauge
@@ -116,6 +117,30 @@ private def smHyperchargeUnit (m : LieModelSpec)
         then some (s.u1Charges u0) else none
       sUnit.getD 1
 
+private def ratVecElim (pivot : List ℚ) (col : ℕ) (row : List ℚ) : List ℚ :=
+  let a := row.getD col 0
+  if a == 0 then row
+  else
+    let factor := a / pivot.getD col 1
+    List.zipWith (fun x y => x - factor * y) row pivot
+
+private def ratMatrixRankAux : ℕ → List (List ℚ) → ℕ
+  | 0, _ => 0
+  | k + 1, rows =>
+      match rows.find? (fun r => r.getD k 0 != 0) with
+      | none => ratMatrixRankAux k rows
+      | some piv => 1 + ratMatrixRankAux k (rows.map (ratVecElim piv k))
+
+private lemma ratMatrixRankAux_le (cols : ℕ) (rows : List (List ℚ)) :
+    ratMatrixRankAux cols rows ≤ cols := by
+  induction cols generalizing rows with
+  | zero => simp [ratMatrixRankAux]
+  | succ k ih =>
+    unfold ratMatrixRankAux
+    cases rows.find? (fun r => r.getD k 0 != 0) with
+    | none => exact Nat.le_trans (ih rows) (Nat.le_succ k)
+    | some piv => have h := ih (rows.map (ratVecElim piv k)); dsimp only; omega
+
 private def compileSMVacuumSSB (m : LieModelSpec)
     (hF : m.gauge.simpleFactors = [.su 3, .su 2]) (hU : 1 ≤ m.gauge.numU1) : VacuumSSBReport :=
   let i3 : Fin m.gauge.simpleFactors.length := ⟨0, by rw [hF]; decide⟩
@@ -132,21 +157,26 @@ private def compileSMVacuumSSB (m : LieModelSpec)
     hasNeutral s && decide (0 < twoI s) && s.u1Charges u0 != 0
   let isNonCust (s : ScalarMultipletSpec m.gauge m.numZ2) : Bool :=
     hasNeutral s && decide (0 < twoI s) && !isCustodialEWScalar qL s.isReal (twoI s) (s.u1Charges u0)
-  let brokenExtraU1 := ((List.finRange m.gauge.numU1).filter fun a =>
-    decide (0 < a.1) && m.scalars.any fun s => hasNeutral s && s.u1Charges a != 0).length
+  let neutralRows : List (List ℚ) :=
+    (m.scalars.filter hasNeutral).map fun s =>
+      (List.finRange m.gauge.numU1).map fun a => (s.u1Charges a : ℚ)
+  let brokenCartan := ratMatrixRankAux m.gauge.numU1 neutralRows
   if m.scalars.isEmpty then
     ⟨.noEWSBScalar, dG, dG, 0, tot, 0, false⟩
   else if !(m.scalars.any hasNeutral) then
     ⟨.coloredOrChargedOnly, dG, dG, 0, tot, 0, false⟩
   else if !(m.scalars.any isEWSB) then
-    let gCount := brokenExtraU1
+    let gCount := brokenCartan
     ⟨.noEWSBScalar, dG, dG - gCount, gCount, tot - gCount, gCount, false⟩
   else
-    let gCount := 3 + brokenExtraU1
+    let gCount := 2 + brokenCartan
     let ewVevCount := (m.scalars.filter fun s => hasNeutral s && decide (0 < twoI s)).length
     let hasNC := m.scalars.any isNonCust
-    let st := if hasNC then VacuumStatus.nonCustodialTripletPresent else VacuumStatus.viableSMVacuum
-    ⟨st, dG, dG - gCount, gCount, tot - gCount, ewVevCount + brokenExtraU1, !hasNC⟩
+    if brokenCartan < m.gauge.numU1 then
+      ⟨.unbrokenExtraU1, dG, dG - gCount, gCount, tot - gCount, ewVevCount + (brokenCartan - 1), false⟩
+    else
+      let st := if hasNC then VacuumStatus.nonCustodialTripletPresent else VacuumStatus.viableSMVacuum
+      ⟨st, dG, dG - gCount, gCount, tot - gCount, ewVevCount + (brokenCartan - 1), !hasNC⟩
 
 private def compileSU5VacuumSSB (m : LieModelSpec) (hG : m.gauge = su5Group) : VacuumSSBReport :=
   let i0 : Fin m.gauge.simpleFactors.length := ⟨0, by rw [hG]; decide⟩
@@ -210,37 +240,6 @@ def compileVacuumSSB (m : LieModelSpec) : VacuumSSBReport :=
     let d := dimReductiveGroup m.gauge
     ⟨.unsupportedGauge, d, d, 0, totalScalarRealDofs m, 0, false⟩
 
-private lemma filter_pos_finRange_le (n : ℕ) (p : Fin n → Bool) :
-    ((List.finRange n).filter fun a => decide (0 < a.1) && p a).length ≤ n - 1 := by
-  cases n with
-  | zero => simp
-  | succ k =>
-    have hsub : ((List.finRange (k + 1)).filter fun a => decide (0 < a.1) && p a).length ≤
-        ((List.finRange (k + 1)).filter fun a => decide (0 < a.1)).length := by
-      have hle : ∀ l : List (Fin (k + 1)),
-          (l.filter fun a => decide (0 < a.1) && p a).length ≤
-          (l.filter fun a => decide (0 < a.1)).length := fun l => by
-        induction l with
-        | nil => simp
-        | cons x xs ih =>
-          simp only [List.filter_cons]
-          by_cases hx : 0 < x.1
-          · cases hpx : p x
-            · simp only [hx, decide_true, Bool.true_and, Bool.false_eq_true, ↓reduceIte, List.length_cons]
-              omega
-            · simp only [hx, decide_true, Bool.true_and, ↓reduceIte, List.length_cons]
-              omega
-          · simp only [hx, decide_false, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
-            exact ih
-      exact hle _
-    have hpos : ((List.finRange (k + 1)).filter fun a => decide (0 < a.1)).length = k := by
-      rw [List.finRange_succ]; simp only [List.filter_cons, Fin.val_zero, lt_self_iff_false,
-        decide_false, Bool.false_eq_true, ↓reduceIte, List.filter_map, List.length_map]
-      have hall : (List.finRange k).filter ((fun a : Fin (k + 1) => decide (0 < a.1)) ∘ Fin.succ) =
-          List.finRange k := List.filter_eq_self.mpr fun a _ => by simp
-      rw [hall, List.length_finRange]
-    omega
-
 /-- **Universal Goldstone Conservation Theorem:** for EVERY `LieModelSpec`, the compiled
 Goldstone count and unbroken gauge dimension sum exactly to the full gauge-algebra dimension
 `dimGauge`. -/
@@ -253,13 +252,13 @@ theorem goldstone_plus_unbroken_eq_dimGauge (m : LieModelSpec) :
     have hdG : dimReductiveGroup m.gauge = 11 + m.gauge.numU1 := by
       simp [dimReductiveGroup, hSM.1, dimSimpleFactor]
     have hU := hSM.2
-    have hle := filter_pos_finRange_le m.gauge.numU1
-      (fun a => m.scalars.any fun s =>
+    have hle := ratMatrixRankAux_le m.gauge.numU1
+      ((m.scalars.filter fun s =>
         isTrivialRep (.su 3) (s.reps ⟨0, by rw [hSM.1]; decide⟩) &&
         hasElectricallyNeutralComp (smHyperchargeUnit m hSM.1 hSM.2)
           ((suDynkinLabels 2 (s.reps ⟨1, by rw [hSM.1]; decide⟩)).getD 0 0)
-          (s.u1Charges ⟨0, hSM.2⟩) &&
-        s.u1Charges a != 0)
+          (s.u1Charges ⟨0, hSM.2⟩)).map fun s =>
+        (List.finRange m.gauge.numU1).map fun a => (s.u1Charges a : ℚ))
     split_ifs <;> (dsimp only; refine ⟨by omega, rfl⟩)
   · have hd : dimReductiveGroup m.gauge = 24 := by rw [hSU5]; decide
     dsimp only [compileSU5VacuumSSB]; split_ifs <;> (dsimp only; exact ⟨by omega, hd.symm⟩)
@@ -326,12 +325,13 @@ theorem compileVacuumSSB_unbroken_su5_no_ewsb :
     compileVacuumSSB su5AdjointOnlyModel = ⟨.noEWSBScalar, 24, 12, 12, 12, 1, false⟩ := by
   decide +kernel
 
-/-- Colored-only, charged-only, non-custodial Type-II triplet, Majoron `U(1)_{B-L}`, and
-unsupported-gauge sanity checks. -/
+/-- Colored-only, charged-only, non-custodial Type-II triplet, unbroken gauged `U(1)_{B-L}`,
+broken Majoron `U(1)_{B-L}`, and unsupported-gauge sanity checks. -/
 theorem compileVacuumSSB_colored_only_rejected :
     compileVacuumSSB smColoredOnlyModel = ⟨.coloredOrChargedOnly, 12, 12, 0, 6, 0, false⟩ ∧
     compileVacuumSSB smChargedOnlyModel = ⟨.coloredOrChargedOnly, 12, 12, 0, 2, 0, false⟩ ∧
     compileVacuumSSB smTypeIITest = ⟨.nonCustodialTripletPresent, 12, 9, 3, 7, 2, false⟩ ∧
+    compileVacuumSSB sm1GenNuRDiracModel = ⟨.unbrokenExtraU1, 13, 10, 3, 1, 1, false⟩ ∧
     compileVacuumSSB smMajoronTest = ⟨.viableSMVacuum, 13, 9, 4, 2, 2, true⟩ ∧
     (compileVacuumSSB su3VectorlikeModel).status = .unsupportedGauge := by
   decide +kernel

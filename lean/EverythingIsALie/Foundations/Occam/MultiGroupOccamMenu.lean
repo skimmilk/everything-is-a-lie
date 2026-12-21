@@ -14,8 +14,9 @@ structural gauge-symmetry families, backed by the global-anomaly bordism filters
 family-builder theorems in `MultiGroupOccamMenuBase.lean`:
 1. **Five Algorithmic Structural Families (`360` models total, pairwise distinct gauge groups):**
    - (a) 3-generation SM + `0..3` sterile `ν_R` + vector-like lepton/quark doublets crossed with
-     extended scalars (Higgs, 2HDM, `I = 1` real/complex triplets, `Y = 2` Zee–Babu doubly-charged
-     scalar, colored leptoquark `(3̄, 1, 1/3)`, colored diquark `(6, 1, 2/3)`) (`48` models);
+     extended scalars (Higgs, 2HDM, `I = 1` real/complex triplets, complete 2-loop Zee–Babu pair
+     `h⁺(1,1,1) + k⁺⁺(1,1,2)`, colored leptoquark `(3̄, 1, 1/3)`, colored `d^c d^c` diquark
+     `(6, 1, -2/3)`) (`48` models);
    - (b) `SU(5)` with `N_g ∈ {1, 3}` copies of `5̄ + 10` and `0..3` singlets `1_F` crossed with
      all `16` subsets of `{5_H, 15_H, 24_H, 45_H}` (`128` models);
    - (c) `SO(10)` with `N_g ∈ {1, 3}` copies of `16` crossed with all `64` subsets of size `≤ 3`
@@ -71,27 +72,30 @@ def SM3FermionTag.fermions : SM3FermionTag → List (ChiralMultiplet smGroup)
   | .sm3VLQuark => sm3GenFermions ++ [⟨![hwSUFund, hwSUFund], ![1]⟩, ⟨![hwSUAntifund 3, hwSUFund], ![-1]⟩]
 
 /-- Canonical extended scalar building blocks on `smGroup`: SM Higgs doublet, `I = 1` real and
-Type-II complex triplets, `Y = 2` doubly-charged Zee–Babu scalar, colored `(3̄,1,1/3)` leptoquark,
-and colored `(6,1,2/3)` symmetric diquark. -/
+Type-II complex triplets, Zee–Babu singly-charged `h⁺ ~ (1,1,+1)` and doubly-charged `k⁺⁺ ~ (1,1,+2)`
+scalars, colored `(3̄,1,+1/3)` leptoquark, and colored `(6,1,-2/3)` symmetric `d^c d^c` diquark. -/
 inductive SMExtScalarTag where
-  | higgs | tripletY0 | tripletY1 | zeeBabuK | leptoquarkS1 | diquark6
+  | higgs | tripletY0 | tripletY1 | zeeBabuH | zeeBabuK | leptoquarkS1 | diquark6
   deriving DecidableEq, Repr
 
 def allSMExtScalars : List SMExtScalarTag :=
-  [.higgs, .tripletY0, .tripletY1, .zeeBabuK, .leptoquarkS1, .diquark6]
+  [.higgs, .tripletY0, .tripletY1, .zeeBabuH, .zeeBabuK, .leptoquarkS1, .diquark6]
 
 def SMExtScalarTag.toSpec : SMExtScalarTag → ScalarMultipletSpec smGroup 0
   | .higgs        => smHiggs
   | .tripletY0    => ⟨true,  ![hwTrivial, hwSUSym2], ![0], Fin.elim0⟩
   | .tripletY1    => ⟨false, ![hwTrivial, hwSUSym2], ![6], Fin.elim0⟩
+  | .zeeBabuH     => ⟨false, ![hwTrivial, hwTrivial], ![6], Fin.elim0⟩
   | .zeeBabuK     => ⟨false, ![hwTrivial, hwTrivial], ![12], Fin.elim0⟩
   | .leptoquarkS1 => ⟨false, ![hwSUAntifund 3, hwTrivial], ![2], Fin.elim0⟩
-  | .diquark6     => ⟨false, ![hwSUSym2, hwTrivial], ![4], Fin.elim0⟩
+  | .diquark6     => ⟨false, ![hwSUSym2, hwTrivial], ![-4], Fin.elim0⟩
 
-/-- Algorithmic extended scalar-sector grid on `smGroup`: `[]`, `[H]`, and `[H, s]` for every
-`s ∈ allSMExtScalars` (including 2HDM `[H, H]`, triplets, Zee–Babu `Y = 2`, leptoquark, diquark). -/
+/-- Algorithmic extended scalar-sector grid on `smGroup`: `[]`, `[H]`, 2HDM `[H, H]`, real/complex
+triplets `[H, Δ₀]`, `[H, Δ₁]`, complete Zee–Babu `[H, h⁺, k⁺⁺]`, leptoquark `[H, S₁]`, and
+colored `d^c d^c` diquark `[H, S₆]`. -/
 def sm3ScalarSectors : List (List SMExtScalarTag) :=
-  [[], [.higgs]] ++ allSMExtScalars.map fun s => [.higgs, s]
+  [[], [.higgs], [.higgs, .higgs], [.higgs, .tripletY0], [.higgs, .tripletY1],
+   [.higgs, .zeeBabuH, .zeeBabuK], [.higgs, .leptoquarkS1], [.higgs, .diquark6]]
 
 def sm3ExtendedModels : List LieModelSpec :=
   buildFamilyDep smGroup allSM3Fermions sm3ScalarSectors SM3FermionTag.fermions (fun _ => SMExtScalarTag.toSpec)
@@ -99,7 +103,7 @@ def sm3ExtendedModels : List LieModelSpec :=
 private lemma sm3Extended_props :
     sm3ExtendedModels.Nodup ∧
     ∀ m ∈ sm3ExtendedModels, m.gauge = smGroup ∧ IsReductiveAnomalyFree m.gauge m.fermions ∧
-      passesGlobalAnomalyFilter m = true ∧ 40 ≤ descriptionLength m ∧ descriptionLength m ≤ 260 := by
+      passesGlobalAnomalyFilter m = true ∧ 40 ≤ descriptionLength m ∧ descriptionLength m ≤ 290 := by
   have hFInj : ∀ f₁ ∈ allSM3Fermions, ∀ f₂ ∈ allSM3Fermions, f₁.fermions = f₂.fermions → f₁ = f₂ := by decide +kernel
   have hSInj : Function.Injective SMExtScalarTag.toSpec := by
     intro a b h; cases a <;> cases b <;> first | rfl | (exfalso; revert h; decide +kernel)
@@ -112,7 +116,7 @@ private lemma sm3Extended_props :
   refine ⟨buildFamilyDep_nodup smGroup (by decide) (by decide) hFInj (fun _ _ => hSInj), ?_⟩
   intro m hm
   obtain ⟨hg, ha, hga, hlo, hhi⟩ := buildFamilyDep_invariants smGroup allSM3Fermions sm3ScalarSectors
-    allSMExtScalars SM3FermionTag.fermions (fun _ => SMExtScalarTag.toSpec) 40 190 25 2 (by decide)
+    allSMExtScalars SM3FermionTag.fermions (fun _ => SMExtScalarTag.toSpec) 40 190 25 3 (by decide)
     (by decide) hAF hGA hBase hSc m hm
   exact ⟨hg, ha, hga, hlo, by omega⟩
 
@@ -482,9 +486,10 @@ theorem multiGroupStructuralMenu_kraft_and_remainingAlpha :
 def psRealistic3GenModel : LieModelSpec :=
   ⟨patiSalamGroup, 0, psFermionsOf 3, [], [PSScalarTag.s122.toSpec, PSScalarTag.s1013.toSpec, PSScalarTag.s1511.toSpec]⟩
 
-/-- Representative 3-gen SM + doubly-charged Zee–Babu scalar (`Y = 2`). -/
+/-- Representative 3-gen SM + complete 2-loop Zee–Babu scalar pair `h⁺(1,1,+1) + k⁺⁺(1,1,+2)`. -/
 def sm3GenZeeBabuModel : LieModelSpec :=
-  ⟨smGroup, 0, sm3GenFermions, [], [smHiggs, SMExtScalarTag.zeeBabuK.toSpec]⟩
+  ⟨smGroup, 0, sm3GenFermions, [],
+   [smHiggs, SMExtScalarTag.zeeBabuH.toSpec, SMExtScalarTag.zeeBabuK.toSpec]⟩
 
 /-- Representative 3-gen SM + colored leptoquark `S_1 = (3̄, 1, 1/3)`. -/
 def sm3GenLeptoquarkModel : LieModelSpec :=
@@ -557,7 +562,7 @@ theorem multiGroupMenu_benchmarks_and_decoys_verified :
       psRealistic3GenModel ∈ multiGroupStructuralMenu.models := by
     refine ⟨(mem_multiGroupMenu_iff _).mpr (Or.inl ⟨.sm3_0, by decide, [.higgs], by decide, rfl⟩),
       (mem_multiGroupMenu_iff _).mpr (Or.inl ⟨.sm3_3, by decide, [.higgs], by decide, rfl⟩),
-      (mem_multiGroupMenu_iff _).mpr (Or.inl ⟨.sm3_0, by decide, [.higgs, .zeeBabuK], by decide, rfl⟩),
+      (mem_multiGroupMenu_iff _).mpr (Or.inl ⟨.sm3_0, by decide, [.higgs, .zeeBabuH, .zeeBabuK], by decide, rfl⟩),
       (mem_multiGroupMenu_iff _).mpr (Or.inl ⟨.sm3_0, by decide, [.higgs, .leptoquarkS1], by decide, rfl⟩),
       (mem_multiGroupMenu_iff _).mpr (Or.inr (Or.inr (Or.inr (Or.inr ⟨.univ 1 0 1, by decide, [.higgs], by decide, rfl⟩)))),
       (mem_multiGroupMenu_iff _).mpr (Or.inr (Or.inl ⟨(1, 0), by decide, [.s5], by decide, rfl⟩)),
