@@ -323,15 +323,99 @@ private def fastTranslatePair (fam : EmergentFermionFamily) (sc : List SingleSca
   | .smNuRMaj | .smTypeIIISigma => mkOut (if hasH then .majoranaAllowed else if hasDelta then .majoranaSpontaneousVev else .noMassAtAnyRenormOrder) (if !hasH then noLep else .exactZeroDials)
   | .smNuRDirac => mkOut (if hasH then .diracOnly else .noMassAtAnyRenormOrder) (if !hasH then noLep else .oneFreeBmLDial)
 
-private lemma tr_sm5 : ∀ sc ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .sm5 sc) = fastTranslatePair .sm5 sc := fun sc hsc => by unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .sm5)]; revert sc hsc; decide +kernel
-private lemma tr_lep5 : ∀ sc ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .lepTriplet5 sc) = fastTranslatePair .lepTriplet5 sc := fun sc hsc => by unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .lepTriplet5)]; revert sc hsc; decide +kernel
-private lemma tr_q5 : ∀ sc ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .quarkTriplet5 sc) = fastTranslatePair .quarkTriplet5 sc := fun sc hsc => by unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .quarkTriplet5)]; revert sc hsc; decide +kernel
-private lemma tr_d5 : ∀ sc ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .doubleTriplet5 sc) = fastTranslatePair .doubleTriplet5 sc := fun sc hsc => by unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .doubleTriplet5)]; revert sc hsc; decide +kernel
-private lemma tr_nuRMaj : ∀ sc ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .smNuRMaj sc) = fastTranslatePair .smNuRMaj sc := fun sc hsc => by unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .smNuRMaj)]; revert sc hsc; decide +kernel
-private lemma tr_nuRDirac : ∀ sc ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .smNuRDirac sc) = fastTranslatePair .smNuRDirac sc := fun sc hsc => by unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .smNuRDirac)]; revert sc hsc; decide +kernel
-private lemma tr_typeIII : ∀ sc ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .smTypeIIISigma sc) = fastTranslatePair .smTypeIIISigma sc := fun sc hsc => by unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .smTypeIIISigma)]; revert sc hsc; decide +kernel
-private lemma translate_pair_eq (fam : EmergentFermionFamily) {sc : List SingleScalarSpec} (hsc : sc ∈ enumScalarSectorsUpTo2) : translateLieModel (mkStructuralModel fam sc) = fastTranslatePair fam sc := by
-  cases fam with | sm5 => exact tr_sm5 sc hsc | lepTriplet5 => exact tr_lep5 sc hsc | quarkTriplet5 => exact tr_q5 sc hsc | doubleTriplet5 => exact tr_d5 sc hsc | smNuRMaj => exact tr_nuRMaj sc hsc | smNuRDirac => exact tr_nuRDirac sc hsc | smTypeIIISigma => exact tr_typeIII sc hsc
+private lemma forall_mem_of_drop_chunks {α : Type*} {P : α → Prop} {l : List α}
+    (h0 : ∀ x ∈ l.take 8, P x) (h1 : ∀ x ∈ (l.drop 8).take 8, P x)
+    (h2 : ∀ x ∈ (l.drop 16).take 8, P x) (h3 : ∀ x ∈ (l.drop 24).take 8, P x)
+    (h4 : ∀ x ∈ (l.drop 32).take 8, P x) (h5 : ∀ x ∈ (l.drop 40).take 8, P x)
+    (h6 : ∀ x ∈ (l.drop 48).take 8, P x) (h7 : ∀ x ∈ (l.drop 56).take 8, P x)
+    (h8 : ∀ x ∈ (l.drop 64).take 8, P x) (h9 : ∀ x ∈ l.drop 72, P x) : ∀ x ∈ l, P x := by
+  have step : ∀ (k : ℕ) (xs : List α), (∀ x ∈ xs.take k, P x) → (∀ x ∈ xs.drop k, P x) → ∀ x ∈ xs, P x := by
+    intro k xs ht hd x hx
+    rw [← List.take_append_drop k xs, List.mem_append] at hx
+    exact hx.elim (ht x) (hd x)
+  have d8 : ∀ (n : ℕ), (l.drop n).drop 8 = l.drop (n + 8) := fun n => by rw [List.drop_drop, Nat.add_comm]
+  refine step 8 l h0 (step 8 (l.drop 8) h1 ?_); rw [d8]
+  refine step 8 (l.drop 16) h2 ?_; rw [d8]
+  refine step 8 (l.drop 24) h3 ?_; rw [d8]
+  refine step 8 (l.drop 32) h4 ?_; rw [d8]
+  refine step 8 (l.drop 40) h5 ?_; rw [d8]
+  refine step 8 (l.drop 48) h6 ?_; rw [d8]
+  refine step 8 (l.drop 56) h7 ?_; rw [d8]
+  refine step 8 (l.drop 64) h8 ?_; rw [d8]
+  exact h9
+
+private lemma forall_mem_of_drop5 {α : Type*} {P : α → Prop} {l : List α} (k0 : ℕ)
+    (h0 : ∀ x ∈ (l.drop k0).take 8, P x) (h1 : ∀ x ∈ (l.drop (k0 + 8)).take 8, P x)
+    (h2 : ∀ x ∈ (l.drop (k0 + 16)).take 8, P x) (h3 : ∀ x ∈ (l.drop (k0 + 24)).take 8, P x)
+    (h4 : ∀ x ∈ (l.drop (k0 + 32)).take 8, P x) : ∀ x ∈ (l.drop k0).take 40, P x := by
+  intro x hx
+  have h1' : (l.drop k0).take 40 =
+      (l.drop k0).take 8 ++ (l.drop (k0 + 8)).take 8 ++ (l.drop (k0 + 16)).take 8 ++
+      (l.drop (k0 + 24)).take 8 ++ (l.drop (k0 + 32)).take 8 := by
+    have split8 : ∀ (n m : ℕ), (l.drop n).take (8 + m) = (l.drop n).take 8 ++ (l.drop (n + 8)).take m := fun n m => by
+      rw [← List.take_append_drop 8 ((l.drop n).take (8 + m)), List.take_take, Nat.min_eq_left (Nat.le_add_right 8 m),
+        List.drop_take, List.drop_drop, Nat.add_sub_cancel_left]
+    rw [show 40 = 8 + (8 + (8 + (8 + 8))) by rfl, split8, split8, split8, split8]
+    simp [List.append_assoc, Nat.add_assoc]
+  rw [h1'] at hx; simp only [List.mem_append] at hx
+  rcases hx with (((hx | hx) | hx) | hx) | hx
+  · exact h0 x hx
+  · exact h1 x hx
+  · exact h2 x hx
+  · exact h3 x hx
+  · exact h4 x hx
+
+private lemma tr_sm5 : ∀ s ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .sm5 s) = fastTranslatePair .sm5 s := by
+  have hAF := all_emergent_fermion_families_anomalyFree .sm5
+  refine forall_mem_of_drop_chunks ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+    (intro s hs; unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true hAF]; clear hAF; revert s hs; decide +kernel)
+private lemma tr_nuRMaj_a : ∀ s ∈ (enumScalarSectorsUpTo2.drop 0).take 40, translateLieModel (mkStructuralModel .smNuRMaj s) = fastTranslatePair .smNuRMaj s := by
+  have hAF := all_emergent_fermion_families_anomalyFree .smNuRMaj
+  refine forall_mem_of_drop5 0 ?_ ?_ ?_ ?_ ?_ <;>
+    (intro s hs; unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true hAF]; clear hAF; revert s hs; decide +kernel)
+private lemma tr_nuRMaj_b : ∀ s ∈ (enumScalarSectorsUpTo2.drop 40).take 40, translateLieModel (mkStructuralModel .smNuRMaj s) = fastTranslatePair .smNuRMaj s := by
+  have hAF := all_emergent_fermion_families_anomalyFree .smNuRMaj
+  refine forall_mem_of_drop5 40 ?_ ?_ ?_ ?_ ?_ <;>
+    (intro s hs; unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true hAF]; clear hAF; revert s hs; decide +kernel)
+private lemma tr_nuRMaj : ∀ s ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .smNuRMaj s) = fastTranslatePair .smNuRMaj s := fun s hs => by
+  rw [← List.take_append_drop 40 enumScalarSectorsUpTo2, List.mem_append] at hs
+  rcases hs with h1 | h2
+  · exact tr_nuRMaj_a s (by simpa using h1)
+  · exact tr_nuRMaj_b s (by rw [List.take_of_length_le (by simp [enumScalarSectorsUpTo2_nodup.2])]; exact h2)
+private lemma tr_nuRDirac : ∀ s ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .smNuRDirac s) = fastTranslatePair .smNuRDirac s := by
+  have hAF := all_emergent_fermion_families_anomalyFree .smNuRDirac
+  refine forall_mem_of_drop_chunks ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+    (intro s hs; unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true hAF]; clear hAF; revert s hs; decide +kernel)
+private lemma tr_typeIII_a : ∀ s ∈ (enumScalarSectorsUpTo2.drop 0).take 40, translateLieModel (mkStructuralModel .smTypeIIISigma s) = fastTranslatePair .smTypeIIISigma s := by
+  have hAF := all_emergent_fermion_families_anomalyFree .smTypeIIISigma
+  refine forall_mem_of_drop5 0 ?_ ?_ ?_ ?_ ?_ <;>
+    (intro s hs; unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true hAF]; clear hAF; revert s hs; decide +kernel)
+private lemma tr_typeIII_b : ∀ s ∈ (enumScalarSectorsUpTo2.drop 40).take 40, translateLieModel (mkStructuralModel .smTypeIIISigma s) = fastTranslatePair .smTypeIIISigma s := by
+  have hAF := all_emergent_fermion_families_anomalyFree .smTypeIIISigma
+  refine forall_mem_of_drop5 40 ?_ ?_ ?_ ?_ ?_ <;>
+    (intro s hs; unfold translateLieModel mkStructuralModel; dsimp only; rw [decide_eq_true hAF]; clear hAF; revert s hs; decide +kernel)
+private lemma tr_typeIII : ∀ s ∈ enumScalarSectorsUpTo2, translateLieModel (mkStructuralModel .smTypeIIISigma s) = fastTranslatePair .smTypeIIISigma s := fun s hs => by
+  rw [← List.take_append_drop 40 enumScalarSectorsUpTo2, List.mem_append] at hs
+  rcases hs with h1 | h2
+  · exact tr_typeIII_a s (by simpa using h1)
+  · exact tr_typeIII_b s (by rw [List.take_of_length_le (by simp [enumScalarSectorsUpTo2_nodup.2])]; exact h2)
+
+private lemma translate_pair_eq (fam : EmergentFermionFamily) {sc : List SingleScalarSpec} (hsc : sc ∈ enumScalarSectorsUpTo2) :
+    translateLieModel (mkStructuralModel fam sc) = fastTranslatePair fam sc := by
+  cases fam with
+  | sm5 => exact tr_sm5 sc hsc
+  | lepTriplet5 =>
+    unfold translateLieModel mkStructuralModel; dsimp only
+    rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .lepTriplet5)]; revert sc hsc; decide +kernel
+  | quarkTriplet5 =>
+    unfold translateLieModel mkStructuralModel; dsimp only
+    rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .quarkTriplet5)]; revert sc hsc; decide +kernel
+  | doubleTriplet5 =>
+    unfold translateLieModel mkStructuralModel; dsimp only
+    rw [decide_eq_true (all_emergent_fermion_families_anomalyFree .doubleTriplet5)]; revert sc hsc; decide +kernel
+  | smNuRMaj => exact tr_nuRMaj sc hsc
+  | smNuRDirac => exact tr_nuRDirac sc hsc
+  | smTypeIIISigma => exact tr_typeIII sc hsc
 
 private def groupPairsByFast (ps : List (EmergentFermionFamily × List SingleScalarSpec)) :
     List (TranslationOutcome × List (EmergentFermionFamily × List SingleScalarSpec)) :=
@@ -364,23 +448,59 @@ def smStructuralScopeDesc : String :=
 def smStructuralDualReport : Step4DualRunReport := runStep4DualReport smStructuralMenuKind smStructuralScopeDesc smStructuralBoxMenu
 private def entryKey (e : ModelRunEntry) : Bool × Bool × ℕ × ℕ × Bool :=
   (e.stage1PassesFit, e.beatsBaselineStage2, e.testedDials, e.totalEffectiveDials, e.readings.all (·.isDirect))
-private def fastEntryOfPair (α : ℚ) (ev : SignatureEval) (p : EmergentFermionFamily × List SingleScalarSpec) : ModelRunEntry :=
-  let len := cachedDescLen p.1 p.2; let share := α * (2 : ℚ)⁻¹ ^ len
-  let beats := ev.stage1PassesFit && decide (0 < ev.testedDof) && decide (ev.cFit < share)
-  ⟨"", len, share, ev.outcome, ev.stage1PassesFit, ev.testedDials, ev.testedObs, ev.testedDof,
-   ev.extraFreeScales, ev.testedDials + ev.extraFreeScales, ev.cFit, beats, ev.readings, ev.attribution, ev.provenanceTag, ""⟩
+private def sigBeatsLen (α : ℚ) (ev : SignatureEval) : ℕ → Bool :=
+  if !ev.stage1PassesFit || !decide (0 < ev.testedDof) then fun _ => false
+  else if decide (0 < ev.cFit) && decide (ev.cFit < α) then
+    let h := Nat.log2 (⌈α / ev.cFit⌉₊ - 1)
+    fun len => decide (len ≤ h)
+  else fun len => decide (ev.cFit < α * (2 : ℚ)⁻¹ ^ len)
+
+private lemma sigBeatsLen_eq {α : ℚ} (_hα : 0 < α) (ev : SignatureEval) (len : ℕ) :
+    sigBeatsLen α ev len = (ev.stage1PassesFit && decide (0 < ev.testedDof) && decide (ev.cFit < α * (2 : ℚ)⁻¹ ^ len)) := by
+  unfold sigBeatsLen
+  by_cases h1 : ev.stage1PassesFit = true
+  · by_cases h2 : 0 < ev.testedDof
+    · simp only [h1, h2, decide_true, Bool.not_true, Bool.false_or, Bool.false_eq_true, ↓reduceIte, Bool.true_and]
+      by_cases h3 : 0 < ev.cFit ∧ ev.cFit < α
+      · simp only [h3.1, h3.2, decide_true, Bool.and_true, ↓reduceIte]
+        have hceil : 2 ≤ ⌈α / ev.cFit⌉₊ := by
+          have : 1 < ⌈α / ev.cFit⌉₊ := Nat.lt_ceil.mpr (by simpa using (one_lt_div h3.1).mpr h3.2)
+          omega
+        have hiff : ev.cFit < α * (2 : ℚ)⁻¹ ^ len ↔ len ≤ Nat.log2 (⌈α / ev.cFit⌉₊ - 1) := by
+          have hstep1 : ev.cFit < α * (2 : ℚ)⁻¹ ^ len ↔ ((2 ^ len : ℕ) : ℚ) < α / ev.cFit := by
+            rw [lt_div_iff₀ h3.1, inv_pow, ← div_eq_mul_inv, lt_div_iff₀ (by positivity : (0 : ℚ) < (2 : ℚ) ^ len)]
+            push_cast; rw [mul_comm]
+          rw [hstep1, ← Nat.lt_ceil, show 2 ^ len < ⌈α / ev.cFit⌉₊ ↔ 2 ^ len ≤ ⌈α / ev.cFit⌉₊ - 1 by omega,
+            Nat.log2_eq_log_two, Nat.le_log_iff_pow_le (by decide) (by omega)]
+        exact decide_eq_decide.mpr hiff.symm
+      · have hf : (decide (0 < ev.cFit) && decide (ev.cFit < α)) = false := by
+          rw [Bool.and_eq_false_iff]; by_cases hp : 0 < ev.cFit
+          · right; exact decide_eq_false fun hlt => h3 ⟨hp, hlt⟩
+          · left; exact decide_eq_false hp
+        simp [hf]
+    · simp [h1, h2]
+  · simp [h1]
+
+private def fastEntryOfPair (ev : SignatureEval) (beatsFn : ℕ → Bool) (p : EmergentFermionFamily × List SingleScalarSpec) : ModelRunEntry :=
+  let len := cachedDescLen p.1 p.2
+  ⟨"", len, 0, ev.outcome, ev.stage1PassesFit, ev.testedDials, ev.testedObs, ev.testedDof,
+   ev.extraFreeScales, ev.testedDials + ev.extraFreeScales, ev.cFit, beatsFn len, ev.readings, ev.attribution, ev.provenanceTag, ""⟩
 private def fastEntriesOfMode (mode : OccamRunMode) : List ModelRunEntry :=
-  (groupPairsByFast smStructuralPairs).flatMap fun p => let ev := evalSignatureOnce mode p.1; p.2.map (fastEntryOfPair preRegisteredAlpha ev)
+  (groupPairsByFast smStructuralPairs).flatMap fun p =>
+    let ev := evalSignatureOnce mode p.1
+    let bf := sigBeatsLen preRegisteredAlpha ev
+    p.2.map (fastEntryOfPair ev bf)
 private lemma scoreGroups_map_cached_keys (mode : OccamRunMode)
     (gs : List (TranslationOutcome × List (EmergentFermionFamily × List SingleScalarSpec)))
     (hmem : ∀ grp ∈ gs, ∀ q ∈ grp.2, q.2 ∈ enumScalarSectorsUpTo2) :
     (scoreGroups mode preRegisteredAlpha (gs.map fun p => (p.1, p.2.map fun q => mkStructuralModel q.1 q.2))).map entryKey =
-      (gs.flatMap fun p => let ev := evalSignatureOnce mode p.1; p.2.map (fastEntryOfPair preRegisteredAlpha ev)).map entryKey := by
+      (gs.flatMap fun p => let ev := evalSignatureOnce mode p.1; let bf := sigBeatsLen preRegisteredAlpha ev; p.2.map (fastEntryOfPair ev bf)).map entryKey := by
   simp only [scoreGroups, List.map_flatMap, List.flatMap_map, List.map_map, Function.comp_def]
   refine congrArg List.flatten (List.map_congr_left fun grp hgrp => List.map_congr_left fun q hq => ?_)
   have hd := descriptionLength_mkStructuralModel_cached q.1 (hmem grp hgrp q hq)
   have hms : modelAlphaShare preRegisteredAlpha (mkStructuralModel q.1 q.2) = preRegisteredAlpha * (2 : ℚ)⁻¹ ^ descriptionLength (mkStructuralModel q.1 q.2) := rfl
-  simp only [entryKey, instantiateModelEntry, fastEntryOfPair, hms, hd]
+  have hα : (0 : ℚ) < preRegisteredAlpha := by norm_num [preRegisteredAlpha]
+  simp only [entryKey, instantiateModelEntry, fastEntryOfPair, hms, hd, sigBeatsLen_eq hα]
 private lemma scoreGroups_structural_cached_keys (mode : OccamRunMode) :
     (scoreGroups mode preRegisteredAlpha (groupBySignature translateLieModel smStructuralBoxMenu.models)).map entryKey =
       (fastEntriesOfMode mode).map entryKey := by

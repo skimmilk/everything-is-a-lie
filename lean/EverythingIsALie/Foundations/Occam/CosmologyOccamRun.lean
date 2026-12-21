@@ -249,11 +249,127 @@ theorem mkCosmologyReport_matches_base_and_classifier (name : String) (m : LieMo
   dsimp only [mkCosmologyReport]
   have hIO : desiDR2NuSumLimit.satisfiedByRat ioMassSumLowerEv = false := by decide +kernel
   refine ⟨rfl, rfl, rfl, ?_, rfl, rfl, by simp [hIO]⟩; cases classifyNeutrinoMassSector m <;> rfl
-private theorem tr_sm3 : translateLieModel sm3GenModel = .translated ⟨.exactZeroDials, .noMassAtAnyRenormOrder, .forbidden, .forbidden, .custodialDoubletsOnly⟩ 0 0 := by decide +kernel
-private theorem tr_sm3_1 : translateLieModel sm3Gen1NuRModel = .translated ⟨.exactZeroDials, .majoranaAllowed, .forbidden, .allowedFreeParams "M_R / neutrino mass scale" 1, .custodialDoubletsOnly⟩ 0 1 := by decide +kernel
-private theorem tr_sm3_2 : translateLieModel sm3Gen2NuRModel = .translated ⟨.exactZeroDials, .majoranaAllowed, .forbidden, .allowedFreeParams "M_R / neutrino mass scale" 1, .custodialDoubletsOnly⟩ 0 1 := by decide +kernel
-private theorem tr_sm3_3 : translateLieModel sm3Gen3NuRModel = .translated ⟨.exactZeroDials, .majoranaAllowed, .forbidden, .allowedFreeParams "M_R / neutrino mass scale" 1, .custodialDoubletsOnly⟩ 0 1 := by decide +kernel
-private theorem tr_sm3_dirac : translateLieModel sm3Gen3NuRDiracModel = .translated ⟨.oneFreeBmLDial, .diracOnly, .forbidden, .allowedFreeParams "M_R / neutrino mass scale" 1, .custodialDoubletsOnly⟩ 1 1 := by decide +kernel
+private lemma classifyNeutrinoMassSector_of_cannotScore {m : LieModelSpec} {r : String}
+    (h : translateLieModel m = .cannotScore r) :
+    classifyNeutrinoMassSector m = .unscoredGUT := by
+  unfold classifyNeutrinoMassSector; rw [h]
+
+private lemma classifyNeutrinoMassSector_of_translated {m : LieModelSpec} {sig : GroupTheorySignature} {td es : ℕ}
+    (h : translateLieModel m = .translated sig td es) :
+    classifyNeutrinoMassSector m =
+      if !hasEnoughSterileSingletsFor3GenOsc m then .noTwoSplittingMass
+      else match sig.neutrinoMass with
+        | .noMassAtAnyRenormOrder => .noTwoSplittingMass
+        | .diracOnly => if 3 ≤ sterileNeutrinoCount m then .freeLightestDirac else .noTwoSplittingMass
+        | .majoranaAllowed | .majoranaSpontaneousVev =>
+            let nNu := sterileNeutrinoCount m
+            if nNu == 2 && !hasTypeIIorIIISeesaw m then .rank2MajoranaZeroLightest
+            else if 3 ≤ nNu || hasTypeIIorIIISeesaw m then .freeLightestMajorana
+            else .noTwoSplittingMass := by
+  unfold classifyNeutrinoMassSector; rw [h]
+
+private lemma mkThreeGenReport_modelName (s : String) (m : LieModelSpec) :
+    (mkThreeGenReport s m).modelName = s := by simp [mkThreeGenReport]; cases translateLieModel m <;> rfl
+
+private lemma mkCosmologyReport_modelName (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).modelName = s := by
+  change (mkThreeGenReport s m).modelName = s; exact mkThreeGenReport_modelName s m
+
+private lemma mkThreeGenReport_noCKMThresholdEffectiveDials_of_translated {name : String} {m : LieModelSpec}
+    {sig : GroupTheorySignature} {td es : ℕ} (htr : translateLieModel m = .translated sig td es) :
+    (mkThreeGenReport name m).noCKMThresholdEffectiveDials =
+      let ext := evalGUTExtendedGate m
+      let ewDials : ℕ := match sig.custodialRho with
+        | .custodialDoubletsOnly => 0 | .allowedExtraVevDial _ => 1 | .noElectroweakSector => 0
+      let extraScalesDesert := es - (if ext.isGUT then sig.protonDecay.paramCount else 0)
+      let extraScalesThreshold := extraScalesDesert - (if m.gauge == so10Group then ext.extraThresholdDialUsed else 0)
+      sig.chargeNeutrality.directDials + ewDials + (if ext.isGUT then 2 + ext.extraThresholdDialUsed else 3) + extraScalesThreshold := by
+  unfold mkThreeGenReport; rw [htr]; rfl
+
+private lemma mkCosmologyReport_descLenBits (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).descLenBits = (mkThreeGenReport s m).descLenBits := rfl
+private lemma mkCosmologyReport_massClass (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).massClass = classifyNeutrinoMassSector m := rfl
+private lemma mkCosmologyReport_absMassDials (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).absMassDials = (classifyNeutrinoMassSector m).absMassDials := rfl
+private lemma mkCosmologyReport_makesPred (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).makesMassSumFuturePrediction = (classifyNeutrinoMassSector m).makesMassSumFuturePrediction := rfl
+private lemma mkCosmologyReport_baseEffDials (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).baseAllPredEffectiveDials = (mkThreeGenReport s m).noCKMThresholdEffectiveDials := rfl
+private lemma mkCosmologyReport_totalEffDials (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).totalEffectiveDialsWithAbsMass =
+      (mkThreeGenReport s m).noCKMThresholdEffectiveDials + (classifyNeutrinoMassSector m).absMassDials := rfl
+private lemma mkCosmologyReport_clearsKatrin (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).clearsKatrinDirect =
+      ((classifyNeutrinoMassSector m).supportsTwoSplittings && katrin2025Limit.satisfiedByRat rank2NoMBetaUpperEv) := rfl
+private lemma mkCosmologyReport_ioLab (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).ioRegionAllowedLab =
+      ((classifyNeutrinoMassSector m).supportsTwoSplittings && katrin2025Limit.satisfiedByRat rank2IoMBetaUpperEv) := rfl
+private lemma mkCosmologyReport_labDirectBeats (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).labDirectBeatsBaseline =
+      ((mkThreeGenReport s m).headlineBeatsBaselineDirect &&
+        ((classifyNeutrinoMassSector m).supportsTwoSplittings && katrin2025Limit.satisfiedByRat rank2NoMBetaUpperEv)) := rfl
+private lemma mkCosmologyReport_kamPerm (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).clearsKamlandZenPermissiveNME =
+      ((classifyNeutrinoMassSector m).supportsTwoSplittings &&
+        kamlandZenPermissiveLimit.satisfiedByRat (match classifyNeutrinoMassSector m with
+          | .freeLightestDirac => 0 | .rank2MajoranaZeroLightest | .freeLightestMajorana => rank2NoMbbUpperEv
+          | .noTwoSplittingMass | .unscoredGUT => 1)) := rfl
+private lemma mkCosmologyReport_kamTight (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).mbbMinBelowTightNME =
+      ((classifyNeutrinoMassSector m).supportsTwoSplittings &&
+        kamlandZenTightLimit.satisfiedByRat (match classifyNeutrinoMassSector m with
+          | .freeLightestDirac => 0 | .rank2MajoranaZeroLightest | .freeLightestMajorana => rank2NoMbbUpperEv
+          | .noTwoSplittingMass | .unscoredGUT => 1)) := rfl
+private lemma mkCosmologyReport_noLCDM (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).noRegionAllowedLCDM =
+      ((classifyNeutrinoMassSector m).supportsTwoSplittings && desiDR2NuSumLimit.satisfiedByRat rank2NoMassSumUpperEv) := rfl
+private lemma mkCosmologyReport_ioLCDM (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).ioRegionAllowedLCDM =
+      ((classifyNeutrinoMassSector m).supportsTwoSplittings && desiDR2NuSumLimit.satisfiedByRat ioMassSumLowerEv) := rfl
+private lemma mkCosmologyReport_lcdmNoCKMBeats (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).lcdmAllPredNoCKMBeats =
+      ((mkThreeGenReport s m).noCKMThresholdBeatsBaseline &&
+        ((classifyNeutrinoMassSector m).supportsTwoSplittings && desiDR2NuSumLimit.satisfiedByRat rank2NoMassSumUpperEv)) := rfl
+private lemma mkCosmologyReport_lcdmWithCKMStage1 (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).lcdmAllPredWithCKMStage1Passes =
+      ((mkThreeGenReport s m).fullWithCKMStage1Passes &&
+        ((classifyNeutrinoMassSector m).supportsTwoSplittings && desiDR2NuSumLimit.satisfiedByRat rank2NoMassSumUpperEv)) := rfl
+private lemma mkCosmologyReport_lcdmWithCKMBeats (s : String) (m : LieModelSpec) :
+    (mkCosmologyReport s m).lcdmAllPredWithCKMBeats =
+      ((mkThreeGenReport s m).fullWithCKMBeatsBaseline &&
+        ((classifyNeutrinoMassSector m).supportsTwoSplittings && desiDR2NuSumLimit.satisfiedByRat rank2NoMassSumUpperEv)) := rfl
+
+private lemma threeGenBenchmarkReports_eq_map :
+    threeGenBenchmarkReports = threeGenNamedModels.map fun p => mkThreeGenReport p.1 p.2 := rfl
+private lemma cosmologyBenchmarkReports_eq :
+    cosmologyBenchmarkReports =
+      [mkCosmologyReport "SM_3 + H" sm3GenModel,
+       mkCosmologyReport "SM_3 + 1 nu_R + H" sm3Gen1NuRModel,
+       mkCosmologyReport "SM_3 + 2 nu_R + H" sm3Gen2NuRModel,
+       mkCosmologyReport "SM_3 + 3 nu_R + H" sm3Gen3NuRModel,
+       mkCosmologyReport "SM_3 + 3 nu_R + H (Dirac, U(1)_{B-L})" sm3Gen3NuRDiracModel,
+       mkCosmologyReport "SO(10) 3 x 16 (unbroken)" so10ThreeGenModel,
+       mkCosmologyReport "SO(10) 3 x 16 + 10_H + 126bar_H + 45_H" so10Realistic3Gen,
+       mkCosmologyReport "SO(10) 3 x 16 + 10_H + 126bar_H + 210_H" so10Realistic210_3Gen,
+       mkCosmologyReport "SO(10) 3 x 16 + 10_H + 16_H + 45_H (Witten 1980)" so10Witten3Gen,
+       mkCosmologyReport "SU(5) 3 x (5bar + 10) + 5_H + 24_H" su5Broken3Gen,
+       mkCosmologyReport "SU(5) 3 x (5bar + 10) + 2 x 1_F + 5_H + 24_H" su5Broken2NuR3Gen,
+       mkCosmologyReport "SU(5) 3 x (5bar + 10) + 3 x 1_F + 5_H + 24_H" su5Broken3NuR3Gen] := rfl
+private lemma rep3GenSM2NuR_eq : rep3GenSM2NuR = mkThreeGenReport "SM_3 + 2 nu_R + H" sm3Gen2NuRModel := rfl
+private lemma rep3GenSM3NuR_eq : rep3GenSM3NuR = mkThreeGenReport "SM_3 + 3 nu_R + H" sm3Gen3NuRModel := rfl
+private lemma rep3GenSM3NuRDirac_eq : rep3GenSM3NuRDirac = mkThreeGenReport "SM_3 + 3 nu_R + H (Dirac, U(1)_{B-L})" sm3Gen3NuRDiracModel := rfl
+private lemma rep3GenSO10Realistic_eq : rep3GenSO10Realistic = mkThreeGenReport "SO(10) 3 x 16 + 10_H + 126bar_H + 45_H" so10Realistic3Gen := rfl
+private lemma rep3GenSO10_210_eq : rep3GenSO10_210 = mkThreeGenReport "SO(10) 3 x 16 + 10_H + 126bar_H + 210_H" so10Realistic210_3Gen := rfl
+private lemma rep3GenSO10Witten_eq : rep3GenSO10Witten = mkThreeGenReport "SO(10) 3 x 16 + 10_H + 16_H + 45_H (Witten 1980)" so10Witten3Gen := rfl
+private lemma rep3GenSU5_2NuR_eq : rep3GenSU5_2NuR = mkThreeGenReport "SU(5) 3 x (5bar + 10) + 2 x 1_F + 5_H + 24_H" su5Broken2NuR3Gen := rfl
+private lemma rep3GenSU5_3NuR_eq : rep3GenSU5_3NuR = mkThreeGenReport "SU(5) 3 x (5bar + 10) + 3 x 1_F + 5_H + 24_H" su5Broken3NuR3Gen := rfl
+private lemma cosmoRep3GenSM2NuR_eq : cosmoRep3GenSM2NuR = mkCosmologyReport "SM_3 + 2 nu_R + H" sm3Gen2NuRModel := rfl
+private lemma cosmoRep3GenSM3NuR_eq : cosmoRep3GenSM3NuR = mkCosmologyReport "SM_3 + 3 nu_R + H" sm3Gen3NuRModel := rfl
+private lemma cosmoRep3GenSM3NuRDirac_eq : cosmoRep3GenSM3NuRDirac = mkCosmologyReport "SM_3 + 3 nu_R + H (Dirac, U(1)_{B-L})" sm3Gen3NuRDiracModel := rfl
+private lemma cosmoRep3GenSO10Realistic_eq : cosmoRep3GenSO10Realistic = mkCosmologyReport "SO(10) 3 x 16 + 10_H + 126bar_H + 45_H" so10Realistic3Gen := rfl
+private lemma cosmoRep3GenSO10_210_eq : cosmoRep3GenSO10_210 = mkCosmologyReport "SO(10) 3 x 16 + 10_H + 126bar_H + 210_H" so10Realistic210_3Gen := rfl
+
 /-- Exact structural classification of all 12 benchmark models (inhabiting all 5 constructors). -/
 theorem threeGen_neutrinoMassClass_certified :
     threeGenNamedModels.map Prod.snd = threeGenBenchmarkModels ∧
@@ -268,17 +384,20 @@ theorem threeGen_neutrinoMassClass_certified :
      classifyNeutrinoMassSector su5Broken2NuR3Gen, classifyNeutrinoMassSector su5Broken3NuR3Gen) =
       (.freeLightestMajorana, .freeLightestMajorana, .freeLightestMajorana,
        .noTwoSplittingMass, .rank2MajoranaZeroLightest, .freeLightestMajorana) := by
-  have ⟨_, _, _, _, hSO10Unb, t9, t10, t11, t12, t13, t14⟩ := threeGen_lepton_number_and_gut_certificates
-  have c6 : classifyNeutrinoMassSector so10ThreeGenModel = .unscoredGUT := by
-    cases h : translateLieModel so10ThreeGenModel with
-    | cannotScore _ => simp only [classifyNeutrinoMassSector, h]
-    | translated _ _ _ => simp [h, TranslationOutcome.isTranslated] at hSO10Unb
+  have ⟨tr_sm3, tr_sm3_1, tr_sm3_2, tr_sm3_3, tr_sm3_dirac, tr_so10_unb⟩ := threeGen_sm_and_unbroken_translations
+  have ⟨_, _, _, _, _, t9, t10, t11, t12, t13, t14⟩ := threeGen_lepton_number_and_gut_certificates
   refine ⟨rfl, ?_, ?_, ?_⟩
-  · simp only [cosmologyBenchmarkReports, threeGenBenchmarkReports, threeGenNamedModels, rep3GenSM, rep3GenSM1NuR,
-      rep3GenSM2NuR, rep3GenSM3NuR, rep3GenSM3NuRDirac, rep3GenSO10Unbroken, rep3GenSO10Realistic, rep3GenSO10_210,
-      rep3GenSO10Witten, rep3GenSU5Broken, rep3GenSU5_2NuR, rep3GenSU5_3NuR, List.map, mkCosmologyReport]
-  · rw [c6]; simp only [Prod.mk.injEq, and_true, classifyNeutrinoMassSector, tr_sm3, tr_sm3_1, tr_sm3_2, tr_sm3_3, tr_sm3_dirac]; decide +kernel
-  · simp only [classifyNeutrinoMassSector, t9, t10, t11, t12, t13, t14]; decide +kernel
+  · rw [show cosmologyBenchmarkReports = threeGenNamedModels.map fun p => mkCosmologyReport p.1 p.2 from rfl,
+        threeGenBenchmarkReports_eq_map, List.map_map, List.map_map]
+    exact List.map_congr_left fun p _ => (mkCosmologyReport_modelName p.1 p.2).trans (mkThreeGenReport_modelName p.1 p.2).symm
+  · rw [classifyNeutrinoMassSector_of_translated tr_sm3, classifyNeutrinoMassSector_of_translated tr_sm3_1,
+      classifyNeutrinoMassSector_of_translated tr_sm3_2, classifyNeutrinoMassSector_of_translated tr_sm3_3,
+      classifyNeutrinoMassSector_of_translated tr_sm3_dirac, classifyNeutrinoMassSector_of_cannotScore tr_so10_unb]
+    decide +kernel
+  · rw [classifyNeutrinoMassSector_of_translated t9, classifyNeutrinoMassSector_of_translated t10,
+      classifyNeutrinoMassSector_of_translated t11, classifyNeutrinoMassSector_of_translated t12,
+      classifyNeutrinoMassSector_of_translated t13, classifyNeutrinoMassSector_of_translated t14]
+    decide +kernel
 private lemma filter_false_of_not_in_winners {l : List ThreeGenModelReport} {f : ThreeGenModelReport → Bool}
     {w : List String} (hw : (l.filter f).map (·.modelName) = w) {r : ThreeGenModelReport} (hr : r ∈ l)
     (hnot : r.modelName ∉ w) : f r = false := by
@@ -295,8 +414,6 @@ private lemma filter_map_and_eq {α : Type} (l : List α) (f g : α → Bool) (n
       cases hfx : f x
       · simp [List.filter, hfx, hxs]
       · simp [List.filter, hfx, h x (List.mem_cons_self ..) hfx, hxs]
-private lemma mkThreeGenReport_modelName (s : String) (m : LieModelSpec) :
-    (mkThreeGenReport s m).modelName = s := by simp [mkThreeGenReport]; cases translateLieModel m <;> rfl
 
 /-- **Kernel-Certified Three-Generation Cosmology & Laboratory Neutrino-Mass Occam Theorem:**
 1. **Laboratory `rawDirect` headline unchanged (`171`-bit 0-dial / `103`-bit Dirac):** all `7`
@@ -381,20 +498,25 @@ theorem cosmology_occam_run_certified :
       kamlandZenPermissiveLimit.satisfiedByRat 0 = true ∧ kamlandZenTightLimit.satisfiedByRat 0 = true ∧
       desiDR2NuSumLimit.satisfiedByRat rank2NoMassSumUpperEv = true ∧ desiDR2NuSumLimit.satisfiedByRat ioMassSumLowerEv = false := by decide +kernel
   obtain ⟨hK95, hK51, hZ43P, hZ43T, hZ0P, hZ0T, hDNO, hDIO⟩ := hLim
-  have hSM3Eff : rep3GenSM3NuR.noCKMThresholdEffectiveDials = 4 := by
+  rw [rep3GenSM2NuR_eq] at hSM2L hSM2Eff hSM2B
+  rw [rep3GenSM3NuR_eq] at hSM3L hSM3B
+  rw [rep3GenSM3NuRDirac_eq] at hDirL hDirEff hDirS1 hDirB
+  rw [rep3GenSO10Realistic_eq] at hSO10L hSO10Eff hSO10B
+  rw [rep3GenSO10_210_eq] at h210L h210Eff h210B
+  have hSM3Eff : (mkThreeGenReport "SM_3 + 3 nu_R + H" sm3Gen3NuRModel).noCKMThresholdEffectiveDials = 4 := by
     have hext : (evalGUTExtendedGate sm3Gen3NuRModel).isGUT = false := by decide +kernel
     have hneq : (sm3Gen3NuRModel.gauge == so10Group) = false := by decide +kernel
-    simp only [rep3GenSM3NuR, mkThreeGenReport, tr_sm3_3, hext, hneq, ChargeNeutralityPred.directDials,
-      Bool.false_eq_true, ↓reduceIte, Nat.sub_zero, Nat.zero_add]
+    rw [mkThreeGenReport_noCKMThresholdEffectiveDials_of_translated threeGen_sm_and_unbroken_translations.2.2.2.1]
+    simp only [hext, hneq, ChargeNeutralityPred.directDials, Bool.false_eq_true, ↓reduceIte, Nat.sub_zero, Nat.zero_add]
   have hBaseMap : ∀ r ∈ cosmologyBenchmarkReports,
       (r.massClass.supportsTwoSplittings = true → r.clearsKatrinDirect = true ∧ r.ioRegionAllowedLab = true ∧
         r.clearsKamlandZenPermissiveNME = true ∧ r.mbbMinBelowTightNME = true ∧ r.noRegionAllowedLCDM = true) ∧
       r.ioRegionAllowedLCDM = false := by
-    intro r hr; simp only [cosmologyBenchmarkReports, threeGenNamedModels, List.map, List.mem_cons, List.not_mem_nil, or_false] at hr
+    intro r hr; simp only [cosmologyBenchmarkReports_eq, List.mem_cons, List.not_mem_nil, or_false] at hr
     rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      simp only [mkCosmologyReport, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12,
-        NeutrinoMassDialClass.supportsTwoSplittings, hK95, hK51, hZ43P, hZ43T, hZ0P, hZ0T, hDNO, hDIO,
-        Bool.and_true, Bool.and_false, Bool.false_and, Bool.false_eq_true, IsEmpty.forall_iff, true_implies, and_self]
+      (simp only [mkCosmologyReport_massClass, mkCosmologyReport_clearsKatrin, mkCosmologyReport_ioLab,
+        mkCosmologyReport_kamPerm, mkCosmologyReport_kamTight, mkCosmologyReport_noLCDM, mkCosmologyReport_ioLCDM,
+        c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, hK95, hK51, hZ43P, hZ43T, hZ0P, hZ0T, hDNO, hDIO]; decide)
   have hMatchW : ∀ (p : ThreeGenModelReport → Bool) (q : CosmologyModelReport → Bool)
       (_ : ∀ nm ∈ threeGenNamedModels,
         q (mkCosmologyReport nm.1 nm.2) = (p (mkThreeGenReport nm.1 nm.2) && (classifyNeutrinoMassSector nm.2).supportsTwoSplittings))
@@ -404,13 +526,15 @@ theorem cosmology_occam_run_certified :
     intro p q hPq w hw hNot
     have hEqL : (cosmologyBenchmarkReports.filter q).map (·.modelName) =
         ((threeGenNamedModels.filter fun nm => p (mkThreeGenReport nm.1 nm.2) && (classifyNeutrinoMassSector nm.2).supportsTwoSplittings).map
-          fun nm => (mkThreeGenReport nm.1 nm.2).modelName) := by
-      simp only [cosmologyBenchmarkReports, List.filter_map, List.map_map]; congr 1
-      exact List.filter_congr fun nm hnm => hPq nm hnm
+          fun nm => nm.1) := by
+      simp only [cosmologyBenchmarkReports, List.filter_map, List.map_map, Function.comp_def]
+      rw [List.filter_congr fun nm hnm => hPq nm hnm]
+      exact List.map_congr_left fun nm _ => mkCosmologyReport_modelName nm.1 nm.2
     have hEqR : (threeGenBenchmarkReports.filter p).map (·.modelName) =
-        ((threeGenNamedModels.filter fun nm => p (mkThreeGenReport nm.1 nm.2)).map fun nm => (mkThreeGenReport nm.1 nm.2).modelName) := by
-      change ((threeGenNamedModels.map fun nm => mkThreeGenReport nm.1 nm.2).filter p).map (·.modelName) = _
-      simp only [List.filter_map, List.map_map]; rfl
+        ((threeGenNamedModels.filter fun nm => p (mkThreeGenReport nm.1 nm.2)).map fun nm => nm.1) := by
+      have htb : threeGenBenchmarkReports = threeGenNamedModels.map fun nm => mkThreeGenReport nm.1 nm.2 := rfl
+      rw [htb, List.filter_map, List.map_map, Function.comp_def]
+      exact List.map_congr_left fun nm _ => mkThreeGenReport_modelName nm.1 nm.2
     rw [hEqL, hEqR]; apply filter_map_and_eq; intro nm hnm hpt
     have hf : nm.1 ∉ w → False := fun hnw =>
       Bool.false_ne_true ((filter_false_of_not_in_winners hw
@@ -424,38 +548,68 @@ theorem cosmology_occam_run_certified :
             | (dsimp only; rw [c11]; rfl) | (dsimp only; rw [c12]; rfl)
             | exact False.elim (hf (hNot _ (by simp)))
   have hLabW : labDirectWinners = directOnlyWinners3Gen :=
-    hMatchW (·.headlineBeatsBaselineDirect) (·.labDirectBeatsBaseline) (fun _ _ => by simp [mkCosmologyReport, hK95]) hDirW (by decide)
+    hMatchW (·.headlineBeatsBaselineDirect) (·.labDirectBeatsBaseline) (fun _ _ => by simp only [mkCosmologyReport_labDirectBeats, hK95, Bool.and_true]) hDirW (by decide)
   have hNoCKMW : lcdmAllPredNoCKMWinners = allPredictedNoCKMThresholdWinners3Gen :=
-    hMatchW (·.noCKMThresholdBeatsBaseline) (·.lcdmAllPredNoCKMBeats) (fun _ _ => by simp [mkCosmologyReport, hDNO]) hNoCKMW0 (by decide)
+    hMatchW (·.noCKMThresholdBeatsBaseline) (·.lcdmAllPredNoCKMBeats) (fun _ _ => by simp only [mkCosmologyReport_lcdmNoCKMBeats, hDNO, Bool.and_true]) hNoCKMW0 (by decide)
   have hWithCKMW : lcdmAllPredWithCKMWinners = allPredictedWithCKMWinners3Gen :=
-    hMatchW (·.fullWithCKMBeatsBaseline) (·.lcdmAllPredWithCKMBeats) (fun _ _ => by simp [mkCosmologyReport, hDNO]) hWithCKMW0 (by decide)
+    hMatchW (·.fullWithCKMBeatsBaseline) (·.lcdmAllPredWithCKMBeats) (fun _ _ => by simp only [mkCosmologyReport_lcdmWithCKMBeats, hDNO, Bool.and_true]) hWithCKMW0 (by decide)
   have hSurv : lcdmAllPredWithCKMSurvivors =
       [cosmoRep3GenSM2NuR, cosmoRep3GenSM3NuR, cosmoRep3GenSO10Realistic, cosmoRep3GenSO10_210] := by
     have hF : ∀ r ∈ [rep3GenSO10Witten, rep3GenSU5_2NuR, rep3GenSU5_3NuR], r.fullWithCKMBeatsBaseline = false := fun r hr => by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
       rcases hr with rfl | rfl | rfl <;>
         exact filter_false_of_not_in_winners hWithCKMW0 (by simp [threeGenBenchmarkReports])
-          (by simp [rep3GenSO10Witten, rep3GenSU5_2NuR, rep3GenSU5_3NuR, mkThreeGenReport_modelName])
+          (by simp [rep3GenSO10Witten_eq, rep3GenSU5_2NuR_eq, rep3GenSU5_3NuR_eq, mkThreeGenReport_modelName])
     have f9 := hF rep3GenSO10Witten (by simp); have f11 := hF rep3GenSU5_2NuR (by simp); have f12 := hF rep3GenSU5_3NuR (by simp)
-    simp only [rep3GenSM2NuR, rep3GenSM3NuR, rep3GenSM3NuRDirac, rep3GenSO10Realistic, rep3GenSO10_210,
-      rep3GenSO10Witten, rep3GenSU5_2NuR, rep3GenSU5_3NuR] at hSM2B hSM3B hDirB hSO10B h210B f9 f11 f12
-    simp only [lcdmAllPredWithCKMSurvivors, cosmologyBenchmarkReports, threeGenNamedModels, List.map, List.filter,
-      cosmoRep3GenSM2NuR, cosmoRep3GenSM3NuR, cosmoRep3GenSO10Realistic, cosmoRep3GenSO10_210, mkCosmologyReport,
-      c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, NeutrinoMassDialClass.supportsTwoSplittings, hDNO,
-      Bool.and_true, Bool.and_false, hSM2B, hSM3B, hDirB, hSO10B, h210B, f9, f11, f12]
+    rw [rep3GenSO10Witten_eq] at f9; rw [rep3GenSU5_2NuR_eq] at f11; rw [rep3GenSU5_3NuR_eq] at f12
+    rw [lcdmAllPredWithCKMSurvivors, cosmologyBenchmarkReports_eq,
+      cosmoRep3GenSM2NuR_eq, cosmoRep3GenSM3NuR_eq, cosmoRep3GenSO10Realistic_eq, cosmoRep3GenSO10_210_eq]
+    have hF1 : (mkCosmologyReport "SM_3 + H" sm3GenModel).lcdmAllPredWithCKMBeats = false := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c1]; simp [NeutrinoMassDialClass.supportsTwoSplittings]
+    have hF2 : (mkCosmologyReport "SM_3 + 1 nu_R + H" sm3Gen1NuRModel).lcdmAllPredWithCKMBeats = false := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c2]; simp [NeutrinoMassDialClass.supportsTwoSplittings]
+    have hT3 : (mkCosmologyReport "SM_3 + 2 nu_R + H" sm3Gen2NuRModel).lcdmAllPredWithCKMBeats = true := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c3, hDNO, hSM2B]; rfl
+    have hT4 : (mkCosmologyReport "SM_3 + 3 nu_R + H" sm3Gen3NuRModel).lcdmAllPredWithCKMBeats = true := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c4, hDNO, hSM3B]; rfl
+    have hF5 : (mkCosmologyReport "SM_3 + 3 nu_R + H (Dirac, U(1)_{B-L})" sm3Gen3NuRDiracModel).lcdmAllPredWithCKMBeats = false := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c5, hDNO, hDirB]; rfl
+    have hF6 : (mkCosmologyReport "SO(10) 3 x 16 (unbroken)" so10ThreeGenModel).lcdmAllPredWithCKMBeats = false := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c6]; simp [NeutrinoMassDialClass.supportsTwoSplittings]
+    have hT7 : (mkCosmologyReport "SO(10) 3 x 16 + 10_H + 126bar_H + 45_H" so10Realistic3Gen).lcdmAllPredWithCKMBeats = true := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c7, hDNO, hSO10B]; rfl
+    have hT8 : (mkCosmologyReport "SO(10) 3 x 16 + 10_H + 126bar_H + 210_H" so10Realistic210_3Gen).lcdmAllPredWithCKMBeats = true := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c8, hDNO, h210B]; rfl
+    have hF9 : (mkCosmologyReport "SO(10) 3 x 16 + 10_H + 16_H + 45_H (Witten 1980)" so10Witten3Gen).lcdmAllPredWithCKMBeats = false := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c9, hDNO, f9]; rfl
+    have hF10 : (mkCosmologyReport "SU(5) 3 x (5bar + 10) + 5_H + 24_H" su5Broken3Gen).lcdmAllPredWithCKMBeats = false := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c10]; simp [NeutrinoMassDialClass.supportsTwoSplittings]
+    have hF11 : (mkCosmologyReport "SU(5) 3 x (5bar + 10) + 2 x 1_F + 5_H + 24_H" su5Broken2NuR3Gen).lcdmAllPredWithCKMBeats = false := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c11, hDNO, f11]; rfl
+    have hF12 : (mkCosmologyReport "SU(5) 3 x (5bar + 10) + 3 x 1_F + 5_H + 24_H" su5Broken3NuR3Gen).lcdmAllPredWithCKMBeats = false := by
+      rw [mkCosmologyReport_lcdmWithCKMBeats, c12, hDNO, f12]; rfl
+    rw [List.filter_cons_of_neg (by simp [hF1]), List.filter_cons_of_neg (by simp [hF2]),
+      List.filter_cons_of_pos hT3, List.filter_cons_of_pos hT4,
+      List.filter_cons_of_neg (by simp [hF5]), List.filter_cons_of_neg (by simp [hF6]),
+      List.filter_cons_of_pos hT7, List.filter_cons_of_pos hT8,
+      List.filter_cons_of_neg (by simp [hF9]), List.filter_cons_of_neg (by simp [hF10]),
+      List.filter_cons_of_neg (by simp [hF11]), List.filter_cons_of_neg (by simp [hF12]),
+      List.filter_nil]
   have hEffs : cosmoRep3GenSM2NuR.totalEffectiveDialsWithAbsMass = 4 ∧ cosmoRep3GenSM3NuR.totalEffectiveDialsWithAbsMass = 5 ∧
       cosmoRep3GenSO10Realistic.totalEffectiveDialsWithAbsMass = 5 ∧ cosmoRep3GenSO10_210.totalEffectiveDialsWithAbsMass = 5 := by
-    simp only [cosmoRep3GenSM2NuR, cosmoRep3GenSM3NuR, cosmoRep3GenSO10Realistic, cosmoRep3GenSO10_210, mkCosmologyReport,
-      c3, c4, c7, c8, NeutrinoMassDialClass.absMassDials]
-    exact ⟨by rw [show mkThreeGenReport _ _ = rep3GenSM2NuR from rfl, hSM2Eff],
-      by rw [show mkThreeGenReport _ _ = rep3GenSM3NuR from rfl, hSM3Eff],
-      by rw [show mkThreeGenReport _ _ = rep3GenSO10Realistic from rfl, hSO10Eff],
-      by rw [show mkThreeGenReport _ _ = rep3GenSO10_210 from rfl, h210Eff]⟩
+    simp only [cosmoRep3GenSM2NuR_eq, cosmoRep3GenSM3NuR_eq, cosmoRep3GenSO10Realistic_eq, cosmoRep3GenSO10_210_eq,
+      mkCosmologyReport_totalEffDials, c3, c4, c7, c8, hSM2Eff, hSM3Eff, hSO10Eff, h210Eff]
+    decide
   have hD4 : lcdmMinEffectiveDials = some 4 := by
-    simp only [lcdmMinEffectiveDials, hSurv, List.map, hEffs.1, hEffs.2.1, hEffs.2.2.1, hEffs.2.2.2]; decide
+    rw [lcdmMinEffectiveDials, hSurv, List.map_cons, List.map_cons, List.map_cons, List.map_cons, List.map_nil,
+      hEffs.1, hEffs.2.1, hEffs.2.2.1, hEffs.2.2.2]; decide
   have hMinW : lcdmFewestDialSurvivors = ["SM_3 + 2 nu_R + H"] := by
-    simp only [lcdmFewestDialSurvivors, hSurv, hD4, List.filter, hEffs.1, hEffs.2.1, hEffs.2.2.1, hEffs.2.2.2]
-    simp [cosmoRep3GenSM2NuR, mkCosmologyReport, mkThreeGenReport_modelName]
+    rw [lcdmFewestDialSurvivors, hSurv, hD4,
+      List.filter_cons_of_pos (by rw [hEffs.1]; rfl),
+      List.filter_cons_of_neg (by rw [hEffs.2.1]; decide),
+      List.filter_cons_of_neg (by rw [hEffs.2.2.1]; decide),
+      List.filter_cons_of_neg (by rw [hEffs.2.2.2]; decide),
+      List.filter_nil, List.map_cons, List.map_nil, cosmoRep3GenSM2NuR_eq, mkCosmologyReport_modelName]
   have hTex := flavor_textures_a1_a2_outside_menu_summary
   refine ⟨⟨rfl, rfl, hLabW, by rw [hLabW, hDirW]; rfl, fun r hr hs => ⟨((hBaseMap r hr).1 hs).1, ((hBaseMap r hr).1 hs).2.1⟩⟩,
     ⟨rfl, rfl, fun r hr hs => ⟨((hBaseMap r hr).1 hs).2.2.1, ((hBaseMap r hr).1 hs).2.2.2.1⟩,
@@ -468,10 +622,10 @@ theorem cosmology_occam_run_certified :
      fun _ _ _ _ hNO => rank2_no_sum_window hNO⟩,
     ⟨by decide +kernel, by decide +kernel, by decide +kernel, hTex.1.1, hTex.2.1.1,
      fun y hy hDR2 => let h := hTex.2.2 y hy hDR2; ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩⟩⟩
-  · simp only [cosmoRep3GenSM2NuR, mkCosmologyReport, c3, NeutrinoMassDialClass.absMassDials, NeutrinoMassDialClass.makesMassSumFuturePrediction, NeutrinoMassDialClass.supportsTwoSplittings, hDNO, Bool.and_true, show mkThreeGenReport _ _ = rep3GenSM2NuR from rfl, hSM2L, hSM2Eff, hSM2B]
-  · simp only [cosmoRep3GenSM3NuR, mkCosmologyReport, c4, NeutrinoMassDialClass.absMassDials, NeutrinoMassDialClass.makesMassSumFuturePrediction, NeutrinoMassDialClass.supportsTwoSplittings, hDNO, Bool.and_true, show mkThreeGenReport _ _ = rep3GenSM3NuR from rfl, hSM3L, hSM3Eff, hSM3B]
-  · simp only [cosmoRep3GenSO10Realistic, mkCosmologyReport, c7, NeutrinoMassDialClass.absMassDials, NeutrinoMassDialClass.makesMassSumFuturePrediction, NeutrinoMassDialClass.supportsTwoSplittings, hDNO, Bool.and_true, show mkThreeGenReport _ _ = rep3GenSO10Realistic from rfl, hSO10L, hSO10Eff, hSO10B]
-  · simp only [cosmoRep3GenSO10_210, mkCosmologyReport, c8, NeutrinoMassDialClass.absMassDials, NeutrinoMassDialClass.makesMassSumFuturePrediction, NeutrinoMassDialClass.supportsTwoSplittings, hDNO, Bool.and_true, show mkThreeGenReport _ _ = rep3GenSO10_210 from rfl, h210L, h210Eff, h210B]
-  · simp only [cosmoRep3GenSM3NuRDirac, mkCosmologyReport, c5, NeutrinoMassDialClass.absMassDials, NeutrinoMassDialClass.makesMassSumFuturePrediction, NeutrinoMassDialClass.supportsTwoSplittings, hDNO, Bool.and_true, show mkThreeGenReport _ _ = rep3GenSM3NuRDirac from rfl, hDirL, hDirEff, hDirS1, hDirB, diracMbb]
+  · simp only [cosmoRep3GenSM2NuR_eq, mkCosmologyReport_descLenBits, mkCosmologyReport_massClass, mkCosmologyReport_absMassDials, mkCosmologyReport_baseEffDials, mkCosmologyReport_totalEffDials, mkCosmologyReport_makesPred, mkCosmologyReport_noLCDM, mkCosmologyReport_lcdmWithCKMBeats, c3, hDNO, hSM2L, hSM2Eff, hSM2B]; rfl
+  · simp only [cosmoRep3GenSM3NuR_eq, mkCosmologyReport_descLenBits, mkCosmologyReport_massClass, mkCosmologyReport_absMassDials, mkCosmologyReport_baseEffDials, mkCosmologyReport_totalEffDials, mkCosmologyReport_makesPred, mkCosmologyReport_noLCDM, mkCosmologyReport_lcdmWithCKMBeats, c4, hDNO, hSM3L, hSM3Eff, hSM3B]; rfl
+  · simp only [cosmoRep3GenSO10Realistic_eq, mkCosmologyReport_descLenBits, mkCosmologyReport_massClass, mkCosmologyReport_absMassDials, mkCosmologyReport_baseEffDials, mkCosmologyReport_totalEffDials, mkCosmologyReport_makesPred, mkCosmologyReport_noLCDM, mkCosmologyReport_lcdmWithCKMBeats, c7, hDNO, hSO10L, hSO10Eff, hSO10B]; rfl
+  · simp only [cosmoRep3GenSO10_210_eq, mkCosmologyReport_descLenBits, mkCosmologyReport_massClass, mkCosmologyReport_absMassDials, mkCosmologyReport_baseEffDials, mkCosmologyReport_totalEffDials, mkCosmologyReport_makesPred, mkCosmologyReport_noLCDM, mkCosmologyReport_lcdmWithCKMBeats, c8, hDNO, h210L, h210Eff, h210B]; rfl
+  · simp only [cosmoRep3GenSM3NuRDirac_eq, mkCosmologyReport_descLenBits, mkCosmologyReport_massClass, mkCosmologyReport_absMassDials, mkCosmologyReport_totalEffDials, mkCosmologyReport_makesPred, mkCosmologyReport_noLCDM, mkCosmologyReport_lcdmWithCKMStage1, mkCosmologyReport_lcdmWithCKMBeats, c5, hDNO, hDirL, hDirEff, hDirS1, hDirB, diracMbb]; rfl
 
 end EverythingIsALie.Foundations.Occam

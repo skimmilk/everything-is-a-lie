@@ -63,7 +63,7 @@ theorem directMdlBitHorizon_iff_lt_alphaShare (m : LieModelSpec) :
     fun hle => lt_of_lt_of_le h103 (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (by positivity) (by norm_num) hle) hα)⟩⟩
 
 /-- `true` iff a compiled vacuum status yields a viable SM-preserving electroweak vacuum. -/
-def VacuumStatus.isViable : VacuumStatus → Bool
+def _root_.EverythingIsALie.Foundations.Translators.VacuumStatus.isViable : VacuumStatus → Bool
   | .viableSMVacuum | .nonCustodialTripletPresent => true | _ => false
 
 /-- Pure-data automated evaluation summary for an arbitrary `LieModelSpec` (zero `Prop` fields). -/

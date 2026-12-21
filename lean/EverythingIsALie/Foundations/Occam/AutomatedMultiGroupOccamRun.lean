@@ -59,32 +59,31 @@ private lemma ps_oldTr_and_colP_false (m : LieModelSpec) (hPS : m.gauge = patiSa
   · unfold translateLieModel; split_ifs <;> simp_all [TranslationOutcome.isTranslated]
   · unfold hasColoredScalarProtonDecayRisk; simp [h1, h2, h3]
 
-private lemma ps_gate_tr (n : ℕ) (hn : n ∈ allPSGens) (sc : List PSScalarTag) (hsc : sc ∈ psScalarSectors) :
-    psGateOk sc (patiSalamGate (mkPS n sc)) = true := by
-  simp only [allPSGens, List.mem_cons, List.not_mem_nil, or_false] at hn
-  rcases hn with rfl | rfl
-  · have hAF : IsReductiveAnomalyFree patiSalamGroup (psFermionsOf 1) := by decide +kernel
-    unfold mkPS; rw [patiSalamGate, dif_pos rfl, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true]
-    clear hAF; revert sc hsc; decide +kernel
-  · have hAF : IsReductiveAnomalyFree patiSalamGroup (psFermionsOf 3) := by decide +kernel
-    unfold mkPS; rw [patiSalamGate, dif_pos rfl, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true]
-    clear hAF; revert sc hsc; decide +kernel
-
-private lemma ps_aux_props :
-    ∀ n ∈ allPSGens, ∀ sc ∈ psScalarSectors,
-      (compileVacuumSSB (mkPS n sc)).status.isViable = expectedPSViable sc ∧
-      (compileVacuumSSB (mkPS n sc)).custodialTreeExact = expectedPSViable sc ∧
-      passesSpinZ4ModelFilter (mkPS n sc) = true ∧
-      (ewHiggsScalarIdxs (mkPS n sc)).length ≤ 1 ∧
-      (expectedPSViable sc = true → descriptionLength (mkPS n sc) ≤ 171) := by
-  decide +kernel
-
 private def expectedPSFlags (n : ℕ) (sc : List PSScalarTag) : AutomatedModelFlags :=
   let m := mkPS n sc; let v := expectedPSViable sc
   ⟨descriptionLength m, (compileVacuumSSB m).status, v, false, true, true, v, v, v, v⟩
 
-private lemma ps_fastFlags_eq (n : ℕ) (hn : n ∈ allPSGens) (sc : List PSScalarTag) (hsc : sc ∈ psScalarSectors) :
-    fastFlagsOf (mkPS n sc) = expectedPSFlags n sc := by
+private lemma ps_fastFlags_eq :
+    ∀ n ∈ allPSGens, ∀ sc ∈ psScalarSectors, fastFlagsOf (mkPS n sc) = expectedPSFlags n sc := by
+  have ps_gate_tr : ∀ n ∈ allPSGens, ∀ sc ∈ psScalarSectors, psGateOk sc (patiSalamGate (mkPS n sc)) = true := by
+    intro n hn sc hsc
+    simp only [allPSGens, List.mem_cons, List.not_mem_nil, or_false] at hn
+    rcases hn with rfl | rfl
+    · have hAF : IsReductiveAnomalyFree patiSalamGroup (psFermionsOf 1) := by decide +kernel
+      unfold mkPS; rw [patiSalamGate, dif_pos rfl, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true]
+      clear hAF; revert sc hsc; decide +kernel
+    · have hAF : IsReductiveAnomalyFree patiSalamGroup (psFermionsOf 3) := by decide +kernel
+      unfold mkPS; rw [patiSalamGate, dif_pos rfl, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true]
+      clear hAF; revert sc hsc; decide +kernel
+  have ps_aux_props :
+      ∀ n ∈ allPSGens, ∀ sc ∈ psScalarSectors,
+        (compileVacuumSSB (mkPS n sc)).status.isViable = expectedPSViable sc ∧
+        (compileVacuumSSB (mkPS n sc)).custodialTreeExact = expectedPSViable sc ∧
+        passesSpinZ4ModelFilter (mkPS n sc) = true ∧
+        (ewHiggsScalarIdxs (mkPS n sc)).length ≤ 1 ∧
+        (expectedPSViable sc = true → descriptionLength (mkPS n sc) ≤ 171) := by
+    decide +kernel
+  intro n hn sc hsc
   obtain ⟨hOld, hColP⟩ := ps_oldTr_and_colP_false (mkPS n sc) rfl
   have hW : passesGlobalAnomalyFilter (mkPS n sc) = true :=
     multiGroupStructuralMenu_allGlobalAnomalyFree _
@@ -137,51 +136,89 @@ private def su5TrOk (p : ℕ × ℕ) (sc : List SU5ScalarTag) : TranslationOutco
   | .cannotScore _ => !expectedSU5Viable sc
   | .translated sig _ _ => expectedSU5Viable sc && (passesDirectGroupTheoryGate sig == expectedSU5Gate p sc) && (sig.chargeNeutrality == .exactZeroDials)
 
+private lemma forall_mem_of_chunks4_16 {α : Type*} {P : α → Prop} {l : List α}
+    (h0 : ∀ x ∈ l.take 4, P x) (h1 : ∀ x ∈ (l.drop 4).take 4, P x)
+    (h2 : ∀ x ∈ (l.drop 8).take 4, P x) (h3 : ∀ x ∈ l.drop 12, P x) : ∀ x ∈ l, P x := by
+  have step : ∀ (k : ℕ) (xs : List α), (∀ x ∈ xs.take k, P x) → (∀ x ∈ xs.drop k, P x) → ∀ x ∈ xs, P x := fun k xs ht hd x hx => by
+    rw [← List.take_append_drop k xs, List.mem_append] at hx; exact hx.elim (ht x) (hd x)
+  have d4 : ∀ (n : ℕ), (l.drop n).drop 4 = l.drop (n + 4) := fun n => by rw [List.drop_drop, Nat.add_comm]
+  refine step 4 l h0 (step 4 (l.drop 4) h1 ?_); rw [d4]
+  refine step 4 (l.drop 8) h2 ?_; rw [d4]; exact h3
+
+private lemma forall_mem_of_chunks8_64 {α : Type*} {P : α → Prop} {l : List α}
+    (h0 : ∀ x ∈ l.take 8, P x) (h1 : ∀ x ∈ (l.drop 8).take 8, P x)
+    (h2 : ∀ x ∈ (l.drop 16).take 8, P x) (h3 : ∀ x ∈ (l.drop 24).take 8, P x)
+    (h4 : ∀ x ∈ (l.drop 32).take 8, P x) (h5 : ∀ x ∈ (l.drop 40).take 8, P x)
+    (h6 : ∀ x ∈ (l.drop 48).take 8, P x) (h7 : ∀ x ∈ l.drop 56, P x) : ∀ x ∈ l, P x := by
+  have step : ∀ (k : ℕ) (xs : List α), (∀ x ∈ xs.take k, P x) → (∀ x ∈ xs.drop k, P x) → ∀ x ∈ xs, P x := fun k xs ht hd x hx => by
+    rw [← List.take_append_drop k xs, List.mem_append] at hx; exact hx.elim (ht x) (hd x)
+  have d8 : ∀ (n : ℕ), (l.drop n).drop 8 = l.drop (n + 8) := fun n => by rw [List.drop_drop, Nat.add_comm]
+  refine step 8 l h0 (step 8 (l.drop 8) h1 ?_); rw [d8]
+  refine step 8 (l.drop 16) h2 ?_; rw [d8]
+  refine step 8 (l.drop 24) h3 ?_; rw [d8]
+  refine step 8 (l.drop 32) h4 ?_; rw [d8]
+  refine step 8 (l.drop 40) h5 ?_; rw [d8]
+  refine step 8 (l.drop 48) h6 ?_; rw [d8]; exact h7
+
 private lemma su5_ne_sm : ¬ (su5Group.simpleFactors = [.su 3, .su 2]) := by decide
-private lemma su5_tr_10 : ∀ sc ∈ su5ScalarSectors, su5TrOk (1, 0) sc (translateLieModel (mkSU5 (1, 0) sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree su5Group (su5FermionsOf (1, 0)) := by decide +kernel
-  unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-private lemma su5_tr_11 : ∀ sc ∈ su5ScalarSectors, su5TrOk (1, 1) sc (translateLieModel (mkSU5 (1, 1) sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree su5Group (su5FermionsOf (1, 1)) := by decide +kernel
-  unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-private lemma su5_tr_12 : ∀ sc ∈ su5ScalarSectors, su5TrOk (1, 2) sc (translateLieModel (mkSU5 (1, 2) sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree su5Group (su5FermionsOf (1, 2)) := by decide +kernel
-  unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-private lemma su5_tr_13 : ∀ sc ∈ su5ScalarSectors, su5TrOk (1, 3) sc (translateLieModel (mkSU5 (1, 3) sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree su5Group (su5FermionsOf (1, 3)) := by decide +kernel
-  unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-private lemma su5_tr_30 : ∀ sc ∈ su5ScalarSectors, su5TrOk (3, 0) sc (translateLieModel (mkSU5 (3, 0) sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree su5Group (su5FermionsOf (3, 0)) := by decide +kernel
-  unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-private lemma su5_tr_31 : ∀ sc ∈ su5ScalarSectors, su5TrOk (3, 1) sc (translateLieModel (mkSU5 (3, 1) sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree su5Group (su5FermionsOf (3, 1)) := by decide +kernel
-  unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-private lemma su5_tr_32 : ∀ sc ∈ su5ScalarSectors, su5TrOk (3, 2) sc (translateLieModel (mkSU5 (3, 2) sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree su5Group (su5FermionsOf (3, 2)) := by decide +kernel
-  unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-private lemma su5_tr_33 : ∀ sc ∈ su5ScalarSectors, su5TrOk (3, 3) sc (translateLieModel (mkSU5 (3, 3) sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree su5Group (su5FermionsOf (3, 3)) := by decide +kernel
-  unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-
-private lemma su5_aux_props :
-    ∀ p ∈ allSU5Fermions, ∀ sc ∈ su5ScalarSectors,
-      (compileVacuumSSB (mkSU5 p sc)).status.isViable = expectedSU5Viable sc ∧
-      (compileVacuumSSB (mkSU5 p sc)).custodialTreeExact = false ∧
-      passesSpinZ4ModelFilter (mkSU5 p sc) = (p.1 == p.2) := by
-  decide +kernel
-
+private lemma su5_af (p : ℕ × ℕ) (hp : p ∈ allSU5Fermions) : IsReductiveAnomalyFree su5Group (su5FermionsOf p) :=
+  multiGroupStructuralMenu.allAnomalyFree (mkSU5 p []) ((mem_multiGroupMenu_iff _).mpr (Or.inr (Or.inl ⟨p, hp, [], by decide, rfl⟩)))
 private def expectedSU5Flags (p : ℕ × ℕ) (sc : List SU5ScalarTag) : AutomatedModelFlags :=
   let m := mkSU5 p sc; let db := descriptionLength m; let v := expectedSU5Viable sc
   ⟨db, (compileVacuumSSB m).status, false, v, true, p.1 == p.2, v, v, v && expectedSU5Gate p sc && decide (db ≤ 171), false⟩
 
-private lemma su5_fastFlags_eq (p : ℕ × ℕ) (hp : p ∈ allSU5Fermions) (sc : List SU5ScalarTag) (hsc : sc ∈ su5ScalarSectors) :
-    fastFlagsOf (mkSU5 p sc) = expectedSU5Flags p sc := by
+private lemma su5_tr_1gen :
+    ∀ p ∈ ([(1, 0), (1, 1), (1, 2), (1, 3)] : List (ℕ × ℕ)),
+      ∀ sc ∈ su5ScalarSectors, su5TrOk p sc (translateLieModel (mkSU5 p sc)) = true := by
+  intro p hp
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+  rcases hp with rfl | rfl | rfl | rfl
+  · have hAF := su5_af (1, 0) (by decide)
+    refine forall_mem_of_chunks4_16 ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+  · have hAF := su5_af (1, 1) (by decide)
+    refine forall_mem_of_chunks4_16 ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+  · have hAF := su5_af (1, 2) (by decide)
+    refine forall_mem_of_chunks4_16 ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+  · have hAF := su5_af (1, 3) (by decide)
+    refine forall_mem_of_chunks4_16 ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+
+private lemma su5_tr_3gen :
+    ∀ p ∈ ([(3, 0), (3, 1), (3, 2), (3, 3)] : List (ℕ × ℕ)),
+      ∀ sc ∈ su5ScalarSectors, su5TrOk p sc (translateLieModel (mkSU5 p sc)) = true := by
+  intro p hp
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+  rcases hp with rfl | rfl | rfl | rfl
+  · have hAF := su5_af (3, 0) (by decide)
+    refine forall_mem_of_chunks4_16 ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+  · have hAF := su5_af (3, 1) (by decide)
+    refine forall_mem_of_chunks4_16 ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+  · have hAF := su5_af (3, 2) (by decide)
+    refine forall_mem_of_chunks4_16 ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+  · have hAF := su5_af (3, 3) (by decide)
+    refine forall_mem_of_chunks4_16 ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSU5; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg su5_ne_sm, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+
+private lemma su5_fastFlags_eq :
+    ∀ p ∈ allSU5Fermions, ∀ sc ∈ su5ScalarSectors, fastFlagsOf (mkSU5 p sc) = expectedSU5Flags p sc := by
+  have su5_aux_props :
+      ∀ p ∈ allSU5Fermions, ∀ sc ∈ su5ScalarSectors,
+        (compileVacuumSSB (mkSU5 p sc)).status.isViable = expectedSU5Viable sc ∧
+        (compileVacuumSSB (mkSU5 p sc)).custodialTreeExact = false ∧
+        passesSpinZ4ModelFilter (mkSU5 p sc) = (p.1 == p.2) := by
+    decide +kernel
+  intro p hp sc hsc
   have hok : su5TrOk p sc (translateLieModel (mkSU5 p sc)) = true := by
     simp only [allSU5Fermions, List.flatMap_cons, List.flatMap_nil, List.map_cons, List.map_nil,
       List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      first | exact su5_tr_10 sc hsc | exact su5_tr_11 sc hsc | exact su5_tr_12 sc hsc | exact su5_tr_13 sc hsc
-            | exact su5_tr_30 sc hsc | exact su5_tr_31 sc hsc | exact su5_tr_32 sc hsc | exact su5_tr_33 sc hsc
+      first | exact su5_tr_1gen _ (by decide) sc hsc | exact su5_tr_3gen _ (by decide) sc hsc
   have hW : passesGlobalAnomalyFilter (mkSU5 p sc) = true :=
     multiGroupStructuralMenu_allGlobalAnomalyFree _
       ((mem_multiGroupMenu_iff _).mpr (Or.inr (Or.inl ⟨p, hp, sc, (mem_enumSublists_iff _ _).mp hsc, rfl⟩)))
@@ -225,26 +262,27 @@ private def so10TrOk (n : ℕ) (sc : List SO10ScalarTag) : TranslationOutcome �
 
 private lemma so10_ne_sm : ¬ (so10Group.simpleFactors = [.su 3, .su 2]) := by decide
 private lemma so10_ne_su5 : ¬ (so10Group = su5Group) := by decide
-private lemma so10_tr_1 : ∀ sc ∈ so10ScalarSectors, so10TrOk 1 sc (translateLieModel (mkSO10 1 sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree so10Group (so10FermionsOf 1) := isReductiveAnomalyFree_single_safe (fun _ _ h => by cases h) rfl _
-  unfold mkSO10; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg so10_ne_sm, dif_neg so10_ne_su5, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-private lemma so10_tr_3 : ∀ sc ∈ so10ScalarSectors, so10TrOk 3 sc (translateLieModel (mkSO10 3 sc)) = true := by
-  intro sc hsc; have hAF : IsReductiveAnomalyFree so10Group (so10FermionsOf 3) := isReductiveAnomalyFree_single_safe (fun _ _ h => by cases h) rfl _
-  unfold mkSO10; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg so10_ne_sm, dif_neg so10_ne_su5, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel
-
-private lemma so10_aux_props :
-    ∀ n ∈ allSO10Gens, ∀ sc ∈ so10ScalarSectors,
-      (compileVacuumSSB (mkSO10 n sc)).status.isViable = expectedSO10Viable sc ∧
-      (compileVacuumSSB (mkSO10 n sc)).custodialTreeExact = false ∧
-      passesSpinZ4ModelFilter (mkSO10 n sc) = true := by
-  decide +kernel
-
 private def expectedSO10Flags (n : ℕ) (sc : List SO10ScalarTag) : AutomatedModelFlags :=
   let m := mkSO10 n sc; let db := descriptionLength m; let v := expectedSO10Viable sc
   ⟨db, (compileVacuumSSB m).status, false, v, true, true, v, v, v && expectedSO10Gate n sc && decide (db ≤ 171), false⟩
 
-private lemma so10_fastFlags_eq (n : ℕ) (hn : n ∈ allSO10Gens) (sc : List SO10ScalarTag) (hsc : sc ∈ so10ScalarSectors) :
-    fastFlagsOf (mkSO10 n sc) = expectedSO10Flags n sc := by
+private lemma so10_fastFlags_eq :
+    ∀ n ∈ allSO10Gens, ∀ sc ∈ so10ScalarSectors, fastFlagsOf (mkSO10 n sc) = expectedSO10Flags n sc := by
+  have so10_tr_1 : ∀ sc ∈ so10ScalarSectors, so10TrOk 1 sc (translateLieModel (mkSO10 1 sc)) = true := by
+    have hAF : IsReductiveAnomalyFree so10Group (so10FermionsOf 1) := isReductiveAnomalyFree_single_safe (fun _ _ h => by cases h) rfl _
+    refine forall_mem_of_chunks8_64 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSO10; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg so10_ne_sm, dif_neg so10_ne_su5, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+  have so10_tr_3 : ∀ sc ∈ so10ScalarSectors, so10TrOk 3 sc (translateLieModel (mkSO10 3 sc)) = true := by
+    have hAF : IsReductiveAnomalyFree so10Group (so10FermionsOf 3) := isReductiveAnomalyFree_single_safe (fun _ _ h => by cases h) rfl _
+    refine forall_mem_of_chunks8_64 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+      (intro sc hsc; unfold mkSO10; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_neg so10_ne_sm, dif_neg so10_ne_su5, dif_pos rfl]; clear hAF; revert sc hsc; decide +kernel)
+  have so10_aux_props :
+      ∀ n ∈ allSO10Gens, ∀ sc ∈ so10ScalarSectors,
+        (compileVacuumSSB (mkSO10 n sc)).status.isViable = expectedSO10Viable sc ∧
+        (compileVacuumSSB (mkSO10 n sc)).custodialTreeExact = false ∧
+        passesSpinZ4ModelFilter (mkSO10 n sc) = true := by
+    decide +kernel
+  intro n hn sc hsc
   have hok : so10TrOk n sc (translateLieModel (mkSO10 n sc)) = true := by
     simp only [allSO10Gens, List.mem_cons, List.not_mem_nil, or_false] at hn
     rcases hn with rfl | rfl <;> first | exact so10_tr_1 sc hsc | exact so10_tr_3 sc hsc
@@ -289,6 +327,9 @@ private lemma u1x_af (f : U1XFermionTag) (hf : f ∈ allU1XFermions) : IsReducti
   multiGroupStructuralMenu.allAnomalyFree (mkU1X f [.higgs])
     ((mem_multiGroupMenu_iff _).mpr (Or.inr (Or.inr (Or.inr (Or.inr ⟨f, hf, [.higgs], by decide, rfl⟩)))))
 
+private def expectedU1XFlags (f : U1XFermionTag) (sc : List U1XScalarTag) : AutomatedModelFlags :=
+  ⟨descriptionLength (mkU1X f sc), .viableSMVacuum, true, true, true, f != .lMuMinusLTau false, true, true, false, false⟩
+
 private lemma u1x_tr_01 (f : U1XFermionTag) (hf : f ∈ ([U1XFermionTag.univ 1 0 1, .univ 1 1 1] : List U1XFermionTag))
     (hAF : IsReductiveAnomalyFree smBmLGroup f.fermions) (sc : List U1XScalarTag) (hsc : sc ∈ u1XScalarSectors) :
     (translateLieModel (mkU1X f sc)).isTranslated = true ∧ 172 ≤ descriptionLength (mkU1X f sc) := by
@@ -310,19 +351,15 @@ private lemma u1x_tr_67 (f : U1XFermionTag) (hf : f ∈ ([U1XFermionTag.lMuMinus
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hf; simp only [u1XScalarSectors, List.mem_cons, List.not_mem_nil, or_false] at hsc
   rcases hf with rfl | rfl <;> rcases hsc with rfl | rfl | rfl <;> (unfold mkU1X; rw [translateLieModel, decide_eq_true hAF, Bool.not_true, if_neg Bool.false_ne_true, dif_pos rfl, dif_pos (by decide : 1 ≤ smBmLGroup.numU1)]; clear hAF; decide +kernel)
 
-private lemma u1x_aux_props :
-    ∀ f ∈ allU1XFermions, ∀ sc ∈ u1XScalarSectors,
-      (compileVacuumSSB (mkU1X f sc)).status = .viableSMVacuum ∧
-      (compileVacuumSSB (mkU1X f sc)).custodialTreeExact = true ∧
-      passesSpinZ4ModelFilter (mkU1X f sc) = (f != .lMuMinusLTau false) := by
-  decide +kernel
-
-private def expectedU1XFlags (f : U1XFermionTag) (sc : List U1XScalarTag) : AutomatedModelFlags :=
-  ⟨descriptionLength (mkU1X f sc), .viableSMVacuum, true, true, true, f != .lMuMinusLTau false, true, true, false, false⟩
-
-private lemma u1X_fastFlags_eq (f : U1XFermionTag) (hf : f ∈ allU1XFermions)
-    (sc : List U1XScalarTag) (hsc : sc ∈ u1XScalarSectors) :
-    fastFlagsOf (mkU1X f sc) = expectedU1XFlags f sc := by
+private lemma u1X_fastFlags_eq :
+    ∀ f ∈ allU1XFermions, ∀ sc ∈ u1XScalarSectors, fastFlagsOf (mkU1X f sc) = expectedU1XFlags f sc := by
+  have u1x_aux_props :
+      ∀ f ∈ allU1XFermions, ∀ sc ∈ u1XScalarSectors,
+        (compileVacuumSSB (mkU1X f sc)).status = .viableSMVacuum ∧
+        (compileVacuumSSB (mkU1X f sc)).custodialTreeExact = true ∧
+        passesSpinZ4ModelFilter (mkU1X f sc) = (f != .lMuMinusLTau false) := by
+    decide +kernel
+  intro f hf sc hsc
   have htr_ge : (translateLieModel (mkU1X f sc)).isTranslated = true ∧ 172 ≤ descriptionLength (mkU1X f sc) := by
     have hAF := u1x_af f hf
     simp only [allU1XFermions, List.map_cons, List.map_nil, List.cons_append, List.nil_append,

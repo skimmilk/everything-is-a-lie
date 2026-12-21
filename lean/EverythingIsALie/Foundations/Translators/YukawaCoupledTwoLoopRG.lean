@@ -7,7 +7,10 @@ import Mathlib.Data.Rat.Defs
 import Mathlib.Data.Rat.Floor
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
 import EverythingIsALie.Gauge.RG.MachacekVaughnRG
 import EverythingIsALie.Data.PDG2024
 
@@ -477,9 +480,108 @@ private abbrev smChecksProp
    12 / 100 < (fromLoopState z.2.2.2.2.1).lam ∧ 12 / 100 < (fromLoopState z.2.2.2.2.2.1).lam ∧
    12 / 100 < (fromLoopState z.2.2.2.2.2.2).lam)
 
+private def smC_4 : CoupledSMState := ⟨(1418581 / 1000000000 : ℚ), (1247099 / 500000000 : ℚ), (719471 / 125000000 : ℚ), (3797961 / 1000000000 : ℚ), (147 / 125000000 : ℚ), (329 / 500000000 : ℚ), (441901 / 1000000000 : ℚ)⟩
+private def smC_8 : CoupledSMState := ⟨(744351 / 500000000 : ℚ), (117453 / 50000000 : ℚ), (4334127 / 1000000000 : ℚ), (2902373 / 1000000000 : ℚ), (849 / 1000000000 : ℚ), (83 / 125000000 : ℚ), (243321 / 1000000000 : ℚ)⟩
+private def smC_12 : CoupledSMState := ⟨(391487 / 250000000 : ℚ), (138711 / 62500000 : ℚ), (3478517 / 1000000000 : ℚ), (2340281 / 1000000000 : ℚ), (131 / 200000000 : ℚ), (33 / 50000000 : ℚ), (120227 / 1000000000 : ℚ)⟩
+private def smC_16 : CoupledSMState := ⟨(412883 / 250000000 : ℚ), (1051483 / 500000000 : ℚ), (2906289 / 1000000000 : ℚ), (1950103 / 1000000000 : ℚ), (21 / 40000000 : ℚ), (649 / 1000000000 : ℚ), (41047 / 1000000000 : ℚ)⟩
+private def smC_20 : CoupledSMState := ⟨(1746923 / 1000000000 : ℚ), (499493 / 250000000 : ℚ), (2496373 / 1000000000 : ℚ), (1661359 / 1000000000 : ℚ), (433 / 1000000000 : ℚ), (633 / 1000000000 : ℚ), (-2483 / 250000000 : ℚ)⟩
+private def smC_24 : CoupledSMState := ⟨(1853939 / 1000000000 : ℚ), (1902837 / 1000000000 : ℚ), (2188157 / 1000000000 : ℚ), (719001 / 500000000 : ℚ), (183 / 500000000 : ℚ), (307 / 500000000 : ℚ), (-8359 / 200000000 : ℚ)⟩
+private def smC_28 : CoupledSMState := ⟨(1974863 / 1000000000 : ℚ), (90813 / 50000000 : ℚ), (7609 / 3906250 : ℚ), (78719 / 62500000 : ℚ), (157 / 500000000 : ℚ), (593 / 1000000000 : ℚ), (-30137 / 500000000 : ℚ)⟩
+private def smC_32 : CoupledSMState := ⟨(264077 / 125000000 : ℚ), (1737153 / 1000000000 : ℚ), (1755329 / 1000000000 : ℚ), (1113237 / 1000000000 : ℚ), (273 / 1000000000 : ℚ), (569 / 1000000000 : ℚ), (-2767 / 40000000 : ℚ)⟩
+private def smC_35 : CoupledSMState := ⟨(1114607 / 500000000 : ℚ), (1682169 / 1000000000 : ℚ), (1634227 / 1000000000 : ℚ), (509809 / 500000000 : ℚ), (31 / 125000000 : ℚ), (551 / 1000000000 : ℚ), (-71159 / 1000000000 : ℚ)⟩
+private def smC_39 : CoupledSMState := ⟨(1203131 / 500000000 : ℚ), (1614019 / 1000000000 : ℚ), (1496623 / 1000000000 : ℚ), (5697 / 6250000 : ℚ), (219 / 1000000000 : ℚ), (21 / 40000000 : ℚ), (-69043 / 1000000000 : ℚ)⟩
+
+private def smH_5 : CoupledSMState := ⟨(278781 / 200000000 : ℚ), (510619 / 200000000 : ℚ), (1313419 / 200000000 : ℚ), (2147363 / 500000000 : ℚ), (1363 / 1000000000 : ℚ), (163 / 250000000 : ℚ), (274561 / 500000000 : ℚ)⟩
+private def smH_10 : CoupledSMState := ⟨(2871 / 2000000 : ℚ), (153521 / 62500000 : ℚ), (5318699 / 1000000000 : ℚ), (176329 / 50000000 : ℚ), (269 / 250000000 : ℚ), (331 / 500000000 : ℚ), (15289 / 40000000 : ℚ)⟩
+private def smH_15 : CoupledSMState := ⟨(1479567 / 1000000000 : ℚ), (236631 / 100000000 : ℚ), (2235943 / 500000000 : ℚ), (1495489 / 500000000 : ℚ), (881 / 1000000000 : ℚ), (333 / 500000000 : ℚ), (263061 / 1000000000 : ℚ)⟩
+private def smH_20 : CoupledSMState := ⟨(38159 / 25000000 : ℚ), (2282431 / 1000000000 : ℚ), (30873 / 8000000 : ℚ), (1296529 / 500000000 : ℚ), (371 / 500000000 : ℚ), (333 / 500000000 : ℚ), (34973 / 200000000 : ℚ)⟩
+private def smH_25 : CoupledSMState := ⟨(1576159 / 1000000000 : ℚ), (2204141 / 1000000000 : ℚ), (848719 / 250000000 : ℚ), (571017 / 250000000 : ℚ), (637 / 1000000000 : ℚ), (331 / 500000000 : ℚ), (108337 / 1000000000 : ℚ)⟩
+private def smH_30 : CoupledSMState := ⟨(814637 / 500000000 : ℚ), (532733 / 250000000 : ℚ), (3030833 / 1000000000 : ℚ), (1018101 / 500000000 : ℚ), (111 / 200000000 : ℚ), (657 / 1000000000 : ℚ), (57727 / 1000000000 : ℚ)⟩
+private def smH_32 : CoupledSMState := ⟨(825763 / 500000000 : ℚ), (2102967 / 1000000000 : ℚ), (726571 / 250000000 : ℚ), (243763 / 125000000 : ℚ), (527 / 1000000000 : ℚ), (131 / 200000000 : ℚ), (20519 / 500000000 : ℚ)⟩
+private def smH_36 : CoupledSMState := ⟨(1697891 / 1000000000 : ℚ), (2049147 / 1000000000 : ℚ), (2685699 / 1000000000 : ℚ), (897903 / 500000000 : ℚ), (477 / 1000000000 : ℚ), (647 / 1000000000 : ℚ), (2539 / 200000000 : ℚ)⟩
+private def smH_40 : CoupledSMState := ⟨(436729 / 250000000 : ℚ), (1997973 / 1000000000 : ℚ), (249637 / 100000000 : ℚ), (20767 / 12500000 : ℚ), (87 / 200000000 : ℚ), (639 / 1000000000 : ℚ), (-9941 / 1000000000 : ℚ)⟩
+private def smH_44 : CoupledSMState := ⟨(1798839 / 1000000000 : ℚ), (97463 / 50000000 : ℚ), (2332079 / 1000000000 : ℚ), (385759 / 250000000 : ℚ), (399 / 1000000000 : ℚ), (631 / 1000000000 : ℚ), (-27847 / 1000000000 : ℚ)⟩
+private def smH_48 : CoupledSMState := ⟨(185393 / 100000000 : ℚ), (1902839 / 1000000000 : ℚ), (437631 / 200000000 : ℚ), (1438003 / 1000000000 : ℚ), (23 / 62500000 : ℚ), (623 / 1000000000 : ℚ), (-10451 / 250000000 : ℚ)⟩
+private def smH_53 : CoupledSMState := ⟨(481927 / 250000000 : ℚ), (923899 / 500000000 : ℚ), (81261 / 40000000 : ℚ), (330527 / 250000000 : ℚ), (67 / 200000000 : ℚ), (153 / 250000000 : ℚ), (-6831 / 125000000 : ℚ)⟩
+private def smH_58 : CoupledSMState := ⟨(2007583 / 1000000000 : ℚ), (897911 / 500000000 : ℚ), (1895889 / 1000000000 : ℚ), (1220297 / 1000000000 : ℚ), (153 / 500000000 : ℚ), (597 / 1000000000 : ℚ), (-7911 / 125000000 : ℚ)⟩
+private def smH_64 : CoupledSMState := ⟨(422521 / 200000000 : ℚ), (868577 / 500000000 : ℚ), (27427 / 15625000 : ℚ), (1113237 / 1000000000 : ℚ), (69 / 250000000 : ℚ), (579 / 1000000000 : ℚ), (-1081 / 15625000 : ℚ)⟩
+private def smH_70 : CoupledSMState := ⟨(1114601 / 500000000 : ℚ), (168217 / 100000000 : ℚ), (817113 / 500000000 : ℚ), (1019619 / 1000000000 : ℚ), (63 / 250000000 : ℚ), (561 / 1000000000 : ℚ), (-35583 / 500000000 : ℚ)⟩
+
+private def smZ_4 : CoupledSMState := ⟨(283741 / 200000000 : ℚ), (1247269 / 500000000 : ℚ), (719771 / 125000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (163471 / 200000000 : ℚ)⟩
+private def smZ_8 : CoupledSMState := ⟨(1488939 / 1000000000 : ℚ), (1174791 / 500000000 : ℚ), (4336473 / 1000000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (418529 / 500000000 : ℚ)⟩
+private def smZ_12 : CoupledSMState := ⟨(1566297 / 1000000000 : ℚ), (2219997 / 1000000000 : ℚ), (1740263 / 500000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (858761 / 1000000000 : ℚ)⟩
+private def smZ_16 : CoupledSMState := ⟨(1651999 / 1000000000 : ℚ), (2103637 / 1000000000 : ℚ), (363497 / 125000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (176587 / 200000000 : ℚ)⟩
+private def smZ_20 : CoupledSMState := ⟨(1747521 / 1000000000 : ℚ), (399733 / 200000000 : ℚ), (624449 / 250000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (455039 / 500000000 : ℚ)⟩
+private def smZ_24 : CoupledSMState := ⟨(370937 / 200000000 : ℚ), (1903533 / 1000000000 : ℚ), (273671 / 125000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (117593 / 125000000 : ℚ)⟩
+private def smZ_28 : CoupledSMState := ⟨(987891 / 500000000 : ℚ), (454237 / 250000000 : ℚ), (121809 / 62500000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (243893 / 250000000 : ℚ)⟩
+private def smZ_32 : CoupledSMState := ⟨(105687 / 50000000 : ℚ), (1737827 / 1000000000 : ℚ), (219529 / 125000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (1015333 / 1000000000 : ℚ)⟩
+private def smZ_35 : CoupledSMState := ⟨(2230519 / 1000000000 : ℚ), (420707 / 250000000 : ℚ), (1635043 / 1000000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (1048951 / 1000000000 : ℚ)⟩
+private def smZ_39 : CoupledSMState := ⟨(120393 / 50000000 : ℚ), (25229 / 15625000 : ℚ), (1497343 / 1000000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (1099763 / 1000000000 : ℚ)⟩
+
 private theorem sm_all_trajectories_verified :
     smChecksProp (rk4Milestones smLoopInit) (rk4HalfMilestones smLoopInit)
       (rk4Milestones smZeroYLoopInit) := by
+  have c4  : iterateRK4SM rkGridScale 1 4 smLoopInit = smC_4 := by decide +kernel
+  have c8  : iterateRK4SM rkGridScale 1 4 smC_4 = smC_8 := by decide +kernel
+  have c12 : iterateRK4SM rkGridScale 1 4 smC_8 = smC_12 := by decide +kernel
+  have c16 : iterateRK4SM rkGridScale 1 4 smC_12 = smC_16 := by decide +kernel
+  have c20 : iterateRK4SM rkGridScale 1 4 smC_16 = smC_20 := by decide +kernel
+  have c24 : iterateRK4SM rkGridScale 1 4 smC_20 = smC_24 := by decide +kernel
+  have c28 : iterateRK4SM rkGridScale 1 4 smC_24 = smC_28 := by decide +kernel
+  have c32 : iterateRK4SM rkGridScale 1 4 smC_28 = smC_32 := by decide +kernel
+  have c35 : iterateRK4SM rkGridScale 1 3 smC_32 = smC_35 := by decide +kernel
+  have c39 : iterateRK4SM rkGridScale 1 4 smC_35 = smC_39 := by decide +kernel
+  have hC : rk4Milestones smLoopInit = (smLoopInit, smC_16, smC_20, smC_24, smC_32, smC_35, smC_39) := by
+    have h16 : iterateRK4SM rkGridScale 1 16 smLoopInit = smC_16 := by
+      rw [show (16 : ℕ) = 4 + 4 + 4 + 4 by rfl, iterateRK4SM_add, iterateRK4SM_add, iterateRK4SM_add, c4, c8, c12, c16]
+    have h32 : iterateRK4SM rkGridScale 1 8 smC_24 = smC_32 := by
+      rw [show (8 : ℕ) = 4 + 4 by rfl, iterateRK4SM_add, c28, c32]
+    simp only [rk4Milestones, h16, c20, c24, h32, c35, c39]
+  have h5  : iterateRK4SM rkGridScale (1 / 2) 5 smLoopInit = smH_5 := by decide +kernel
+  have h10 : iterateRK4SM rkGridScale (1 / 2) 5 smH_5 = smH_10 := by decide +kernel
+  have h15 : iterateRK4SM rkGridScale (1 / 2) 5 smH_10 = smH_15 := by decide +kernel
+  have h20 : iterateRK4SM rkGridScale (1 / 2) 5 smH_15 = smH_20 := by decide +kernel
+  have h25 : iterateRK4SM rkGridScale (1 / 2) 5 smH_20 = smH_25 := by decide +kernel
+  have h30 : iterateRK4SM rkGridScale (1 / 2) 5 smH_25 = smH_30 := by decide +kernel
+  have h32 : iterateRK4SM rkGridScale (1 / 2) 2 smH_30 = smH_32 := by decide +kernel
+  have h36 : iterateRK4SM rkGridScale (1 / 2) 4 smH_32 = smH_36 := by decide +kernel
+  have h40 : iterateRK4SM rkGridScale (1 / 2) 4 smH_36 = smH_40 := by decide +kernel
+  have h44 : iterateRK4SM rkGridScale (1 / 2) 4 smH_40 = smH_44 := by decide +kernel
+  have h48 : iterateRK4SM rkGridScale (1 / 2) 4 smH_44 = smH_48 := by decide +kernel
+  have h53 : iterateRK4SM rkGridScale (1 / 2) 5 smH_48 = smH_53 := by decide +kernel
+  have h58 : iterateRK4SM rkGridScale (1 / 2) 5 smH_53 = smH_58 := by decide +kernel
+  have h64 : iterateRK4SM rkGridScale (1 / 2) 6 smH_58 = smH_64 := by decide +kernel
+  have h70 : iterateRK4SM rkGridScale (1 / 2) 6 smH_64 = smH_70 := by decide +kernel
+  have hH : rk4HalfMilestones smLoopInit = (smH_32, smH_40, smH_48, smH_70) := by
+    have s32 : iterateRK4SM rkGridScale (1 / 2) 32 smLoopInit = smH_32 := by
+      rw [show (32 : ℕ) = 5 + 5 + 5 + 5 + 5 + 5 + 2 by rfl,
+        iterateRK4SM_add, iterateRK4SM_add, iterateRK4SM_add, iterateRK4SM_add, iterateRK4SM_add, iterateRK4SM_add,
+        h5, h10, h15, h20, h25, h30, h32]
+    have s40 : iterateRK4SM rkGridScale (1 / 2) 8 smH_32 = smH_40 := by
+      rw [show (8 : ℕ) = 4 + 4 by rfl, iterateRK4SM_add, h36, h40]
+    have s48 : iterateRK4SM rkGridScale (1 / 2) 8 smH_40 = smH_48 := by
+      rw [show (8 : ℕ) = 4 + 4 by rfl, iterateRK4SM_add, h44, h48]
+    have s70 : iterateRK4SM rkGridScale (1 / 2) 22 smH_48 = smH_70 := by
+      rw [show (22 : ℕ) = 5 + 5 + 6 + 6 by rfl,
+        iterateRK4SM_add, iterateRK4SM_add, iterateRK4SM_add, h53, h58, h64, h70]
+    simp only [rk4HalfMilestones, s32, s40, s48, s70]
+  have z4  : iterateRK4SM rkGridScale 1 4 smZeroYLoopInit = smZ_4 := by decide +kernel
+  have z8  : iterateRK4SM rkGridScale 1 4 smZ_4 = smZ_8 := by decide +kernel
+  have z12 : iterateRK4SM rkGridScale 1 4 smZ_8 = smZ_12 := by decide +kernel
+  have z16 : iterateRK4SM rkGridScale 1 4 smZ_12 = smZ_16 := by decide +kernel
+  have z20 : iterateRK4SM rkGridScale 1 4 smZ_16 = smZ_20 := by decide +kernel
+  have z24 : iterateRK4SM rkGridScale 1 4 smZ_20 = smZ_24 := by decide +kernel
+  have z28 : iterateRK4SM rkGridScale 1 4 smZ_24 = smZ_28 := by decide +kernel
+  have z32 : iterateRK4SM rkGridScale 1 4 smZ_28 = smZ_32 := by decide +kernel
+  have z35 : iterateRK4SM rkGridScale 1 3 smZ_32 = smZ_35 := by decide +kernel
+  have z39 : iterateRK4SM rkGridScale 1 4 smZ_35 = smZ_39 := by decide +kernel
+  have hZ : rk4Milestones smZeroYLoopInit = (smZeroYLoopInit, smZ_16, smZ_20, smZ_24, smZ_32, smZ_35, smZ_39) := by
+    have s16 : iterateRK4SM rkGridScale 1 16 smZeroYLoopInit = smZ_16 := by
+      rw [show (16 : ℕ) = 4 + 4 + 4 + 4 by rfl, iterateRK4SM_add, iterateRK4SM_add, iterateRK4SM_add, z4, z8, z12, z16]
+    have s32 : iterateRK4SM rkGridScale 1 8 smZ_24 = smZ_32 := by
+      rw [show (8 : ℕ) = 4 + 4 by rfl, iterateRK4SM_add, z28, z32]
+    simp only [rk4Milestones, s16, z20, z24, s32, z35, z39]
+  rw [hC, hH, hZ]
   decide +kernel
 
 private theorem sm_all_trajectories_expanded :

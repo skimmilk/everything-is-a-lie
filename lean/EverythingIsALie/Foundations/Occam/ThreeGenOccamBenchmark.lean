@@ -164,6 +164,7 @@ theorem threeGen_lepton_number_and_gut_certificates :
   have hCert1 : ∀ l ∈ ([9, 10, 11] : List ℕ), checkIntRowComb (opConstraintRows sm3Gen1NuRModel [0]) (typeISparseRowComb sm3Gen1NuRModel l 15) (majoranaTargetVec 17 l l) = true := by decide +kernel
   have hCert2 : ∀ l ∈ ([9, 10, 11] : List ℕ), checkIntRowComb (opConstraintRows sm3Gen2NuRModel [0]) (typeISparseRowComb sm3Gen2NuRModel l 15) (majoranaTargetVec 18 l l) = true := by decide +kernel
   have hCert3 : ∀ l ∈ ([9, 10, 11] : List ℕ), checkIntRowComb (opConstraintRows sm3Gen3NuRModel [0]) (typeISparseRowComb sm3Gen3NuRModel l 15) (majoranaTargetVec 19 l l) = true := by decide +kernel
+  have ⟨_, _, _, _, _, hAF6, hAF7, hAF8, hAF9, hAF10, hAF11, hAF12⟩ := threeGen_models_anomalyFree
   have hGUT : (translateLieModel so10ThreeGenModel).isTranslated = false ∧
       translateLieModel so10Realistic3Gen = .translated ⟨.exactZeroDials, .majoranaAllowed, gutBreakingProtonStatus, .allowedFreeParams "M_{B-L} / M_R (B-L breaking & neutrino mass scale; assuming SM-preserving vacuum)" 1, gutTripletVevPred⟩ 0 2 ∧
       translateLieModel so10Realistic210_3Gen = .translated ⟨.exactZeroDials, .majoranaAllowed, gutBreakingProtonStatus, .allowedFreeParams "M_{B-L} / M_R (B-L breaking & neutrino mass scale; assuming SM-preserving vacuum)" 1, gutTripletVevPred⟩ 0 2 ∧
@@ -171,7 +172,14 @@ theorem threeGen_lepton_number_and_gut_certificates :
       translateLieModel su5Broken3Gen = .translated ⟨.exactZeroDials, .noMassAtAnyRenormOrder, gutBreakingProtonStatus, .forbidden, gutTripletVevPred⟩ 0 1 ∧
       translateLieModel su5Broken2NuR3Gen = .translated ⟨.exactZeroDials, .majoranaAllowed, gutBreakingProtonStatus, .allowedFreeParams "M_R / neutrino mass scale (assuming SM-preserving vacuum)" 1, gutTripletVevPred⟩ 0 2 ∧
       translateLieModel su5Broken3NuR3Gen = .translated ⟨.exactZeroDials, .majoranaAllowed, gutBreakingProtonStatus, .allowedFreeParams "M_R / neutrino mass scale (assuming SM-preserving vacuum)" 1, gutTripletVevPred⟩ 0 2 := by
-    simp only [translateLieModel, so10ThreeGenModel, so10Realistic3Gen, so10Realistic210_3Gen, so10Witten3Gen]; decide +kernel
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · unfold translateLieModel; rw [decide_eq_true hAF6]; decide +kernel
+    · unfold translateLieModel; rw [decide_eq_true hAF7]; decide +kernel
+    · unfold translateLieModel; rw [decide_eq_true hAF8]; decide +kernel
+    · unfold translateLieModel; rw [decide_eq_true hAF9]; decide +kernel
+    · unfold translateLieModel; rw [decide_eq_true hAF10]; decide +kernel
+    · unfold translateLieModel; rw [decide_eq_true hAF11]; decide +kernel
+    · unfold translateLieModel; rw [decide_eq_true hAF12]; decide +kernel
   refine ⟨⟨leptonNumberWitness_satisfies_renormOpsPreserveU1L _ _ _ hU1_sm3, by decide⟩,
     ⟨leptonNumberWitness_satisfies_renormOpsPreserveU1L _ _ _ hU1_dir, by decide +kernel, by decide +kernel⟩,
     fun l hl => ⟨hCert1 l hl, hCert2 l hl, hCert3 l hl⟩, fun G _ qF qS hPres hH => ?_, hGUT⟩
@@ -396,14 +404,21 @@ def threeGenDirectVerdict (m : LieModelSpec) : TranslatorVerdict :=
 /-- Exact `α = 0.05` Stage-1 direct-readings acceptance region in `Obs 3`, derived from `translateLieModel m`. -/
 def threeGenDirectTube (m : LieModelSpec) : Set (Obs 3) := directNeutralityAcceptanceTube m
 
-private theorem threeGen_sm_and_unbroken_translations :
+theorem threeGen_sm_and_unbroken_translations :
     translateLieModel sm3GenModel = .translated ⟨.exactZeroDials, .noMassAtAnyRenormOrder, .forbidden, .forbidden, .custodialDoubletsOnly⟩ 0 0 ∧
     translateLieModel sm3Gen1NuRModel = .translated ⟨.exactZeroDials, .majoranaAllowed, .forbidden, .allowedFreeParams "M_R / neutrino mass scale" 1, .custodialDoubletsOnly⟩ 0 1 ∧
     translateLieModel sm3Gen2NuRModel = .translated ⟨.exactZeroDials, .majoranaAllowed, .forbidden, .allowedFreeParams "M_R / neutrino mass scale" 1, .custodialDoubletsOnly⟩ 0 1 ∧
     translateLieModel sm3Gen3NuRModel = .translated ⟨.exactZeroDials, .majoranaAllowed, .forbidden, .allowedFreeParams "M_R / neutrino mass scale" 1, .custodialDoubletsOnly⟩ 0 1 ∧
     translateLieModel sm3Gen3NuRDiracModel = .translated ⟨.oneFreeBmLDial, .diracOnly, .forbidden, .allowedFreeParams "M_R / neutrino mass scale" 1, .custodialDoubletsOnly⟩ 1 1 ∧
-    translateLieModel so10ThreeGenModel = .cannotScore "SO(10) scalar sector lacks a GUT-breaking SM singlet (45_H, 54_H, or 210_H)" :=
-  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+    translateLieModel so10ThreeGenModel = .cannotScore "SO(10) scalar sector lacks a GUT-breaking SM singlet (45_H, 54_H, or 210_H)" := by
+  have ⟨hAF1, hAF2, hAF3, hAF4, hAF5, hAF6, _⟩ := threeGen_models_anomalyFree
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold translateLieModel; rw [decide_eq_true hAF1]; decide +kernel
+  · unfold translateLieModel; rw [decide_eq_true hAF2]; decide +kernel
+  · unfold translateLieModel; rw [decide_eq_true hAF3]; decide +kernel
+  · unfold translateLieModel; rw [decide_eq_true hAF4]; decide +kernel
+  · unfold translateLieModel; rw [decide_eq_true hAF5]; decide +kernel
+  · unfold translateLieModel; rw [decide_eq_true hAF6]; decide +kernel
 
 /-- **Translator Agreement Theorem:** for every `m : LieModelSpec`, `mkThreeGenReport name m` and
 `threeGenDirectVerdict m` agree identically with `translateLieModel m` and `evalGUTExtendedGate m`;
@@ -423,7 +438,30 @@ theorem threeGen_directVerdict_matches_translator :
       (m ≠ sm3Gen1NuRModel → threeGenDirectVerdict m = directGroupTheoryVerdict m)) ∧
     (directGroupTheoryVerdict sm3Gen1NuRModel = .scored 0 1 2 neutralityChi2ZeroDialRat true cf0Lab ∧
      threeGenDirectVerdict sm3Gen1NuRModel = .scored 0 1 2 neutralityChi2ZeroDialRat false cf0Lab) := by
-  have h14 : ∀ m ∈ fullDiagnosticBenchmarkMenu, hasEnoughSterileSingletsFor3GenOsc m = (m != sm3Gen1NuRModel) := by decide +kernel
+  have h14 : ∀ m ∈ fullDiagnosticBenchmarkMenu, hasEnoughSterileSingletsFor3GenOsc m = (m != sm3Gen1NuRModel) := by
+    have hraw : ∀ m ∈ fullDiagnosticBenchmarkMenu, m ≠ sm3Gen1NuRModel → (m != sm3Gen1NuRModel) = true :=
+      fun _ _ h => bne_iff_ne.mpr h
+    have hne : ∀ m₁ m₂ : LieModelSpec, m₁.gauge ≠ m₂.gauge ∨ m₁.fermions.length ≠ m₂.fermions.length ∨
+        m₁.scalars.length ≠ m₂.scalars.length ∨ rawDescriptionLength m₁ ≠ rawDescriptionLength m₂ → m₁ ≠ m₂ := by
+      intro m₁ m₂ h heq; subst heq; rcases h with h | h | h | h <;> exact h rfl
+    intro m hm
+    simp only [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels, List.cons_append, List.nil_append,
+      List.mem_cons, List.not_mem_nil, or_false] at hm
+    rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inr (Or.inl (by decide))))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inl (by decide)))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inr (Or.inl (by decide))))]; decide +kernel
+    · simp only [bne_self_eq_false]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inr (Or.inl (by decide))))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inr (Or.inl (by decide))))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inl (by decide)))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inl (by decide)))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inl (by decide)))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inl (by decide)))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inl (by decide)))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inl (by decide)))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inl (by decide)))]; decide +kernel
+    · rw [hraw _ (by simp [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels]) (hne _ _ (Or.inl (by decide)))]; decide +kernel
   have htr1 := threeGen_sm_and_unbroken_translations.2.1
   refine ⟨fun name m => ?_, fun m hm => ⟨h14 m hm, fun hne => ?_⟩, ?_⟩
   · unfold mkThreeGenReport threeGenDirectVerdict
@@ -454,7 +492,69 @@ theorem threeGen_exact_bit_lengths :
     (rawDescriptionLength so10Witten3Gen, rleDescriptionLength so10Witten3Gen, descriptionLength so10Witten3Gen) = (234, 158, 159) ∧
     (rawDescriptionLength su5Broken3Gen, rleDescriptionLength su5Broken3Gen, descriptionLength su5Broken3Gen) = (170, 100, 101) ∧
     (rawDescriptionLength su5Broken2NuR3Gen, rleDescriptionLength su5Broken2NuR3Gen, descriptionLength su5Broken2NuR3Gen) = (174, 106, 107) ∧
-    (rawDescriptionLength su5Broken3NuR3Gen, rleDescriptionLength su5Broken3NuR3Gen, descriptionLength su5Broken3NuR3Gen) = (175, 106, 107) := by decide +kernel
+    (rawDescriptionLength su5Broken3NuR3Gen, rleDescriptionLength su5Broken3NuR3Gen, descriptionLength su5Broken3NuR3Gen) = (175, 106, 107) :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+   by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+private def mkThreeGenReportEval (name : String) (rawBits rleBits descBits : ℕ)
+    (ext : GUTExtendedGateVerdict) (is3Gen oscOk isSO10 : Bool)
+    (tr : TranslationOutcome) : ThreeGenModelReport :=
+  let share := preRegisteredAlpha * (2 : ℚ)⁻¹ ^ descBits
+  match tr with
+  | .cannotScore _ =>
+      ⟨name, rawBits, rleBits, descBits, share, false, false, 1, false,
+       ext.desertSuperKHardPasses, ext.thresholdSuperKHardPasses, ext.forcesYdEqYe,
+       0, 0, 0, false, 0, 0, 0, false, 1, false, false, 0, 0, 0, 0, 0, 0, 0, false, false,
+       if is3Gen then unbrokenGUTNote else ckmNotApplicableDesc1Gen⟩
+  | .translated sig _ extraFreeParams =>
+      let directHardLimitsOk := passesDirectGroupTheoryGate sig && oscOk
+      let chargeDials := sig.chargeNeutrality.directDials; let directCF := sig.chargeNeutrality.unitBoxChanceFit
+      let neutChi2 := sig.chargeNeutrality.publishedChi2; let neutDof := sig.chargeNeutrality.testedDof
+      let hasCustodialMW := sig.custodialRho == .custodialDoubletsOnly
+      let ewDials : ℕ := match sig.custodialRho with | .custodialDoubletsOnly => 0 | .allowedExtraVevDial _ => 1 | .noElectroweakSector => 0
+      let extraScalesDesert : ℕ := extraFreeParams - (if ext.isGUT then sig.protonDecay.paramCount else 0)
+      let extraScalesThreshold : ℕ := extraScalesDesert - (if isSO10 then ext.extraThresholdDialUsed else 0)
+      let directS1 := passesJointStage1 directHardLimitsOk neutChi2 neutDof
+      let mwChi2 : ℚ := if hasCustodialMW then 18225 / 19289 else 0; let mwDof : ℕ := if hasCustodialMW then 1 else 0
+      let desertChi2 : ℚ := neutChi2 + mwChi2 + ext.desertGaugeChi2 + ext.massRatioChi2
+      let desertDof : ℕ := neutDof + mwDof + ext.desertGaugeDof + ext.massRatioDof
+      let threshChi2 : ℚ := neutChi2 + mwChi2 + ext.thresholdGaugeChi2 + ext.massRatioChi2
+      let threshDof : ℕ := neutDof + mwDof + ext.thresholdGaugeDof + ext.massRatioDof
+      let fullChi2 : ℚ := threshChi2 + if is3Gen then 2706025 / 528804 else 0
+      let fullDof : ℕ := threshDof + if is3Gen then 1 else 0
+      let tdDesert := chargeDials + ewDials + (if ext.isGUT then 2 else 3)
+      let tdThresh := chargeDials + ewDials + (if ext.isGUT then 2 + ext.extraThresholdDialUsed else 3)
+      let noCKMDesertS1 := passesJointStage1 (directHardLimitsOk && ext.desertSuperKHardPasses) desertChi2 desertDof
+      let noCKMThreshS1 := passesJointStage1 (directHardLimitsOk && ext.thresholdSuperKHardPasses) threshChi2 threshDof
+      let fullWithCKMS1 := passesJointStage1 (directHardLimitsOk && ext.thresholdSuperKHardPasses) fullChi2 fullDof
+      let noCKMCF := if hasCustodialMW then directCF * mw95CLPriorFraction else directCF
+      ⟨name, rawBits, rleBits, descBits, share, true,
+       directS1, directCF, directS1 && decide (directCF < share),
+       ext.desertSuperKHardPasses, ext.thresholdSuperKHardPasses, ext.forcesYdEqYe,
+       desertChi2, desertDof, chi2CritOfDof desertDof .alpha005, noCKMDesertS1,
+       threshChi2, threshDof, chi2CritOfDof threshDof .alpha005, noCKMThreshS1,
+       noCKMCF, noCKMDesertS1 && decide (noCKMCF < share), noCKMThreshS1 && decide (noCKMCF < share),
+       tdDesert, tdDesert + extraScalesDesert, tdThresh, tdThresh + extraScalesThreshold,
+       fullChi2, fullDof, chi2CritOfDof fullDof .alpha005, fullWithCKMS1, fullWithCKMS1 && decide (noCKMCF < share),
+       if is3Gen then ckmSensitivityDesc3Gen else ckmNotApplicableDesc1Gen⟩
+
+private theorem mkThreeGenReport_eq (name : String) (isSO10 : Bool) {m : LieModelSpec}
+    {rawBits rleBits descBits : ℕ} {ext : GUTExtendedGateVerdict}
+    {is3Gen oscOk : Bool} {tr : TranslationOutcome}
+    (hRaw : rawDescriptionLength m = rawBits)
+    (hRle : rleDescriptionLength m = rleBits)
+    (hDesc : descriptionLength m = descBits)
+    (hExt : evalGUTExtendedGate m = ext)
+    (h3g : isThreeGenModel m = is3Gen)
+    (hOsc : hasEnoughSterileSingletsFor3GenOsc m = oscOk)
+    (hSO10 : (m.gauge == so10Group) = isSO10)
+    (hTr : translateLieModel m = tr) :
+    mkThreeGenReport name m =
+      mkThreeGenReportEval name rawBits rleBits descBits ext is3Gen oscOk isSO10 tr := by
+  have hshare : modelAlphaShare preRegisteredAlpha m = preRegisteredAlpha * (2 : ℚ)⁻¹ ^ descBits := by
+    change preRegisteredAlpha * (2 : ℚ)⁻¹ ^ descriptionLength m = _; rw [hDesc]
+  unfold mkThreeGenReport mkThreeGenReportEval
+  rw [hshare, hRaw, hRle, hDesc, hExt, h3g, hOsc, hSO10, hTr, awramikMWChi2Rat_exact.1, ckmFirstRowChi2MinRat_exact.1]
 
 /-- **Kernel-Certified Three-Generation Occam Headline Theorem (One Joint Stage-1 `χ²` Per View):**
 1. **View 1 (`directOnly`, 100% lab `rawDirect`, `171`-bit 0-dial / `103`-bit Dirac horizon):** `7`
@@ -530,11 +630,14 @@ theorem threeGen_occam_headline_certified :
        beatsBaselineByMDL preRegisteredAlpha (fun d => chi2CritOfDof d .alpha005) m (threeGenDirectVerdict m)
      volume (chargeNeutralityUnitBox ∩ ⋃ m ∈ winners, threeGenDirectTube m) / volume chargeNeutralityUnitBox <
        ENNReal.ofReal (preRegisteredAlpha : ℝ)) := by
-  have hnd : fullDiagnosticBenchmarkMenu.Nodup := by decide +kernel
   have hα : (0 : ℚ) < preRegisteredAlpha := by norm_num [preRegisteredAlpha]
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩ := threeGen_exact_bit_lengths
   simp only [Prod.mk.injEq] at h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
-  have hms : ∀ m, modelAlphaShare preRegisteredAlpha m = preRegisteredAlpha * (2 : ℚ)⁻¹ ^ descriptionLength m := fun _ => rfl
+  have hnd : fullDiagnosticBenchmarkMenu.Nodup := by
+    apply List.Nodup.of_map rawDescriptionLength
+    simp only [fullDiagnosticBenchmarkMenu, threeGenBenchmarkModels, List.cons_append, List.nil_append,
+      List.map_cons, List.map_nil, h1.1, h2.1, h3.1, h4.1, h5.1, h6.1, h7.1, h8.1, h9.1, h10.1, h11.1, h12.1, h13.1, h14.1]
+    decide
   let smGate : GUTExtendedGateVerdict := ⟨false, true, true, 0, 0, 0, 0, "SM gauge group: 3 independent gauge couplings (no GUT unification constraint or X,Y proton decay)", false, 0, 0, 0⟩
   let so10G3221 : GUTExtendedGateVerdict := ⟨true, false, true, desertGaugeChi2MinRat, 1, 0, 0, "SO(10) intermediate G_3221 (t_G in [5.40, 5.62]) passes PDG 2024 + Super-K (+1 M_I dial)", false, 0, 0, 1⟩
   let su5Gate : GUTExtendedGateVerdict := ⟨true, false, false, desertGaugeChi2MinRat, 1, 0, 0, "SU(5) 5_H+24_H: desert and light-24_H (1,3,0)/(8,1,0) thresholds all fail PDG 2024 + Super-K (t_G < 5)", true, massRatioYdEqYeChi2Rat, 1, 1⟩
@@ -548,6 +651,7 @@ theorem threeGen_occam_headline_certified :
       evalGUTExtendedGate so10Witten3Gen = ⟨true, false, true, desertGaugeChi2MinRat, 1, 0, 0, "SO(10) intermediate G_3221 (t_G in [5.40, 5.62]) passes PDG 2024 + Super-K (+1 M_I dial)", true, massRatioYdEqYeChi2Rat, 1, 1⟩ ∧
       evalGUTExtendedGate su5Broken3Gen = su5Gate ∧ evalGUTExtendedGate su5Broken2NuR3Gen = su5Gate ∧
       evalGUTExtendedGate su5Broken3NuR3Gen = su5Gate := by decide +kernel
+  simp only [smGate, so10G3221, su5Gate, desertGaugeChi2MinRat_exact.1, massRatioYdEqYeChi2Rat_exact.1] at hgate
   obtain ⟨t1, t2, t3, t4, t5, t8⟩ := threeGen_sm_and_unbroken_translations
   have ⟨_, _, _, _, t0, _, _, _, _, _, t0b, _, _, _, _⟩ := translator_benchmark_suite
   have ⟨_, _, _, _, _, t9, t10, t11, t12, t13, t14⟩ := threeGen_lepton_number_and_gut_certificates
@@ -558,14 +662,51 @@ theorem threeGen_occam_headline_certified :
     have hEq : (threeGenDirectVerdict m).chanceFit = (directGroupTheoryVerdict m).chanceFit := by
       unfold threeGenDirectVerdict directGroupTheoryVerdict; cases translateLieModel m <;> rfl
     rw [hEq, threeGenDirectTube]; exact directGroupTheoryVerdict_chanceFit_sound m
+  have h3g : isThreeGenModel sm1GenNuRModel = false ∧ isThreeGenModel so10Realistic1Gen = false ∧
+      isThreeGenModel sm3GenModel = true ∧ isThreeGenModel sm3Gen1NuRModel = true ∧
+      isThreeGenModel sm3Gen2NuRModel = true ∧ isThreeGenModel sm3Gen3NuRModel = true ∧
+      isThreeGenModel sm3Gen3NuRDiracModel = true ∧ isThreeGenModel so10ThreeGenModel = true ∧
+      isThreeGenModel so10Realistic3Gen = true ∧ isThreeGenModel so10Realistic210_3Gen = true ∧
+      isThreeGenModel so10Witten3Gen = true ∧ isThreeGenModel su5Broken3Gen = true ∧
+      isThreeGenModel su5Broken2NuR3Gen = true ∧ isThreeGenModel su5Broken3NuR3Gen = true :=
+    ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  have hosc : hasEnoughSterileSingletsFor3GenOsc sm1GenNuRModel = true ∧ hasEnoughSterileSingletsFor3GenOsc so10Realistic1Gen = true ∧
+      hasEnoughSterileSingletsFor3GenOsc sm3GenModel = true ∧ hasEnoughSterileSingletsFor3GenOsc sm3Gen1NuRModel = false ∧
+      hasEnoughSterileSingletsFor3GenOsc sm3Gen2NuRModel = true ∧ hasEnoughSterileSingletsFor3GenOsc sm3Gen3NuRModel = true ∧
+      hasEnoughSterileSingletsFor3GenOsc sm3Gen3NuRDiracModel = true ∧ hasEnoughSterileSingletsFor3GenOsc so10ThreeGenModel = true ∧
+      hasEnoughSterileSingletsFor3GenOsc so10Realistic3Gen = true ∧ hasEnoughSterileSingletsFor3GenOsc so10Realistic210_3Gen = true ∧
+      hasEnoughSterileSingletsFor3GenOsc so10Witten3Gen = true ∧ hasEnoughSterileSingletsFor3GenOsc su5Broken3Gen = true ∧
+      hasEnoughSterileSingletsFor3GenOsc su5Broken2NuR3Gen = true ∧ hasEnoughSterileSingletsFor3GenOsc su5Broken3NuR3Gen = true :=
+    ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  obtain ⟨tg1, tg2, tg3, tg4, tg5, tg6, tg7, tg8, tg9, tg10, tg11, tg12, tg13, tg14⟩ := h3g
+  obtain ⟨os1, os2, os3, os4, os5, os6, os7, os8, os9, os10, os11, os12, os13, os14⟩ := hosc
+  have hr1  : rep1GenSMNuR         = _ := mkThreeGenReport_eq _ false h1.1 h1.2.1 h1.2.2 g1 tg1 os1 (by decide) t0
+  have hr2  : rep1GenSO10Realistic = _ := mkThreeGenReport_eq _ true  h2.1 h2.2.1 h2.2.2 g2 tg2 os2 (by decide) t0b
+  have hr3  : rep3GenSM            = _ := mkThreeGenReport_eq _ false h3.1 h3.2.1 h3.2.2 g3 tg3 os3 (by decide) t1
+  have hr4  : rep3GenSM1NuR        = _ := mkThreeGenReport_eq _ false h4.1 h4.2.1 h4.2.2 g4 tg4 os4 (by decide) t2
+  have hr5  : rep3GenSM2NuR        = _ := mkThreeGenReport_eq _ false h5.1 h5.2.1 h5.2.2 g5 tg5 os5 (by decide) t3
+  have hr6  : rep3GenSM3NuR        = _ := mkThreeGenReport_eq _ false h6.1 h6.2.1 h6.2.2 g6 tg6 os6 (by decide) t4
+  have hr7  : rep3GenSM3NuRDirac   = _ := mkThreeGenReport_eq _ false h7.1 h7.2.1 h7.2.2 g7 tg7 os7 (by decide) t5
+  have hr8  : rep3GenSO10Unbroken  = _ := mkThreeGenReport_eq _ true  h8.1 h8.2.1 h8.2.2 g8 tg8 os8 (by decide) t8
+  have hr9  : rep3GenSO10Realistic = _ := mkThreeGenReport_eq _ true  h9.1 h9.2.1 h9.2.2 g9 tg9 os9 (by decide) t9
+  have hr10 : rep3GenSO10_210      = _ := mkThreeGenReport_eq _ true  h10.1 h10.2.1 h10.2.2 g10 tg10 os10 (by decide) t10
+  have hr11 : rep3GenSO10Witten    = _ := mkThreeGenReport_eq _ true  h11.1 h11.2.1 h11.2.2 g11 tg11 os11 (by decide) t11
+  have hr12 : rep3GenSU5Broken     = _ := mkThreeGenReport_eq _ false h12.1 h12.2.1 h12.2.2 g12 tg12 os12 (by decide) t12
+  have hr13 : rep3GenSU5_2NuR      = _ := mkThreeGenReport_eq _ false h13.1 h13.2.1 h13.2.2 g13 tg13 os13 (by decide) t13
+  have hr14 : rep3GenSU5_3NuR      = _ := mkThreeGenReport_eq _ false h14.1 h14.2.1 h14.2.2 g14 tg14 os14 (by decide) t14
   refine ⟨?_, ?_, ?_, lieModel_kraft_sum_le_one hnd,
     fun ext hndE hdisj => infinite_menu_false_discovery_le_alpha hα.le hnd hndE hdisj,
     (twoStage_familyWise_chanceFit_le_alpha hα (fun d => chi2CritOfDof d .alpha005)
       hnd threeGenDirectVerdict chargeNeutralityUnitBox threeGenDirectTube
       (fun m _ => (hcfSound m).1) (fun m _ => (hcfSound m).2)).2⟩
-  · simp only [directOnlyWinners3Gen, threeGenBenchmarkReports, rep1GenSMNuR, rep1GenSO10Realistic, rep3GenSM, rep3GenSM1NuR, rep3GenSM2NuR, rep3GenSM3NuR, rep3GenSM3NuRDirac, rep3GenSO10Unbroken, rep3GenSO10Realistic, rep3GenSO10_210, rep3GenSO10Witten, rep3GenSU5Broken, rep3GenSU5_2NuR, rep3GenSU5_3NuR, mkThreeGenReport, passesJointStage1, hms, t0, t0b, t1, t2, t3, t4, t5, t8, t9, t10, t11, t12, t13, t14, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, h1.1, h1.2.1, h1.2.2, h2.1, h2.2.1, h2.2.2, h3.1, h3.2.1, h3.2.2, h4.1, h4.2.1, h4.2.2, h5.1, h5.2.1, h5.2.2, h6.1, h6.2.1, h6.2.2, h7.1, h7.2.1, h7.2.2, h8.1, h8.2.1, h8.2.2, h9.1, h9.2.1, h9.2.2, h10.1, h10.2.1, h10.2.2, h11.1, h11.2.1, h11.2.2, h12.1, h12.2.1, h12.2.2, h13.1, h13.2.1, h13.2.2, h14.1, h14.2.1, h14.2.2]; decide +kernel
-  · simp only [allPredictedNoCKMDesertWinners3Gen, allPredictedNoCKMThresholdWinners3Gen, threeGenBenchmarkReports, rep3GenSM, rep3GenSM1NuR, rep3GenSM2NuR, rep3GenSM3NuR, rep3GenSM3NuRDirac, rep3GenSO10Unbroken, rep3GenSO10Realistic, rep3GenSO10_210, rep3GenSO10Witten, rep3GenSU5Broken, rep3GenSU5_2NuR, rep3GenSU5_3NuR, mkThreeGenReport, passesJointStage1, hms, t1, t2, t3, t4, t5, t8, t9, t10, t11, t12, t13, t14, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, h3.1, h3.2.1, h3.2.2, h4.1, h4.2.1, h4.2.2, h5.1, h5.2.1, h5.2.2, h6.1, h6.2.1, h6.2.2, h7.1, h7.2.1, h7.2.2, h8.1, h8.2.1, h8.2.2, h9.1, h9.2.1, h9.2.2, h10.1, h10.2.1, h10.2.2, h11.1, h11.2.1, h11.2.2, h12.1, h12.2.1, h12.2.2, h13.1, h13.2.1, h13.2.2, h14.1, h14.2.1, h14.2.2]; decide +kernel
+  · simp only [directOnlyWinners3Gen, threeGenBenchmarkReports,
+      hr1, hr2, hr3, hr4, hr5, hr6, hr7, hr8, hr9, hr10, hr11, hr12, hr13, hr14]; decide +kernel
+  · simp only [allPredictedNoCKMDesertWinners3Gen, allPredictedNoCKMThresholdWinners3Gen, threeGenBenchmarkReports,
+      hr3, hr4, hr5, hr6, hr7, hr8, hr9, hr10, hr11, hr12, hr13, hr14]; decide +kernel
   · refine ⟨?_, by decide +kernel, ckmUnitarity_params_and_fails_alpha005.2.2⟩
-    simp only [allPredictedWithCKMWinners3Gen, threeGenBenchmarkReports, rep3GenSM, rep3GenSM1NuR, rep3GenSM2NuR, rep3GenSM3NuR, rep3GenSM3NuRDirac, rep3GenSO10Unbroken, rep3GenSO10Realistic, rep3GenSO10_210, rep3GenSO10Witten, rep3GenSU5Broken, rep3GenSU5_2NuR, rep3GenSU5_3NuR, mkThreeGenReport, passesJointStage1, hms, t1, t2, t3, t4, t5, t8, t9, t10, t11, t12, t13, t14, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, h3.1, h3.2.1, h3.2.2, h4.1, h4.2.1, h4.2.2, h5.1, h5.2.1, h5.2.2, h6.1, h6.2.1, h6.2.2, h7.1, h7.2.1, h7.2.2, h8.1, h8.2.1, h8.2.2, h9.1, h9.2.1, h9.2.2, h10.1, h10.2.1, h10.2.2, h11.1, h11.2.1, h11.2.2, h12.1, h12.2.1, h12.2.2, h13.1, h13.2.1, h13.2.2, h14.1, h14.2.1, h14.2.2]; decide +kernel
+    simp only [allPredictedWithCKMWinners3Gen, threeGenBenchmarkReports,
+      hr3, hr4, hr5, hr6, hr7, hr8, hr9, hr10, hr11, hr12, hr13, hr14]; decide +kernel
 
 end EverythingIsALie.Foundations.Occam
