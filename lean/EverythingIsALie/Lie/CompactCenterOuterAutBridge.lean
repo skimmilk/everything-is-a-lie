@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import EverythingIsALie.Lie.CompactGroupCharacters
 import EverythingIsALie.Lie.CompactSpin6SU4
-import EverythingIsALie.Gauge.TwistedTwoGroup
+import EverythingIsALie.GeneralizedSymmetries.TwoGroupAnd2Rep.TwistedTwoGroup
 
 /-!
 # Compact Lie Group Centers, Outer Automorphisms, and Twisted 2-Group Bridges
@@ -18,6 +18,7 @@ on `SU(2)`, and bridges the induced center actions to twisted Postnikov cohomolo
 -/
 
 namespace EverythingIsALie.Lie.CompactCenterOuterAut
+open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix
 open EverythingIsALie.Lie EverythingIsALie.Gauge

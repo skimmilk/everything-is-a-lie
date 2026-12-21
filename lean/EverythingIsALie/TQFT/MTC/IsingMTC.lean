@@ -7,7 +7,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.NumberTheory.Real.Irrational
-import EverythingIsALie.Gauge.GeneralizedTwoGroupAndNonInvertible
+import EverythingIsALie.GeneralizedSymmetries.TwoGroupAnd2Rep.GeneralizedTwoGroupAndNonInvertible
 import EverythingIsALie.TQFT.MTC.FibonacciMTCAndSymTFT
 
 /-!
@@ -35,6 +35,7 @@ principles and unifies the Fibonacci, Doubled Fibonacci SymTFT, and Ising MTC cl
 -/
 
 namespace EverythingIsALie.TQFT.NonGroupMTC
+open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix
 open EverythingIsALie.Gauge

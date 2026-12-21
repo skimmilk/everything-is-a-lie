@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import Mathlib.GroupTheory.GroupAction.Quotient
 import EverythingIsALie.TQFT.ToricCode.KitaevQuantumDoubleBase
-import EverythingIsALie.Gauge.RepS3FusionCategory
-import EverythingIsALie.Gauge.NonAbelianSymTFTS3
-import EverythingIsALie.Gauge.NonAbelianSymTFTD8
-import EverythingIsALie.Gauge.NonAbelianSymTFTQ8
+import EverythingIsALie.GeneralizedSymmetries.SpinChains.RepS3FusionCategory
+import EverythingIsALie.GeneralizedSymmetries.SymTFT.NonAbelianSymTFTS3
+import EverythingIsALie.GeneralizedSymmetries.SymTFT.NonAbelianSymTFTD8
+import EverythingIsALie.GeneralizedSymmetries.SymTFT.NonAbelianSymTFTQ8
 
 /-!
 # Spectral Gap, Exact Non-Abelian GSD Benchmarks, and `Rep(G)` Wilson Loops on `H_{𝒟(G)}`
@@ -33,6 +33,7 @@ Builds on `KitaevQuantumDoubleBase.lean` to prove:
 -/
 
 namespace EverythingIsALie.TQFT.QuantumDoubleLattice
+open EverythingIsALie.GeneralizedSymmetries
 
 open EverythingIsALie.Gauge
 

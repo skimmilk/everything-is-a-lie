@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import Mathlib.Tactic
-import EverythingIsALie.Gauge.GeneralizedTwoGroupAndNonInvertible
+import EverythingIsALie.GeneralizedSymmetries.TwoGroupAnd2Rep.GeneralizedTwoGroupAndNonInvertible
 
 /-!
 # Minimal Abelian TQFTs `𝒜^{M, p}`, Modularity, Gauss Sums, & Condensation Defects
@@ -33,6 +33,7 @@ condensation / stacking relation to the finite Abelian SymTFT `Z(Vec_{ℤ_M})`:
 -/
 
 namespace EverythingIsALie.TQFT.AbelianTQFT
+open EverythingIsALie.GeneralizedSymmetries
 
 open EverythingIsALie.Gauge
 open scoped Matrix

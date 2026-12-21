@@ -25,6 +25,7 @@ lens spaces `L(7; 1)` and `L(7; 2)`:
 -/
 
 namespace EverythingIsALie.TQFT.WRTSurgery
+open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT

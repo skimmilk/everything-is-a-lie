@@ -28,6 +28,7 @@ exact modular relations for the `SU(N)_1` Chern–Simons / WZW theory for every 
 -/
 
 namespace EverythingIsALie.TQFT.SUNLevelOne
+open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT EverythingIsALie.TQFT.SU2LevelK

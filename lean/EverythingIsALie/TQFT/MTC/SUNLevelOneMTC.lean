@@ -36,6 +36,7 @@ categories, building on `SUNLevelOneGaussSum.lean`:
 -/
 
 namespace EverythingIsALie.TQFT.SUNLevelOne
+open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT

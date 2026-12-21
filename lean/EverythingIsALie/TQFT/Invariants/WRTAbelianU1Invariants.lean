@@ -26,6 +26,7 @@ invariants and packages the full `SU(2)_k` + `U(1)_{2m}` surgery library:
 -/
 
 namespace EverythingIsALie.TQFT.WRTSurgery
+open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT

@@ -25,6 +25,7 @@ level `k ≥ 1`, building on `SU2LevelKVerlinde.lean` and `SU2LevelKGaussSum.lea
 -/
 
 namespace EverythingIsALie.TQFT.SU2LevelK
+open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT

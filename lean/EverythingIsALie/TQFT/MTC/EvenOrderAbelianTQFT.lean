@@ -29,6 +29,7 @@ Completes `AbelianTQFTCondensation.lean` from odd order `M` to all orders `M ≥
 -/
 
 namespace EverythingIsALie.TQFT.EvenAbelianTQFT
+open EverythingIsALie.GeneralizedSymmetries
 
 open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT
 open scoped Matrix
