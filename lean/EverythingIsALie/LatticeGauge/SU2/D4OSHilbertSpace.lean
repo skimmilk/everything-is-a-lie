@@ -38,7 +38,7 @@ The 4D thermodynamic limit, continuum limit `β → ∞`, infinite-volume OS rec
 namespace EverythingIsALie.LatticeGauge.SU2D4
 open EverythingIsALie.CompactLie
 
-open EverythingIsALie.LatticeGauge EverythingIsALie.Lie MeasureTheory
+open EverythingIsALie.LatticeGauge MeasureTheory
 open scoped BigOperators Real InnerProductSpace
 
 noncomputable section

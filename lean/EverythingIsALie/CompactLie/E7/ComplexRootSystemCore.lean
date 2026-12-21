@@ -9,7 +9,7 @@ import EverythingIsALie.CompactLie.E7.ComplexWitt133
 
 Builds on `E7ComplexWitt133` to establish:
 1. Weight functionals `e7WtFun` and fundamental-weight lattice embedding `e7LatWt : (Fin 7 → ℤ) → Dual ℂ e7CartanC`.
-2. Exact bijection between the 126 roots `CompactE7.e7Roots` and `e7CartanC.root` (`e7MkRoot`,
+2. Exact bijection between the 126 roots `E7.e7Roots` and `e7CartanC.root` (`e7MkRoot`,
    `e7Root_eq_mkRoot`, `card_e7Root = 126`).
 3. Uniform simply-laced coroot formula
    `IsKilling.coroot (e7MkRoot c hc).1 = e7CartanH' ((1 / 2 : ℂ) • (e7GramCMat *ᵥ fun i => (c i : ℂ)))`
@@ -32,7 +32,7 @@ open EverythingIsALie.Lie.WeylGroupWeightInvariance EverythingIsALie.Lie.Complex
 attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 
-abbrev e7RootSet : Finset (Fin 7 → ℤ) := CompactE7.e7Roots
+abbrev e7RootSet : Finset (Fin 7 → ℤ) := E7.e7Roots
 local instance instDecEqE7Root : DecidableEq e7CartanC.root := Classical.decEq _
 
 lemma e7PosRoots_subset : ∀ c ∈ e7PosRoots, c ∈ e7RootSet := fun c hc => by
@@ -199,7 +199,7 @@ lemma e7_mem_rootSpace (k : Fin 133) : e7Basis133 k ∈ rootSpace e7CartanC (⇑
     rw [pow_one, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, LieModule.toEnd_apply_apply]
     change ⁅(H : E7C), e7Basis133 k⁆ - e7LatWt (e7Wt133Int k) H • e7Basis133 k = 0; rw [e7Basis133_bracket, sub_self]⟩
 
-/-- Explicit bijection between the 126 roots `CompactE7.e7Roots` and `e7CartanC.root`. -/
+/-- Explicit bijection between the 126 roots `E7.e7Roots` and `e7CartanC.root`. -/
 def e7MkRoot (c : Fin 7 → ℤ) (hc : c ∈ e7RootSet) : e7CartanC.root :=
   have hmem : c ∈ (Finset.univ.image e7Wt133Int).erase 0 := e7Wt133Int_image_erase_zero.symm ▸ hc
   ⟨⟨⇑(e7LatWt c), fun hbot => by
@@ -268,7 +268,7 @@ lemma e7_pairing_coroot (x c : Fin 7 → ℤ) (hc : c ∈ e7RootSet) :
   rw [hcast]; ring
 
 lemma e7SimpleRoot_mem (i : Fin 7) : e7SimpleRoot i ∈ e7RootSet :=
-  CompactE7.e7_mem_roots_of_norm4 (by fin_cases i <;> decide)
+  E7.e7_mem_roots_of_norm4 (by fin_cases i <;> decide)
 def e7SimpleRoot' (i : Fin 7) : e7CartanC.root := e7MkRoot (e7SimpleRoot i) (e7SimpleRoot_mem i)
 lemma e7SimpleRoot'_injective : Function.Injective e7SimpleRoot' := fun x y h => by
   have h1 := e7LatWt_injective (LinearMap.ext fun H => congrFun (congrArg (fun r : e7CartanC.root => (r.1 : e7CartanC → ℂ)) h) H)

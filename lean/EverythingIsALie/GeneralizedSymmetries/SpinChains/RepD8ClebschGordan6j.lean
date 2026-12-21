@@ -27,7 +27,7 @@ indicator `ε = +1` (separating `Rep(D₈)` from `Rep(Q₈)`).
 
 namespace EverythingIsALie.GeneralizedSymmetries.RepD8
 
-open EverythingIsALie.Gauge Matrix
+open Matrix
 
 /-! ### 1. Explicit `D₈`-Equivariant Clebsch–Gordan Intertwiners -/
 

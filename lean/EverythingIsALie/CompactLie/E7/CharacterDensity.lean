@@ -17,7 +17,7 @@ Builds on `CompactE7WeylDenom`, `CompactE7AllWeightChars`, `CompactE7TensorAndBr
    linear combinations of `e7WeylChar lam` (real-valued `ℝ`-linear combinations for real functions,
    since every `E₇` character is strictly real via `-1 ∈ W(E₇)`).
 2. **Exact Period Lattice of `e7TorusAngle`** (`e7TorusAngle_eq_iff_e7Exp_eq`) and
-   `e7TorusAngle e7CenterAngle = CompactE7Group.e7NegOne`.
+   `e7TorusAngle e7CenterAngle = E7Group.e7NegOne`.
 3. **Exact 4-Way `W(E₇)`-Orbit Separation on `T⁷`** (`e7Torus_orbit_iff_chars_eq`):
    `W(E₇)`-orbit ↔ concrete normalizer conjugacy in `N_{E₇}(T⁷)` ↔ all `e7WeylChar lam` agree ↔
    just the 7 fundamental characters `(133, 912, 8645, 365750, 27664, 1539, 56)` agree.
@@ -250,7 +250,7 @@ theorem e7TorusAngle_eq_iff_e7Exp_eq (ψ₁ ψ₂ : Fin 7 → ℝ) :
   have hα (ψ : Fin 7 → ℝ) : (toFreud56 ((e7TorusAngle ψ).1.1 *ᵥ ofFreud56 (1, 0, 0, 0))).1 = e7Exp ψ 6 := by
     rw [e7TorusAngle_eq_u1_e6]
     change (toFreud56 ((u1E7Mat (e7AngleToU1 ψ) * blockFreud56 1 (e6TorusAngle (e7AngleToE6 ψ)).1.1
-      (CompactE6Group.e6ChargeConj (e6TorusAngle (e7AngleToE6 ψ))).1.1 1) *ᵥ ofFreud56 (1, 0, 0, 0))).1 = _
+      (E6Group.e6ChargeConj (e6TorusAngle (e7AngleToE6 ψ))).1.1 1) *ᵥ ofFreud56 (1, 0, 0, 0))).1 = _
     rw [u1E7Mat, blockFreud56_mul, toFreud56_blockFreud56_mulVec, toFreud56_ofFreud56, mul_one, mul_one]
     change phaseC (-3 * -(ψ 6 / 3)) = phaseC (ψ 6); congr 1; ring
   constructor
@@ -291,8 +291,8 @@ theorem e7TorusAngle_eq_iff_e7Exp_eq (ψ₁ ψ₂ : Fin 7 → ℝ) :
     rw [e7TorusAngle_eq_u1_e6, e7TorusAngle_eq_u1_e6, hu1, he6, mul_assoc, ← map_mul, ← mul_assoc, zpow_neg, inv_mul_cancel, one_mul]
 
 /-- The explicit angle `e7CenterAngle` hits the nontrivial `ℤ₂` center element `-I₅₆ ∈ CompactE7`. -/
-theorem e7TorusAngle_centerAngle : e7TorusAngle e7CenterAngle = CompactE7Group.e7NegOne := by
-  have h1 : e7TorusAngle (e7TorusToAngle Real.pi 0 0 0) = CompactE7Group.e7NegOne := by
+theorem e7TorusAngle_centerAngle : e7TorusAngle e7CenterAngle = E7Group.e7NegOne := by
+  have h1 : e7TorusAngle (e7TorusToAngle Real.pi 0 0 0) = E7Group.e7NegOne := by
     have hinv : e7AngleToTorus (e7TorusToAngle Real.pi 0 0 0) = (Real.pi, 0, 0, 0) := by
       have h6 : e6AngleToTorus (e6TorusToAngle 0 0 0) = (0, 0, 0) :=
         Prod.ext (by simp [e6AngleToTorus, e6TorusToAngle]) (Prod.ext (by simp [e6AngleToTorus, e6TorusToAngle])

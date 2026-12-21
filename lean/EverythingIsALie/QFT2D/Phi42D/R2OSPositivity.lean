@@ -24,6 +24,7 @@ isometry, and positive-time transfer contraction on `PosPolyR2`:
 -/
 
 namespace EverythingIsALie.QFT2D.Phi42D
+open EverythingIsALie.LatticeGauge
 
 open scoped Real ENNReal NNReal BigOperators
 open MeasureTheory ProbabilityTheory Filter Topology

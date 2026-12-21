@@ -27,7 +27,7 @@ probability measure `su2ConfigMeasure4D`:
 
 namespace EverythingIsALie.LatticeGauge.SU2D4
 open EverythingIsALie.CompactLie
-open EverythingIsALie.LatticeGauge EverythingIsALie.Lie MeasureTheory
+open EverythingIsALie.LatticeGauge MeasureTheory
 open scoped BigOperators Matrix Real InnerProductSpace
 noncomputable section
 

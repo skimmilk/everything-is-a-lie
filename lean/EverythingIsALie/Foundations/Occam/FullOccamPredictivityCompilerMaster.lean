@@ -49,7 +49,7 @@ Integrates the four provenance-separated layers of the Occam predictivity compil
    binned Occam ranking (`occamSelect = some SM_3` in both views).
 -/
 
-open MeasureTheory Set Filter Topology Matrix
+open MeasureTheory Set Filter _root_.Topology Matrix
 open EverythingIsALie.Data EverythingIsALie.Foundations
 open EverythingIsALie.Gauge.CertifiedAnomalyEnumerator EverythingIsALie.Gauge.CertifiedReductive
 open scoped Matrix

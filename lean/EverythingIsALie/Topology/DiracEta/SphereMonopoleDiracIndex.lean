@@ -22,7 +22,6 @@ namespace EverythingIsALie.Topology.HomogeneousDiracIndex
 open EverythingIsALie.CompactLie
 
 open scoped Matrix BigOperators
-open EverythingIsALie.Lie
 
 noncomputable section
 

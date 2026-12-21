@@ -34,7 +34,7 @@ separation `Rep(D₈) ≄ Rep(Q₈)` despite isomorphic fusion rings:
 namespace EverythingIsALie.GeneralizedSymmetries.RepQ8
 
 open scoped Matrix
-open EverythingIsALie.Gauge EverythingIsALie.GeneralizedSymmetries.RepD8
+open EverythingIsALie.GeneralizedSymmetries.RepD8
 
 /-! ### 1. Concrete Quaternion Group `Q₈` -/
 

@@ -42,7 +42,7 @@ private lemma e7WeylAlt_zero_of_orth_root {s : Fin 7 → ℤ} (h0 : ∃ α ∈ e
   obtain ⟨w, hw_dom⟩ := e7_exists_dom_in_orbit s
   have hnotst : ¬ e7CompactWeylData.IsStrictDom (w • s) := fun hst => by
     obtain ⟨α, hα, hdot⟩ := h0
-    have hwαR : w • α ∈ CompactE7.e7Roots :=
+    have hwαR : w • α ∈ E7.e7Roots :=
       e7Weyl_mem_roots w (e7_root_and_weight_cards.2.2.2.2.1 ▸ Finset.mem_union_left _ hα)
     have hdot' : e7Inner (w • α) (w • s) = 0 := by rw [e7Inner_smul, hdot]
     have hws_pos (i : Fin 7) : 0 < (w • s) i := by simpa [e7CompactWeylData, e7SimpleCoroots] using hst i
@@ -87,7 +87,7 @@ private lemma e7WeylChar_zero_eq_of_split (lam : Fin 7 → ℕ) (d : ℕ)
   have hev (α : Fin 7 → ℤ) (hα : α ∈ e7PosRootsList) (v : Fin 7 → ℤ) : 2 * (e7Inner α v / 2) = e7Inner α v := by
     have h2 : (2 : ℤ) ∣ e7Inner α v := by
       have hm := congrFun (congrArg (· *ᵥ v) e7Gram_mul_e7Cartan)
-      have hαr : α ∈ CompactE7.e7Roots := by
+      have hαr : α ∈ E7.e7Roots := by
         rw [← e7_root_and_weight_cards.2.2.2.2.1]; exact Finset.mem_union_left _ (List.mem_toFinset.mpr hα)
       have hz0 : e7CenterCharge α = 0 := (e7_root_and_weight_cards.2.2.2.2.2.2.1 α hαr).2
       have hαq : α ∈ e7RootLattice := by rw [e7RootLattice_eq_ker]; exact hz0
@@ -332,8 +332,8 @@ theorem e7_to_e6_u1_char_branching (φ : Fin 6 → ℝ) (s : ℝ) :
     rw [← (e7GroupChars_on_torus 1 _).2.1, e7GroupChar56, htor]
     have htr : (u1ToE7 s * e6ToE7 (e6TorusAngle φ)).1.1.trace =
         phaseC (-3 * s) + phaseC s * (e6TorusAngle φ).1.1.trace +
-        phaseC (-s) * (CompactE6Group.e6ChargeConj (e6TorusAngle φ)).1.1.trace + phaseC (3 * s) := by
-      change (u1E7Mat s * blockFreud56 1 (e6TorusAngle φ).1.1 (CompactE6Group.e6ChargeConj (e6TorusAngle φ)).1.1 1).trace = _
+        phaseC (-s) * (E6Group.e6ChargeConj (e6TorusAngle φ)).1.1.trace + phaseC (3 * s) := by
+      change (u1E7Mat s * blockFreud56 1 (e6TorusAngle φ).1.1 (E6Group.e6ChargeConj (e6TorusAngle φ)).1.1 1).trace = _
       rw [u1E7Mat, blockFreud56_mul, blockFreud56_trace, mul_one, mul_one, Matrix.smul_mul, Matrix.one_mul,
         Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul]
     rw [htr, e6ChargeConj_trace, show (e6TorusAngle φ).1.1.trace = e6Char27 φ from e6Torus_angle_trace_eq_e6Char27 φ,
@@ -344,10 +344,10 @@ theorem e7_to_e6_u1_char_branching (φ : Fin 6 → ℝ) (s : ℝ) :
       induction L with | nil => simp | cons a t ih => simp [mul_add, ih]
     have hlstar (L : List ℂ) : star L.sum = (L.map star).sum := by
       induction L with | nil => simp | cons a t ih => simp [ih]
-    rw [(e7_fundamental_chars_and_tensor_ring _).1.2.2, e7Char133, CompactE7.e7Roots, List.sum_toFinset _ e7RootsList_nodup, e7RootsList]
+    rw [(e7_fundamental_chars_and_tensor_ring _).1.2.2, e7Char133, E7.e7Roots, List.sum_toFinset _ e7RootsList_nodup, e7RootsList]
     simp only [List.map_append, List.sum_append]
-    have h0 : (e7Roots0List.map fun α => torusChar 7 α (e7E6U1Angle φ s)).sum = ∑ a ∈ CompactE6.e6Roots, torusChar 6 a φ := by
-      rw [CompactE6.e6Roots, List.sum_toFinset _ e6RootsList_nodup, e7Roots0List, List.map_map]
+    have h0 : (e7Roots0List.map fun α => torusChar 7 α (e7E6U1Angle φ s)).sum = ∑ a ∈ E6.e6Roots, torusChar 6 a φ := by
+      rw [E6.e6Roots, List.sum_toFinset _ e6RootsList_nodup, e7Roots0List, List.map_map]
       congr 1; refine List.map_congr_left fun a ha => ?_
       simp only [Function.comp_apply]
       rw [htc, e7Proj6_e7FromE6Q,

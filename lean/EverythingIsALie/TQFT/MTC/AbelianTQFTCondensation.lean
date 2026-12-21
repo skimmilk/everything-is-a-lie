@@ -35,7 +35,6 @@ condensation / stacking relation to the finite Abelian SymTFT `Z(Vec_{ℤ_M})`:
 namespace EverythingIsALie.TQFT.AbelianTQFT
 open EverythingIsALie.GeneralizedSymmetries
 
-open EverythingIsALie.Gauge
 open scoped Matrix
 
 /-! ### Local `zmodPhase` & Modular Arithmetic Helpers -/

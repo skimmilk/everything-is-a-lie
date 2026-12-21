@@ -39,7 +39,7 @@ namespace EverythingIsALie.TQFT.SUNLevelOne
 open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix BigOperators
-open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT
+open EverythingIsALie.TQFT.AbelianTQFT
 open EverythingIsALie.TQFT.EvenAbelianTQFT EverythingIsALie.TQFT.SU2LevelK
 
 /-! ### 1. Exact All-`N` Classification of Bosonic Gapped Boundaries (Lagrangian Subgroups) -/

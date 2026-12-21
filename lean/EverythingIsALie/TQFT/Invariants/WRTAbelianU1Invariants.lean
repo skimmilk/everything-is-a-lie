@@ -29,7 +29,7 @@ namespace EverythingIsALie.TQFT.WRTSurgery
 open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix BigOperators
-open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT
+open EverythingIsALie.TQFT.AbelianTQFT
 open EverythingIsALie.TQFT.EvenAbelianTQFT EverythingIsALie.TQFT.SU2LevelK
 open EverythingIsALie.TQFT.SUNLevelOne
 

@@ -34,8 +34,8 @@ private lemma e7CartanB_eq (ψ : Fin 7 → ℝ) (i : Fin 3) :
   fin_cases i <;> simp [e7CartanB, e6TriB, e6TriA, e6AngleToV, e7AngleToE6, e7AngleToU1, e7B3, Fin.sum_univ_seven] <;> ring
 
 private lemma e7CartanC_eq (ψ : Fin 7 → ℝ) (i : Fin 3) :
-    CompactE7Lie.e7CartanC ψ i = (1 / 3 : ℝ) * ∑ k : Fin 7, (e7C3 i k : ℝ) * ψ k := by
-  fin_cases i <;> simp [CompactE7Lie.e7CartanC, e6TriC, e6TriB, e6TriA, e6AngleToV, e7AngleToE6, e7AngleToU1, e7C3, Fin.sum_univ_seven] <;> ring
+    E7Lie.e7CartanC ψ i = (1 / 3 : ℝ) * ∑ k : Fin 7, (e7C3 i k : ℝ) * ψ k := by
+  fin_cases i <;> simp [E7Lie.e7CartanC, e6TriC, e6TriB, e6TriA, e6AngleToV, e7AngleToE6, e7AngleToU1, e7C3, Fin.sum_univ_seven] <;> ring
 
 private lemma e7AngleToU1_eq (ψ : Fin 7 → ℝ) :
     e7AngleToU1 ψ = (1 / 3 : ℝ) * ∑ k : Fin 7, (e7U3 k : ℝ) * ψ k := by
@@ -105,7 +105,7 @@ private lemma e7PairFreq_eq (p : E7PairIdx) (ψ : Fin 7 → ℝ) :
   have hsubB (r c : Fin 3) : e7CartanB ψ r - e7CartanB ψ c = ∑ k : Fin 7, (((e7B3 r k - e7B3 c k) / 3 : ℤ) : ℝ) * ψ k := by
     rw [e7CartanB_eq, e7CartanB_eq, ← hdiv3 _ (h3B r c), ← mul_sub, ← Finset.sum_sub_distrib]
     congr 1; refine Finset.sum_congr rfl fun k _ => by push_cast; ring
-  have hsubC (r c : Fin 3) : CompactE7Lie.e7CartanC ψ r - CompactE7Lie.e7CartanC ψ c =
+  have hsubC (r c : Fin 3) : E7Lie.e7CartanC ψ r - E7Lie.e7CartanC ψ c =
       ∑ k : Fin 7, (((e7C3 r k - e7C3 c k) / 3 : ℤ) : ℝ) * ψ k := by
     rw [e7CartanC_eq, e7CartanC_eq, ← hdiv3 _ (h3C r c), ← mul_sub, ← Finset.sum_sub_distrib]
     congr 1; refine Finset.sum_congr rfl fun k _ => by push_cast; ring
@@ -121,13 +121,13 @@ private lemma e7PairFreq_eq (p : E7PairIdx) (ψ : Fin 7 → ℝ) :
            simp [hsu3, hsubA, hsubB, hsubC]
        · refine Prod.ext (Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ rfl))) (Prod.ext rfl rfl) <;>
            simp [hsu3, hsubA, hsubB, hsubC])
-  · have hω : e7CartanA ψ a + e7CartanB ψ b + CompactE7Lie.e7CartanC ψ c =
+  · have hω : e7CartanA ψ a + e7CartanB ψ b + E7Lie.e7CartanC ψ c =
         ∑ k : Fin 7, (e7PairWt (Sum.inr (Sum.inl (a, b, c))) k : ℝ) * ψ k := by
       rw [e7CartanA_eq, e7CartanB_eq, e7CartanC_eq, e7PairWt, ← hdiv3 _ (h3T a b c), ← mul_add, ← mul_add,
         ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
       congr 1; refine Finset.sum_congr rfl fun k _ => by push_cast; ring
-    have hT0 (s : Fin 2) : (fun i j k => ((e7CartanA ψ i + e7CartanB ψ j + CompactE7Lie.e7CartanC ψ k : ℝ) : ℂ) * Complex.I * tenB (a, b, c) s i j k) =
-        fun i j k => ((e7CartanA ψ a + e7CartanB ψ b + CompactE7Lie.e7CartanC ψ c : ℝ) : ℂ) * Complex.I * tenB (a, b, c) s i j k := by
+    have hT0 (s : Fin 2) : (fun i j k => ((e7CartanA ψ i + e7CartanB ψ j + E7Lie.e7CartanC ψ k : ℝ) : ℂ) * Complex.I * tenB (a, b, c) s i j k) =
+        fun i j k => ((e7CartanA ψ a + e7CartanB ψ b + E7Lie.e7CartanC ψ c : ℝ) : ℂ) * Complex.I * tenB (a, b, c) s i j k := by
       funext i j k; by_cases h : (i, j, k) = (a, b, c)
       · rcases Prod.mk.inj h with ⟨rfl, h'⟩; rcases Prod.mk.inj h' with ⟨rfl, rfl⟩; rfl
       · simp [tenB, h]
@@ -159,19 +159,19 @@ private lemma e7PairFreq_eq (p : E7PairIdx) (ψ : Fin 7 → ℝ) :
         Pi.zero_apply, mul_zero, hzT,
         hmat_eq 0 (fun r c => e7CartanA ψ r - e7CartanB ψ c - 2 * e7AngleToU1 ψ) _ hω,
         htri_ne 0 1 (by decide), htri_ne 0 2 (by decide), Matrix.zero_apply, hzM]; simp)
-    · have hω : e7CartanB ψ i - CompactE7Lie.e7CartanC ψ j - 2 * e7AngleToU1 ψ = ∑ k : Fin 7, (e7PairWt (Sum.inr (Sum.inr (1, i, j))) k : ℝ) * ψ k := by
+    · have hω : e7CartanB ψ i - E7Lie.e7CartanC ψ j - 2 * e7AngleToU1 ψ = ∑ k : Fin 7, (e7PairWt (Sum.inr (Sum.inr (1, i, j))) k : ℝ) * ψ k := by
         rw [e7CartanB_eq, e7CartanC_eq, e7AngleToU1_eq, e7PairWt, ← hdiv3 _ (h3W1 i j)]
         simp only [Finset.mul_sum, ← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun k _ => by push_cast; ring
       constructor <;> (simp only [Fin.mk_one, e7PairRealB, e7CartanBracketParam, triB, h0, Prod.smul_mk, smul_zero, Matrix.of_apply,
         Pi.zero_apply, mul_zero, hzT,
-        hmat_eq 1 (fun r c => e7CartanB ψ r - CompactE7Lie.e7CartanC ψ c - 2 * e7AngleToU1 ψ) _ hω,
+        hmat_eq 1 (fun r c => e7CartanB ψ r - E7Lie.e7CartanC ψ c - 2 * e7AngleToU1 ψ) _ hω,
         htri_ne 1 0 (by decide), htri_ne 1 2 (by decide), Matrix.zero_apply, hzM]; simp)
-    · have hω : CompactE7Lie.e7CartanC ψ i - e7CartanA ψ j - 2 * e7AngleToU1 ψ = ∑ k : Fin 7, (e7PairWt (Sum.inr (Sum.inr (2, i, j))) k : ℝ) * ψ k := by
+    · have hω : E7Lie.e7CartanC ψ i - e7CartanA ψ j - 2 * e7AngleToU1 ψ = ∑ k : Fin 7, (e7PairWt (Sum.inr (Sum.inr (2, i, j))) k : ℝ) * ψ k := by
         rw [e7CartanC_eq, e7CartanA_eq, e7AngleToU1_eq, e7PairWt, ← hdiv3 _ (h3W2 i j)]
         simp only [Finset.mul_sum, ← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun k _ => by push_cast; ring
       constructor <;> (simp only [Fin.reduceFinMk, e7PairRealB, e7CartanBracketParam, triB, h0, Prod.smul_mk, smul_zero, Matrix.of_apply,
         Pi.zero_apply, mul_zero, hzT,
-        hmat_eq 2 (fun r c => CompactE7Lie.e7CartanC ψ r - e7CartanA ψ c - 2 * e7AngleToU1 ψ) _ hω,
+        hmat_eq 2 (fun r c => E7Lie.e7CartanC ψ r - e7CartanA ψ c - 2 * e7AngleToU1 ψ) _ hω,
         htri_ne 2 0 (by decide), htri_ne 2 1 (by decide), Matrix.zero_apply, hzM]; simp)
 
 private lemma e7AdMat_ofCartan_mul_wittU133 (ψ : Fin 7 → ℝ) :

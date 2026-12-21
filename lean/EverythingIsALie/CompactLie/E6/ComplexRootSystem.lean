@@ -9,7 +9,7 @@ import EverythingIsALie.Lie.Representations.ComplexWeylCharacterTheorem
 # Complex Root System of `𝔢₆(ℂ)`: 72 Roots, Uniform Coroots, and Positive Base `e6PosBase`
 
 Builds on `E6ComplexWitt78` to establish:
-1. Exact bijection between the 72 roots `CompactE6.e6Roots` and `e6CartanC.root` (`e6MkRoot`,
+1. Exact bijection between the 72 roots `E6.e6Roots` and `e6CartanC.root` (`e6MkRoot`,
    `e6Root_eq_mkRoot`, `card_e6Root = 72`).
 2. Uniform simply-laced coroot formula `IsKilling.coroot (e6MkRoot c hc).1 = e6CartanH' (e6LatVec c)`
    and simple coroot pairing `e6LatWt x (IsKilling.coroot (e6SimpleRoot' i).1) = (x i : ℂ)`.
@@ -30,7 +30,7 @@ open EverythingIsALie.Lie.WeylGroupWeightInvariance EverythingIsALie.Lie.Complex
 attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 
-abbrev e6RootSet : Finset (Fin 6 → ℤ) := CompactE6.e6Roots
+abbrev e6RootSet : Finset (Fin 6 → ℤ) := E6.e6Roots
 local instance instDecEqE6Root : DecidableEq e6CartanC.root := Classical.decEq _
 
 lemma e6PosRoots_subset : ∀ c ∈ e6PosRoots, c ∈ e6RootSet := fun c hc => by
@@ -154,7 +154,7 @@ lemma e6Wt78Int_image_eq_roots : (Finset.univ.image e6Wt78Int).erase 0 = e6RootS
   have hT : ∀ j k l : Fin 3, ∀ p : Fin 2, gT j k l p ∈ e6RootsList := by decide
   have hcov : ∀ d ∈ e6RootsList, (∃ k : Fin 6, gA k = d) ∨ (∃ k : Fin 6, gB k = d) ∨
       (∃ k : Fin 6, gC k = d) ∨ (∃ j k l : Fin 3, ∃ p : Fin 2, gT j k l p = d) := by decide
-  ext c; simp only [Finset.mem_erase, Finset.mem_image, Finset.mem_univ, true_and, e6RootSet, CompactE6.e6Roots, List.mem_toFinset]
+  ext c; simp only [Finset.mem_erase, Finset.mem_image, Finset.mem_univ, true_and, e6RootSet, E6.e6Roots, List.mem_toFinset]
   constructor
   · rintro ⟨hne, idx, rfl⟩; unfold e6Wt78Int e6RootDiff6 at hne ⊢
     cases h : e6Idx78.symm idx with
@@ -178,7 +178,7 @@ lemma e6_mem_rootSpace (k : Fin 78) : e6Basis78 k ∈ rootSpace e6CartanC (⇑(e
     rw [pow_one, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, LieModule.toEnd_apply_apply]
     change ⁅(H : E6C), e6Basis78 k⁆ - e6LatWt (e6Wt78Int k) H • e6Basis78 k = 0; rw [e6Basis78_bracket, sub_self]⟩
 
-/-- Explicit bijection between the 72 roots `CompactE6.e6Roots` and `e6CartanC.root`. -/
+/-- Explicit bijection between the 72 roots `E6.e6Roots` and `e6CartanC.root`. -/
 def e6MkRoot (c : Fin 6 → ℤ) (hc : c ∈ e6RootSet) : e6CartanC.root :=
   have hmem : c ∈ (Finset.univ.image e6Wt78Int).erase 0 := e6Wt78Int_image_eq_roots.symm ▸ hc
   ⟨⟨⇑(e6LatWt c), fun hbot => by

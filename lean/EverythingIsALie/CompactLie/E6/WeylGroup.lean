@@ -20,7 +20,6 @@ proving `|W(E₆)| = 27 × 1920 = 51840`.
 -/
 
 namespace EverythingIsALie.CompactLie.E6
-open EverythingIsALie.Lie
 open scoped Matrix BigOperators
 noncomputable section
 

@@ -23,7 +23,7 @@ import Mathlib.Data.Int.GCD
 
 noncomputable section
 namespace EverythingIsALie.Topology.LensSpace3DGeneralTwist
-open Complex Real Filter Topology Matrix MvPolynomial BigOperators
+open Complex Real Filter _root_.Topology Matrix MvPolynomial BigOperators
 open EverythingIsALie.Topology.LensSpace3DDiracEta
 
 /-! ## Part 1: Weighted `Spin(4) × U(1)` Action, Dirac Equivariance, and Supertrace Asymmetry -/

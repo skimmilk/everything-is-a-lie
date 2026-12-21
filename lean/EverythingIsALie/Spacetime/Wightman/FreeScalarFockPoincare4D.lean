@@ -26,7 +26,9 @@ Klein–Gordon scalar field (`m > 0`) and its unitary `PoincareCover` representa
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex MeasureTheory Filter Topology
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open MeasureTheory Filter Topology
+open _root_.Complex hiding eta
 open scoped Classical InnerProductSpace ENNReal
 
 noncomputable section

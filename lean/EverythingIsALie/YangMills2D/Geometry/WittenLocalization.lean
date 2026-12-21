@@ -29,7 +29,7 @@ for every genus `g ≥ 2`:
 namespace EverythingIsALie.YangMills2D.WittenLocalization
 
 open scoped Matrix Real ENNReal BigOperators
-open Filter Topology MeasureTheory
+open Filter _root_.Topology MeasureTheory
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.SUN
 open EverythingIsALie.YangMills2D.WittenSymplecticVolume

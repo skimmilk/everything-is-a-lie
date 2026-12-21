@@ -26,7 +26,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex MeasureTheory Filter Topology
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open MeasureTheory Filter Topology
+open _root_.Complex hiding eta
 open scoped InnerProductSpace ENNReal
 
 noncomputable section

@@ -22,7 +22,7 @@ import EverythingIsALie.Topology.DiracEta.LensSpace3DGeneralTwistEta
 
 noncomputable section
 namespace EverythingIsALie.Topology.LensSpace3DGeneralTwist
-open Complex Real Filter Topology BigOperators
+open Complex Real Filter _root_.Topology BigOperators
 open EverythingIsALie.Topology.LensSpace3DDiracEta
 
 /-! ## Part 1: Root-of-Unity Fourier Rational Evaluation of `lensDonnellyEta` -/

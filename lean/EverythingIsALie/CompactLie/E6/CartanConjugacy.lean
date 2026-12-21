@@ -454,8 +454,8 @@ theorem e6Bracket78_ofCartan (φ : Fin 6 → ℝ) (x : Fin 78 → ℝ) :
       show (su3DiagLie (e6TriC (e6CartanToV 0)) (e6TriC_sum _)).1 = 0 from h0d _ fun k => by fin_cases k <;> simp [e6TriC, e6TriB, e6TriA, e6CartanToV], zero_add, zero_add, zero_add]
 
 /-- Real Cartan and Gram matrices, simple-root pairings, closed/open dominant Weyl chamber, and Weyl vector `ρ`. -/
-def e6CartanR : Matrix (Fin 6) (Fin 6) ℝ := CompactE6.e6Cartan.map Int.cast
-def e6GramR : Matrix (Fin 6) (Fin 6) ℝ := CompactE6.e6Gram.map Int.cast
+def e6CartanR : Matrix (Fin 6) (Fin 6) ℝ := E6.e6Cartan.map Int.cast
+def e6GramR : Matrix (Fin 6) (Fin 6) ℝ := E6.e6Gram.map Int.cast
 def e6SimpleRootPair (φ : Fin 6 → ℝ) : Fin 6 → ℝ := e6CartanR *ᵥ e6CartanToAngle φ
 def IsDominantE6Cartan (φ : Fin 6 → ℝ) : Prop := ∀ k : Fin 6, 0 ≤ e6SimpleRootPair φ k
 def IsStrictDominantE6Cartan (φ : Fin 6 → ℝ) : Prop := ∀ k : Fin 6, 0 < e6SimpleRootPair φ k
@@ -467,7 +467,7 @@ def e6RegCartan : E6LieAlg := e6OfCartan e6RhoVec
 lemma e6RhoVec_dot_simple (k : Fin 6) : e6SimpleRootPair e6RhoVec k = 1 := by
   rw [e6SimpleRootPair, e6RhoVec, e6CartanToAngle_e6AngleToCartan]
   simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_six, e6CartanR, Matrix.map_apply]
-  fin_cases k <;> (simp [CompactE6.e6Cartan]; norm_num)
+  fin_cases k <;> (simp [E6.e6Cartan]; norm_num)
 
 lemma e6Dot_eq_angle_dot_simple (φ ψ : Fin 6 → ℝ) :
     dotProduct φ ψ = dotProduct (e6CartanToAngle φ) (e6SimpleRootPair ψ) := by
@@ -475,10 +475,10 @@ lemma e6Dot_eq_angle_dot_simple (φ ψ : Fin 6 → ℝ) :
   have h2 : ψ = e6AngleToCartan (e6CartanToAngle ψ) := (e6AngleToCartan_e6CartanToAngle ψ).symm
   conv_lhs => rw [h1, h2]
   set θ := e6CartanToAngle φ; set η := e6CartanToAngle ψ
-  have hS (k : Fin 6) : e6SimpleRootPair ψ k = ∑ j : Fin 6, (CompactE6.e6Cartan k j : ℝ) * η j := by
+  have hS (k : Fin 6) : e6SimpleRootPair ψ k = ∑ j : Fin 6, (E6.e6Cartan k j : ℝ) * η j := by
     simp [e6SimpleRootPair, e6CartanR, Matrix.mulVec, dotProduct, η]
   simp only [e6AngleToCartan, e6VToCartan, e6AngleToV, dotProduct, Fin.sum_univ_six, hS,
-    CompactE6.e6Cartan, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    E6.e6Cartan, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   norm_num; ring_nf; rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]; ring
 
 lemma e6Dot_rho_eq_sum_angle (φ : Fin 6 → ℝ) : dotProduct φ e6RhoVec = ∑ k : Fin 6, e6CartanToAngle φ k := by
@@ -490,7 +490,7 @@ lemma e6Dot_weylRefl_rho (k : Fin 6) (φ : Fin 6 → ℝ) :
     e6SimpleRootPair, e6WeylAngleAct, e6Refl_inv]
   set θ := e6CartanToAngle φ
   simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_six, e6CartanR, Matrix.map_apply]
-  fin_cases k <;> (simp [e6Refl, e6ReflMat, CompactE6.e6Cartan]; ring)
+  fin_cases k <;> (simp [e6Refl, e6ReflMat, E6.e6Cartan]; ring)
 
 /-- **Exact Centralizer Regularity:** `e6Bracket Y e6RegCartan = 0 ↔ Y ∈ range e6OfCartan`. -/
 theorem e6_bracket_reg_eq_zero_iff (Y : E6LieAlg) :

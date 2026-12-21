@@ -22,6 +22,7 @@ Establishes uniformly for every rank `k ≥ 1` and every dominant `SO(2k + 1)` w
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie
 open EverythingIsALie.Lie.Representations
 open EverythingIsALie.Lie.Anomalies
 open EverythingIsALie.Lie.Algebras

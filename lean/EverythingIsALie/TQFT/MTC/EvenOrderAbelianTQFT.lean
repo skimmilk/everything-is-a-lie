@@ -31,7 +31,7 @@ Completes `AbelianTQFTCondensation.lean` from odd order `M` to all orders `M ≥
 namespace EverythingIsALie.TQFT.EvenAbelianTQFT
 open EverythingIsALie.GeneralizedSymmetries
 
-open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT
+open EverythingIsALie.TQFT.AbelianTQFT
 open scoped Matrix
 
 private lemma zmodPhase_intCast' {M : ℕ} (hM : 1 ≤ M) (z : ℤ) :

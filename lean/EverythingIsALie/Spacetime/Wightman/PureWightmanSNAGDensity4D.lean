@@ -21,7 +21,9 @@ spectral representation:
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex Matrix MeasureTheory Filter Topology Metric Function
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner
+open Matrix MeasureTheory Filter Topology Metric Function
+open _root_.Complex hiding eta
 open scoped ENNReal InnerProductSpace Matrix
 
 noncomputable section

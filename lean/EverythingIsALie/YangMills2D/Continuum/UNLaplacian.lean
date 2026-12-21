@@ -22,8 +22,8 @@ open EverythingIsALie.Lie.Anomalies
 open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
-open MeasureTheory Filter Topology LieAlgebra LieModule
-open EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
+open MeasureTheory Filter _root_.Topology LieAlgebra LieModule
+open EverythingIsALie.CompactLie EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.SUNRepBridge
 open EverythingIsALie.YangMills2D.FierzIdentities
 open EverythingIsALie.YangMills2D.CompactGroup EverythingIsALie.YangMills2D.SUN

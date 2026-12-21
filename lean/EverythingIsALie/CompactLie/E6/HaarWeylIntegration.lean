@@ -42,8 +42,8 @@ noncomputable section
 
 theorem e6TorusAngle_periodic (θ : Fin 6 → ℝ) (k : Fin 6 → ℤ) :
     e6TorusAngle (fun i => θ i + 2 * Real.pi * (k i : ℝ)) = e6TorusAngle θ := by
-  rw [CompactE6Chars.e6TorusAngle_eq_iff_e6Exp_eq]; funext i
-  simp only [CompactE6Chars.e6Exp, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat,
+  rw [E6Chars.e6TorusAngle_eq_iff_e6Exp_eq]; funext i
+  simp only [E6Chars.e6Exp, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat,
     Complex.ofReal_intCast, add_mul, Complex.exp_add,
     show 2 * (Real.pi : ℂ) * (k i : ℂ) * Complex.I = (k i : ℂ) * (2 * Real.pi * Complex.I) by ring,
     Complex.exp_int_mul_two_pi_mul_I, mul_one]
@@ -120,23 +120,23 @@ private lemma norm_torusIntegral_le :
     exact norm_torusIntegral_le k (hf.comp (hcons t)) (hg.comp (hcons t)) fun v => hle (Fin.cons t v)
 
 theorem e6TorusWeylIntegral_char (lam : Fin 6 → ℕ) :
-    e6TorusWeylIntegral (CompactE6Chars.e6WeylChar lam) = if lam = 0 then (1 : ℂ) else 0 := by
-  have h := CompactE6Chars.e6_all_dominant_torus_orthogonality 0 lam
-  have h0 (θ : Fin 6 → ℝ) : CompactE6Chars.e6WeylChar 0 θ = 1 := by
+    e6TorusWeylIntegral (E6Chars.e6WeylChar lam) = if lam = 0 then (1 : ℂ) else 0 := by
+  have h := E6Chars.e6_all_dominant_torus_orthogonality 0 lam
+  have h0 (θ : Fin 6 → ℝ) : E6Chars.e6WeylChar 0 θ = 1 := by
     have h0' : (0 : Fin 6 → ℕ) = ![0, 0, 0, 0, 0, 0] := funext fun i => by fin_cases i <;> rfl
-    rw [h0']; exact CompactE6Chars.e6WeylChar_triv θ
+    rw [h0']; exact E6Chars.e6WeylChar_triv θ
   simp_rw [h0, star_one, one_mul] at h
   change ((1 : ℂ) / ((51840 : ℂ) * (2 * Real.pi : ℂ) ^ 6)) *
-    torusIntegral 6 (fun θ => CompactE6Chars.e6WeylChar lam θ * ((‖e6WeylDenom θ‖ ^ 2 : ℝ) : ℂ)) = _
+    torusIntegral 6 (fun θ => E6Chars.e6WeylChar lam θ * ((‖e6WeylDenom θ‖ ^ 2 : ℝ) : ℂ)) = _
   rw [h]; by_cases hlam : lam = 0
   · subst hlam; simp
   · simp [hlam, Ne.symm hlam]
 
 theorem e6TorusWeylIntegral_one : e6TorusWeylIntegral (fun _ => 1) = 1 := by
-  have h0 (θ : Fin 6 → ℝ) : CompactE6Chars.e6WeylChar 0 θ = 1 := by
+  have h0 (θ : Fin 6 → ℝ) : E6Chars.e6WeylChar 0 θ = 1 := by
     have h0' : (0 : Fin 6 → ℕ) = ![0, 0, 0, 0, 0, 0] := funext fun i => by fin_cases i <;> rfl
-    rw [h0']; exact CompactE6Chars.e6WeylChar_triv θ
-  rw [show (fun _ : Fin 6 → ℝ => (1 : ℂ)) = CompactE6Chars.e6WeylChar 0 from funext fun θ => (h0 θ).symm,
+    rw [h0']; exact E6Chars.e6WeylChar_triv θ
+  rw [show (fun _ : Fin 6 → ℝ => (1 : ℂ)) = E6Chars.e6WeylChar 0 from funext fun θ => (h0 θ).symm,
     e6TorusWeylIntegral_char 0, if_pos rfl]
 
 theorem e6WeylIntegral_one : e6WeylIntegral (fun _ => 1) = 1 := e6TorusWeylIntegral_one
@@ -230,12 +230,12 @@ theorem compactE6_class_function_uniform_approx (f : CompactE6 → ℂ) (hcont :
     obtain ⟨n, hn⟩ := e6TorusAngle_weyl_conj w
     rw [← hn θ, hconj n (e6TorusAngle θ)]
   obtain ⟨S, c, happrox⟩ :=
-    CompactE6Chars.e6_torus_class_function_uniform_approx_by_chars (fun θ => f (e6TorusAngle θ))
+    E6Chars.e6_torus_class_function_uniform_approx_by_chars (fun θ => f (e6TorusAngle θ))
       (hcont.comp continuous_e6TorusAngle) hper hinv hε
   refine ⟨S, c, fun g => ?_⟩
   obtain ⟨h, θ, hc⟩ := compactE6_maximal_torus_conjugacy g
   have hfg : f g = f (e6TorusAngle θ) := by rw [← hconj h g, hc]
-  have hcg (lam : Fin 6 → ℕ) : e6GroupIrrepChar lam g = CompactE6Chars.e6WeylChar lam θ := by
+  have hcg (lam : Fin 6 → ℕ) : e6GroupIrrepChar lam g = E6Chars.e6WeylChar lam θ := by
     rw [← e6GroupIrrepChar_conj lam h g, hc, e6GroupIrrepChar_torus]
   rw [hfg]; simp_rw [hcg]; exact happrox θ
 
@@ -305,16 +305,16 @@ theorem compactE6_haar_weyl_integration_real (f : CompactE6 → ℝ) (hcont : Co
 /-- Full-group agreement between the concrete Albert trace character `e6GroupChar27` (`27`) and
 `e6GroupIrrepChar ![1, 0, 0, 0, 0, 0]`. -/
 theorem e6GroupChar27_eq_irrepChar (g : CompactE6) :
-    CompactE6Chars.e6GroupChar27 g = e6GroupIrrepChar ![1, 0, 0, 0, 0, 0] g := by
+    E6Chars.e6GroupChar27 g = e6GroupIrrepChar ![1, 0, 0, 0, 0, 0] g := by
   obtain ⟨h, θ, hc⟩ := compactE6_maximal_torus_conjugacy g
-  rw [← (CompactE6Chars.e6GroupChars_continuous_and_conj 1).2.1 h g |>.1,
+  rw [← (E6Chars.e6GroupChars_continuous_and_conj 1).2.1 h g |>.1,
     ← e6GroupIrrepChar_conj ![1, 0, 0, 0, 0, 0] h g, hc, e6GroupIrrepChar_torus,
-    (CompactE6Chars.e6GroupChars_on_torus 1 θ).2.1]
+    (E6Chars.e6GroupChars_on_torus 1 θ).2.1]
 
 /-- Full-group agreement between `e6GroupChar27Bar` (`27̄`) and `e6GroupIrrepChar ![0, 0, 0, 0, 0, 1]`. -/
 theorem e6GroupChar27Bar_eq_irrepChar (g : CompactE6) :
-    CompactE6Chars.e6GroupChar27Bar g = e6GroupIrrepChar ![0, 0, 0, 0, 0, 1] g := by
-  rw [CompactE6Chars.e6GroupChar27Bar, show g.1.1.trace = CompactE6Chars.e6GroupChar27 g from rfl,
+    E6Chars.e6GroupChar27Bar g = e6GroupIrrepChar ![0, 0, 0, 0, 0, 1] g := by
+  rw [E6Chars.e6GroupChar27Bar, show g.1.1.trace = E6Chars.e6GroupChar27 g from rfl,
     e6GroupChar27_eq_irrepChar, ← e6GroupIrrepChar_conjWt]; rfl
 
 /-- Full-group tensor product identity `χ₂₇ * χ₂₇̄ = 1 + χ₇₈ + χ₆₅₀` on `CompactE6`. -/
@@ -327,7 +327,7 @@ theorem e6GroupIrrepChar27_mul_27Bar (g : CompactE6) :
     ← e6GroupIrrepChar_conj ![0, 0, 0, 0, 0, 0] h g, ← e6GroupIrrepChar_conj ![0, 1, 0, 0, 0, 0] h g,
     ← e6GroupIrrepChar_conj ![1, 0, 0, 0, 0, 1] h g, hc]
   simp_rw [e6GroupIrrepChar_torus]
-  have hring := CompactE6Chars.e6_fundamental_chars_and_tensor_ring θ
+  have hring := E6Chars.e6_fundamental_chars_and_tensor_ring θ
   rw [hring.1.1, hring.1.2.1, hring.1.2.2.1, hring.1.2.2.2]; exact hring.2.2.1
 
 /-- Full-group tensor square identity `χ₂₇² = χ₂₇̄ + χ₃₅₁ + χ₃₅₁'` on `CompactE6`. -/
@@ -339,7 +339,7 @@ theorem e6GroupIrrepChar27_sq (g : CompactE6) :
   rw [← e6GroupIrrepChar_conj ![1, 0, 0, 0, 0, 0] h g, ← e6GroupIrrepChar_conj ![0, 0, 0, 0, 0, 1] h g,
     ← e6GroupIrrepChar_conj ![0, 0, 1, 0, 0, 0] h g, ← e6GroupIrrepChar_conj ![2, 0, 0, 0, 0, 0] h g, hc]
   simp_rw [e6GroupIrrepChar_torus]
-  have hring := CompactE6Chars.e6_fundamental_chars_and_tensor_ring θ
+  have hring := E6Chars.e6_fundamental_chars_and_tensor_ring θ
   rw [hring.1.2.1, hring.1.2.2.1]; exact hring.2.2.2.1
 
 /-- Concrete Haar-integral evaluations on `CompactE6`:
@@ -360,8 +360,8 @@ theorem compactE6_haar_concrete_benchmarks :
     (∫ g : CompactE6, ‖e6GroupIrrepChar ![1, 0, 0, 0, 0, 0] g‖ ^ 4 ∂e6HaarMeasure = 3) := by
   have hprod (lam mu : Fin 6 → ℕ) :
       ∫ g : CompactE6, e6GroupIrrepChar lam g * e6GroupIrrepChar mu g ∂e6HaarMeasure =
-        if CompactE6Chars.e6ConjWt lam = mu then (1 : ℂ) else 0 := by
-    have h := compactE6_haar_schur_orthogonality (CompactE6Chars.e6ConjWt lam) mu
+        if E6Chars.e6ConjWt lam = mu then (1 : ℂ) else 0 := by
+    have h := compactE6_haar_schur_orthogonality (E6Chars.e6ConjWt lam) mu
     simp_rw [e6GroupIrrepChar_conjWt, star_star] at h; exact h
   have hnorm_sq_eq (z : ℂ) : ((‖z‖ ^ 2 : ℝ) : ℂ) = star z * z := by
     rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
@@ -401,13 +401,13 @@ theorem compactE6_haar_concrete_benchmarks :
     hofReal_eq (fun g => ‖e6GroupIrrepChar ![1, 0, 0, 0, 0, 0] g‖ ^ 4)
       ((continuous_norm.comp (continuous_e6GroupIrrepChar _)).pow 4) 3 <| by
       let S3 : Finset (Fin 6 → ℕ) := {![0, 0, 0, 0, 0, 0], ![0, 1, 0, 0, 0, 0], ![1, 0, 0, 0, 0, 1]}
-      have hself (lam : Fin 6 → ℕ) (hlam : lam ∈ S3) : CompactE6Chars.e6ConjWt lam = lam := by
+      have hself (lam : Fin 6 → ℕ) (hlam : lam ∈ S3) : E6Chars.e6ConjWt lam = lam := by
         simp only [S3, Finset.mem_insert, Finset.mem_singleton] at hlam
         rcases hlam with rfl | rfl | rfl <;> decide
       have hsum_eq (g : CompactE6) :
           star (e6GroupIrrepChar ![1, 0, 0, 0, 0, 0] g) * e6GroupIrrepChar ![1, 0, 0, 0, 0, 0] g =
             ∑ lam ∈ S3, e6GroupIrrepChar lam g := by
-        rw [mul_comm, ← e6GroupIrrepChar_conjWt, show CompactE6Chars.e6ConjWt ![1, 0, 0, 0, 0, 0] = ![0, 0, 0, 0, 0, 1] by decide,
+        rw [mul_comm, ← e6GroupIrrepChar_conjWt, show E6Chars.e6ConjWt ![1, 0, 0, 0, 0, 0] = ![0, 0, 0, 0, 0, 1] by decide,
           e6GroupIrrepChar27_mul_27Bar g,
           show S3 = insert ![0, 0, 0, 0, 0, 0] (insert ![0, 1, 0, 0, 0, 0] {![1, 0, 0, 0, 0, 1]}) from rfl,
           Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton]; ring
@@ -439,27 +439,27 @@ theorem compactE6_haar_concrete_benchmarks :
 
 /-- Concrete Haar moments and Weyl-integral evaluation for the defining `27` trace `e6GroupChar27 g = g.1.1.trace`. -/
 theorem compactE6_haar_groupChar27_moments :
-    (∫ g : CompactE6, CompactE6Chars.e6GroupChar27 g ∂e6HaarMeasure = 0) ∧
-    (∫ g : CompactE6, ‖CompactE6Chars.e6GroupChar27 g‖ ^ 2 ∂e6HaarMeasure = 1) ∧
-    (∫ g : CompactE6, CompactE6Chars.e6GroupChar27 g ^ 2 ∂e6HaarMeasure = 0) ∧
-    (∫ g : CompactE6, CompactE6Chars.e6GroupChar27 g ^ 3 ∂e6HaarMeasure = 1) ∧
-    (∫ g : CompactE6, ‖CompactE6Chars.e6GroupChar27 g‖ ^ 4 ∂e6HaarMeasure = 3) ∧
-    (e6WeylIntegral (fun g => CompactE6Chars.e6GroupChar27 g ^ 3) = 1) := by
+    (∫ g : CompactE6, E6Chars.e6GroupChar27 g ∂e6HaarMeasure = 0) ∧
+    (∫ g : CompactE6, ‖E6Chars.e6GroupChar27 g‖ ^ 2 ∂e6HaarMeasure = 1) ∧
+    (∫ g : CompactE6, E6Chars.e6GroupChar27 g ^ 2 ∂e6HaarMeasure = 0) ∧
+    (∫ g : CompactE6, E6Chars.e6GroupChar27 g ^ 3 ∂e6HaarMeasure = 1) ∧
+    (∫ g : CompactE6, ‖E6Chars.e6GroupChar27 g‖ ^ 4 ∂e6HaarMeasure = 3) ∧
+    (e6WeylIntegral (fun g => E6Chars.e6GroupChar27 g ^ 3) = 1) := by
   have hb := compactE6_haar_concrete_benchmarks
-  have h1 : ∫ g : CompactE6, CompactE6Chars.e6GroupChar27 g ∂e6HaarMeasure = 0 := by
+  have h1 : ∫ g : CompactE6, E6Chars.e6GroupChar27 g ∂e6HaarMeasure = 0 := by
     simp_rw [e6GroupChar27_eq_irrepChar]; exact hb.2.1
-  have h2 : ∫ g : CompactE6, ‖CompactE6Chars.e6GroupChar27 g‖ ^ 2 ∂e6HaarMeasure = 1 := by
+  have h2 : ∫ g : CompactE6, ‖E6Chars.e6GroupChar27 g‖ ^ 2 ∂e6HaarMeasure = 1 := by
     simp_rw [e6GroupChar27_eq_irrepChar]; exact hb.2.2.2.2.1
-  have h3 : ∫ g : CompactE6, CompactE6Chars.e6GroupChar27 g ^ 2 ∂e6HaarMeasure = 0 := by
+  have h3 : ∫ g : CompactE6, E6Chars.e6GroupChar27 g ^ 2 ∂e6HaarMeasure = 0 := by
     simp_rw [e6GroupChar27_eq_irrepChar]; exact hb.2.2.2.2.2.1
-  have h4 : ∫ g : CompactE6, CompactE6Chars.e6GroupChar27 g ^ 3 ∂e6HaarMeasure = 1 := by
+  have h4 : ∫ g : CompactE6, E6Chars.e6GroupChar27 g ^ 3 ∂e6HaarMeasure = 1 := by
     simp_rw [e6GroupChar27_eq_irrepChar]; exact hb.2.2.2.2.2.2.2.1
-  have h5 : ∫ g : CompactE6, ‖CompactE6Chars.e6GroupChar27 g‖ ^ 4 ∂e6HaarMeasure = 3 := by
+  have h5 : ∫ g : CompactE6, ‖E6Chars.e6GroupChar27 g‖ ^ 4 ∂e6HaarMeasure = 3 := by
     simp_rw [e6GroupChar27_eq_irrepChar]; exact hb.2.2.2.2.2.2.2.2
-  have hw3 : e6WeylIntegral (fun g => CompactE6Chars.e6GroupChar27 g ^ 3) = 1 := by
-    rw [← compactE6_haar_weyl_integration (fun g => CompactE6Chars.e6GroupChar27 g ^ 3)
-      ((CompactE6Chars.e6GroupChars_continuous_and_conj 1).1.1.pow 3)
-      (fun h g => by rw [(CompactE6Chars.e6GroupChars_continuous_and_conj 1).2.1 h g |>.1])]
+  have hw3 : e6WeylIntegral (fun g => E6Chars.e6GroupChar27 g ^ 3) = 1 := by
+    rw [← compactE6_haar_weyl_integration (fun g => E6Chars.e6GroupChar27 g ^ 3)
+      ((E6Chars.e6GroupChars_continuous_and_conj 1).1.1.pow 3)
+      (fun h g => by rw [(E6Chars.e6GroupChars_continuous_and_conj 1).2.1 h g |>.1])]
     exact h4
   exact ⟨h1, h2, h3, h4, h5, hw3⟩
 
@@ -473,9 +473,9 @@ Haar probability measure, the **unconditional Mathlib Haar–Weyl integration th
 theorem compact_e6_haar_weyl_integration_master :
     (∀ g : CompactE6, ∃ (h : CompactE6) (θ : Fin 6 → ℝ), h * g * h⁻¹ = e6TorusAngle θ) ∧
     (∀ w : E6Weyl, ∃ n : CompactE6, ∀ θ : Fin 6 → ℝ, n * e6TorusAngle θ * n⁻¹ = e6TorusAngle (e6WeylAngleAct w θ)) ∧
-    (∀ (lam : Fin 6 → ℕ) (θ : Fin 6 → ℝ), e6GroupIrrepChar lam (e6TorusAngle θ) = CompactE6Chars.e6WeylChar lam θ) ∧
+    (∀ (lam : Fin 6 → ℕ) (θ : Fin 6 → ℝ), e6GroupIrrepChar lam (e6TorusAngle θ) = E6Chars.e6WeylChar lam θ) ∧
     (∀ (lam : Fin 6 → ℕ) (g : CompactE6),
-      e6GroupIrrepChar (CompactE6Chars.e6ConjWt lam) g = star (e6GroupIrrepChar lam g) ∧
+      e6GroupIrrepChar (E6Chars.e6ConjWt lam) g = star (e6GroupIrrepChar lam g) ∧
       e6GroupIrrepChar lam (e6CenterGen * g) = omega3 ^ (e6CenterCharge (e6DomWeight lam)).val * e6GroupIrrepChar lam g) ∧
     (Module.finrank ℂ (e6IrrepSpace ![0, 0, 0, 0, 0, 0]) = 1 ∧ Module.finrank ℂ (e6IrrepSpace ![1, 0, 0, 0, 0, 0]) = 27 ∧
       Module.finrank ℂ (e6IrrepSpace ![0, 1, 0, 0, 0, 0]) = 78 ∧ Module.finrank ℂ (e6IrrepSpace ![0, 0, 1, 0, 0, 0]) = 351 ∧

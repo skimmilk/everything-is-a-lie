@@ -36,7 +36,7 @@ and `transferOpL2_3D β` (on `Lp ℝ 2 (spatialHaar3D Lx Ly Lz)`):
 namespace EverythingIsALie.LatticeGauge.SU2D4
 open EverythingIsALie.CompactLie
 
-open EverythingIsALie.LatticeGauge EverythingIsALie.Lie MeasureTheory
+open EverythingIsALie.LatticeGauge MeasureTheory
 open scoped BigOperators Matrix Real InnerProductSpace ENNReal
 
 noncomputable section

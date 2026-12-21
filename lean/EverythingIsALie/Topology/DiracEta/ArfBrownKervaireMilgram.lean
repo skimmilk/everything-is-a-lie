@@ -23,7 +23,7 @@ spectral eigenvalue-prefactor limit (`tendsto_eigenvalue_prefactor`), this modul
 
 namespace EverythingIsALie.Topology.ArfBrownKervaire
 
-open Complex Real Matrix MeasureTheory Filter Topology BigOperators
+open Complex Real Matrix MeasureTheory Filter _root_.Topology BigOperators
 open scoped Matrix
 
 noncomputable section

@@ -20,6 +20,7 @@ Establishes uniformly for every rank `k ≥ 2` and every dominant `SO(2k)` weigh
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie
 open EverythingIsALie.Lie.Representations
 open EverythingIsALie.Lie.Anomalies
 open EverythingIsALie.Lie.Algebras

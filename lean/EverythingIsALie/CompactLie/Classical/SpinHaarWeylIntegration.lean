@@ -27,7 +27,7 @@ namespace EverythingIsALie.CompactLie.SpinHaar
 
 open scoped Matrix BigOperators ENNReal Topology
 open MeasureTheory TopologicalSpace
-open CompactSpin (CompactSpin spinCoverHom spinNegOne)
+open Spin (CompactSpin spinCoverHom spinNegOne)
 
 noncomputable section
 
@@ -99,7 +99,7 @@ theorem compact_spinOdd_spinor_haar_orth_tensor {k : ℕ} (hk : 1 ≤ k) (lam : 
     ∫ g : CompactSpin (2 * k + 1), spinOddSpinorChar k g * star (soOddClassChar k lam (spinCoverHom (2 * k + 1) g))
       ∂(compactSpinHaarMeasure (2 * k + 1)) = 0 :=
   spin_haar_orth_odd_even (by omega) _ _ (spinOddSpinorChar_neg_mul hk) fun g => by
-    rw [map_mul, CompactSpin.spinCoverHom_spinNegOne, one_mul]
+    rw [map_mul, Spin.spinCoverHom_spinNegOne, one_mul]
 
 /-! ### 2. All-Rank `Spin(2k)` Chiral Spinor Alternant Bridge, Orthogonality, and Pieri Invariant -/
 
@@ -297,7 +297,7 @@ theorem compact_spinEven_chiral_haar_orth_tensor {k : ℕ} (hk : 2 ≤ k) (pos :
     ∫ g : CompactSpin (2 * k), spinEvenChiralChar k pos g * star (soEvenClassChar k lam (spinCoverHom (2 * k) g))
       ∂(compactSpinHaarMeasure (2 * k)) = 0 :=
   spin_haar_orth_odd_even (by omega) _ _ (spinEvenChiralChar_neg_mul (by omega) pos) fun g => by
-    rw [map_mul, CompactSpin.spinCoverHom_spinNegOne, one_mul]
+    rw [map_mul, Spin.spinCoverHom_spinNegOne, one_mul]
 
 private lemma soEvenAlt_update_eq_zero' {k : ℕ} {v : Fin k → ℤ} {r j : Fin k} {c : ℤ}
     (hne : j ≠ r) (habs : v j = c ∨ v j = -c) (φ : Fin k → ℝ) : soEvenAlt k (Function.update v r c) φ = 0 := by
@@ -366,7 +366,7 @@ theorem compact_spinEven_spinor_vec_pieri_haar_one {k : ℕ} (hk : 2 ≤ k) (pos
     (((continuous_spinEvenChiralChar k pos).mul (continuous_spinCoverTrace (2 * k))).mul (continuous_star.comp (continuous_spinEvenChiralChar k (!pos))))
     (fun g h => by rw [spinEvenChiralChar_conj, spinEvenChiralChar_conj, spinCoverTrace_conj])
     (fun g => by rw [spinEvenChiralChar_neg_mul (by omega), spinEvenChiralChar_neg_mul (by omega), map_mul,
-      CompactSpin.spinCoverHom_spinNegOne, one_mul, star_neg]; ring)]
+      Spin.spinCoverHom_spinNegOne, one_mul, star_neg]; ring)]
   let s : Bool := pos == decide (Even k)
   let s' : Bool := (!pos) == decide (Even k)
   have hs' : s' = !s := by cases pos <;> by_cases hev : Even k <;> simp [s, s', hev]
@@ -507,7 +507,7 @@ private lemma spinEven_pieri_weyl_eq {k : ℕ} (hk : 2 ≤ k) :
     (((continuous_spinEvenChiralChar k true).mul (continuous_spinCoverTrace (2 * k))).mul (continuous_star.comp (continuous_spinEvenChiralChar k false)))
     (fun g h => by rw [spinEvenChiralChar_conj, spinEvenChiralChar_conj, spinCoverTrace_conj])
     (fun g => by rw [spinEvenChiralChar_neg_mul (by omega), spinEvenChiralChar_neg_mul (by omega), map_mul,
-      CompactSpin.spinCoverHom_spinNegOne, one_mul, star_neg]; ring)] at h1
+      Spin.spinCoverHom_spinNegOne, one_mul, star_neg]; ring)] at h1
 
 /-- **Concrete `Spin(8)` Triality Haar Orthonormality and Cubic Invariant** for `8_v`, `8_s`, `8_c`. -/
 theorem spin8_triality_haar_orthonormality :
@@ -531,7 +531,7 @@ theorem spin8_triality_haar_orthonormality :
     (((continuous_spinEvenChiralChar 4 true).mul (continuous_spinCoverTrace 8)).mul (continuous_spinEvenChiralChar 4 false))
     (fun g h => by rw [spinEvenChiralChar_conj, spinEvenChiralChar_conj, spinCoverTrace_conj])
     (fun g => by rw [spinEvenChiralChar_neg_mul (k := 4) (by omega), spinEvenChiralChar_neg_mul (k := 4) (by omega), map_mul,
-      CompactSpin.spinCoverHom_spinNegOne, one_mul]; ring), ← spinEven_pieri_weyl_eq (k := 4) (by omega)]
+      Spin.spinCoverHom_spinNegOne, one_mul]; ring), ← spinEven_pieri_weyl_eq (k := 4) (by omega)]
   congr 1; funext θ; have hreal := star_spinEvenChiralChar_torus 4 false θ; rw [if_pos ⟨2, rfl⟩] at hreal; rw [hreal]
 
 /-- **Concrete `Spin(10)` GUT Haar Orthonormality and Yukawa Invariant** for `10`, `16`, `16̄`. -/
@@ -553,7 +553,7 @@ theorem spin10_gut_haar_orthonormality :
     (f := fun g => spinEvenChiralChar 5 true g * spinEvenChiralChar 5 true g * star (((spinCoverHom 10 g).1.1.trace : ℂ)))
     (((continuous_spinEvenChiralChar 5 true).mul (continuous_spinEvenChiralChar 5 true)).mul (continuous_star.comp (continuous_spinCoverTrace 10)))
     (fun g h => by rw [spinEvenChiralChar_conj, spinCoverTrace_conj])
-    (fun g => by rw [spinEvenChiralChar_neg_mul (k := 5) (by omega), map_mul, CompactSpin.spinCoverHom_spinNegOne, one_mul]; ring), ← spinEven_pieri_weyl_eq (k := 5) (by omega)]
+    (fun g => by rw [spinEvenChiralChar_neg_mul (k := 5) (by omega), map_mul, Spin.spinCoverHom_spinNegOne, one_mul]; ring), ← spinEven_pieri_weyl_eq (k := 5) (by omega)]
   congr 1; funext θ; have hconj := star_spinEvenChiralChar_torus 5 false θ
   rw [if_neg (by decide : ¬ Even 5)] at hconj; simp only [Bool.not_false] at hconj; rw [hconj, Complex.star_def, Complex.conj_ofReal]; ring
 

@@ -84,7 +84,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Real BigOperators
-open Filter Topology MeasureTheory
+open Filter _root_.Topology MeasureTheory
 open EverythingIsALie.Lie
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.U1Wilson
@@ -127,7 +127,7 @@ theorem yang_mills_2d_continuum_master :
             (wilsonCoeff 0 (2 * (P : ℝ) / A)) ^ P)
           atTop (nhds (heatKernelPartition g A)) ∧
         Tendsto (fun P : ℕ => u1PartitionFn P ((P : ℝ) / A) /
-            (LatticeSU2CharacterExpansion.besselI 0 ((P : ℝ) / A)) ^ P)
+            (EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion.besselI 0 ((P : ℝ) / A)) ^ P)
           atTop (nhds (u1ThetaZ A 0))) ∧
       (∀ j : ℕ, Tendsto (fun a : ℝ => su2StringTension j (2 / a ^ 2) / a ^ 2)
         (nhdsWithin 0 (Set.Ioi 0)) (nhds (su2Casimir j))) ∧

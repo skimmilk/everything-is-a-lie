@@ -20,6 +20,7 @@ For every `k ≥ 1` and every dominant weight `lam : Fin k → ℕ` (`Antitone l
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie
 open EverythingIsALie.Lie.Representations
 open EverythingIsALie.Lie.Anomalies
 open EverythingIsALie.Lie.Algebras

@@ -106,7 +106,7 @@ lemma continuous_e6ToE7 : Continuous e6ToE7 := by
   exact Continuous.subtype_mk (f := fun g => (e6ToE7 g).1) hunit _
 
 lemma e6ToE7_mem_connectedComp (g : CompactE6) : e6ToE7 g ∈ e7ConnectedComp := by
-  let _ : PreconnectedSpace CompactE6 := CompactE6TorusConj.compactE6_preconnectedSpace
+  let _ : PreconnectedSpace CompactE6 := E6TorusConj.compactE6_preconnectedSpace
   have hpc : IsPreconnected (Set.range e6ToE7) := by
     rw [← Set.image_univ]; exact isPreconnected_univ.image e6ToE7 continuous_e6ToE7.continuousOn
   exact hpc.subset_connectedComponent ⟨1, map_one e6ToE7⟩ ⟨g, rfl⟩
@@ -362,22 +362,22 @@ theorem mem_connectedComponent_one (g : CompactE7) : g ∈ e7ConnectedComp := by
       ← Matrix.mulVec_mulVec, e7AdO133_mulVec, e7AdO133_mulVec, ← hAd_h, hψ, hgj_act,
       dotProduct_e7Coord, dotProduct_e7Coord, e7RegCartan, e7Inner_ofCartan, e7Inner_ofCartan] at hle
     have hsr : e7SimpleRootPair (e7WeylAngleAct (e7Refl j) ψ) =
-        e7SimpleRootPair ψ - e7SimpleRootPair ψ j • (fun i => (CompactE7.e7SimpleRoot j i : ℝ)) := by
+        e7SimpleRootPair ψ - e7SimpleRootPair ψ j • (fun i => (E7.e7SimpleRoot j i : ℝ)) := by
       rw [e7SimpleRootPair_weylAngleAct]; funext i
-      simp only [e7WeylMatR, CompactE7.e7Refl, CompactE7.e7ReflMat, CompactE7.e7SimpleRoot,
+      simp only [e7WeylMatR, E7.e7Refl, E7.e7ReflMat, E7.e7SimpleRoot,
         Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, Int.cast_sub, Int.cast_ite,
         Int.cast_one, Int.cast_zero, sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul,
         Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
     have hdot_eq (φ : Fin 7 → ℝ) : φ ⬝ᵥ (e7CartanR *ᵥ e7RhoAngle) = (1 / 2 : ℝ) * ((fun _ => (1 : ℝ)) ⬝ᵥ (e7GramR *ᵥ e7SimpleRootPair φ)) := by
       rw [e7CartanR_mulVec_rho, e7SimpleRootPair, Matrix.mulVec_mulVec, e7GramR_mul_e7CartanR, Matrix.smul_mulVec, Matrix.one_mulVec,
         dotProduct_smul, smul_eq_mul, dotProduct_comm]; ring
-    have hgsr : e7GramR *ᵥ (fun i => (CompactE7.e7SimpleRoot j i : ℝ)) = (2 : ℝ) • Pi.single j 1 := by
-      funext i; have h1 := congrFun (congrFun CompactE7.e7Gram_mul_e7Cartan i) j
-      have hsym (m : Fin 7) : CompactE7.e7Cartan j m = CompactE7.e7Cartan m j := by fin_cases j <;> fin_cases m <;> decide
-      simp only [e7GramR, CompactE7.e7SimpleRoot, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.mul_apply,
+    have hgsr : e7GramR *ᵥ (fun i => (E7.e7SimpleRoot j i : ℝ)) = (2 : ℝ) • Pi.single j 1 := by
+      funext i; have h1 := congrFun (congrFun E7.e7Gram_mul_e7Cartan i) j
+      have hsym (m : Fin 7) : E7.e7Cartan j m = E7.e7Cartan m j := by fin_cases j <;> fin_cases m <;> decide
+      simp only [e7GramR, E7.e7SimpleRoot, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.mul_apply,
         Matrix.smul_apply, Matrix.one_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul] at h1 ⊢
-      have hcast : ∑ m : Fin 7, (CompactE7.e7Gram i m : ℝ) * (CompactE7.e7Cartan j m : ℝ) =
-          (((∑ m : Fin 7, CompactE7.e7Gram i m * CompactE7.e7Cartan m j : ℤ) : ℝ)) := by simp only [Int.cast_sum, Int.cast_mul, hsym]
+      have hcast : ∑ m : Fin 7, (E7.e7Gram i m : ℝ) * (E7.e7Cartan j m : ℝ) =
+          (((∑ m : Fin 7, E7.e7Gram i m * E7.e7Cartan m j : ℤ) : ℝ)) := by simp only [Int.cast_sum, Int.cast_mul, hsym]
       rw [hcast, h1]; by_cases hij : i = j <;> simp [hij]
     rw [hdot_eq, hdot_eq, hsr, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_sub, dotProduct_smul, smul_eq_mul,
       hgsr, dotProduct_smul, dotProduct_single, mul_one, smul_eq_mul] at hle

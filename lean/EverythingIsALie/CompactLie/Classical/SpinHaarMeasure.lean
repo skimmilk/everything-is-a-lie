@@ -28,7 +28,7 @@ namespace EverythingIsALie.CompactLie.SpinHaar
 
 open scoped Matrix BigOperators ENNReal Topology
 open MeasureTheory TopologicalSpace CliffordAlgebra
-open CompactSpin (E Cl clι CompactSpin spinPair spinCoverHom spinCoverHom_spec spinCoverHom_spinPair
+open Spin (E Cl clι CompactSpin spinPair spinCoverHom spinCoverHom_spec spinCoverHom_spinPair
   spinCoverHom_surjective spinCoverHom_spinGivens_basisVec spinGivens spinNegOne spinNegOne_sq
   spinNegOne_center ker_spinCoverHom clι_injective algebraMap_cl_injective ι_mul_ι_unit
   ι_basisVec_anticomm reflectMat reflectMat_mulVec reflectMat_mul_self reflectMat_mem_orthogonal
@@ -39,7 +39,7 @@ noncomputable section
 /-! ### 1. Finite-Dimensional Topology on `Cl n` and Topological-Group Structure on `CompactSpin n` -/
 
 private def clSubsetProd {n : ℕ} (L : List (Fin n)) (b : Fin n → Bool) : Cl n :=
-  (L.map (fun j => if b j then clι n (CompactSpin.basisVec j) else (1 : Cl n))).prod
+  (L.map (fun j => if b j then clι n (Spin.basisVec j) else (1 : Cl n))).prod
 private def clBasisElem (n : ℕ) (b : Fin n → Bool) : Cl n := clSubsetProd (List.finRange n) b
 private lemma clSubsetProd_congr {n : ℕ} (L : List (Fin n)) {b₁ b₂ : Fin n → Bool}
     (h : ∀ j ∈ L, b₁ j = b₂ j) : clSubsetProd L b₁ = clSubsetProd L b₂ := by
@@ -48,7 +48,7 @@ private lemma clSubsetProd_false {n : ℕ} (L : List (Fin n)) : clSubsetProd L (
   induction L with | nil => simp [clSubsetProd] | cons a t _ => simp [clSubsetProd]
 private lemma ι_basisVec_mul_clSubsetProd {n : ℕ} (i : Fin n) :
     ∀ (L : List (Fin n)), L.Nodup → i ∈ L → ∀ (b : Fin n → Bool),
-      ∃ s : ℝ, clι n (CompactSpin.basisVec i) * clSubsetProd L b =
+      ∃ s : ℝ, clι n (Spin.basisVec i) * clSubsetProd L b =
         s • clSubsetProd L (Function.update b i (!b i))
   | [], _, hi, _ => absurd hi List.not_mem_nil
   | a :: t, hnd, hi, b => by
@@ -61,13 +61,13 @@ private lemma ι_basisVec_mul_clSubsetProd {n : ℕ} (i : Fin n) :
       · rw [hba, Bool.not_false] at ht_eq; refine ⟨1, ?_⟩
         simp only [clSubsetProd, List.map_cons, List.prod_cons, hba, Bool.false_eq_true, ↓reduceIte,
           one_mul, Function.update_self, Bool.not_false, one_smul]
-        change clι n (CompactSpin.basisVec a) * clSubsetProd t b =
-          clι n (CompactSpin.basisVec a) * clSubsetProd t (Function.update b a true)
+        change clι n (Spin.basisVec a) * clSubsetProd t b =
+          clι n (Spin.basisVec a) * clSubsetProd t (Function.update b a true)
         rw [ht_eq]
       · rw [hba, Bool.not_true] at ht_eq; refine ⟨-1, ?_⟩
         simp only [clSubsetProd, List.map_cons, List.prod_cons, hba, ↓reduceIte,
           Function.update_self, Bool.not_true, Bool.false_eq_true, one_mul, neg_one_smul]
-        change clι n (CompactSpin.basisVec a) * (clι n (CompactSpin.basisVec a) * clSubsetProd t b) =
+        change clι n (Spin.basisVec a) * (clι n (Spin.basisVec a) * clSubsetProd t b) =
           -clSubsetProd t (Function.update b a false)
         rw [← mul_assoc, ι_mul_ι_unit (dot_basisVec_self a), neg_one_mul, ht_eq]
     · have hit : i ∈ t := (List.mem_cons.mp hi).resolve_left (Ne.symm hai)
@@ -78,8 +78,8 @@ private lemma ι_basisVec_mul_clSubsetProd {n : ℕ} (i : Fin n) :
           Bool.false_eq_true, ↓reduceIte, one_mul]; exact hs⟩
       · refine ⟨-s, ?_⟩
         simp only [clSubsetProd, List.map_cons, List.prod_cons, hba_upd, hba, ↓reduceIte]
-        change clι n (CompactSpin.basisVec i) * (clι n (CompactSpin.basisVec a) * clSubsetProd t b) =
-          (-s) • (clι n (CompactSpin.basisVec a) * clSubsetProd t (Function.update b i (!b i)))
+        change clι n (Spin.basisVec i) * (clι n (Spin.basisVec a) * clSubsetProd t b) =
+          (-s) • (clι n (Spin.basisVec a) * clSubsetProd t (Function.update b i (!b i)))
         rw [← mul_assoc, ι_basisVec_anticomm (Ne.symm hai), neg_mul, mul_assoc, hs, mul_smul_comm, neg_smul]
 
 /-- Every finite-dimensional Euclidean Clifford algebra `Cl n` is finite-dimensional over `ℝ`. -/
@@ -87,7 +87,7 @@ instance instModuleFiniteCl (n : ℕ) : Module.Finite ℝ (Cl n) := by
   let S : Submodule ℝ (Cl n) := Submodule.span ℝ (Set.range (clBasisElem n))
   have h1 : (1 : Cl n) ∈ S := by
     rw [← clSubsetProd_false (List.finRange n)]; exact Submodule.subset_span ⟨fun _ => false, rfl⟩
-  have hbasis_mul : ∀ (i : Fin n) {x : Cl n}, x ∈ S → clι n (CompactSpin.basisVec i) * x ∈ S := fun i x hx => by
+  have hbasis_mul : ∀ (i : Fin n) {x : Cl n}, x ∈ S → clι n (Spin.basisVec i) * x ∈ S := fun i x hx => by
     induction hx using Submodule.span_induction with
     | mem y hy =>
       obtain ⟨b, rfl⟩ := hy
@@ -97,8 +97,8 @@ instance instModuleFiniteCl (n : ℕ) : Module.Finite ℝ (Cl n) := by
     | add _ _ _ _ ihy ihz => rw [mul_add]; exact S.add_mem ihy ihz
     | smul r _ _ ihy => rw [mul_smul_comm]; exact S.smul_mem r ihy
   have hvec_mul : ∀ (v : E n) {x : Cl n}, x ∈ S → clι n v * x ∈ S := fun v x hx => by
-    have hv : v = ∑ i : Fin n, v i • CompactSpin.basisVec i := by
-      ext j; simp [CompactSpin.basisVec, Finset.sum_apply, Pi.single_apply]
+    have hv : v = ∑ i : Fin n, v i • Spin.basisVec i := by
+      ext j; simp [Spin.basisVec, Finset.sum_apply, Pi.single_apply]
     rw [hv, map_sum, Finset.sum_mul]
     exact Submodule.sum_mem S fun i _ => by rw [map_smul, smul_mul_assoc]; exact S.smul_mem (v i) (hbasis_mul i hx)
   have hall : ∀ x : Cl n, x ∈ S := fun x => by
@@ -160,12 +160,12 @@ instance instIsTopologicalRingCl (n : ℕ) : IsTopologicalRing (Cl n) where
 
 /-- Continuity of the canonical Clifford vector inclusion `clι n : E n →ₗ[ℝ] Cl n`. -/
 theorem continuous_clι (n : ℕ) : Continuous (clι n) := by
-  have hfun : (clι n : E n → Cl n) = fun v => ∑ i : Fin n, v i • clι n (CompactSpin.basisVec i) := funext fun v => by
-    have hv : v = ∑ i : Fin n, v i • CompactSpin.basisVec i := by ext j; simp [CompactSpin.basisVec, Finset.sum_apply, Pi.single_apply]
+  have hfun : (clι n : E n → Cl n) = fun v => ∑ i : Fin n, v i • clι n (Spin.basisVec i) := funext fun v => by
+    have hv : v = ∑ i : Fin n, v i • Spin.basisVec i := by ext j; simp [Spin.basisVec, Finset.sum_apply, Pi.single_apply]
     conv_lhs => rw [hv]
     rw [map_sum]; exact Finset.sum_congr rfl fun i _ => map_smul _ _ _
   rw [hfun]; exact continuous_finsetSum _ fun i _ =>
-    (continuous_apply i).smul (continuous_const : Continuous fun _ : E n => clι n (CompactSpin.basisVec i))
+    (continuous_apply i).smul (continuous_const : Continuous fun _ : E n => clι n (Spin.basisVec i))
 
 instance instT2SpaceClUnits (n : ℕ) : T2Space (Cl n)ˣ := Units.isEmbedding_embedProduct.t2Space
 instance instSecondCountableTopologyClUnits (n : ℕ) : SecondCountableTopology (Cl n)ˣ := by
@@ -185,8 +185,8 @@ theorem continuous_spinCoverHom (n : ℕ) : Continuous (spinCoverHom n) := by
   refine continuous_induced_rng.mpr <| continuous_induced_rng.mpr <| continuous_pi fun i => continuous_pi fun j => ?_
   change Continuous (fun g : CompactSpin n => (spinCoverHom n g).1.1 i j)
   have hentry : (fun g : CompactSpin n => (spinCoverHom n g).1.1 i j) =
-      fun g => π (g.1.val * clι n (CompactSpin.basisVec j) * g.1.inv) i := funext fun g => by
-    rw [spinCoverHom_spec g (CompactSpin.basisVec j), hπ_apply]; simp [CompactSpin.basisVec, Matrix.mulVec_single]
+      fun g => π (g.1.val * clι n (Spin.basisVec j) * g.1.inv) i := funext fun g => by
+    rw [spinCoverHom_spec g (Spin.basisVec j), hπ_apply]; simp [Spin.basisVec, Matrix.mulVec_single]
   rw [hentry]
   exact (continuous_apply i).comp <| (continuous_linearMap_of_cl π).comp <|
     (((continuous_compactSpin_val n).mul continuous_const).mul (continuous_compactSpin_inv n))
@@ -194,14 +194,14 @@ theorem continuous_spinCoverHom (n : ℕ) : Continuous (spinCoverHom n) := by
 /-! ### 2. Compactness of `CompactSpin n` via Length-Bounded Cartan–Dieudonné Factorizations -/
 
 /-- The unit sphere `S^{n-1} = {u : E n // u ⬝ᵥ u = 1}`. -/
-abbrev UnitSphere (n : ℕ) := {u : E n // CompactSpin.dot u u = 1}
+abbrev UnitSphere (n : ℕ) := {u : E n // Spin.dot u u = 1}
 
 instance instCompactSpaceUnitSphere (n : ℕ) : CompactSpace (UnitSphere n) := by
-  have hcl : IsClosed {u : E n | CompactSpin.dot u u = 1} :=
+  have hcl : IsClosed {u : E n | Spin.dot u u = 1} :=
     isClosed_singleton.preimage (continuous_finsetSum _ fun i _ => (continuous_apply i).mul (continuous_apply i))
   refine isCompact_iff_compactSpace.mp <|
     ((isCompact_univ_pi fun _ : Fin n => isCompact_Icc (a := (-1 : ℝ)) (b := 1)).of_isClosed_subset hcl) fun u hu i _ => ?_
-  have hle : (u i) ^ 2 ≤ 1 := (show ∑ j : Fin n, (u j) ^ 2 = 1 by simpa [CompactSpin.dot, dotProduct, sq] using hu) ▸
+  have hle : (u i) ^ 2 ≤ 1 := (show ∑ j : Fin n, (u j) ^ 2 = 1 by simpa [Spin.dot, dotProduct, sq] using hu) ▸
     Finset.single_le_sum (fun j _ => sq_nonneg (u j)) (Finset.mem_univ i)
   exact ⟨by nlinarith, by nlinarith⟩
 
@@ -213,50 +213,50 @@ private lemma continuous_spinPair (n : ℕ) : Continuous (fun p : UnitSphere n �
 private lemma orthogonal_prod_reflections_le {n : ℕ} (O : Matrix (Fin n) (Fin n) ℝ) (hO : O ∈ Matrix.orthogonalGroup (Fin n) ℝ) :
     ∃ L : List (UnitSphere n), L.length ≤ n ∧ (L.map (fun u => reflectMat u.1)).prod * O = 1 := by
   have hpres : ∀ {M : Matrix (Fin n) (Fin n) ℝ}, M ∈ Matrix.orthogonalGroup (Fin n) ℝ →
-      ∀ x y : E n, CompactSpin.dot (M *ᵥ x) (M *ᵥ y) = CompactSpin.dot x y := fun hM x y => by
+      ∀ x y : E n, Spin.dot (M *ᵥ x) (M *ᵥ y) = Spin.dot x y := fun hM x y => by
     rw [Matrix.mem_orthogonalGroup_iff'] at hM
-    rw [CompactSpin.dot, CompactSpin.dot, Matrix.dotProduct_mulVec, Matrix.vecMul_mulVec, hM, Matrix.vecMul_one]
-  let S : Matrix (Fin n) (Fin n) ℝ → Finset (Fin n) := fun M => Finset.univ.filter (fun i => M *ᵥ CompactSpin.basisVec i ≠ CompactSpin.basisVec i)
+    rw [Spin.dot, Spin.dot, Matrix.dotProduct_mulVec, Matrix.vecMul_mulVec, hM, Matrix.vecMul_one]
+  let S : Matrix (Fin n) (Fin n) ℝ → Finset (Fin n) := fun M => Finset.univ.filter (fun i => M *ᵥ Spin.basisVec i ≠ Spin.basisVec i)
   suffices ∀ m (M : Matrix (Fin n) (Fin n) ℝ), M ∈ Matrix.orthogonalGroup (Fin n) ℝ → (S M).card ≤ m →
       ∃ L : List (UnitSphere n), L.length ≤ m ∧ (L.map (fun u => reflectMat u.1)).prod * M = 1 from
     this n O hO ((Finset.card_le_univ _).trans_eq (Fintype.card_fin n))
   intro m; induction m with
   | zero =>
     intro M _ hcard; refine ⟨[], le_rfl, ?_⟩; rw [List.map_nil, List.prod_nil, one_mul]; ext i j
-    have hMj : M *ᵥ CompactSpin.basisVec j = CompactSpin.basisVec j := by
+    have hMj : M *ᵥ Spin.basisVec j = Spin.basisVec j := by
       have hj : j ∉ S M := by rw [Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hcard)]; simp
       simpa [S, Finset.mem_filter] using hj
-    simpa [CompactSpin.basisVec, Matrix.mulVec_single, Matrix.one_apply, Pi.single_apply, eq_comm] using congrFun hMj i
+    simpa [Spin.basisVec, Matrix.mulVec_single, Matrix.one_apply, Pi.single_apply, eq_comm] using congrFun hMj i
   | succ m ih =>
     intro M hM hcard
     by_cases hempty : S M = ∅
     · obtain ⟨L, hlen, hL⟩ := ih M hM (by simp [hempty]); exact ⟨L, hlen.trans (Nat.le_succ m), hL⟩
     · obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
-      set v := M *ᵥ CompactSpin.basisVec i; set w := v - CompactSpin.basisVec i
-      have hww : 0 < CompactSpin.dot w w := by
+      set v := M *ᵥ Spin.basisVec i; set w := v - Spin.basisVec i
+      have hww : 0 < Spin.dot w w := by
         obtain ⟨k, hk⟩ : ∃ k, w k ≠ 0 := by by_contra h; push Not at h; exact sub_ne_zero.mpr (Finset.mem_filter.mp hi).2 (funext h)
         exact Finset.sum_pos' (fun j _ => mul_self_nonneg (w j)) ⟨k, Finset.mem_univ k, mul_self_pos.mpr hk⟩
-      set r := Real.sqrt (CompactSpin.dot w w); have hr : 0 < r := Real.sqrt_pos.mpr hww; have hr2 : r * r = CompactSpin.dot w w := Real.mul_self_sqrt (le_of_lt hww)
+      set r := Real.sqrt (Spin.dot w w); have hr : 0 < r := Real.sqrt_pos.mpr hww; have hr2 : r * r = Spin.dot w w := Real.mul_self_sqrt (le_of_lt hww)
       set u := r⁻¹ • w
-      have hu : CompactSpin.dot u u = 1 := by
-        simp only [u, CompactSpin.dot, smul_dotProduct, dotProduct_smul, smul_eq_mul]
-        change r⁻¹ * (r⁻¹ * CompactSpin.dot w w) = 1; rw [← hr2]; field_simp [ne_of_gt hr]
-      have hvv : CompactSpin.dot v v = 1 := by simpa [v, dot_basisVec_self] using hpres hM (CompactSpin.basisVec i) (CompactSpin.basisVec i)
-      have h2wv : 2 * CompactSpin.dot w v = CompactSpin.dot w w := by
-        simp only [w, CompactSpin.dot, sub_dotProduct, dotProduct_sub, dotProduct_comm (CompactSpin.basisVec i) v]; change 2 * (CompactSpin.dot v v - CompactSpin.dot v (CompactSpin.basisVec i)) = CompactSpin.dot v v - CompactSpin.dot v (CompactSpin.basisVec i) - (CompactSpin.dot v (CompactSpin.basisVec i) - CompactSpin.dot (CompactSpin.basisVec i) (CompactSpin.basisVec i)); rw [hvv, dot_basisVec_self]; ring
-      have hrefl_v : CompactSpin.reflect u v = CompactSpin.basisVec i := by
-        simp only [CompactSpin.reflect, u, CompactSpin.dot, smul_dotProduct, smul_eq_mul]
-        change v - (2 * (r⁻¹ * CompactSpin.dot w v)) • (r⁻¹ • w) = CompactSpin.basisVec i
-        rw [show 2 * (r⁻¹ * CompactSpin.dot w v) = r⁻¹ * (2 * CompactSpin.dot w v) by ring, h2wv, ← hr2, smul_smul, show r⁻¹ * (r * r) * r⁻¹ = 1 by field_simp [ne_of_gt hr], one_smul]; simp [w]
+      have hu : Spin.dot u u = 1 := by
+        simp only [u, Spin.dot, smul_dotProduct, dotProduct_smul, smul_eq_mul]
+        change r⁻¹ * (r⁻¹ * Spin.dot w w) = 1; rw [← hr2]; field_simp [ne_of_gt hr]
+      have hvv : Spin.dot v v = 1 := by simpa [v, dot_basisVec_self] using hpres hM (Spin.basisVec i) (Spin.basisVec i)
+      have h2wv : 2 * Spin.dot w v = Spin.dot w w := by
+        simp only [w, Spin.dot, sub_dotProduct, dotProduct_sub, dotProduct_comm (Spin.basisVec i) v]; change 2 * (Spin.dot v v - Spin.dot v (Spin.basisVec i)) = Spin.dot v v - Spin.dot v (Spin.basisVec i) - (Spin.dot v (Spin.basisVec i) - Spin.dot (Spin.basisVec i) (Spin.basisVec i)); rw [hvv, dot_basisVec_self]; ring
+      have hrefl_v : Spin.reflect u v = Spin.basisVec i := by
+        simp only [Spin.reflect, u, Spin.dot, smul_dotProduct, smul_eq_mul]
+        change v - (2 * (r⁻¹ * Spin.dot w v)) • (r⁻¹ • w) = Spin.basisVec i
+        rw [show 2 * (r⁻¹ * Spin.dot w v) = r⁻¹ * (2 * Spin.dot w v) by ring, h2wv, ← hr2, smul_smul, show r⁻¹ * (r * r) * r⁻¹ = 1 by field_simp [ne_of_gt hr], one_smul]; simp [w]
       have hsub : S (reflectMat u * M) ⊂ S M := Finset.ssubset_iff_subset_ne.mpr ⟨fun j hj => by
-        by_contra hjM; have hMj : M *ᵥ CompactSpin.basisVec j = CompactSpin.basisVec j := by simpa [S, Finset.mem_filter] using hjM
+        by_contra hjM; have hMj : M *ᵥ Spin.basisVec j = Spin.basisVec j := by simpa [S, Finset.mem_filter] using hjM
         have hji : j ≠ i := fun h => hjM (h ▸ hi)
-        have hdot_wj : CompactSpin.dot w (CompactSpin.basisVec j) = 0 := by
-          simp only [w, CompactSpin.dot, sub_dotProduct]; change CompactSpin.dot v (CompactSpin.basisVec j) - CompactSpin.dot (CompactSpin.basisVec i) (CompactSpin.basisVec j) = 0
-          rw [show CompactSpin.dot v (CompactSpin.basisVec j) = CompactSpin.dot (M *ᵥ CompactSpin.basisVec i) (M *ᵥ CompactSpin.basisVec j) by rw [hMj], hpres hM, dot_basisVec_ne hji.symm, sub_self]
+        have hdot_wj : Spin.dot w (Spin.basisVec j) = 0 := by
+          simp only [w, Spin.dot, sub_dotProduct]; change Spin.dot v (Spin.basisVec j) - Spin.dot (Spin.basisVec i) (Spin.basisVec j) = 0
+          rw [show Spin.dot v (Spin.basisVec j) = Spin.dot (M *ᵥ Spin.basisVec i) (M *ᵥ Spin.basisVec j) by rw [hMj], hpres hM, dot_basisVec_ne hji.symm, sub_self]
         exact (Finset.mem_filter.mp hj).2 (by
-          rw [← Matrix.mulVec_mulVec, hMj, reflectMat_mulVec, CompactSpin.reflect]; simp only [u, CompactSpin.dot, smul_dotProduct, smul_eq_mul]
-          change CompactSpin.basisVec j - (2 * (r⁻¹ * CompactSpin.dot w (CompactSpin.basisVec j))) • u = CompactSpin.basisVec j; rw [hdot_wj]; simp),
+          rw [← Matrix.mulVec_mulVec, hMj, reflectMat_mulVec, Spin.reflect]; simp only [u, Spin.dot, smul_dotProduct, smul_eq_mul]
+          change Spin.basisVec j - (2 * (r⁻¹ * Spin.dot w (Spin.basisVec j))) • u = Spin.basisVec j; rw [hdot_wj]; simp),
         fun heq => (Finset.mem_filter.mp (heq ▸ hi : i ∈ S (reflectMat u * M))).2 (by rw [← Matrix.mulVec_mulVec, reflectMat_mulVec]; exact hrefl_v)⟩
       obtain ⟨L, hlen, hL⟩ := ih (reflectMat u * M) (Submonoid.mul_mem _ (reflectMat_mem_orthogonal hu) hM) (Nat.lt_succ_iff.mp (lt_of_lt_of_le (Finset.card_lt_card hsub) hcard))
       exact ⟨L ++ [⟨u, hu⟩], by simp; omega, by simpa [List.map_append, List.prod_append, mul_assoc] using hL⟩
@@ -293,10 +293,10 @@ private lemma spin_compact_of_ge_two {n : ℕ} (hn : 2 ≤ n) : CompactSpace (Co
         rw [mul_assoc (reflectMat a.1), ← mul_assoc (t.map _).prod, ih, one_mul, reflectMat_mul_self a.2]
     have hdetL : ∀ L : List (UnitSphere n), ((L.map (fun u => reflectMat u.1)).prod).det = (-1 : ℝ) ^ L.length := fun L => by
       induction L with | nil => simp | cons a t ih => rw [List.map_cons, List.prod_cons, List.length_cons, Matrix.det_mul, reflectMat_det a.2, ih, pow_succ']
-    let e0 : UnitSphere n := ⟨CompactSpin.basisVec ⟨0, by omega⟩, dot_basisVec_self _⟩
-    let ne0 : UnitSphere n := ⟨-CompactSpin.basisVec ⟨0, by omega⟩, by simp [CompactSpin.dot, dot_basisVec_self]⟩
+    let e0 : UnitSphere n := ⟨Spin.basisVec ⟨0, by omega⟩, dot_basisVec_self _⟩
+    let ne0 : UnitSphere n := ⟨-Spin.basisVec ⟨0, by omega⟩, by simp [Spin.dot, dot_basisVec_self]⟩
     have hpad1 : spinPair e0.2 ne0.2 = 1 := Subtype.ext <| Units.ext <| by
-      change clι n (CompactSpin.basisVec ⟨0, by omega⟩) * clι n (-CompactSpin.basisVec ⟨0, by omega⟩) = 1
+      change clι n (Spin.basisVec ⟨0, by omega⟩) * clι n (-Spin.basisVec ⟨0, by omega⟩) = 1
       rw [map_neg, mul_neg, ι_mul_ι_unit (dot_basisVec_self _), neg_neg]
     intro g; set O : CompactSO n := spinCoverHom n g
     obtain ⟨L, hlen, hL⟩ := orthogonal_prod_reflections_le O.1.1 O.1.2
@@ -330,7 +330,7 @@ instance instCompactSpaceCompactSpin (n : ℕ) : CompactSpace (CompactSpin n) :=
   · exact spin_compact_of_ge_two hn2
   · interval_cases n
     · have : Subsingleton (CompactSpin 0) := ⟨fun a b => by
-        have hbot : CompactSpin 0 = ⊥ := by rw [CompactSpin, Subgroup.closure_eq_bot_iff]; intro g ⟨u₁, _, h₁, _, _⟩; simp [CompactSpin.dot] at h₁
+        have hbot : CompactSpin 0 = ⊥ := by rw [CompactSpin, Subgroup.closure_eq_bot_iff]; intro g ⟨u₁, _, h₁, _, _⟩; simp [Spin.dot] at h₁
         exact Subtype.ext ((Subgroup.mem_bot.mp (hbot ▸ a.2)).trans (Subgroup.mem_bot.mp (hbot ▸ b.2)).symm)⟩
       exact Finite.compactSpace
     · classical
@@ -341,10 +341,10 @@ instance instCompactSpaceCompactSpin (n : ℕ) : CompactSpace (CompactSpin n) :=
         intro x hx; induction hx using Subgroup.closure_induction with
         | mem _ hx =>
           rcases hx with ⟨u₁, u₂, h₁, h₂, hx⟩
-          have hu (u : E 1) (hu : CompactSpin.dot u u = 1) : u = CompactSpin.basisVec 0 ∨ u = -CompactSpin.basisVec 0 := by
-            rcases mul_self_eq_one_iff.mp (by simpa [CompactSpin.dot, dotProduct, Fin.sum_univ_one] using hu) with h | h
-            · left; ext i; fin_cases i; simp [CompactSpin.basisVec, h]
-            · right; ext i; fin_cases i; simp [CompactSpin.basisVec, h]
+          have hu (u : E 1) (hu : Spin.dot u u = 1) : u = Spin.basisVec 0 ∨ u = -Spin.basisVec 0 := by
+            rcases mul_self_eq_one_iff.mp (by simpa [Spin.dot, dotProduct, Fin.sum_univ_one] using hu) with h | h
+            · left; ext i; fin_cases i; simp [Spin.basisVec, h]
+            · right; ext i; fin_cases i; simp [Spin.basisVec, h]
           rcases hu u₁ h₁ with rfl | rfl <;> rcases hu u₂ h₂ with rfl | rfl <;> simp [hx, ι_mul_ι_unit (dot_basisVec_self (0 : Fin 1))]
         | one => left; rfl
         | mul x y _ _ hx hy => change x.val * y.val = 1 ∨ x.val * y.val = -1; rcases hx with hx | hx <;> rcases hy with hy | hy <;> simp [hx, hy]

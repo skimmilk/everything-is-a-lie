@@ -37,7 +37,7 @@ namespace EverythingIsALie.LatticeGauge.Ising2DDuality
 
 open scoped BigOperators
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.WegnerDuality4D
-open EverythingIsALie.Lie
+open EverythingIsALie.Topology
 
 /-! ### 1. Genus-1 Spin Structures, Arf Invariant, and Bridge to `ArfBrownKervaire` -/
 

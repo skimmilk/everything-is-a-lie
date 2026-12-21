@@ -18,7 +18,7 @@ concrete Weyl group `E8Weyl ⊂ GL₈(ℤ)` with `-1 ∈ W(E₈)` and orbit–st
 -/
 
 namespace EverythingIsALie.CompactLie.E8
-open EverythingIsALie.Lie EverythingIsALie.CompactLie.E6 EverythingIsALie.CompactLie.E7
+open EverythingIsALie.CompactLie.E6 EverythingIsALie.CompactLie.E7
 open scoped Matrix BigOperators
 noncomputable section
 

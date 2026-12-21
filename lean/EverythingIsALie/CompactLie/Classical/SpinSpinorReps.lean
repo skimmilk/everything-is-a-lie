@@ -30,10 +30,10 @@ namespace EverythingIsALie.CompactLie.SpinHaar
 
 open scoped Matrix BigOperators ENNReal Topology
 open MeasureTheory TopologicalSpace CliffordAlgebra
-open CompactSpin (E Cl clι negSqQ negSqQ_eq_neg_sum_sq CompactSpin spinCoverHom spinCoverHom_spinPair
+open Spin (E Cl clι negSqQ negSqQ_eq_neg_sum_sq CompactSpin spinCoverHom spinCoverHom_spinPair
   spinCoverHom_spinGivens_basisVec spinGivens spinGivens_val spinNegOne spinNegOne_sq
   reflectPairSO reflectMat_mulVec dot_basisVec_self dot_basisVec_ne)
-open SOEvenSpinorRepBridge (FockState hammingWeight fCreate fAnnih gammaP gammaM gammaMat
+open EverythingIsALie.Lie.SOEvenSpinorRepBridge (FockState hammingWeight fCreate fAnnih gammaP gammaM gammaMat
   etaKK etaKKBilin clifford_clKK_anticomm chiralitySign chiralityOp chiralityOp_sq
   chiralityOp_anticomm_gamma chiralPred ChiralState chiralStates chiralStates_card
   fCreate_anticomm fAnnih_anticomm fCreate_mul_fAnnih_self fAnnih_mul_fCreate_self)
@@ -43,11 +43,11 @@ noncomputable section
 /-! ### 1. Lifted Maximal Tori and All-Rank `Spin(2k + 1)` / `Spin(2k)` Haar-Measure Weyl Integration -/
 
 private lemma spinCoverHom_spinGivens_other {n : ℕ} {i j m : Fin n} (hij : i ≠ j) (hmi : m ≠ i) (hmj : m ≠ j) (θ : ℝ) :
-    (spinCoverHom n (spinGivens hij θ)).1.1 *ᵥ CompactSpin.basisVec m = CompactSpin.basisVec m := by
-  have hi : CompactSpin.basisVec i ⬝ᵥ CompactSpin.basisVec m = 0 := dot_basisVec_ne hmi.symm
-  have hj : CompactSpin.basisVec j ⬝ᵥ CompactSpin.basisVec m = 0 := dot_basisVec_ne hmj.symm
+    (spinCoverHom n (spinGivens hij θ)).1.1 *ᵥ Spin.basisVec m = Spin.basisVec m := by
+  have hi : Spin.basisVec i ⬝ᵥ Spin.basisVec m = 0 := dot_basisVec_ne hmi.symm
+  have hj : Spin.basisVec j ⬝ᵥ Spin.basisVec m = 0 := dot_basisVec_ne hmj.symm
   rw [spinGivens, spinCoverHom_spinPair]
-  simp only [reflectPairSO, ← Matrix.mulVec_mulVec, reflectMat_mulVec, CompactSpin.reflect, CompactSpin.dot,
+  simp only [reflectPairSO, ← Matrix.mulVec_mulVec, reflectMat_mulVec, Spin.reflect, Spin.dot,
     add_dotProduct, smul_dotProduct, smul_eq_mul, hi, hj]; simp [hi]
 
 private lemma spinGivens_pair_ne {n k : ℕ} (hn : 2 * k ≤ n) (j : Fin k) :
@@ -61,23 +61,23 @@ def spinOddTorus (k : ℕ) (θ : Fin k → ℝ) : CompactSpin (2 * k + 1) :=
 
 private lemma spinTorus_cover_basisVec {n k : ℕ} (hn : 2 * k ≤ n) (θ : Fin k → ℝ) (m : Fin n) :
     ∀ L : List (Fin k), L.Nodup →
-      (spinCoverHom n ((L.map (fun j => spinGivens (spinGivens_pair_ne hn j) (θ j))).prod)).1.1 *ᵥ CompactSpin.basisVec m =
+      (spinCoverHom n ((L.map (fun j => spinGivens (spinGivens_pair_ne hn j) (θ j))).prod)).1.1 *ᵥ Spin.basisVec m =
         if hlt : m.1 / 2 < k then
           if (⟨m.1 / 2, hlt⟩ : Fin k) ∈ L then
             if m.1 % 2 = 0 then
-              Real.cos (θ ⟨m.1 / 2, hlt⟩) • CompactSpin.basisVec ⟨2 * (m.1 / 2), by omega⟩ +
-                Real.sin (θ ⟨m.1 / 2, hlt⟩) • CompactSpin.basisVec ⟨2 * (m.1 / 2) + 1, by omega⟩
+              Real.cos (θ ⟨m.1 / 2, hlt⟩) • Spin.basisVec ⟨2 * (m.1 / 2), by omega⟩ +
+                Real.sin (θ ⟨m.1 / 2, hlt⟩) • Spin.basisVec ⟨2 * (m.1 / 2) + 1, by omega⟩
             else
-              (-Real.sin (θ ⟨m.1 / 2, hlt⟩)) • CompactSpin.basisVec ⟨2 * (m.1 / 2), by omega⟩ +
-                Real.cos (θ ⟨m.1 / 2, hlt⟩) • CompactSpin.basisVec ⟨2 * (m.1 / 2) + 1, by omega⟩
-          else CompactSpin.basisVec m
-        else CompactSpin.basisVec m
+              (-Real.sin (θ ⟨m.1 / 2, hlt⟩)) • Spin.basisVec ⟨2 * (m.1 / 2), by omega⟩ +
+                Real.cos (θ ⟨m.1 / 2, hlt⟩) • Spin.basisVec ⟨2 * (m.1 / 2) + 1, by omega⟩
+          else Spin.basisVec m
+        else Spin.basisVec m
   | [], _ => by simp
   | j :: t, hnd => by
     obtain ⟨hjt, htn⟩ := List.nodup_cons.mp hnd
     simp only [List.map_cons, List.prod_cons, map_mul]
     change ((spinCoverHom n (spinGivens (spinGivens_pair_ne hn j) (θ j))).1.1 *
-        (spinCoverHom n ((t.map (fun r => spinGivens (spinGivens_pair_ne hn r) (θ r))).prod)).1.1) *ᵥ CompactSpin.basisVec m = _
+        (spinCoverHom n ((t.map (fun r => spinGivens (spinGivens_pair_ne hn r) (θ r))).prod)).1.1) *ᵥ Spin.basisVec m = _
     rw [← Matrix.mulVec_mulVec, spinTorus_cover_basisVec hn θ m t htn]
     by_cases hmj : m.1 / 2 = j.1
     · have hlt : m.1 / 2 < k := hmj ▸ j.isLt
@@ -108,11 +108,11 @@ private lemma spinTorus_cover_basisVec {n k : ℕ} (hn : 2 * k ≤ n) (θ : Fin 
 
 private lemma spinTorus_entry_eq_rot2 {n k : ℕ} (hn : 2 * k ≤ n) (θ : Fin k → ℝ) (a b : Fin n) (ha : a.1 < 2 * k) (hb : b.1 < 2 * k) :
     (if b.1 % 2 = 0 then
-        Real.cos (θ ⟨b.1 / 2, by omega⟩) • CompactSpin.basisVec (⟨2 * (b.1 / 2), by omega⟩ : Fin n) +
-          Real.sin (θ ⟨b.1 / 2, by omega⟩) • CompactSpin.basisVec (⟨2 * (b.1 / 2) + 1, by omega⟩ : Fin n)
+        Real.cos (θ ⟨b.1 / 2, by omega⟩) • Spin.basisVec (⟨2 * (b.1 / 2), by omega⟩ : Fin n) +
+          Real.sin (θ ⟨b.1 / 2, by omega⟩) • Spin.basisVec (⟨2 * (b.1 / 2) + 1, by omega⟩ : Fin n)
       else
-        (-Real.sin (θ ⟨b.1 / 2, by omega⟩)) • CompactSpin.basisVec (⟨2 * (b.1 / 2), by omega⟩ : Fin n) +
-          Real.cos (θ ⟨b.1 / 2, by omega⟩) • CompactSpin.basisVec (⟨2 * (b.1 / 2) + 1, by omega⟩ : Fin n)) a =
+        (-Real.sin (θ ⟨b.1 / 2, by omega⟩)) • Spin.basisVec (⟨2 * (b.1 / 2), by omega⟩ : Fin n) +
+          Real.cos (θ ⟨b.1 / 2, by omega⟩) • Spin.basisVec (⟨2 * (b.1 / 2) + 1, by omega⟩ : Fin n)) a =
       (soEvenTorus k θ).1.1 ⟨a.1, ha⟩ ⟨b.1, hb⟩ := by
   rw [soEvenTorus_apply]
   by_cases hdiv : a.1 / 2 = b.1 / 2
@@ -122,13 +122,13 @@ private lemma spinTorus_entry_eq_rot2 {n k : ℕ} (hn : 2 * k ≤ n) (θ : Fin k
     have hneq : (⟨2 * (b.1 / 2), by omega⟩ : Fin n) ≠ ⟨2 * (b.1 / 2) + 1, by omega⟩ := fun h => by have := congrArg Fin.val h; dsimp at this; omega
     rcases ha2 with ha2 | ha2
     · have hae : a = ⟨2 * (b.1 / 2), by omega⟩ := Fin.ext (by dsimp; omega)
-      rcases hb2 with hb2 | hb2 <;> simp [hae, hb2, rot2SO, CompactSpin.basisVec, hneq]
+      rcases hb2 with hb2 | hb2 <;> simp [hae, hb2, rot2SO, Spin.basisVec, hneq]
     · have hae : a = ⟨2 * (b.1 / 2) + 1, by omega⟩ := Fin.ext (by dsimp; omega)
-      rcases hb2 with hb2 | hb2 <;> (simp [hae, hb2, rot2SO, CompactSpin.basisVec, hneq.symm]; congr 2; ext; dsimp; omega)
+      rcases hb2 with hb2 | hb2 <;> (simp [hae, hb2, rot2SO, Spin.basisVec, hneq.symm]; congr 2; ext; dsimp; omega)
   · rw [if_neg hdiv]
     have h1 : a ≠ ⟨2 * (b.1 / 2), by omega⟩ := fun h => hdiv (by have := congrArg Fin.val h; dsimp at this; omega)
     have h2 : a ≠ ⟨2 * (b.1 / 2) + 1, by omega⟩ := fun h => hdiv (by have := congrArg Fin.val h; dsimp at this; omega)
-    split_ifs <;> simp [CompactSpin.basisVec, h1, h2]
+    split_ifs <;> simp [Spin.basisVec, h1, h2]
 
 /-- Exact double-cover projections of `spinEvenTorus` and `spinOddTorus` onto `soEvenTorus` and `soOddTorus`. -/
 theorem spinCoverHom_spinEvenTorus (k : ℕ) (θ : Fin k → ℝ) :
@@ -136,14 +136,14 @@ theorem spinCoverHom_spinEvenTorus (k : ℕ) (θ : Fin k → ℝ) :
   apply Subtype.ext; apply Subtype.ext; ext a b
   have hcol := congrFun (spinTorus_cover_basisVec (le_refl (2 * k)) θ b (List.finRange k) (List.nodup_finRange k)) a
   rw [dif_pos (by omega : b.1 / 2 < k), if_pos (List.mem_finRange _)] at hcol
-  rw [show (spinCoverHom (2 * k) (spinEvenTorus k θ)).1.1 a b = ((spinCoverHom (2 * k) (spinEvenTorus k θ)).1.1 *ᵥ CompactSpin.basisVec b) a by simp [CompactSpin.basisVec, Matrix.mulVec_single]]
+  rw [show (spinCoverHom (2 * k) (spinEvenTorus k θ)).1.1 a b = ((spinCoverHom (2 * k) (spinEvenTorus k θ)).1.1 *ᵥ Spin.basisVec b) a by simp [Spin.basisVec, Matrix.mulVec_single]]
   unfold spinEvenTorus; rw [hcol]; exact spinTorus_entry_eq_rot2 (le_refl (2 * k)) θ a b a.isLt b.isLt
 
 theorem spinCoverHom_spinOddTorus (k : ℕ) (θ : Fin k → ℝ) :
     spinCoverHom (2 * k + 1) (spinOddTorus k θ) = soOddTorus k θ := by
   apply Subtype.ext; apply Subtype.ext; ext a b
   have hcol := congrFun (spinTorus_cover_basisVec (by omega : 2 * k ≤ 2 * k + 1) θ b (List.finRange k) (List.nodup_finRange k)) a
-  rw [show (spinCoverHom (2 * k + 1) (spinOddTorus k θ)).1.1 a b = ((spinCoverHom (2 * k + 1) (spinOddTorus k θ)).1.1 *ᵥ CompactSpin.basisVec b) a by simp [CompactSpin.basisVec, Matrix.mulVec_single]]
+  rw [show (spinCoverHom (2 * k + 1) (spinOddTorus k θ)).1.1 a b = ((spinCoverHom (2 * k + 1) (spinOddTorus k θ)).1.1 *ᵥ Spin.basisVec b) a by simp [Spin.basisVec, Matrix.mulVec_single]]
   unfold spinOddTorus; rw [hcol, soOddTorus_apply]
   by_cases hblt : b.1 < 2 * k
   · rw [dif_pos (by omega : b.1 / 2 < k), if_pos (List.mem_finRange _)]
@@ -152,12 +152,12 @@ theorem spinCoverHom_spinOddTorus (k : ℕ) (θ : Fin k → ℝ) :
     · have h1 : a ≠ ⟨2 * (b.1 / 2), by omega⟩ := fun h => halt (by have := congrArg Fin.val h; dsimp at this; omega)
       have h2 : a ≠ ⟨2 * (b.1 / 2) + 1, by omega⟩ := fun h => halt (by have := congrArg Fin.val h; dsimp at this; omega)
       have hbne : b.1 ≠ 2 * k := by omega
-      simp only [halt, ↓reduceDIte, hbne, ↓reduceIte]; split_ifs <;> simp [CompactSpin.basisVec, h1, h2]
+      simp only [halt, ↓reduceDIte, hbne, ↓reduceIte]; split_ifs <;> simp [Spin.basisVec, h1, h2]
   · have hb2k : b.1 = 2 * k := by omega
     rw [dif_neg (by omega : ¬ b.1 / 2 < k)]
     by_cases halt : a.1 < 2 * k
-    · have hab : a ≠ b := fun h => hblt (h ▸ halt); simp [halt, hblt, hab, CompactSpin.basisVec]
-    · have hab : a = b := Fin.ext (by omega); subst hab; simp [hb2k, CompactSpin.basisVec]
+    · have hab : a ≠ b := fun h => hblt (h ▸ halt); simp [halt, hblt, hab, Spin.basisVec]
+    · have hab : a = b := Fin.ext (by omega); subst hab; simp [hb2k, Spin.basisVec]
 
 /-- **All-Rank (`k ≥ 1`) `Spin(2k + 1)` Haar-Measure Weyl Integration Formula** for every continuous
 class function `f : CompactSpin (2 * k + 1) → ℂ`. -/
@@ -245,9 +245,9 @@ private def cliffordLiftOfGammas {n : ℕ} {α : Type*} [Fintype α] [DecidableE
 
 private lemma cliffordLiftOfGammas_ι_basisVec {n : ℕ} {α : Type*} [Fintype α] [DecidableEq α]
     (Γ : Fin n → Matrix α α ℂ) (hanti : ∀ a b, Γ a * Γ b + Γ b * Γ a = if a = b then (-2 : ℂ) • 1 else 0) (m : Fin n) :
-    cliffordLiftOfGammas Γ hanti (clι n (CompactSpin.basisVec m)) = Γ m := by
+    cliffordLiftOfGammas Γ hanti (clι n (Spin.basisVec m)) = Γ m := by
   simp only [cliffordLiftOfGammas, CliffordAlgebra.lift_ι_apply, LinearMap.sum_apply, LinearMap.smulRight_apply,
-    LinearMap.proj_apply, CompactSpin.basisVec]
+    LinearMap.proj_apply, Spin.basisVec]
   rw [Finset.sum_eq_single m (fun i _ hi => by simp [Pi.single_eq_of_ne hi]) (fun h => absurd (Finset.mem_univ _) h)]
   simp
 
@@ -312,7 +312,7 @@ private lemma chiralityOp_comm_spinEvenDiracRep (k : ℕ) (g : CompactSpin (2 * 
     q2c (chiralityOp k) * spinEvenDiracRep k g = spinEvenDiracRep k g * q2c (chiralityOp k) := by
   have hvec (v : E (2 * k)) : q2c (chiralityOp k) * spinEvenDiracAlgHom k (clι (2 * k) v) =
       -(spinEvenDiracAlgHom k (clι (2 * k) v) * q2c (chiralityOp k)) := by
-    have hv : v = ∑ m : Fin (2 * k), v m • CompactSpin.basisVec m := by ext j; simp [CompactSpin.basisVec, Finset.sum_apply, Pi.single_apply]
+    have hv : v = ∑ m : Fin (2 * k), v m • Spin.basisVec m := by ext j; simp [Spin.basisVec, Finset.sum_apply, Pi.single_apply]
     conv_lhs => rw [hv]
     conv_rhs => rw [hv]
     simp only [map_sum, map_smul, Finset.mul_sum, Finset.sum_mul, Matrix.mul_smul, Matrix.smul_mul, ← Finset.sum_neg_distrib]

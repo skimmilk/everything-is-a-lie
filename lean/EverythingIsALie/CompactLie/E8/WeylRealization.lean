@@ -11,10 +11,10 @@ Builds directly on `CompactE8AdjointGroup` and `CompactE8TorusOrthogonality` to 
 1. Exact exponential conjugation `g * e8Exp x t * g⁻¹ = e8Exp (g.1.1 *ᵥ x) t` in `CompactE8`,
    and the exact root-`SU(2)` Weyl reflection `e8RootRefl r := e8Exp (e8BasisU r) (π / √2)`
    conjugating `e8TorusRaw φ` to `e8TorusRaw (e8RootReflect r φ)` for all `120` positive roots.
-2. Generation of all `696,729,600` elements of `CompactE8.E8Weyl` by its eight simple reflections,
-   concrete realization of every `w : CompactE8.E8Weyl` inside `N_{CompactE8}(T⁸)`, faithfulness
+2. Generation of all `696,729,600` elements of `E8.E8Weyl` by its eight simple reflections,
+   concrete realization of every `w : E8.E8Weyl` inside `N_{CompactE8}(T⁸)`, faithfulness
    of the induced conjugation action on `e8Torus`, and Weyl invariance for every conjugation-invariant
-   class function on `CompactE8` (including `CompactE8.e8Char248`).
+   class function on `CompactE8` (including `E8.e8Char248`).
 -/
 
 namespace EverythingIsALie.CompactLie.E8Group
@@ -183,63 +183,63 @@ theorem e8RootRefl_conj_e8TorusRaw (r : E8PosRoot) (φ : Fin 8 → ℝ) :
 /-! ### 2. Concrete Realization of All `696,729,600` Elements of `W(E₈)` Inside `N_{CompactE8}(T⁸)` -/
 
 /-- **Generation of `W(E₈)` by its Eight Simple Reflections:** every one of the `696,729,600`
-elements of `CompactE8.E8Weyl` lies in `Subgroup.closure (Set.range CompactE8.e8Refl)`. -/
+elements of `E8.E8Weyl` lies in `Subgroup.closure (Set.range E8.e8Refl)`. -/
 theorem e8Weyl_generated_by_simple_refls :
-    Subgroup.closure (Set.range CompactE8.e8Refl) = ⊤ := by
+    Subgroup.closure (Set.range E8.e8Refl) = ⊤ := by
   classical
   refine eq_top_iff.mpr fun M _ => ?_
-  let G : Subgroup CompactE8.E8Weyl := Subgroup.closure (Set.range CompactE8.e8Refl)
-  have hfin : (G : Set CompactE8.E8Weyl).Finite := Set.toFinite _
-  let S : Finset CompactE8.E8Weyl := hfin.toFinset
-  have hmemS (x : CompactE8.E8Weyl) : x ∈ S ↔ x ∈ G := Set.Finite.mem_toFinset hfin
-  have h1S : (1 : CompactE8.E8Weyl) ∈ S := (hmemS 1).mpr G.one_mem
+  let G : Subgroup E8.E8Weyl := Subgroup.closure (Set.range E8.e8Refl)
+  have hfin : (G : Set E8.E8Weyl).Finite := Set.toFinite _
+  let S : Finset E8.E8Weyl := hfin.toFinset
+  have hmemS (x : E8.E8Weyl) : x ∈ S ↔ x ∈ G := Set.Finite.mem_toFinset hfin
+  have h1S : (1 : E8.E8Weyl) ∈ S := (hmemS 1).mpr G.one_mem
   obtain ⟨g, hgS, hgmax⟩ := S.exists_max_image
-    (fun x => ((x * M) • CompactE8.e8Rho) ⬝ᵥ (CompactE8.e8Gram *ᵥ CompactE8.e8Rho)) ⟨1, h1S⟩
+    (fun x => ((x * M) • E8.e8Rho) ⬝ᵥ (E8.e8Gram *ᵥ E8.e8Rho)) ⟨1, h1S⟩
   have hgG : g ∈ G := (hmemS g).mp hgS
-  let N : CompactE8.E8Weyl := g * M
-  let v : Fin 8 → ℤ := N • CompactE8.e8Rho
-  have hrho_one (k : Fin 8) : CompactE8.e8Rho k = 1 := by fin_cases k <;> rfl
-  have hsr (k : Fin 8) : CompactE8.e8SimpleRoot k ⬝ᵥ (CompactE8.e8Gram *ᵥ CompactE8.e8Rho) = 1 := by
-    have hm := congrFun (congrArg (· *ᵥ CompactE8.e8Rho) CompactE8.e8Cartan_mul_e8Gram) k
+  let N : E8.E8Weyl := g * M
+  let v : Fin 8 → ℤ := N • E8.e8Rho
+  have hrho_one (k : Fin 8) : E8.e8Rho k = 1 := by fin_cases k <;> rfl
+  have hsr (k : Fin 8) : E8.e8SimpleRoot k ⬝ᵥ (E8.e8Gram *ᵥ E8.e8Rho) = 1 := by
+    have hm := congrFun (congrArg (· *ᵥ E8.e8Rho) E8.e8Cartan_mul_e8Gram) k
     rw [← Matrix.mulVec_mulVec, Matrix.one_mulVec, hrho_one k] at hm
-    simpa [CompactE8.e8SimpleRoot, Matrix.mulVec, dotProduct] using hm
-  have hrho_pos (i : Fin 8) : 0 < CompactE8.e8SimpleCoroots i ⬝ᵥ CompactE8.e8Rho := by
-    simp [CompactE8.e8SimpleCoroots, hrho_one i]
-  have hv_pos (k : Fin 8) : 0 < CompactE8.e8SimpleCoroots k ⬝ᵥ v := by
-    have hmem : CompactE8.e8Refl k * g ∈ S :=
+    simpa [E8.e8SimpleRoot, Matrix.mulVec, dotProduct] using hm
+  have hrho_pos (i : Fin 8) : 0 < E8.e8SimpleCoroots i ⬝ᵥ E8.e8Rho := by
+    simp [E8.e8SimpleCoroots, hrho_one i]
+  have hv_pos (k : Fin 8) : 0 < E8.e8SimpleCoroots k ⬝ᵥ v := by
+    have hmem : E8.e8Refl k * g ∈ S :=
       (hmemS _).mpr (G.mul_mem (Subgroup.subset_closure ⟨k, rfl⟩) hgG)
-    have hstep : ((CompactE8.e8Refl k * g) * M) • CompactE8.e8Rho = v - v k • CompactE8.e8SimpleRoot k := by
-      rw [mul_assoc, mul_smul, CompactE8.e8Refl_mulVec]
-    have hle := hgmax (CompactE8.e8Refl k * g) hmem
+    have hstep : ((E8.e8Refl k * g) * M) • E8.e8Rho = v - v k • E8.e8SimpleRoot k := by
+      rw [mul_assoc, mul_smul, E8.e8Refl_mulVec]
+    have hle := hgmax (E8.e8Refl k * g) hmem
     rw [hstep, sub_dotProduct, smul_dotProduct, smul_eq_mul, hsr k, mul_one] at hle
     have hnn : 0 ≤ v k := by linarith
     have hne : v k ≠ 0 := fun h0 => by
-      have hfix : (N⁻¹ * CompactE8.e8Refl k * N).val *ᵥ CompactE8.e8Rho = CompactE8.e8Rho := by
-        change (N⁻¹ * CompactE8.e8Refl k * N) • CompactE8.e8Rho = CompactE8.e8Rho
-        rw [mul_smul, mul_smul, show N • CompactE8.e8Rho = v from rfl, CompactE8.e8Refl_mulVec, h0, zero_smul, sub_zero, inv_smul_smul]
-      have h1 := (CompactE8.e8_chamber_disjoint CompactE8.e8Rho CompactE8.e8Rho hrho_pos hrho_pos (N⁻¹ * CompactE8.e8Refl k * N) hfix).2
-      have hrefl1 : CompactE8.e8Refl k = 1 := by
+      have hfix : (N⁻¹ * E8.e8Refl k * N).val *ᵥ E8.e8Rho = E8.e8Rho := by
+        change (N⁻¹ * E8.e8Refl k * N) • E8.e8Rho = E8.e8Rho
+        rw [mul_smul, mul_smul, show N • E8.e8Rho = v from rfl, E8.e8Refl_mulVec, h0, zero_smul, sub_zero, inv_smul_smul]
+      have h1 := (E8.e8_chamber_disjoint E8.e8Rho E8.e8Rho hrho_pos hrho_pos (N⁻¹ * E8.e8Refl k * N) hfix).2
+      have hrefl1 : E8.e8Refl k = 1 := by
         have := congrArg (fun x => N * x * N⁻¹) h1; simpa [mul_assoc] using this
-      have hdet := congrArg (fun x : CompactE8.E8Weyl => x.val.det) hrefl1
-      rw [CompactE8.e8Refl_det k] at hdet; change (-1 : ℤ) = (1 : Matrix (Fin 8) (Fin 8) ℤ).det at hdet
+      have hdet := congrArg (fun x : E8.E8Weyl => x.val.det) hrefl1
+      rw [E8.e8Refl_det k] at hdet; change (-1 : ℤ) = (1 : Matrix (Fin 8) (Fin 8) ℤ).det at hdet
       simp at hdet
-    simpa [CompactE8.e8SimpleCoroots] using lt_of_le_of_ne hnn (Ne.symm hne)
-  have hN1 : N = 1 := (CompactE8.e8_chamber_disjoint CompactE8.e8Rho v hrho_pos hv_pos N rfl).2
+    simpa [E8.e8SimpleCoroots] using lt_of_le_of_ne hnn (Ne.symm hne)
+  have hN1 : N = 1 := (E8.e8_chamber_disjoint E8.e8Rho v hrho_pos hv_pos N rfl).2
   have hM : M = g⁻¹ := eq_inv_of_mul_eq_one_right hN1
   rw [hM]; exact G.inv_mem hgG
 
 /-- Left contragredient action of `W(E₈)` on rank-8 maximal-torus angles `θ : Fin 8 → ℝ`. -/
-def e8WeylAngleAct (w : CompactE8.E8Weyl) (θ : Fin 8 → ℝ) : Fin 8 → ℝ :=
+def e8WeylAngleAct (w : E8.E8Weyl) (θ : Fin 8 → ℝ) : Fin 8 → ℝ :=
   (w⁻¹).valᵀ.map (Int.cast : ℤ → ℝ) *ᵥ θ
 
 lemma e8WeylAngleAct_one (θ : Fin 8 → ℝ) : e8WeylAngleAct 1 θ = θ := by
   rw [e8WeylAngleAct, inv_one]
-  have h1 : (1 : CompactE8.E8Weyl).valᵀ.map (Int.cast : ℤ → ℝ) = 1 := by
+  have h1 : (1 : E8.E8Weyl).valᵀ.map (Int.cast : ℤ → ℝ) = 1 := by
     change (1 : Matrix (Fin 8) (Fin 8) ℤ)ᵀ.map (Int.cast : ℤ → ℝ) = 1
     rw [Matrix.transpose_one]; ext i j; simp only [Matrix.map_apply, Matrix.one_apply]; split_ifs <;> simp
   rw [h1, Matrix.one_mulVec]
 
-lemma e8WeylAngleAct_mul (w₁ w₂ : CompactE8.E8Weyl) (θ : Fin 8 → ℝ) :
+lemma e8WeylAngleAct_mul (w₁ w₂ : E8.E8Weyl) (θ : Fin 8 → ℝ) :
     e8WeylAngleAct (w₁ * w₂) θ = e8WeylAngleAct w₁ (e8WeylAngleAct w₂ θ) := by
   have hm : ((w₁ * w₂)⁻¹).valᵀ.map (Int.cast : ℤ → ℝ) =
       (w₁⁻¹).valᵀ.map (Int.cast : ℤ → ℝ) * (w₂⁻¹).valᵀ.map (Int.cast : ℤ → ℝ) := by
@@ -247,7 +247,7 @@ lemma e8WeylAngleAct_mul (w₁ w₂ : CompactE8.E8Weyl) (θ : Fin 8 → ℝ) :
     rw [Matrix.transpose_mul]; ext i j; simp [Matrix.mul_apply]
   simp only [e8WeylAngleAct, hm, Matrix.mulVec_mulVec]
 
-lemma e8WeylAngleAct_smul (w : CompactE8.E8Weyl) (t : ℝ) (θ : Fin 8 → ℝ) :
+lemma e8WeylAngleAct_smul (w : E8.E8Weyl) (t : ℝ) (θ : Fin 8 → ℝ) :
     e8WeylAngleAct w (t • θ) = t • e8WeylAngleAct w θ :=
   Matrix.mulVec_smul _ t θ
 
@@ -258,27 +258,27 @@ def e8SimplePosRoot (k : Fin 8) : E8PosRoot :=
       (by rw [Finset.sum_eq_single k (fun _ _ hj => by simp [hj]) (by simp)]; simp)
     rw [h]; simp [Pi.single_apply]; split_ifs <;> omega⟩
 
-private lemma e8Refl_inv (k : Fin 8) : (CompactE8.e8Refl k)⁻¹ = CompactE8.e8Refl k :=
-  inv_eq_of_mul_eq_one_right <| CompactE8.E8Weyl.ext <| by fin_cases k <;> decide
+private lemma e8Refl_inv (k : Fin 8) : (E8.e8Refl k)⁻¹ = E8.e8Refl k :=
+  inv_eq_of_mul_eq_one_right <| E8.E8Weyl.ext <| by fin_cases k <;> decide
 
 private lemma e8RootReflect_simplePosRoot_angle (k : Fin 8) (θ : Fin 8 → ℝ) :
     e8RootReflect (e8SimplePosRoot k) (e8AngleFromCartan θ) =
-      e8AngleFromCartan (e8WeylAngleAct (CompactE8.e8Refl k) θ) := by
+      e8AngleFromCartan (e8WeylAngleAct (E8.e8Refl k) θ) := by
   have hdot (j m : Fin 8) :
-      dotProduct (halfVec ℝ (e8SimpleVec j)) (halfVec ℝ (e8SimpleVec m)) = (CompactE8.e8Cartan j m : ℝ) := by
+      dotProduct (halfVec ℝ (e8SimpleVec j)) (halfVec ℝ (e8SimpleVec m)) = (E8.e8Cartan j m : ℝ) := by
     have h := dot_halfVec_eq_int ℝ (e8SimpleVec_isE8Vec j) (e8SimpleVec_isE8Vec m)
-    have h4 : dotZ (e8SimpleVec j) (e8SimpleVec m) / 4 = CompactE8.e8Cartan j m := by fin_cases j <;> fin_cases m <;> decide
+    have h4 : dotZ (e8SimpleVec j) (e8SimpleVec m) / 4 = E8.e8Cartan j m := by fin_cases j <;> fin_cases m <;> decide
     simpa [dotProduct, h4] using h
   have hdk : dotProduct (halfVec ℝ (e8SimpleVec k)) (e8AngleFromCartan θ) =
-      ∑ m : Fin 8, (CompactE8.e8Cartan k m : ℝ) * θ m := by
+      ∑ m : Fin 8, (E8.e8Cartan k m : ℝ) * θ m := by
     simp only [e8AngleFromCartan, dotProduct, Finset.mul_sum]; rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [← hdot k m, dotProduct, Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => by ring
-  have hact (j : Fin 8) : e8WeylAngleAct (CompactE8.e8Refl k) θ j =
-      θ j - if j = k then ∑ m : Fin 8, (CompactE8.e8Cartan k m : ℝ) * θ m else 0 := by
+  have hact (j : Fin 8) : e8WeylAngleAct (E8.e8Refl k) θ j =
+      θ j - if j = k then ∑ m : Fin 8, (E8.e8Cartan k m : ℝ) * θ m else 0 := by
     rw [e8WeylAngleAct, e8Refl_inv]
-    change ∑ m : Fin 8, (CompactE8.e8ReflMat k m j : ℝ) * θ m = _
-    simp only [CompactE8.e8ReflMat, Matrix.of_apply, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero,
+    change ∑ m : Fin 8, (E8.e8ReflMat k m j : ℝ) * θ m = _
+    simp only [E8.e8ReflMat, Matrix.of_apply, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero,
       sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
     split_ifs <;> simp
   funext i
@@ -289,14 +289,14 @@ private lemma e8RootReflect_simplePosRoot_angle (k : Fin 8) (θ : Fin 8 → ℝ)
 
 theorem e8RootRefl_simple_conj_e8Torus (k : Fin 8) (θ : Fin 8 → ℝ) :
     e8RootRefl (e8SimplePosRoot k) * e8Torus θ * (e8RootRefl (e8SimplePosRoot k))⁻¹ =
-      e8Torus (e8WeylAngleAct (CompactE8.e8Refl k) θ) := by
+      e8Torus (e8WeylAngleAct (E8.e8Refl k) θ) := by
   simp only [e8Torus, ← e8RootReflect_simplePosRoot_angle]; exact e8RootRefl_conj_e8TorusRaw _ _
 
 /-- **Concrete Realization of All `696,729,600` Elements of `W(E₈)` Inside `N_{CompactE8}(T⁸)`:**
-every `w : CompactE8.E8Weyl` is realized by conjugation by an explicit element `g ∈ CompactE8`. -/
-theorem compactE8_realizes_all_weyl (w : CompactE8.E8Weyl) :
+every `w : E8.E8Weyl` is realized by conjugation by an explicit element `g ∈ CompactE8`. -/
+theorem compactE8_realizes_all_weyl (w : E8.E8Weyl) :
     ∃ g : CompactE8, ∀ θ : Fin 8 → ℝ, g * e8Torus θ * g⁻¹ = e8Torus (e8WeylAngleAct w θ) := by
-  let H : Subgroup CompactE8.E8Weyl :=
+  let H : Subgroup E8.E8Weyl :=
     { carrier := { u | ∃ g : CompactE8, ∀ θ : Fin 8 → ℝ, g * e8Torus θ * g⁻¹ = e8Torus (e8WeylAngleAct u θ) }
       one_mem' := ⟨1, fun θ => by simp [e8WeylAngleAct_one]⟩
       mul_mem' := by
@@ -310,7 +310,7 @@ theorem compactE8_realizes_all_weyl (w : CompactE8.E8Weyl) :
         have h := hg (e8WeylAngleAct u⁻¹ θ)
         rw [← e8WeylAngleAct_mul, mul_inv_cancel, e8WeylAngleAct_one] at h
         rw [inv_inv, ← h]; group }
-  have hgen : Set.range CompactE8.e8Refl ⊆ (H : Set CompactE8.E8Weyl) := by
+  have hgen : Set.range E8.e8Refl ⊆ (H : Set E8.E8Weyl) := by
     rintro _ ⟨k, rfl⟩; exact ⟨e8RootRefl (e8SimplePosRoot k), e8RootRefl_simple_conj_e8Torus k⟩
   have htop : H = ⊤ := eq_top_iff.mpr <| by
     rw [← e8Weyl_generated_by_simple_refls]; exact (Subgroup.closure_le H).mpr hgen
@@ -318,7 +318,7 @@ theorem compactE8_realizes_all_weyl (w : CompactE8.E8Weyl) :
 
 /-- **Faithfulness of the Realized `W(E₈)` Action on `T⁸ ⊂ CompactE8`:**
 all `696,729,600` Weyl elements induce pairwise distinct conjugation automorphisms of `e8Torus`. -/
-theorem e8Weyl_action_faithful_on_e8Torus {w₁ w₂ : CompactE8.E8Weyl}
+theorem e8Weyl_action_faithful_on_e8Torus {w₁ w₂ : E8.E8Weyl}
     (h : ∀ θ : Fin 8 → ℝ, e8Torus (e8WeylAngleAct w₁ θ) = e8Torus (e8WeylAngleAct w₂ θ)) :
     w₁ = w₂ := by
   have hsmul_ang (t : ℝ) (η : Fin 8 → ℝ) : e8AngleFromCartan (t • η) = t • e8AngleFromCartan η :=
@@ -352,7 +352,7 @@ theorem e8Weyl_action_faithful_on_e8Torus {w₁ w₂ : CompactE8.E8Weyl}
     have hφ : φ₁ = φ₂ := by simpa [e8OfCartan] using congrArg e8CartanPart hcart
     have := congrArg e8CartanFromAngle hφ
     rwa [e8CartanFromAngle_left_inv, e8CartanFromAngle_left_inv] at this
-  have hinv : w₁⁻¹ = w₂⁻¹ := CompactE8.E8Weyl.ext <| by
+  have hinv : w₁⁻¹ = w₂⁻¹ := E8.E8Weyl.ext <| by
     ext i j
     have hj := congrFun (hang (Pi.single i 1)) j
     simp only [e8WeylAngleAct, Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, mul_one, mul_zero,
@@ -364,14 +364,14 @@ theorem e8Weyl_action_faithful_on_e8Torus {w₁ w₂ : CompactE8.E8Weyl}
 invariant under all `696,729,600` Weyl transformations of `e8Torus`. -/
 theorem e8_classFn_weyl_invariant (f : CompactE8 → ℂ)
     (hconj : ∀ g h : CompactE8, f (g * h * g⁻¹) = f h)
-    (w : CompactE8.E8Weyl) (θ : Fin 8 → ℝ) :
+    (w : E8.E8Weyl) (θ : Fin 8 → ℝ) :
     f (e8Torus (e8WeylAngleAct w θ)) = f (e8Torus θ) := by
   obtain ⟨g, hg⟩ := compactE8_realizes_all_weyl w
   rw [← hg θ, hconj]
 
-/-- **Realized Weyl Invariance of `CompactE8.e8Char248`** under all `696,729,600` elements of `W(E₈)`. -/
-theorem e8_char248_realized_weyl_invariant (w : CompactE8.E8Weyl) (θ : Fin 8 → ℝ) :
-    CompactE8.e8Char248 (e8WeylAngleAct w θ) = CompactE8.e8Char248 θ := by
+/-- **Realized Weyl Invariance of `E8.e8Char248`** under all `696,729,600` elements of `W(E₈)`. -/
+theorem e8_char248_realized_weyl_invariant (w : E8.E8Weyl) (θ : Fin 8 → ℝ) :
+    E8.e8Char248 (e8WeylAngleAct w θ) = E8.e8Char248 θ := by
   rw [← e8Torus_trace_eq_e8Char248, ← e8Torus_trace_eq_e8Char248]
   refine e8_classFn_weyl_invariant (fun g => (g.1.1.trace : ℂ)) (fun g h => ?_) w θ
   congr 1; change (g.1.1 * h.1.1 * g.1.1ᵀ).trace = h.1.1.trace

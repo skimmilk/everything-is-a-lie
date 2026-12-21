@@ -125,7 +125,7 @@ theorem continuous_e7TorusAngle : Continuous e7TorusAngle := by
 theorem e7TorusAngle_periodic (ψ : Fin 7 → ℝ) (k : Fin 7 → ℤ) :
     e7TorusAngle (fun i => ψ i + 2 * Real.pi * (k i : ℝ)) = e7TorusAngle ψ := by
   rw [e7TorusAngle_eq_iff_e7Exp_eq]; funext i
-  simp only [CompactE7Chars.e7Exp, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat,
+  simp only [E7Chars.e7Exp, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat,
     Complex.ofReal_intCast, add_mul, Complex.exp_add,
     show 2 * (Real.pi : ℂ) * (k i : ℂ) * Complex.I = (k i : ℂ) * (2 * Real.pi * Complex.I) by ring,
     Complex.exp_int_mul_two_pi_mul_I, mul_one]
@@ -178,19 +178,19 @@ private lemma e7WeylDenom_pos_near_zero (δ : ℝ) (hδ : 0 < δ) :
 private lemma e7WeylChar_zero_re_pos (lam : Fin 7 → ℕ) : 0 < (e7WeylChar lam 0).re := by
   have hprod := e7WeylChar_zero_mul_denom_prod lam
   have hre : (e7WeylChar lam 0).re * (∏ α ∈ e7PosRoots, (e7Height α : ℝ)) =
-      ∏ α ∈ e7PosRoots, ((e7Inner α (e7Rho + CompactE7Chars.e7DomWeight lam) : ℤ) : ℝ) := by
+      ∏ α ∈ e7PosRoots, ((e7Inner α (e7Rho + E7Chars.e7DomWeight lam) : ℤ) : ℝ) := by
     have h1 : e7WeylChar lam 0 = ((e7WeylChar lam 0).re : ℂ) :=
       Complex.ext rfl (by simp [e7WeylChar_im_zero])
     rw [h1] at hprod
     exact Complex.ofReal_injective (by simpa [Complex.ofReal_prod] using hprod)
   have hden_pos : 0 < ∏ α ∈ e7PosRoots, (e7Height α : ℝ) :=
     Finset.prod_pos fun α hα => Int.cast_pos.mpr (e7_posRoots_height_pos α hα)
-  have hnum_pos : 0 < ∏ α ∈ e7PosRoots, ((e7Inner α (e7Rho + CompactE7Chars.e7DomWeight lam) : ℤ) : ℝ) :=
+  have hnum_pos : 0 < ∏ α ∈ e7PosRoots, ((e7Inner α (e7Rho + E7Chars.e7DomWeight lam) : ℤ) : ℝ) :=
     Finset.prod_pos fun α hα => Int.cast_pos.mpr <| by
       rw [e7Inner_add_right]
       have h1 : 0 < e7Inner α e7Rho := e7_posRoots_height_pos α hα
-      have h2 : 0 ≤ e7Inner α (CompactE7Chars.e7DomWeight lam) := by
-        rw [e7Inner_comm, CompactE7Chars.e7Inner, dotProduct]
+      have h2 : 0 ≤ e7Inner α (E7Chars.e7DomWeight lam) := by
+        rw [e7Inner_comm, E7Chars.e7Inner, dotProduct]
         exact Finset.sum_nonneg fun i _ =>
           mul_nonneg (Int.natCast_nonneg (lam i)) (e7_root_and_weight_cards.2.2.2.2.2.2.2.2.1 α hα i)
       omega
@@ -228,7 +228,7 @@ private lemma continuous_evalE7Torus (p : AddMonoidAlgebra ℤ (Module.Dual ℂ 
 `evalE7Torus ψ (formalChar e7CartanC M) = e7WeylChar lam ψ` identically on `T⁷`. -/
 theorem e7_irred_formalChar_eq_weylChar {M : Type*} [AddCommGroup M] [Module ℂ M] [FiniteDimensional ℂ M]
     [LieRingModule E7C M] [LieModule ℂ E7C M] [LieModule.IsIrreducible ℂ E7C M]
-    {lam : Fin 7 → ℕ} {v : M} (hv : IsHighestWeightVector e7PosBase v (e7LatWt (CompactE7Haar.e7DomWeight lam)))
+    {lam : Fin 7 → ℕ} {v : M} (hv : IsHighestWeightVector e7PosBase v (e7LatWt (E7Haar.e7DomWeight lam)))
     (ψ : Fin 7 → ℝ) :
     evalE7Torus ψ (formalChar e7CartanC M) = e7WeylChar lam ψ :=
   eq_of_e7WeylDenom_mul_eq (continuous_evalE7Torus (formalChar e7CartanC M)) (e7WeylChar_props lam).1
@@ -319,13 +319,13 @@ theorem e7_tensorPow_irrep_char (k : ℕ) :
     have h1 := (hdom (e7SimpleRoot' i) (hsupp i)).choose_spec
     change μ₀ (IsKilling.coroot (e7SimpleRoot' i).1) = (lam i : ℂ) at h1
     rwa [e7SimpleRoot_coroot_eq i] at h1
-  have hμ₀_eq : μ₀ = e7LatWt (CompactE7Haar.e7DomWeight lam) := by
+  have hμ₀_eq : μ₀ = e7LatWt (E7Haar.e7DomWeight lam) := by
     rw [e7Dual_eq_sum_latWt μ₀]
-    have hsum : CompactE7Haar.e7DomWeight lam = ∑ i : Fin 7, (lam i : ℤ) • Pi.single i (1 : ℤ) := by
-      ext j; simp [CompactE7Haar.e7DomWeight, Finset.sum_apply, Pi.single_apply]
+    have hsum : E7Haar.e7DomWeight lam = ∑ i : Fin 7, (lam i : ℤ) • Pi.single i (1 : ℤ) := by
+      ext j; simp [E7Haar.e7DomWeight, Finset.sum_apply, Pi.single_apply]
     rw [hsum]
     simp only [Fin.sum_univ_seven, e7LatWt_add, e7LatWt_zsmul, Int.cast_natCast, hlam_eq]
-  have hv' : IsHighestWeightVector e7PosBase v₀ (e7LatWt (CompactE7Haar.e7DomWeight lam)) := hμ₀_eq ▸ hv₀
+  have hv' : IsHighestWeightVector e7PosBase v₀ (e7LatWt (E7Haar.e7DomWeight lam)) := hμ₀_eq ▸ hv₀
   refine ⟨lam, fun ψ => ?_⟩
   have hW_torus : ∀ u ∈ W.toSubmodule,
       Matrix.toEuclideanLin (tensorPowMat k (e7StdUnitaryRep (e7TorusAngle ψ)).1) u ∈ W.toSubmodule := fun u hu => by
@@ -399,7 +399,7 @@ private lemma e7_char_ortho_engine (lam mu : Fin 7 → ℕ) :
     ((1 : ℂ) / (((2903040 * (2 * Real.pi) ^ 7 : ℝ) : ℂ))) *
       torusIntegral 7 (fun θ => e7WeylChar mu θ * star (e7WeylChar lam θ) * ((‖e7WeylDenom θ‖ ^ 2 : ℝ) : ℂ)) =
       if mu = lam then 1 else 0 := by
-  have h := CompactE7Chars.e7_all_dominant_torus_orthogonality lam mu
+  have h := E7Chars.e7_all_dominant_torus_orthogonality lam mu
   rw [show (((2903040 * (2 * Real.pi) ^ 7 : ℝ) : ℂ)) = (2903040 : ℂ) * (2 * Real.pi : ℂ) ^ 7 by push_cast; rfl]
   simp_rw [mul_comm (e7WeylChar mu _) (star (e7WeylChar lam _))]
   rw [h]; by_cases hlm : lam = mu <;> [subst hlm; simp [hlm, Ne.symm hlm]]; simp

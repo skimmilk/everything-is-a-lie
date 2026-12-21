@@ -30,7 +30,7 @@ import Mathlib.Data.Matrix.Basic
 
 noncomputable section
 namespace EverythingIsALie.Topology.RP4PinPlusDiracEta
-open Complex Real Filter Topology Matrix MvPolynomial BigOperators
+open Complex Real Filter _root_.Topology Matrix MvPolynomial BigOperators
 
 /-! ## Part 1: Explicit 5D Euclidean `Cl(5)` Gamma Matrices & Quaternionic Kramers Structure -/
 

@@ -9,7 +9,7 @@ import EverythingIsALie.CompactLie.E8.AllWeightChars
 # Complex Root System of `𝔢₈(ℂ)`: 240 Roots/Coroots, `W(E₈)`, and Weyl Character Bridge
 
 Builds on `E8ComplexWitt248` and `CompactE8AllWeightChars` to establish:
-1. Exact bijection between the 240 Bourbaki roots `CompactE8.e8Roots` and `e8CartanC.root`,
+1. Exact bijection between the 240 Bourbaki roots `E8.e8Roots` and `e8CartanC.root`,
    uniform coroot formula `IsKilling.coroot (e8MkRoot c hc).1 = e8CartanH' (e8LatVec c)` via
    `killingForm_e8CartanH`, positive base `e8PosBase` matching `e8SimpleRoot` / `e8PosRoots`,
    and `weylRho e8PosBase = e8LatWt e8Rho`.
@@ -87,18 +87,18 @@ lemma e8Basis248_span_top : Submodule.span ℂ (Set.range e8Basis248) = ⊤ := e
     rw [← h1]; funext i; simp [Matrix.mulVec, dotProduct, Finset.sum_apply, mul_comm]
   rw [hZ]; exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨k, rfl⟩)
 
-lemma e8Wt248Int_image_eq_roots : (Finset.univ.image e8Wt248Int).erase 0 = CompactE8.e8Roots := by
+lemma e8Wt248Int_image_eq_roots : (Finset.univ.image e8Wt248Int).erase 0 = E8.e8Roots := by
   let toWt : E8Root → Fin 8 → ℤ := fun α => e8Cartan *ᵥ e8CoordsZ α.1
-  have hmem (α : E8Root) : toWt α ∈ CompactE8.e8Roots := by
+  have hmem (α : E8Root) : toWt α ∈ E8.e8Roots := by
     rw [← e8_mem_roots_of_norm2, Matrix.mulVec_mulVec, e8Gram_mul_e8Cartan, Matrix.one_mulVec,
       dotProduct_comm, e8CoordsZ_cartan_dot, rootDot_self]
   have hinj : Function.Injective toWt := fun α β h => Subtype.ext <| by
     have hc : e8CoordsZ α.1 = e8CoordsZ β.1 := by
       simpa [toWt, Matrix.mulVec_mulVec, e8Gram_mul_e8Cartan] using congrArg (e8Gram *ᵥ ·) h
     rw [e8_decomp_Z α.2.1, e8_decomp_Z β.2.1, hc]
-  have hsurj : Function.Surjective (fun α : E8Root => (⟨toWt α, hmem α⟩ : {c // c ∈ CompactE8.e8Roots})) :=
+  have hsurj : Function.Surjective (fun α : E8Root => (⟨toWt α, hmem α⟩ : {c // c ∈ E8.e8Roots})) :=
     ((Fintype.bijective_iff_injective_and_card _).mpr
-      ⟨fun _ _ h => hinj (congrArg Subtype.val h), by rw [e8Roots_card, Fintype.card_coe, CompactE8.card_e8Roots]⟩).2
+      ⟨fun _ _ h => hinj (congrArg Subtype.val h), by rw [e8Roots_card, Fintype.card_coe, E8.card_e8Roots]⟩).2
   ext c; simp only [Finset.mem_erase, Finset.mem_image, Finset.mem_univ, true_and]
   constructor
   · rintro ⟨hne, idx, rfl⟩; unfold e8Wt248Int at hne ⊢
@@ -129,8 +129,8 @@ lemma e8_mem_rootSpace (k : Fin 248) : e8Basis248 k ∈ rootSpace e8CartanC (⇑
     change ⁅(H : E8C), e8Basis248 k⁆ - e8LatWt (e8Wt248Int k) H • e8Basis248 k = 0
     rw [e8Basis248_bracket, sub_self]⟩
 
-/-- Explicit bijection between the 240 Bourbaki roots `CompactE8.e8Roots` and `e8CartanC.root`. -/
-def e8MkRoot (c : Fin 8 → ℤ) (hc : c ∈ CompactE8.e8Roots) : e8CartanC.root :=
+/-- Explicit bijection between the 240 Bourbaki roots `E8.e8Roots` and `e8CartanC.root`. -/
+def e8MkRoot (c : Fin 8 → ℤ) (hc : c ∈ E8.e8Roots) : e8CartanC.root :=
   have hmem : c ∈ (Finset.univ.image e8Wt248Int).erase 0 := e8Wt248Int_image_eq_roots.symm ▸ hc
   have hne0 : c ≠ 0 := (Finset.mem_erase.mp hmem).1
   ⟨⟨⇑(e8LatWt c), fun hbot => by
@@ -139,17 +139,17 @@ def e8MkRoot (c : Fin 8 → ℤ) (hc : c ∈ CompactE8.e8Roots) : e8CartanC.root
    by simp only [LieSubalgebra.root, Finset.mem_filter, Finset.mem_univ, true_and]
       intro h0; exact hne0 (e8LatWt_injective (LinearMap.ext fun H => by rw [e8LatWt_zero, LinearMap.zero_apply]; exact congrFun h0 H))⟩
 
-private lemma e8RootSystem_root_mk (c : Fin 8 → ℤ) (hc : c ∈ CompactE8.e8Roots) :
+private lemma e8RootSystem_root_mk (c : Fin 8 → ℤ) (hc : c ∈ E8.e8Roots) :
     (IsKilling.rootSystem e8CartanC).root (e8MkRoot c hc) = e8LatWt c := LinearMap.ext fun _ => rfl
 
-theorem e8Root_eq_mkRoot (α : e8CartanC.root) : ∃ (c : Fin 8 → ℤ) (hc : c ∈ CompactE8.e8Roots), α = e8MkRoot c hc := by
+theorem e8Root_eq_mkRoot (α : e8CartanC.root) : ∃ (c : Fin 8 → ℤ) (hc : c ∈ E8.e8Roots), α = e8MkRoot c hc := by
   by_contra hnot; push Not at hnot
   set U := ⨆ (χ : e8CartanC → ℂ) (_ : χ ≠ (α.1 : e8CartanC → ℂ)), genWeightSpace E8C χ
   have hgen (k : Fin 248) : e8Basis248 k ∈ U := by
     have hne : (⇑(e8LatWt (e8Wt248Int k)) : e8CartanC → ℂ) ≠ (α.1 : e8CartanC → ℂ) := fun heq => by
       by_cases h0 : e8Wt248Int k = 0
       · exact LieSubalgebra.isNonZero_coe_root α (by ext H; rw [← heq, h0, e8LatWt_zero]; rfl)
-      · have hc : e8Wt248Int k ∈ CompactE8.e8Roots := e8Wt248Int_image_eq_roots ▸ Finset.mem_erase.mpr ⟨h0, Finset.mem_image_of_mem _ (Finset.mem_univ k)⟩
+      · have hc : e8Wt248Int k ∈ E8.e8Roots := e8Wt248Int_image_eq_roots ▸ Finset.mem_erase.mpr ⟨h0, Finset.mem_image_of_mem _ (Finset.mem_univ k)⟩
         exact hnot (e8Wt248Int k) hc (Subtype.ext (by ext H; exact (congrFun heq H).symm))
     exact LieSubmodule.mem_iSup_of_mem _ (LieSubmodule.mem_iSup_of_mem hne (e8_mem_rootSpace k))
   have htop : U = ⊤ := eq_top_iff.mpr fun X _ => Submodule.span_le.mpr (Set.range_subset_iff.mpr hgen) (e8Basis248_span_top.symm ▸ Submodule.mem_top)
@@ -158,14 +158,14 @@ theorem e8Root_eq_mkRoot (α : e8CartanC.root) : ∃ (c : Fin 8 → ℤ) (hc : c
 
 /-- Exact root count of `E8C`: `Fintype.card e8CartanC.root = 240`. -/
 theorem card_e8CartanC_root : Fintype.card e8CartanC.root = 240 := by
-  have hbij : Function.Bijective (fun x : {c // c ∈ CompactE8.e8Roots} => e8MkRoot x.1 x.2) :=
+  have hbij : Function.Bijective (fun x : {c // c ∈ E8.e8Roots} => e8MkRoot x.1 x.2) :=
     ⟨fun x y h => Subtype.ext <| e8LatWt_injective <| LinearMap.ext fun H =>
         congrFun (congrArg (fun r : e8CartanC.root => (r.1 : e8CartanC → ℂ)) h) H,
      fun α => by obtain ⟨c, hc, rfl⟩ := e8Root_eq_mkRoot α; exact ⟨⟨c, hc⟩, rfl⟩⟩
-  rw [← Fintype.card_congr (Equiv.ofBijective _ hbij), Fintype.card_coe, CompactE8.card_e8Roots]
+  rw [← Fintype.card_congr (Equiv.ofBijective _ hbij), Fintype.card_coe, E8.card_e8Roots]
 
 /-- **Exact Uniform Coroot Formula for ALL 240 Roots of `E8C`:** `α∨ = e8CartanH' (e8LatVec α)`. -/
-theorem e8_coroot_eq (c : Fin 8 → ℤ) (hc : c ∈ CompactE8.e8Roots) :
+theorem e8_coroot_eq (c : Fin 8 → ℤ) (hc : c ∈ E8.e8Roots) :
     IsKilling.coroot (e8MkRoot c hc).1 = e8CartanH' (e8LatVec c) := by
   have hinv : (IsKilling.cartanEquivDual e8CartanC).symm (e8MkRoot c hc).1.toLinear = e8CartanH' ((1 / 60 : ℂ) • e8LatVec c) := by
     apply (IsKilling.cartanEquivDual e8CartanC).injective; rw [LinearEquiv.apply_symm_apply]
@@ -179,11 +179,11 @@ theorem e8_coroot_eq (c : Fin 8 → ℤ) (hc : c ∈ CompactE8.e8Roots) :
   apply Subtype.ext; change _ • e8CartanH ((1 / 60 : ℂ) • e8LatVec c) = e8CartanH (e8LatVec c)
   rw [e8CartanH_smul, smul_smul]; norm_num
 
-lemma e8_pairing_coroot (x c : Fin 8 → ℤ) (hc : c ∈ CompactE8.e8Roots) :
+lemma e8_pairing_coroot (x c : Fin 8 → ℤ) (hc : c ∈ E8.e8Roots) :
     e8LatWt x (IsKilling.coroot (e8MkRoot c hc).1) = (e8Inner x c : ℂ) := by
   rw [e8_coroot_eq, e8LatWt, e8WtFun_cartanH', e8LatVec_dot]
 
-lemma e8SimpleRoot_mem (i : Fin 8) : e8SimpleRoot i ∈ CompactE8.e8Roots := by
+lemma e8SimpleRoot_mem (i : Fin 8) : e8SimpleRoot i ∈ E8.e8Roots := by
   rw [← e8_root_partition_and_positivity.2.2.2.2.1]; exact Finset.mem_union_left _ (e8Refl_posRoots i).2.2.1
 
 def e8SimpleRootC (i : Fin 8) : e8CartanC.root := e8MkRoot (e8SimpleRoot i) (e8SimpleRoot_mem i)
@@ -306,7 +306,7 @@ private lemma e8WG_ext {g₁ g₂ : e8WG} (h : ∀ x : Fin 8 → ℤ, g₁ • e
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [LinearEquiv.map_smul, LinearEquiv.map_smul]; exact congrArg (_ • ·) (h _)
 
-private lemma e8WG_ofIdx_smul (c : Fin 8 → ℤ) (hc : c ∈ CompactE8.e8Roots) (x : Fin 8 → ℤ) :
+private lemma e8WG_ofIdx_smul (c : Fin 8 → ℤ) (hc : c ∈ E8.e8Roots) (x : Fin 8 → ℤ) :
     (weylGroup.ofIdx (IsKilling.rootSystem e8CartanC) (e8MkRoot c hc)) • e8LatWt x =
       e8LatWt x - e8LatWt x (IsKilling.coroot (e8MkRoot c hc).1) • e8LatWt c := LinearMap.ext fun _ => rfl
 
@@ -324,7 +324,7 @@ private lemma e8ReflRootMat_mulVec (c x : Fin 8 → ℤ) :
     ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, e8Inner]
   congr 1; rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => by ring
 
-private lemma e8ReflRootMat_orth (c : Fin 8 → ℤ) (hc : c ∈ CompactE8.e8Roots) :
+private lemma e8ReflRootMat_orth (c : Fin 8 → ℤ) (hc : c ∈ E8.e8Roots) :
     (e8ReflRootMat c)ᵀ * e8Gram * e8ReflRootMat c = e8Gram := by
   have hnorm : e8Inner c c = 2 := (e8_mem_roots_of_norm2 c).mpr hc
   have hnegR (a b : Fin 8 → ℤ) : e8Inner a (-b) = -e8Inner a b := by rw [e8Inner_comm, e8Inner_neg_left, e8Inner_comm]

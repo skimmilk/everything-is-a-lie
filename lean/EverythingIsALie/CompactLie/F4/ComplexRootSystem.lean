@@ -9,7 +9,7 @@ import EverythingIsALie.CompactLie.F4.AllWeightChars
 # Complex Root System of `𝔣₄(ℂ)`: 48 Roots/Coroots, `W(F₄)`, and Weyl Character Bridge
 
 Builds on `F4ComplexWitt52` and `CompactF4AllWeightChars` to establish:
-1. Exact bijection between the 48 Hurwitz-lattice roots `CompactF4Chars.f4Roots` and `f4CartanC.root`,
+1. Exact bijection between the 48 Hurwitz-lattice roots `F4Chars.f4Roots` and `f4CartanC.root`,
    uniform coroot formula `IsKilling.coroot` via `killingForm_f4CartanH`, positive base `f4PosBase`
    matching `f4SimpleRoots`/`f4PosRoots`, and `weylRho f4PosBase = f4LatWt f4Rho`.
 2. Exact Weyl group isomorphism `f4WeylGroupEquiv : F4Weyl ≃* (IsKilling.rootSystem f4CartanC).weylGroup`
@@ -210,7 +210,7 @@ lemma f4Wt52Int_image_eq_roots : (Finset.univ.image f4Wt52Int).erase 0 = f4RootS
 lemma f4_mem_rootSpace (k : Fin 52) : f4Basis52 k ∈ rootSpace f4CartanC (⇑(f4LatWt (f4Wt52Int k))) :=
   (mem_genWeightSpace _ _ _).mpr fun H => ⟨1, by rw [pow_one, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, LieModule.toEnd_apply_apply]; change ⁅(H : F4C), f4Basis52 k⁆ - f4LatWt (f4Wt52Int k) H • f4Basis52 k = 0; rw [f4Basis52_bracket, sub_self]⟩
 
-/-- Explicit bijection between the 48 Hurwitz-lattice roots `CompactF4Chars.f4Roots` and `f4CartanC.root`. -/
+/-- Explicit bijection between the 48 Hurwitz-lattice roots `F4Chars.f4Roots` and `f4CartanC.root`. -/
 def f4MkRoot (c : Fin 4 → ℤ) (hc : c ∈ f4RootSet) : f4CartanC.root :=
   have hmem : c ∈ (Finset.univ.image f4Wt52Int).erase 0 := f4Wt52Int_image_eq_roots.symm ▸ hc
   have hne0 : c ≠ 0 := (Finset.mem_erase.mp hmem).1

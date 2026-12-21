@@ -31,16 +31,16 @@ noncomputable section
 
 /-! ### 1. Exact Cartan Inner Product and Injectivity of `e7OfCartan` -/
 
-abbrev e7CartanR : Matrix (Fin 7) (Fin 7) ℝ := CompactE7.e7Cartan.map (Int.cast : ℤ → ℝ)
-abbrev e7GramR : Matrix (Fin 7) (Fin 7) ℝ := CompactE7.e7Gram.map (Int.cast : ℤ → ℝ)
+abbrev e7CartanR : Matrix (Fin 7) (Fin 7) ℝ := E7.e7Cartan.map (Int.cast : ℤ → ℝ)
+abbrev e7GramR : Matrix (Fin 7) (Fin 7) ℝ := E7.e7Gram.map (Int.cast : ℤ → ℝ)
 
 lemma e7CartanR_mul_e7GramR : e7CartanR * e7GramR = (2 : ℝ) • 1 := by
-  ext i j; have h := congrFun (congrFun CompactE7.e7Cartan_mul_e7Gram i) j
+  ext i j; have h := congrFun (congrFun E7.e7Cartan_mul_e7Gram i) j
   simp only [e7CartanR, e7GramR, Matrix.mul_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at h ⊢
   exact_mod_cast h
 
 lemma e7GramR_mul_e7CartanR : e7GramR * e7CartanR = (2 : ℝ) • 1 := by
-  ext i j; have h := congrFun (congrFun CompactE7.e7Gram_mul_e7Cartan i) j
+  ext i j; have h := congrFun (congrFun E7.e7Gram_mul_e7Cartan i) j
   simp only [e7CartanR, e7GramR, Matrix.mul_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at h ⊢
   exact_mod_cast h
 
@@ -54,7 +54,7 @@ theorem e7Inner_ofCartan (ψ₁ ψ₂ : Fin 7 → ℝ) :
   simp only [show ∀ (x y : ℝ), (starRingEnd ℂ ((x : ℂ) * Complex.I) * ((y : ℂ) * Complex.I)).re = x * y from fun x y => by simp [Complex.conj_I]]
   simp only [e7CartanR, dotProduct, Matrix.mulVec, Matrix.map_apply, Fin.sum_univ_seven]
   simp only [e7CartanA, e7CartanB, e7CartanC, e6TriC, e6TriB, e6TriA, e6AngleToV, e7AngleToE6, e7AngleToU1,
-    CompactE7.e7Cartan, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+    E7.e7Cartan, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
     Int.cast_ofNat, Int.cast_zero, Int.cast_neg, Int.cast_one]
   ring
 
@@ -303,7 +303,7 @@ theorem e7_bracket_reg_eq_zero_iff (Y : E7LieAlg) :
     have hrho : e7RhoAngle = ![17, 49 / 2, 33, 48, 75 / 2, 26, 27 / 2] := by
       ext i; fin_cases i <;>
         (simp only [e7RhoAngle, e7GramR, Pi.smul_apply, Matrix.mulVec, dotProduct, Matrix.map_apply, Fin.sum_univ_seven, smul_eq_mul];
-         simp [CompactE7.e7Gram]; norm_num)
+         simp [E7.e7Gram]; norm_num)
     have ha_val : e7CartanA e7RhoAngle = ![6, -5, -1] := by
       rw [hrho]; ext i; fin_cases i <;> (simp [e7CartanA, e6TriA, e6AngleToV, e7AngleToE6, e7AngleToU1]; norm_num)
     have hb_val : e7CartanB e7RhoAngle = ![-2, 3, -1] := by
@@ -566,10 +566,10 @@ theorem e7_normalizer_induces_weyl (g : CompactE7)
     rw [Matrix.one_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.mul_assoc,
       e7CartanR_mul_e7GramR, Matrix.mul_smul, Matrix.mul_one, Matrix.mul_smul, Matrix.mul_smul, smul_smul] at h2
     simpa [Matrix.mul_assoc] using h2
-  have hM_orth : Mᵀ * CompactE7.e7Gram * M = CompactE7.e7Gram := by
+  have hM_orth : Mᵀ * E7.e7Gram * M = E7.e7Gram := by
     ext i j; have h := congrFun (congrFun hG_orth i) j
     rw [hLm_eq] at h
-    have hcast : (((Mᵀ * CompactE7.e7Gram * M) i j : ℤ) : ℝ) = (CompactE7.e7Gram i j : ℝ) := by
+    have hcast : (((Mᵀ * E7.e7Gram * M) i j : ℤ) : ℝ) = (E7.e7Gram i j : ℝ) := by
       simpa [e7GramR, Matrix.mul_apply, Matrix.transpose_apply, Matrix.map_apply] using h
     exact Int.cast_injective hcast
   let w : E7Weyl := (⟨M, hM_orth⟩ : E7Weyl)⁻¹

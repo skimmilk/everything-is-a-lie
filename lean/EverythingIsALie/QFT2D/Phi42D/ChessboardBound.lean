@@ -25,6 +25,7 @@ field `φ` and the smeared cubic Wick power `:φ³:` for every `m > 0`, `lam > 0
 -/
 
 namespace EverythingIsALie.QFT2D.Phi42D
+open EverythingIsALie.LatticeGauge
 
 open scoped Real ENNReal NNReal BigOperators
 open MeasureTheory ProbabilityTheory Filter Topology

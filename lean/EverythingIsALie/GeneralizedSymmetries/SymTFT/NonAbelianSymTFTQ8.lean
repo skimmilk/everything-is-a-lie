@@ -32,7 +32,7 @@ characterization, bulk separation from `𝒟(D₈)`, and master theorem live in
 namespace EverythingIsALie.GeneralizedSymmetries.RepQ8
 
 open scoped Matrix
-open EverythingIsALie.Gauge EverythingIsALie.GeneralizedSymmetries.RepD8
+open EverythingIsALie.GeneralizedSymmetries.RepD8
 open EverythingIsALie.GeneralizedSymmetries.SymTFTD8 (ZGauss)
 
 /-! ### 1. Conjugacy Classes, Centralizers, and All 22 Anyons of `𝒟(Q₈)` -/

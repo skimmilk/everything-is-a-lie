@@ -30,7 +30,6 @@ Potts (`N = 3, L = 2`) witnesses live in `ClockChainKramersWannierZN.lean`.
 
 namespace EverythingIsALie.GeneralizedSymmetries.ClockChainKW
 
-open EverythingIsALie.Gauge
 
 /-! ### 1. `ℤ_N` Phase Arithmetic, Character Orthogonality, and Hilbert Space Adjoint -/
 

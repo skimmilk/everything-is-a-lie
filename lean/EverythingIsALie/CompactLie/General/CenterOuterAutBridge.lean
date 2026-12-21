@@ -22,7 +22,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix
-open EverythingIsALie.Lie EverythingIsALie.Gauge
+open EverythingIsALie.Lie
 
 private abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℂ
 private abbrev C₂ := Multiplicative (ZMod 2)

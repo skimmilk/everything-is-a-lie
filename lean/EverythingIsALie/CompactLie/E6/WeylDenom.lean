@@ -21,7 +21,7 @@ Foundational root-system and group-ring infrastructure for the all-weight `E₆`
 namespace EverythingIsALie.CompactLie.E6Chars
 
 open scoped Matrix BigOperators
-open EverythingIsALie.Lie EverythingIsALie.CompactLie.E6
+open EverythingIsALie.CompactLie.E6
 noncomputable section
 
 abbrev E6Alg := AddMonoidAlgebra ℤ (Fin 6 → ℤ)

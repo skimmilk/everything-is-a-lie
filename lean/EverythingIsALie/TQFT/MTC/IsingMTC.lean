@@ -38,7 +38,6 @@ namespace EverythingIsALie.TQFT.NonGroupMTC
 open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix
-open EverythingIsALie.Gauge
 
 /-! ### 1. Primitive 16th Root of Unity `ζ₁₆ = exp(iπ/8)` -/
 

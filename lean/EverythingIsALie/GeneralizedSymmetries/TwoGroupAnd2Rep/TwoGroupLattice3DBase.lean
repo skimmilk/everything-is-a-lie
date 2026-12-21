@@ -28,7 +28,7 @@ Constructs the algebraic and local gauge-theoretic core of the 3+1D discrete abe
 
 namespace EverythingIsALie.GeneralizedSymmetries.HigherTwoGroup4D
 
-open EverythingIsALie.Gauge EverythingIsALie.TQFT.ToricCode3DZN
+open EverythingIsALie.TQFT.ToricCode3DZN
 
 /-! ### 1. Discrete 2-Group `(G = ℤ₂³, A = ℤ₂, β_c)` and Postnikov 3-Cocycle -/
 

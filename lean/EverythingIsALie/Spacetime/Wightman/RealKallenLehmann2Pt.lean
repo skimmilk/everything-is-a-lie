@@ -20,7 +20,9 @@ import EverythingIsALie.Spacetime.Wightman.BargmannHallWightman2Pt
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex Matrix MeasureTheory Filter Topology Metric
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open Matrix MeasureTheory Filter Topology Metric
+open _root_.Complex hiding eta
 open scoped Matrix
 
 noncomputable section

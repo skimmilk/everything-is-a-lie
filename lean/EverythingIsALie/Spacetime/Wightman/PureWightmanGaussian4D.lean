@@ -20,7 +20,9 @@ Minkowski Fourier transform, plus Schwartz convolution `convTestFn` and Bochner 
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex MeasureTheory Filter Topology Metric Function
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner
+open MeasureTheory Filter Topology Metric Function
+open _root_.Complex hiding eta
 open scoped ENNReal InnerProductSpace
 
 noncomputable section

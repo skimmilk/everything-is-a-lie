@@ -28,17 +28,19 @@ theorem on `ForwardTube n` and `ExtendedTube n`:
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex Matrix MeasureTheory Filter Topology Metric
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open Matrix MeasureTheory Filter Topology Metric
+open _root_.Complex hiding eta
 open scoped Matrix
 
 noncomputable section
 
 /-! ### Section 1: Cone Bridges and Tube Definitions -/
 
-lemma closedForwardCone_eq : Wightman4D.ClosedForwardCone = Spacetime.WightmanTube.ClosedForwardCone := by
-  ext p; simp [Wightman4D.ClosedForwardCone, Spacetime.WightmanTube.ClosedForwardCone, minkNormSq_eq, minkowskiQuad]
-lemma openForwardCone_eq : Wightman4D.OpenForwardCone = Spacetime.WightmanTube.ForwardCone := by
-  ext y; simp [Wightman4D.OpenForwardCone, Spacetime.WightmanTube.ForwardCone, minkNormSq_eq, minkowskiQuad]
+lemma closedForwardCone_eq : Spacetime.Wightman.ClosedForwardCone = Spacetime.WightmanTube.ClosedForwardCone := by
+  ext p; simp [Spacetime.Wightman.ClosedForwardCone, Spacetime.WightmanTube.ClosedForwardCone, minkNormSq_eq, minkowskiQuad]
+lemma openForwardCone_eq : Spacetime.Wightman.OpenForwardCone = Spacetime.WightmanTube.ForwardCone := by
+  ext y; simp [Spacetime.Wightman.OpenForwardCone, Spacetime.WightmanTube.ForwardCone, minkNormSq_eq, minkowskiQuad]
 /-- Closed `n`-point forward tube `{ z ∈ (ℂ⁴)^n | ∀ k, Im(z_k) ∈ V̄₊ }`. -/
 def ClosedForwardTube (n : ℕ) : Set (Fin n → (Fin 4 → ℂ)) :=
   { z | ∀ k, imVec (z k) ∈ Spacetime.WightmanTube.ClosedForwardCone }

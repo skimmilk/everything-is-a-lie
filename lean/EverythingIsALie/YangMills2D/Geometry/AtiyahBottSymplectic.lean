@@ -30,7 +30,7 @@ for 2D `SU(2)` Yang–Mills theory:
 namespace EverythingIsALie.YangMills2D.WittenLocalization
 
 open scoped Matrix Real ENNReal BigOperators
-open Filter Topology MeasureTheory
+open Filter _root_.Topology MeasureTheory
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.WittenSymplecticVolume
 open EverythingIsALie.Topology.VanDerBlij

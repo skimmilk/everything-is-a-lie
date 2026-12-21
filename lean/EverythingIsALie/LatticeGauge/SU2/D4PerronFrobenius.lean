@@ -30,7 +30,7 @@ a compact probability space `(X, μ)`:
 namespace EverythingIsALie.LatticeGauge.SU2D4
 open EverythingIsALie.CompactLie
 
-open EverythingIsALie.LatticeGauge EverythingIsALie.Lie MeasureTheory
+open EverythingIsALie.LatticeGauge MeasureTheory
 open scoped BigOperators Real NNReal
 
 noncomputable section

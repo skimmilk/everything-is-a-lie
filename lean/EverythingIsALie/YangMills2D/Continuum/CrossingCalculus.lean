@@ -19,7 +19,7 @@ open EverythingIsALie.Lie.Anomalies
 open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
-open MeasureTheory Filter Topology
+open MeasureTheory Filter _root_.Topology
 open EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.YangMills2D.FierzIdentities
 open EverythingIsALie.YangMills2D.CompactGroup EverythingIsALie.YangMills2D.SUN

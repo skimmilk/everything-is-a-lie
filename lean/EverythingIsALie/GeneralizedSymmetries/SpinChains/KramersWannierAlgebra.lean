@@ -25,7 +25,6 @@ Ising Hamiltonian duality, product-state obstructions, and explicit `L = 2, 3` e
 
 namespace EverythingIsALie.GeneralizedSymmetries.KramersWannier
 
-open EverythingIsALie.Gauge
 
 /-! ### 1. Spin-Chain Hilbert Space, Character Orthogonality, and Adjoint -/
 

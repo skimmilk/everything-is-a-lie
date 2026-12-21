@@ -39,7 +39,7 @@ separately constructed Dirac invariants along `ℝℙ⁵ ⊃ ℝℙ⁴ ⊃ ℝ�
 
 noncomputable section
 namespace EverythingIsALie.Topology.SmithCascadePin
-open Complex Real Filter Topology Matrix BigOperators
+open Complex Real Filter _root_.Topology Matrix BigOperators
 
 /-! ## Part 1: 1D Circle `S¹` Dirac Operator (`D = -i ∂_θ`), Periodic vs. Antiperiodic -/
 

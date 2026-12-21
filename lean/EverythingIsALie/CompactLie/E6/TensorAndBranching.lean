@@ -416,16 +416,16 @@ theorem e6_to_f4_char_branching (θ : Fin 4 → ℝ) :
       hbij_list (Lp.map proj) f4ShortL Lp rfl (by decide) (by decide) (by rw [show f4ShortL.toFinset = f4ShortRoots from rfl, card_f4ShortRoots]; decide)
     have hLm : ∑ α ∈ Lm.toFinset, torusChar 4 (proj α) θ = ∑ c ∈ f4ShortRoots, torusChar 4 c θ :=
       hbij_list (Lm.map proj) f4ShortL Lm rfl (by decide) (by decide) (by rw [show f4ShortL.toFinset = f4ShortRoots from rfl, card_f4ShortRoots]; decide)
-    have hsum : ∑ α ∈ CompactE6.e6Roots, torusChar 6 α (e6TorusToAngle 0 0 θ) =
+    have hsum : ∑ α ∈ E6.e6Roots, torusChar 6 α (e6TorusToAngle 0 0 θ) =
         (∑ c ∈ f4LongRoots, torusChar 4 c θ) + 2 * (∑ c ∈ f4ShortRoots, torusChar 4 c θ) := by
       rw [Finset.sum_congr rfl fun α _ => htc α]
-      rw [← Finset.sum_filter_add_sum_filter_not CompactE6.e6Roots (fun α => e6ToU α 4 + e6ToU α 5 = 0),
-        ← Finset.sum_filter_add_sum_filter_not (CompactE6.e6Roots.filter fun α => ¬ e6ToU α 4 + e6ToU α 5 = 0) (fun α => 0 < e6ToU α 4 + e6ToU α 5)]
-      have hS0 : CompactE6.e6Roots.filter (fun α => e6ToU α 4 + e6ToU α 5 = 0) = L0.toFinset := by ext α; simp [CompactE6.e6Roots, L0]
-      have hSp : (CompactE6.e6Roots.filter fun α => ¬ e6ToU α 4 + e6ToU α 5 = 0).filter (fun α => 0 < e6ToU α 4 + e6ToU α 5) = Lp.toFinset := by
-        ext α; simp only [CompactE6.e6Roots, Lp, Finset.mem_filter, List.mem_toFinset, List.mem_filter, decide_eq_true_eq]; exact ⟨fun ⟨⟨h, _⟩, hp⟩ => ⟨h, hp⟩, fun ⟨h, hp⟩ => ⟨⟨h, by omega⟩, hp⟩⟩
-      have hSm : (CompactE6.e6Roots.filter fun α => ¬ e6ToU α 4 + e6ToU α 5 = 0).filter (fun α => ¬ 0 < e6ToU α 4 + e6ToU α 5) = Lm.toFinset := by
-        ext α; simp only [CompactE6.e6Roots, Lm, Finset.mem_filter, List.mem_toFinset, List.mem_filter, decide_eq_true_eq]; exact ⟨fun ⟨⟨h, hne⟩, hnp⟩ => ⟨h, by omega⟩, fun ⟨h, hn⟩ => ⟨⟨h, by omega⟩, by omega⟩⟩
+      rw [← Finset.sum_filter_add_sum_filter_not E6.e6Roots (fun α => e6ToU α 4 + e6ToU α 5 = 0),
+        ← Finset.sum_filter_add_sum_filter_not (E6.e6Roots.filter fun α => ¬ e6ToU α 4 + e6ToU α 5 = 0) (fun α => 0 < e6ToU α 4 + e6ToU α 5)]
+      have hS0 : E6.e6Roots.filter (fun α => e6ToU α 4 + e6ToU α 5 = 0) = L0.toFinset := by ext α; simp [E6.e6Roots, L0]
+      have hSp : (E6.e6Roots.filter fun α => ¬ e6ToU α 4 + e6ToU α 5 = 0).filter (fun α => 0 < e6ToU α 4 + e6ToU α 5) = Lp.toFinset := by
+        ext α; simp only [E6.e6Roots, Lp, Finset.mem_filter, List.mem_toFinset, List.mem_filter, decide_eq_true_eq]; exact ⟨fun ⟨⟨h, _⟩, hp⟩ => ⟨h, hp⟩, fun ⟨h, hp⟩ => ⟨⟨h, by omega⟩, hp⟩⟩
+      have hSm : (E6.e6Roots.filter fun α => ¬ e6ToU α 4 + e6ToU α 5 = 0).filter (fun α => ¬ 0 < e6ToU α 4 + e6ToU α 5) = Lm.toFinset := by
+        ext α; simp only [E6.e6Roots, Lm, Finset.mem_filter, List.mem_toFinset, List.mem_filter, decide_eq_true_eq]; exact ⟨fun ⟨⟨h, hne⟩, hnp⟩ => ⟨h, by omega⟩, fun ⟨h, hn⟩ => ⟨⟨h, by omega⟩, by omega⟩⟩
       rw [hS0, hSp, hSm, hL0, hLp, hLm]; ring
     unfold e6Char78 f4Char52 f4Char26; rw [hsum]; ring
   exact ⟨htor, h27, h27b, h78⟩
@@ -459,7 +459,7 @@ theorem e6_to_spin10_u1_char_branching (θ : Fin 5 → ℝ) (φ : ℝ) :
     rw [(e6_fundamental_chars_and_tensor_ring _).1.2.1, ← e6Torus_angle_trace_eq_e6Char27, ← e6TorusAngle, htor]
   have h78 : e6WeylChar ![0, 1, 0, 0, 0, 0] (e6Spin10U1Angle θ φ) =
       1 + spin10AdjChar θ + phaseC (-3 * φ) * spin10SpinorChar θ + phaseC (3 * φ) * star (spin10SpinorChar θ) := by
-    rw [(e6_fundamental_chars_and_tensor_ring _).1.2.2.2, e6Char78, CompactE6.e6Roots, List.sum_toFinset _ e6RootsList_nodup]
+    rw [(e6_fundamental_chars_and_tensor_ring _).1.2.2.2, e6Char78, E6.e6Roots, List.sum_toFinset _ e6RootsList_nodup]
     have htc (c : Fin 6 → ℤ) : torusChar 6 c (e6Spin10U1Angle θ φ) =
         phaseC (((e6ToU c 0 : ℝ) * θ 0 + (e6ToU c 1 : ℝ) * θ 1 + (e6ToU c 2 : ℝ) * θ 2 +
           (e6ToU c 3 : ℝ) * θ 3 - (e6ToU c 4 : ℝ) * θ 4 + (e6ToU c 5 : ℝ) * (2 * φ)) / 2) := by

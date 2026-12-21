@@ -23,7 +23,7 @@ Provides the polymorphic Schur and Haar–Schur layer for compact connected matr
 namespace EverythingIsALie.CompactLie.LieGeneralHaar
 
 open scoped Matrix BigOperators
-open LieAlgebra LieModule Module MeasureTheory EverythingIsALie.Lie
+open LieAlgebra LieModule Module MeasureTheory
 noncomputable section
 
 /-! ### 1. Restricted Unitary Subrepresentations, Differentiation, and Complex Schur's Lemma -/

@@ -34,7 +34,7 @@ import EverythingIsALie.Topology.DiracEta.RP4PinPlusDiracEtaZ16
 
 noncomputable section
 namespace EverythingIsALie.Topology.RP2PinMinusDiracEta
-open Complex Real Filter Topology Matrix MvPolynomial BigOperators
+open Complex Real Filter _root_.Topology Matrix MvPolynomial BigOperators
 
 /-! ## Part 1: Explicit 3D Euclidean `Cl(3)` Pauli Matrices & Quaternionic Kramers Structure -/
 

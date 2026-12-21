@@ -22,7 +22,7 @@ Proves the exact 1D quadratic Gauss sum evaluation for every even integer modulu
 namespace EverythingIsALie.TQFT.SU2LevelK
 
 open scoped BigOperators
-open Complex Real Filter Topology
+open Complex Real Filter _root_.Topology
 open EverythingIsALie.Topology.VanDerBlij
 
 private lemma ofReal_mul_cpow {r : ℝ} (hr : 0 < r) {z : ℂ} (hz : z ≠ 0) (w : ℂ) :

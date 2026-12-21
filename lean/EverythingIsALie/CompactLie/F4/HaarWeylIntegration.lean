@@ -104,7 +104,7 @@ theorem continuous_f4Torus : Continuous f4Torus := by
 theorem f4Torus_periodic (θ : Fin 4 → ℝ) (k : Fin 4 → ℤ) :
     f4Torus (fun i => θ i + 2 * Real.pi * (k i : ℝ)) = f4Torus θ := by
   rw [f4Torus_eq_iff_f4Exp_eq]; funext i
-  simp only [CompactF4Chars.f4Exp, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat,
+  simp only [F4Chars.f4Exp, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat,
     Complex.ofReal_intCast, add_mul, Complex.exp_add,
     show 2 * (Real.pi : ℂ) * (k i : ℂ) * Complex.I = (k i : ℂ) * (2 * Real.pi * Complex.I) by ring,
     Complex.exp_int_mul_two_pi_mul_I, mul_one]

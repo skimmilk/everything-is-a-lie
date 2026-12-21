@@ -33,7 +33,7 @@ principles:
 
 namespace EverythingIsALie.GeneralizedSymmetries.DijkgraafWitten
 
-open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT EverythingIsALie.TQFT.EvenAbelianTQFT
+open EverythingIsALie.TQFT.AbelianTQFT EverythingIsALie.TQFT.EvenAbelianTQFT
 open scoped Matrix
 
 /-! ### 1. Group 2- and 3-Cohomology, Slant Product, and Commutator Bicharacter -/

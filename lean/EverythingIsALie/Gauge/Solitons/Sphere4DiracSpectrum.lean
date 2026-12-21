@@ -39,7 +39,7 @@ namespace EverythingIsALie.Gauge.Sphere4Dirac
 open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix
-open EverythingIsALie.Lie EverythingIsALie.Topology.RP4PinPlusDiracEta
+open EverythingIsALie.Topology.RP4PinPlusDiracEta
 open EverythingIsALie.Gauge.BPSTInstanton4D EverythingIsALie.Gauge.WeylDirac4D
 open EverythingIsALie.Gauge.BPSTZeroMode4D
 

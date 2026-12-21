@@ -19,7 +19,9 @@ non-triviality `0 < ‖ψ₀(f₀) Ω‖`, and rules out `PureOpSpacelikeComm` d
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex Matrix MeasureTheory Filter Topology
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open Matrix MeasureTheory Filter Topology
+open _root_.Complex hiding eta
 open scoped Matrix InnerProductSpace ENNReal
 
 noncomputable section

@@ -32,6 +32,7 @@ open EverythingIsALie.Lie.Anomalies
 open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
+open EverythingIsALie.CompactLie
 open MeasureTheory EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.LatticeGauge.SU2Temporal EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2

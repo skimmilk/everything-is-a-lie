@@ -29,7 +29,9 @@ import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex Matrix MeasureTheory
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner
+open Matrix MeasureTheory
+open _root_.Complex hiding eta
 open scoped Matrix InnerProductSpace
 
 noncomputable section

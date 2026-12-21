@@ -272,9 +272,9 @@ theorem e7_ad_sq_trace_cartan (ψ : Fin 7 → ℝ) :
       show ∀ (x y : ℝ), (starRingEnd ℂ ((x : ℂ) * Complex.I) * ((y : ℂ) * Complex.I)).re = x * y from fun x y => by simp [Complex.conj_I]]
     ring
   rw [hIn]; simp only [Fin.sum_univ_three, ωW]
-  have ha0 : e7CartanA ψ 0 + e7CartanA ψ 1 + e7CartanA ψ 2 = 0 := CompactE6GUT.e6TriA_sum _
-  have hb0 : e7CartanB ψ 0 + e7CartanB ψ 1 + e7CartanB ψ 2 = 0 := CompactE6GUT.e6TriB_sum _
-  have hc0 : e7CartanC ψ 0 + e7CartanC ψ 1 + e7CartanC ψ 2 = 0 := CompactE6GUT.e6TriC_sum _
+  have ha0 : e7CartanA ψ 0 + e7CartanA ψ 1 + e7CartanA ψ 2 = 0 := E6GUT.e6TriA_sum _
+  have hb0 : e7CartanB ψ 0 + e7CartanB ψ 1 + e7CartanB ψ 2 = 0 := E6GUT.e6TriB_sum _
+  have hc0 : e7CartanC ψ 0 + e7CartanC ψ 1 + e7CartanC ψ 2 = 0 := E6GUT.e6TriC_sum _
   let sa := e7CartanA ψ 0 + e7CartanA ψ 1 + e7CartanA ψ 2
   let sb := e7CartanB ψ 0 + e7CartanB ψ 1 + e7CartanB ψ 2
   let sc := e7CartanC ψ 0 + e7CartanC ψ 1 + e7CartanC ψ 2
@@ -343,7 +343,7 @@ theorem compact_e7_nonvacuity :
   refine ⟨fun k => by rw [e7SimpleRootPair, e7CartanR_mulVec_rho]; norm_num, ?_⟩
   rw [e7RegCartan, e7_ad_sq_trace_cartan, e7CartanR_mulVec_rho]
   simp only [e7RhoAngle, e7GramR, dotProduct, Pi.smul_apply, Matrix.mulVec, Matrix.map_apply, Fin.sum_univ_seven, smul_eq_mul]
-  simp [CompactE7.e7Gram]; norm_num
+  simp [E7.e7Gram]; norm_num
 
 end
 end EverythingIsALie.CompactLie.E7Lie

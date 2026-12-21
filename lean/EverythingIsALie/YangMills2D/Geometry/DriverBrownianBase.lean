@@ -39,7 +39,7 @@ open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
-open EverythingIsALie.YangMills2D.SU2 MeasureTheory Filter Topology
+open EverythingIsALie.YangMills2D.SU2 MeasureTheory Filter _root_.Topology
 noncomputable section
 
 /-! ### 1. Exact Markov Transition Kernel and Feller Semigroup on `SU(2)` -/
@@ -60,7 +60,7 @@ theorem su2TransitionKernel_pos {t : ℝ} (ht : 0 < t) (U V : CompactSU 2) :
 theorem su2TransitionKernel_symm (t : ℝ) (U V : CompactSU 2) :
     su2TransitionKernel t U V = su2TransitionKernel t V U := by
   unfold su2TransitionKernel
-  rw [← YangMills2DHolonomyMeasure.heatKernel_inv t (U⁻¹ * V)]
+  rw [← HolonomyMeasure.heatKernel_inv t (U⁻¹ * V)]
   congr 1; group
 
 theorem integral_su2TransitionKernel {t : ℝ} (ht : 0 < t) (U : CompactSU 2) :
@@ -82,7 +82,7 @@ theorem integral_su2TransitionKernel_comp {t₁ t₂ : ℝ} (ht₁ : 0 < t₁) (
   rw [← integral_su2_inv (fun V => heatKernel t₁ (U⁻¹ * V) * heatKernel t₂ (V⁻¹ * W)) hcont]
   have hrew : (fun V : CompactSU 2 => heatKernel t₁ (U⁻¹ * V⁻¹) * heatKernel t₂ (V⁻¹⁻¹ * W)) =
       fun V => heatKernel t₁ (U⁻¹ * V⁻¹) * heatKernel t₂ (V * W) := funext fun V => by rw [inv_inv]
-  rw [hrew, YangMills2DHolonomyMeasure.integral_heatKernel_chord ht₁ ht₂ U⁻¹ W]
+  rw [hrew, HolonomyMeasure.integral_heatKernel_chord ht₁ ht₂ U⁻¹ W]
 
 /-- Left-invariant shift representation of `su2MarkovOp` for `t > 0`:
 `(P_t f)(U) = ∫ W, K_t(W) f(U W) dμ(W)`. -/
@@ -252,7 +252,7 @@ theorem su2MarkovOp_char {t : ℝ} (ht : 0 ≤ t) (n : ℕ) (U : CompactSU 2) :
   rcases ht.eq_or_lt with rfl | ht_pos
   · simp [su2MarkovOp]
   · rw [su2MarkovOp_eq_integral_shift ht_pos,
-      YangMills2DHolonomyMeasure.integral_heatKernel_mul_char_shift ht_pos n U]
+      HolonomyMeasure.integral_heatKernel_mul_char_shift ht_pos n U]
 
 /-- **Exact Infinitesimal Generator on Irreducible Characters:**
 the right derivative at `t = 0⁺` of `t ↦ (P_t χ_n)(U)` is `-su2Casimir n * χ_n(U)`. -/

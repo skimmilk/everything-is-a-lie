@@ -107,22 +107,22 @@ lemma isE8Vec_add_iff (α β : E8Root) : isE8Vec (α.1 + β.1) ↔ rootDot α β
 
 /-! ### 2. Upper-Triangular Bilinear Form `e8Bilin` and Chevalley 2-Cocycle `e8EpsZ` -/
 
-def e8BilinMat : Matrix (Fin 8) (Fin 8) ℤ := Matrix.of fun i j => if i = j then 1 else if i < j then CompactE8.e8Cartan i j else 0
+def e8BilinMat : Matrix (Fin 8) (Fin 8) ℤ := Matrix.of fun i j => if i = j then 1 else if i < j then E8.e8Cartan i j else 0
 def e8Bilin (a b : Fin 8 → ℤ) : ℤ := a ⬝ᵥ (e8BilinMat *ᵥ b)
 def e8EpsZ (a b : Fin 8 → ℤ) : ℤ := if e8Bilin a b % 2 = 0 then 1 else -1
 
-private lemma e8BilinMat_add_transpose : e8BilinMat + e8BilinMatᵀ = CompactE8.e8Cartan := by decide
-private lemma dotZ_simpleVec_eq_cartan (i j : Fin 8) : dotZ (e8SimpleVec i) (e8SimpleVec j) = 4 * CompactE8.e8Cartan i j := by fin_cases i <;> fin_cases j <;> decide
-lemma e8Bilin_symm (a b : Fin 8 → ℤ) : e8Bilin a b + e8Bilin b a = a ⬝ᵥ (CompactE8.e8Cartan *ᵥ b) := by
+private lemma e8BilinMat_add_transpose : e8BilinMat + e8BilinMatᵀ = E8.e8Cartan := by decide
+private lemma dotZ_simpleVec_eq_cartan (i j : Fin 8) : dotZ (e8SimpleVec i) (e8SimpleVec j) = 4 * E8.e8Cartan i j := by fin_cases i <;> fin_cases j <;> decide
+lemma e8Bilin_symm (a b : Fin 8 → ℤ) : e8Bilin a b + e8Bilin b a = a ⬝ᵥ (E8.e8Cartan *ᵥ b) := by
   have hba : e8Bilin b a = a ⬝ᵥ (e8BilinMatᵀ *ᵥ b) := by rw [e8Bilin, dotProduct_comm, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose, dotProduct_comm]
   rw [hba, e8Bilin, ← dotProduct_add, ← Matrix.add_mulVec, e8BilinMat_add_transpose]
 
-lemma e8CoordsZ_cartan_dot (α β : E8Root) : e8CoordsZ α.1 ⬝ᵥ (CompactE8.e8Cartan *ᵥ e8CoordsZ β.1) = rootDot α β := by
-  have h4 : 4 * (e8CoordsZ α.1 ⬝ᵥ (CompactE8.e8Cartan *ᵥ e8CoordsZ β.1)) = dotZ α.1 β.1 := by
+lemma e8CoordsZ_cartan_dot (α β : E8Root) : e8CoordsZ α.1 ⬝ᵥ (E8.e8Cartan *ᵥ e8CoordsZ β.1) = rootDot α β := by
+  have h4 : 4 * (e8CoordsZ α.1 ⬝ᵥ (E8.e8Cartan *ᵥ e8CoordsZ β.1)) = dotZ α.1 β.1 := by
     conv_rhs => rw [e8_decomp_Z α.2.1, e8_decomp_Z β.2.1]
     simp only [dotZ, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul, Finset.mul_sum]
-    calc 4 * (e8CoordsZ α.1 ⬝ᵥ (CompactE8.e8Cartan *ᵥ e8CoordsZ β.1))
-        = ∑ i : Fin 8, ∑ j : Fin 8, e8CoordsZ α.1 i * (e8CoordsZ β.1 j * (4 * CompactE8.e8Cartan i j)) := by
+    calc 4 * (e8CoordsZ α.1 ⬝ᵥ (E8.e8Cartan *ᵥ e8CoordsZ β.1))
+        = ∑ i : Fin 8, ∑ j : Fin 8, e8CoordsZ α.1 i * (e8CoordsZ β.1 j * (4 * E8.e8Cartan i j)) := by
             simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
       _ = ∑ i : Fin 8, ∑ j : Fin 8, ∑ t : Fin 8, (e8CoordsZ α.1 i * e8SimpleVec i t) * (e8CoordsZ β.1 j * e8SimpleVec j t) :=
             Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by

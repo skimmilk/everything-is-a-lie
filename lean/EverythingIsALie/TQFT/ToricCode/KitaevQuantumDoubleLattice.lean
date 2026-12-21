@@ -35,7 +35,6 @@ Builds on `KitaevQuantumDoubleBase.lean` to prove:
 namespace EverythingIsALie.TQFT.QuantumDoubleLattice
 open EverythingIsALie.GeneralizedSymmetries
 
-open EverythingIsALie.Gauge
 
 private lemma zmod_one_ne_zero {L : ℕ} [NeZero L] (hL : 2 ≤ L) : (1 : ZMod L) ≠ 0 := by
   have : Fact (1 < L) := ⟨by omega⟩; exact one_ne_zero

@@ -21,6 +21,7 @@ For every dominant weight `(a, b) : ℕ × ℕ` of `CompactSp 2`:
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie
 open EverythingIsALie.Lie.Representations
 open EverythingIsALie.Lie.Anomalies
 open EverythingIsALie.Lie.Algebras

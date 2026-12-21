@@ -30,7 +30,7 @@ open EverythingIsALie.Spacetime.Wigner
 open scoped Matrix BigOperators TensorProduct DirectSum
 open LieAlgebra EverythingIsALie.Lie.SU2SpinRepBridge EverythingIsALie.Lie.HighestWeight
 open EverythingIsALie.Lie.HighestWeightAnomaly EverythingIsALie.Gauge.CertifiedReductive
-open EverythingIsALie.Spacetime (SpinRep spinJ1 spinJ2 spinJ3 spinJPlus spinJMinus spinJ3_single)
+open EverythingIsALie.Spacetime.Wigner (SpinRep spinJ1 spinJ2 spinJ3 spinJPlus spinJMinus spinJ3_single)
 attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 

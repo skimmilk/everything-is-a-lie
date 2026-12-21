@@ -166,7 +166,7 @@ lemma e8Height_refl_smul (i : Fin 8) (c : Fin 8 → ℤ) : e8Height (e8Refl i �
 /-- Every positive `E₈` root has strictly positive height (purely algebraic from `e8_root_partition_and_positivity`). -/
 lemma e8_posRoots_height_pos : ∀ α ∈ e8PosRoots, 0 < e8Height α := fun α hα => by
   have hge := e8_root_partition_and_positivity.2.2.2.2.2.2.1 α hα
-  have hmem : α ∈ CompactE8.e8Roots := by
+  have hmem : α ∈ E8.e8Roots := by
     rw [← e8_root_partition_and_positivity.2.2.2.2.1]; exact Finset.mem_union_left _ hα
   have hnorm : α ⬝ᵥ (e8Gram *ᵥ α) = 2 := (e8_mem_roots_of_norm2 α).mpr hmem
   have hne : e8Gram *ᵥ α ≠ 0 := fun h0 => by rw [h0, dotProduct_zero] at hnorm; norm_num at hnorm
@@ -188,7 +188,7 @@ lemma e8Refl_posRoots (i : Fin 8) :
     rw [e8Refl_mulVec, hdiag]; ext j; simp; ring
   have hrho : e8Refl i • e8Rho = e8Rho - e8SimpleRoot i := by
     rw [e8Refl_mulVec, hrhoi, one_smul]
-  have hroot_mem : e8SimpleRoot i ∈ CompactE8.e8Roots :=
+  have hroot_mem : e8SimpleRoot i ∈ E8.e8Roots :=
     (e8_mem_roots_of_norm2 _).mp (by rw [e8Gram_mulVec_simpleRoot, dotProduct_single, mul_one, hdiag])
   have hpos_mem : e8SimpleRoot i ∈ e8PosRoots := by
     rw [← e8_root_partition_and_positivity.2.2.2.2.1] at hroot_mem
@@ -197,9 +197,9 @@ lemma e8Refl_posRoots (i : Fin 8) :
     · have hle := e8_root_partition_and_positivity.2.2.2.2.2.2.2 _ hn i
       rw [e8Gram_mulVec_simpleRoot, Pi.single_eq_same] at hle; omega
   refine ⟨hself, hrho, hpos_mem, fun α hα hne => ?_⟩
-  have hα_root : α ∈ CompactE8.e8Roots := by
+  have hα_root : α ∈ E8.e8Roots := by
     rw [← e8_root_partition_and_positivity.2.2.2.2.1]; exact Finset.mem_union_left _ hα
-  have hr_root : e8Refl i • α ∈ CompactE8.e8Roots := e8Weyl_mem_roots (e8Refl i) hα_root
+  have hr_root : e8Refl i • α ∈ E8.e8Roots := e8Weyl_mem_roots (e8Refl i) hα_root
   rw [← e8_root_partition_and_positivity.2.2.2.2.1] at hr_root
   rcases Finset.mem_union.mp hr_root with hp | hn
   · exact hp

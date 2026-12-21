@@ -494,7 +494,7 @@ theorem e8_character_density_sanity :
     exact hne (Complex.ofReal_injective heq)
   have href : e8WeylAngleAct (e8Refl 0) ![0, 0, 1, 0, 0, 0, 0, 0] = ![1, 0, 1, 0, 0, 0, 0, 0] := by
     rw [e8WeylAngleAct, e8Refl_inv']; funext i; fin_cases i <;>
-      simp [e8Refl, e8ReflMat, CompactE8.e8Cartan, Matrix.mulVec, dotProduct, Fin.sum_univ_eight]
+      simp [e8Refl, e8ReflMat, E8.e8Cartan, Matrix.mulVec, dotProduct, Fin.sum_univ_eight]
   exact ⟨hreg, hsing, ⟨hg0, hgSO, hgE6, hsep _ _ (by rw [hg0, hgSO]; norm_num),
     hsep _ _ (by rw [hg0, hgE6]; norm_num), hsep _ _ (by rw [hgSO, hgE6]; norm_num)⟩,
     e8Refl 0, href, fun lam => by rw [← href, (e8WeylChar_props lam).2.2.2.1]⟩

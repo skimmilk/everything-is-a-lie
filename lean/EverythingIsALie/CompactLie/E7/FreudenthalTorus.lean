@@ -19,7 +19,7 @@ Builds on `CompactE7FreudenthalBase` to construct:
    and `e7FlipJ * e6ToE7 g * e7FlipJ⁻¹ = e6ToE7 (e6ChargeConj g)` — realizing the outer
    charge conjugation of `E₆` as an inner Weyl element inside `E₇`.
 3. Concrete rank-7 maximal torus `e7Torus : ℝ → ℝ → ℝ → (Fin 4 → ℝ) → CompactE7` (`det = 1`)
-   matching `CompactE7.e7Char56` identically via an explicit invertible linear angle bijection
+   matching `E7.e7Char56` identically via an explicit invertible linear angle bijection
    `e7TorusToAngle` / `e7AngleToTorus`.
 -/
 
@@ -362,7 +362,7 @@ theorem e7FlipJ_conj_e6 (g : CompactE6) : e7FlipJ * e6ToE7 g * e7FlipJ⁻¹ = e6
       toFreud56_blockFreud56_mulVec, toFreud56_e7FlipJMat_mulVec, e6ChargeConj_involutive]
     simp [Matrix.mulVec_neg]
 
-/-! ### 3. Concrete Rank-7 Maximal Torus `e7Torus` Matching `CompactE7.e7Char56` -/
+/-! ### 3. Concrete Rank-7 Maximal Torus `e7Torus` Matching `E7.e7Char56` -/
 
 /-- Concrete rank-7 maximal torus `e7Torus : ℝ → ℝ → ℝ → (Fin 4 → ℝ) → CompactE7` (`U(1) × T⁶_{E₆} ⊂ CompactE7`). -/
 def e7Torus (s α₁ α₂ : ℝ) (θ : Fin 4 → ℝ) : CompactE7 := u1ToE7 s * e6ToE7 (e6Torus α₁ α₂ θ)
@@ -396,7 +396,7 @@ theorem e7Torus_trace_56 (s α₁ α₂ : ℝ) (θ : Fin 4 → ℝ) :
   rw [u1E7Mat, blockFreud56_mul, blockFreud56_trace, mul_one, mul_one, Matrix.smul_mul, Matrix.one_mul,
     Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul]
 
-/-- Explicit invertible linear bijection between `(s, α₁, α₂, θ)` and the 7 `CompactE7.e7Char56` angles `ψ`. -/
+/-- Explicit invertible linear bijection between `(s, α₁, α₂, θ)` and the 7 `E7.e7Char56` angles `ψ`. -/
 def e7TorusToAngle (s α₁ α₂ : ℝ) (θ : Fin 4 → ℝ) : Fin 7 → ℝ :=
   let φ := e6TorusToAngle α₁ α₂ θ
   ![φ 0 - 2 * s, φ 1 - 3 * s, φ 2 - 4 * s, φ 3 - 6 * s, φ 4 - 5 * s, φ 5 - 4 * s, -3 * s]
@@ -421,7 +421,7 @@ private lemma torusChar_e7TorusToAngle (w : Fin 7 → ℤ) (s α₁ α₂ : ℝ)
   simp only [e7TorusToAngle, e7ChargeQ, e7Proj6, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   push_cast; ring
 
-/-- **Exact Character Match (`56`):** the trace of `e7Torus s α₁ α₂ θ` matches `CompactE7.e7Char56` identically. -/
+/-- **Exact Character Match (`56`):** the trace of `e7Torus s α₁ α₂ θ` matches `E7.e7Char56` identically. -/
 theorem e7Torus_trace_eq_e7Char56 (s α₁ α₂ : ℝ) (θ : Fin 4 → ℝ) :
     (e7Torus s α₁ α₂ θ).1.1.trace = e7Char56 (e7TorusToAngle s α₁ α₂ θ) := by
   have hlmul (c : ℂ) (L : List ℂ) : c * L.sum = (L.map (c * ·)).sum := by
@@ -438,23 +438,23 @@ theorem e7Torus_trace_eq_e7Char56 (s α₁ α₂ : ℝ) (θ : Fin 4 → ℝ) :
     rw [torusChar_e7TorusToAngle, show e7ChargeQ (-e7Omega6) = -3 by decide,
       show e7Proj6 (-e7Omega6) = 0 by decide, show torusChar 6 0 (e6TorusToAngle α₁ α₂ θ) = 1 by simp [torusChar]]
     push_cast; simp
-  have h27 : (CompactE6.e6Weights27List.map ((fun μ => torusChar 7 μ (e7TorusToAngle s α₁ α₂ θ)) ∘ fun x => e7FromE6Q x (-1))).sum =
-      phaseC s * CompactE6.e6Char27 (e6TorusToAngle α₁ α₂ θ) := by
-    rw [CompactE6.e6Char27, CompactE6.e6Weights27, List.sum_toFinset _ CompactE6.e6Weights27List_nodup, hlmul, List.map_map]
+  have h27 : (E6.e6Weights27List.map ((fun μ => torusChar 7 μ (e7TorusToAngle s α₁ α₂ θ)) ∘ fun x => e7FromE6Q x (-1))).sum =
+      phaseC s * E6.e6Char27 (e6TorusToAngle α₁ α₂ θ) := by
+    rw [E6.e6Char27, E6.e6Weights27, List.sum_toFinset _ E6.e6Weights27List_nodup, hlmul, List.map_map]
     congr 1; refine List.map_congr_left fun x hx => ?_
     simp only [Function.comp_apply]
     rw [torusChar_e7TorusToAngle, e7Proj6_e7FromE6Q,
-      e7ChargeQ_e7FromE6Q (by rw [(CompactE6.e6Weights27_props x (List.mem_toFinset.mpr hx)).2]; decide)]
+      e7ChargeQ_e7FromE6Q (by rw [(E6.e6Weights27_props x (List.mem_toFinset.mpr hx)).2]; decide)]
     push_cast; simp
-  have h27bar : (CompactE6.e6Weights27List.map ((fun μ => torusChar 7 μ (e7TorusToAngle s α₁ α₂ θ)) ∘ fun x => e7FromE6Q (-x) 1)).sum =
-      phaseC (-s) * CompactE6.e6Char27Bar (e6TorusToAngle α₁ α₂ θ) := by
-    rw [show CompactE6.e6Char27Bar (e6TorusToAngle α₁ α₂ θ) = star (CompactE6.e6Char27 (e6TorusToAngle α₁ α₂ θ)) from
-        ((CompactE6.e6_chargeConj_outer_aut.2.2.2.2.2.2 _).2.1).symm,
-      CompactE6.e6Char27, CompactE6.e6Weights27, List.sum_toFinset _ CompactE6.e6Weights27List_nodup, hlstar, hlmul, List.map_map, List.map_map]
+  have h27bar : (E6.e6Weights27List.map ((fun μ => torusChar 7 μ (e7TorusToAngle s α₁ α₂ θ)) ∘ fun x => e7FromE6Q (-x) 1)).sum =
+      phaseC (-s) * E6.e6Char27Bar (e6TorusToAngle α₁ α₂ θ) := by
+    rw [show E6.e6Char27Bar (e6TorusToAngle α₁ α₂ θ) = star (E6.e6Char27 (e6TorusToAngle α₁ α₂ θ)) from
+        ((E6.e6_chargeConj_outer_aut.2.2.2.2.2.2 _).2.1).symm,
+      E6.e6Char27, E6.e6Weights27, List.sum_toFinset _ E6.e6Weights27List_nodup, hlstar, hlmul, List.map_map, List.map_map]
     congr 1; refine List.map_congr_left fun x hx => ?_
     simp only [Function.comp_apply]
     rw [torusChar_e7TorusToAngle, e7Proj6_e7FromE6Q,
-      e7ChargeQ_e7FromE6Q (by rw [map_neg, (CompactE6.e6Weights27_props x (List.mem_toFinset.mpr hx)).2]; decide),
+      e7ChargeQ_e7FromE6Q (by rw [map_neg, (E6.e6Weights27_props x (List.mem_toFinset.mpr hx)).2]; decide),
       star_torusChar]
     push_cast; simp
   rw [hω, hmω, h27, h27bar, e7Torus_trace_56, e6Torus_trace_eq_e6Char27, e6Torus_chargeConj_trace_eq_e6Char27Bar]

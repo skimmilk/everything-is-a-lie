@@ -28,7 +28,7 @@ open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory LieAlgebra LieModule Module RootPairing
-open EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
+open EverythingIsALie.CompactLie EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.WeylDimension
 open EverythingIsALie.Lie.ComplexWeylCharacterTheorem EverythingIsALie.Lie.SUNRepBridge
 open EverythingIsALie.Lie.UniversalSUNCubicAnomalyBridge

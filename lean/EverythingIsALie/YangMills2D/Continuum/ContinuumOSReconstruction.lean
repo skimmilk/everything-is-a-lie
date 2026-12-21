@@ -46,7 +46,7 @@ open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.U1ThetaVacuum
-open MeasureTheory Filter Topology
+open MeasureTheory Filter _root_.Topology
 
 noncomputable section
 

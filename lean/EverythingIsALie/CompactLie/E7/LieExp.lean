@@ -486,11 +486,11 @@ theorem e7Exp_ofCartan_eq_torus (ψ : Fin 7 → ℝ) (t : ℝ) :
       change albertToTri (triEndMat (su3CubedTri tSU.1 tSU.2.1 tSU.2.2) *ᵥ X) = _
       rw [triEndMat_mulVec _ (su3CubedTri_add _ _ _) (su3CubedTri_smul _ _ _), albertToTri_triToAlbert]
       refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> (ext i j; simp only [tSU, su3CubedTri, su3Diag, Matrix.diagonal_conjTranspose, Matrix.mul_diagonal, Matrix.diagonal_mul, Pi.star_apply, ← phaseC_neg, Matrix.of_apply, Pi.smul_apply, smul_eq_mul]; rw [mul_right_comm, ← phaseC_add]; congr 1; congr 1; ring)
-    have hE6c_act (Y : Vec27C) : albertToTri ((CompactE6Group.e6ChargeConj (su3CubedToE6 tSU)).1.1 *ᵥ Y) =
+    have hE6c_act (Y : Vec27C) : albertToTri ((E6Group.e6ChargeConj (su3CubedToE6 tSU)).1.1 *ᵥ Y) =
         (Matrix.of fun i j => phaseC (s * (b i - a j)) * (albertToTri Y).1 i j,
          Matrix.of fun i j => phaseC (s * (a i - c j)) * (albertToTri Y).2.1 i j,
          Matrix.of fun i j => phaseC (s * (c i - b j)) * (albertToTri Y).2.2 i j) := by
-      have hcc : (CompactE6Group.e6ChargeConj (su3CubedToE6 tSU)).1.1 *ᵥ Y = vecConj ((su3CubedToE6 tSU).1.1 *ᵥ vecConj Y) := by
+      have hcc : (E6Group.e6ChargeConj (su3CubedToE6 tSU)).1.1 *ᵥ Y = vecConj ((su3CubedToE6 tSU).1.1 *ᵥ vecConj Y) := by
         funext i; simp only [vecConj, Matrix.mulVec, dotProduct, star_sum, star_mul', star_star]
         exact Finset.sum_congr rfl fun j _ => rfl
       rw [hcc, albertToTri_vecConj, hE6_act, albertToTri_vecConj]

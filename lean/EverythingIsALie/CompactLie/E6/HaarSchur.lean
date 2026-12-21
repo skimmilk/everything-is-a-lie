@@ -170,14 +170,14 @@ theorem e6GroupIrrep_torusAngle_eq (lam : Fin 6 → ℕ) (θ : Fin 6 → ℝ) :
 /-- **Exact Torus Character Match:** `e6GroupIrrepChar lam (e6TorusAngle θ) = e6WeylChar lam θ`
 for EVERY dominant weight `lam : Fin 6 → ℕ` and torus angle `θ : Fin 6 → ℝ`. -/
 theorem e6GroupIrrepChar_torus (lam : Fin 6 → ℕ) (θ : Fin 6 → ℝ) :
-    e6GroupIrrepChar lam (e6TorusAngle θ) = CompactE6Chars.e6WeylChar lam θ :=
-  CompactE6Chars.eq_of_e6WeylDenom_mul_eq
+    e6GroupIrrepChar lam (e6TorusAngle θ) = E6Chars.e6WeylChar lam θ :=
+  E6Chars.eq_of_e6WeylDenom_mul_eq
     ((continuous_e6GroupIrrepChar lam).comp continuous_e6TorusAngle)
-    (CompactE6Chars.e6WeylChar_props lam).1
+    (E6Chars.e6WeylChar_props lam).1
     (fun φ => by
-      change e6WeylDenom φ * e6GroupIrrepChar lam (e6TorusAngle φ) = e6WeylDenom φ * CompactE6Chars.e6WeylChar lam φ
+      change e6WeylDenom φ * e6GroupIrrepChar lam (e6TorusAngle φ) = e6WeylDenom φ * E6Chars.e6WeylChar lam φ
       rw [mul_comm (e6WeylDenom φ), e6GroupIrrepChar, e6GroupIrrep_torusAngle_eq, e6IrrepSpace_torus_char,
-        mul_comm (e6WeylDenom φ), (CompactE6Chars.e6WeylChar_props lam).2.2.2.2.2 φ]; rfl) θ
+        mul_comm (e6WeylDenom φ), (E6Chars.e6WeylChar_props lam).2.2.2.2.2 φ]; rfl) θ
 
 /-- Unitarity implies `χ_lam(g⁻¹) = star (χ_lam(g))` for every `g : CompactE6`. -/
 theorem e6GroupIrrepChar_inv (lam : Fin 6 → ℕ) (g : CompactE6) :
@@ -199,16 +199,16 @@ theorem e6GroupIrrepChar_zero (g : CompactE6) : e6GroupIrrepChar 0 g = 1 := by
   obtain ⟨h, θ, hconj⟩ := compactE6_maximal_torus_conjugacy g
   rw [← e6GroupIrrepChar_conj 0 h g, hconj, e6GroupIrrepChar_torus]
   have h0 : (0 : Fin 6 → ℕ) = ![0, 0, 0, 0, 0, 0] := funext fun i => by fin_cases i <;> rfl
-  rw [h0]; exact CompactE6Chars.e6WeylChar_triv θ
+  rw [h0]; exact E6Chars.e6WeylChar_triv θ
 
 /-- **Exact Charge Conjugation on `CompactE6`:** `χ_{lam̄}(g) = star (χ_lam(g))` for every
 `lam : Fin 6 → ℕ` and `g : CompactE6` (distinguishing complex irreps such as `27` vs `27̄`). -/
 theorem e6GroupIrrepChar_conjWt (lam : Fin 6 → ℕ) (g : CompactE6) :
-    e6GroupIrrepChar (CompactE6Chars.e6ConjWt lam) g = star (e6GroupIrrepChar lam g) := by
+    e6GroupIrrepChar (E6Chars.e6ConjWt lam) g = star (e6GroupIrrepChar lam g) := by
   obtain ⟨h, θ, hconj⟩ := compactE6_maximal_torus_conjugacy g
-  rw [← e6GroupIrrepChar_conj (CompactE6Chars.e6ConjWt lam) h g, ← e6GroupIrrepChar_conj lam h g,
+  rw [← e6GroupIrrepChar_conj (E6Chars.e6ConjWt lam) h g, ← e6GroupIrrepChar_conj lam h g,
     hconj, e6GroupIrrepChar_torus, e6GroupIrrepChar_torus]
-  exact (CompactE6Chars.e6WeylChar_props lam).2.2.2.1 θ
+  exact (E6Chars.e6WeylChar_props lam).2.2.2.1 θ
 
 /-- **Exact `ℤ₃`-Center Triality Eigenvalue on `CompactE6`:**
 `χ_lam(e6CenterGen * g) = ω^{triality(lam)} * χ_lam(g)` for all `lam : Fin 6 → ℕ` and `g : CompactE6`. -/
@@ -219,8 +219,8 @@ theorem e6GroupIrrepChar_center_mul (lam : Fin 6 → ℕ) (g : CompactE6) :
   have hcent : h * (e6CenterGen * g) * h⁻¹ = e6CenterGen * (h * g * h⁻¹) := by
     rw [← mul_assoc, Subgroup.mem_center_iff.mp e6CenterGen_mem_center h]; group
   rw [← e6GroupIrrepChar_conj lam h (e6CenterGen * g), hcent, hconj,
-    ← CompactE6Chars.e6TorusAngle_centerAngle, ← CompactE6Chars.e6TorusAngle_add, add_comm,
-    e6GroupIrrepChar_torus, (CompactE6Chars.e6WeylChar_props lam).2.2.2.2.1 θ,
+    ← E6Chars.e6TorusAngle_centerAngle, ← E6Chars.e6TorusAngle_add, add_comm,
+    e6GroupIrrepChar_torus, (E6Chars.e6WeylChar_props lam).2.2.2.2.1 θ,
     ← e6GroupIrrepChar_torus, ← hconj, e6GroupIrrepChar_conj]; rfl
 
 /-- Sanity check: the defining `27` character is genuinely complex (`χ₂₇(e6CenterGen) = 27 ω ≠ 27 ω² = χ₂₇̄(e6CenterGen)`). -/
@@ -228,8 +228,8 @@ theorem e6GroupIrrepChar_27_not_real :
     e6GroupIrrepChar ![1, 0, 0, 0, 0, 0] e6CenterGen = 27 * omega3 ∧
     e6GroupIrrepChar ![0, 0, 0, 0, 0, 1] e6CenterGen = 27 * omega3 ^ 2 ∧
     e6GroupIrrepChar ![1, 0, 0, 0, 0, 0] e6CenterGen ≠ star (e6GroupIrrepChar ![1, 0, 0, 0, 0, 0] e6CenterGen) := by
-  rw [← CompactE6Chars.e6TorusAngle_centerAngle, e6GroupIrrepChar_torus, e6GroupIrrepChar_torus]
-  exact CompactE6Chars.e6_character_density_sanity.2.2.1
+  rw [← E6Chars.e6TorusAngle_centerAngle, e6GroupIrrepChar_torus, e6GroupIrrepChar_torus]
+  exact E6Chars.e6_character_density_sanity.2.2.1
 
 /-! ### 3. Differentiation Along `e6Exp X t` and Group Schur's Lemma on `CompactE6` -/
 
@@ -304,7 +304,7 @@ theorem e6GroupIrrep_schur_ne {lam mu : Fin 6 → ℕ} (hne : lam ≠ mu)
   have hinj : Function.Injective T := LinearMap.ker_eq_bot.mp (congrArg LieSubmodule.toSubmodule hKbot)
   have hsurj : Function.Surjective T := LinearMap.range_eq_top.mp (congrArg LieSubmodule.toSubmodule hRtop)
   let e : e6IrrepSpace lam ≃ₗ[ℂ] e6IrrepSpace mu := LinearEquiv.ofBijective T ⟨hinj, hsurj⟩
-  have hchar_eq (θ : Fin 6 → ℝ) : CompactE6Chars.e6WeylChar lam θ = CompactE6Chars.e6WeylChar mu θ := by
+  have hchar_eq (θ : Fin 6 → ℝ) : E6Chars.e6WeylChar lam θ = E6Chars.e6WeylChar mu θ := by
     rw [← e6GroupIrrepChar_torus lam θ, ← e6GroupIrrepChar_torus mu θ,
       e6GroupIrrepChar, e6GroupIrrepChar]
     have hconj : e.conj (e6GroupIrrep lam (e6TorusAngle θ)) = e6GroupIrrep mu (e6TorusAngle θ) :=
@@ -314,8 +314,8 @@ theorem e6GroupIrrep_schur_ne {lam mu : Fin 6 → ℕ} (hne : lam ≠ mu)
         change e (e6GroupIrrep lam (e6TorusAngle θ) (e.symm w)) = e6GroupIrrep mu (e6TorusAngle θ) (e (e.symm w)) at hc
         rwa [e.apply_symm_apply] at hc
     rw [← hconj, LinearMap.trace_conj']
-  have h1 := CompactE6Chars.e6_all_dominant_torus_orthogonality lam lam
-  have h2 := CompactE6Chars.e6_all_dominant_torus_orthogonality lam mu
+  have h1 := E6Chars.e6_all_dominant_torus_orthogonality lam lam
+  have h2 := E6Chars.e6_all_dominant_torus_orthogonality lam mu
   simp_rw [hchar_eq] at h1 h2; rw [h1] at h2
   simp [hne] at h2
 

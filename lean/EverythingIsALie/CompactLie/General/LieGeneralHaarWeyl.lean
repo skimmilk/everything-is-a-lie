@@ -24,7 +24,7 @@ Builds on `CompactLieBurnsideBrauerBase`, `CompactLieBurnsideBrauerIrreps`, and
 namespace EverythingIsALie.CompactLie.LieGeneralHaar
 
 open scoped Matrix BigOperators
-open LieAlgebra LieModule Module MeasureTheory EverythingIsALie.Lie
+open LieAlgebra LieModule Module MeasureTheory
 noncomputable section
 
 /-! ### 1. Rank-Independent Weyl Torus Integral and Sup-Norm Bound -/

@@ -153,8 +153,8 @@ def e8Wt248 (idx : Fin 248) : Fin 8 → ℝ :=
 def e8Wt248Int (idx : Fin 248) : Fin 8 → ℤ :=
   match e8IdxEquiv248.symm idx with
   | Sum.inl _ => 0
-  | Sum.inr (Sum.inl r) => CompactE8.e8Cartan *ᵥ e8CoordsZ r.1.1
-  | Sum.inr (Sum.inr r) => -(CompactE8.e8Cartan *ᵥ e8CoordsZ r.1.1)
+  | Sum.inr (Sum.inl r) => E8.e8Cartan *ᵥ e8CoordsZ r.1.1
+  | Sum.inr (Sum.inr r) => -(E8.e8Cartan *ᵥ e8CoordsZ r.1.1)
 
 /-- Unitary `248 × 248` representation of `CompactE8` and `*-`preserving representation of `E8C`. -/
 def e8StdMat248 (g : CompactE8) : Mat248C := e8WittU248ᴴ * g.1.1.map Complex.ofReal * e8WittU248
@@ -392,12 +392,12 @@ theorem e8StdMat248_torus (θ : Fin 8 → ℝ) :
   have htc (c : Fin 8 → ℤ) : torusChar 8 c θ = Complex.exp ((((∑ j : Fin 8, (c j : ℝ) * θ j : ℝ) : ℂ)) * Complex.I) := by
     simp only [torusChar, Fin.prod_univ_eight, Fin.sum_univ_eight, ← Complex.exp_add]; congr 1; push_cast; ring
   have hdot (α : E8Root) : dotProduct (halfVec ℝ α.1) (e8AngleFromCartan θ) =
-      ∑ j : Fin 8, ((CompactE8.e8Cartan *ᵥ e8CoordsZ α.1) j : ℝ) * θ j := by
+      ∑ j : Fin 8, ((E8.e8Cartan *ᵥ e8CoordsZ α.1) j : ℝ) * θ j := by
     rw [e8Root_dot_eq_sum_simple, e8SimpleRootPair_angleFromCartan]
     simp only [e8CartanR, Matrix.mulVec, dotProduct, Matrix.map_apply, Finset.mul_sum, Int.cast_sum, Int.cast_mul, Finset.sum_mul]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
-    have hsym : CompactE8.e8Cartan j k = CompactE8.e8Cartan k j := by fin_cases j <;> fin_cases k <;> decide
+    have hsym : E8.e8Cartan j k = E8.e8Cartan k j := by fin_cases j <;> fin_cases k <;> decide
     rw [hsym]; ring
   rw [htc]; congr 2; congr 1; simp only [e8Wt248, e8Wt248Int]
   cases e8IdxEquiv248.symm idx with

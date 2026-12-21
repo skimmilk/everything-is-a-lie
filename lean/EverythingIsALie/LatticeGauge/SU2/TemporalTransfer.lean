@@ -24,7 +24,7 @@ square Wilson loops.
 namespace EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal
-open EverythingIsALie.Lie MeasureTheory
+open MeasureTheory
 noncomputable section
 
 /-! ### 1. Single-Link `SU(2)` Temporal Wilson Kernel and Character Eigenvalues -/

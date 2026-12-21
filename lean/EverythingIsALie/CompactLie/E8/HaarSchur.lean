@@ -393,7 +393,7 @@ private lemma e8_char_ortho_engine (lam mu : Fin 8 → ℕ) :
     ((1 : ℂ) / (((696729600 * (2 * Real.pi) ^ 8 : ℝ) : ℂ))) *
       torusIntegral 8 (fun θ => e8WeylChar mu θ * star (e8WeylChar lam θ) * ((‖e8WeylDenom θ‖ ^ 2 : ℝ) : ℂ)) =
       if mu = lam then 1 else 0 := by
-  have h := CompactE8Chars.e8_all_dominant_torus_orthogonality lam mu
+  have h := E8Chars.e8_all_dominant_torus_orthogonality lam mu
   rw [show (((696729600 * (2 * Real.pi) ^ 8 : ℝ) : ℂ)) = (696729600 : ℂ) * (2 * Real.pi : ℂ) ^ 8 by push_cast; rfl]
   simp_rw [mul_comm (e8WeylChar mu _) (star (e8WeylChar lam _))]
   rw [h]; by_cases hlm : lam = mu <;> [subst hlm; simp [hlm, Ne.symm hlm]]; simp

@@ -25,7 +25,9 @@ import EverythingIsALie.Spacetime.Wightman.FreeScalarRealSpectral4D
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex Matrix MeasureTheory Filter Topology
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open Matrix MeasureTheory Filter Topology
+open _root_.Complex hiding eta
 open scoped Classical Matrix InnerProductSpace ENNReal
 
 noncomputable section

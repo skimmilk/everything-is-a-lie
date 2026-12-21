@@ -43,7 +43,7 @@ open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.HolonomyMeasure
 open EverythingIsALie.YangMills2D.DriverBrownian
-open MeasureTheory Filter Topology Set
+open MeasureTheory Filter _root_.Topology Set
 noncomputable section
 
 /-! ### 1. Multi-Step Graph Refinements and Functorial Coarsening -/

@@ -18,7 +18,7 @@ with `-1 ∈ W(E₇)` and orbit–stabilizer bijection `E7CosetIdx × E6Weyl ≃
 -/
 
 namespace EverythingIsALie.CompactLie.E7
-open EverythingIsALie.Lie EverythingIsALie.CompactLie.E6
+open EverythingIsALie.CompactLie.E6
 open scoped Matrix BigOperators
 noncomputable section
 

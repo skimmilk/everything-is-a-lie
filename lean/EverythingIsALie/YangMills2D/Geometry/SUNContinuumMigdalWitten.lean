@@ -17,7 +17,7 @@ Yang–Mills theory for every `N ≥ 2`:
    for every `N ≥ 2`, genus `g : ℕ`, and continuum area `A > 0`, combining the universal Casimir
    bound `C₂(lam) ≥ (lam 0)² / 4`, the polynomial Weyl dimension bound, and shell box-counting.
 2. **Exact `N = 2` and `N = 3` specializations:**
-   exact agreement of `suNMigdalWittenZ 2 g A` with `YangMills2DSU2.heatKernelPartition g A`,
+   exact agreement of `suNMigdalWittenZ 2 g A` with `SU2.heatKernelPartition g A`,
    and exact `SU(3)` Dynkin-label formulas `d_{(p, q)} = (p+1)(q+1)(p+q+2)/2` and
    `C₂(p, q) = (p² + pq + q² + 3p + 3q) / 3`.
 3. **Exact continuum Casimir scaling:**

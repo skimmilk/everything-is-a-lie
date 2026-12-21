@@ -33,12 +33,12 @@ noncomputable section
 
 /-! ### 1. Exact Adams `ψ²(χ_{248})`, `Λ²(248) = 248 ⊕ 30380`, and `Sym²(248) = 1 ⊕ 3875 ⊕ 27000` -/
 
-private lemma e8WeylAlt_zero_of_orth_root {s : Fin 8 → ℤ} (h0 : ∃ β ∈ CompactE8.e8Roots, e8Inner β s = 0) (θ : Fin 8 → ℝ) :
+private lemma e8WeylAlt_zero_of_orth_root {s : Fin 8 → ℤ} (h0 : ∃ β ∈ E8.e8Roots, e8Inner β s = 0) (θ : Fin 8 → ℝ) :
     e8WeylAlt s θ = 0 := by
   obtain ⟨w, hw_dom⟩ := e8_exists_dom_in_orbit s
   have hnotst : ¬ e8CompactWeylData.IsStrictDom (w • s) := fun hst => by
     obtain ⟨β, hβ, hdot⟩ := h0
-    have hwβ : w • β ∈ CompactE8.e8Roots := e8Weyl_mem_roots w hβ
+    have hwβ : w • β ∈ E8.e8Roots := e8Weyl_mem_roots w hβ
     have hdot' : e8Inner (w • β) (w • s) = 0 := by rw [e8Inner_smul, hdot]
     have hws_pos (i : Fin 8) : 0 < (w • s) i := by simpa [e8CompactWeylData, e8SimpleCoroots] using hst i
     have hnorm : (w • β) ⬝ᵥ (e8Gram *ᵥ (w • β)) = 2 := (e8_mem_roots_of_norm2 _).mpr hwβ
@@ -94,16 +94,16 @@ theorem e8_char248_adams2_ext2_sym2 (θ : Fin 8 → ℝ) :
     ((e8Char248 θ ^ 2 + e8Char248 (2 • θ)) / 2 =
       1 + e8WeylChar ![1, 0, 0, 0, 0, 0, 0, 0] θ + e8WeylChar ![0, 0, 0, 0, 0, 0, 0, 2] θ) := by
   have hC248 : Continuous e8Char248 := continuous_const.add (continuous_finsetSum _ fun c _ => continuous_torusChar 8 c)
-  have hht_mem : ∀ β ∈ e8Ht24Roots, β ∈ CompactE8.e8Roots := fun β hβ =>
+  have hht_mem : ∀ β ∈ e8Ht24Roots, β ∈ E8.e8Roots := fun β hβ =>
     (e8_mem_roots_of_norm2 β).mp ((show ∀ b ∈ e8Ht24Roots, b ⬝ᵥ (e8Gram *ᵥ b) = 2 by decide) β hβ)
-  have hreg_sub : e8Adams2RegList.toFinset ⊆ CompactE8.e8Roots := fun r hr =>
+  have hreg_sub : e8Adams2RegList.toFinset ⊆ E8.e8Roots := fun r hr =>
     (e8_mem_roots_of_norm2 r).mp ((show ∀ c ∈ e8Adams2RegList, c ⬝ᵥ (e8Gram *ᵥ c) = 2 by decide) r (List.mem_toFinset.mp hr))
-  have hsing_all : ∀ c ∈ CompactE8.e8Roots, c ∉ e8Adams2RegList.toFinset →
+  have hsing_all : ∀ c ∈ E8.e8Roots, c ∉ e8Adams2RegList.toFinset →
       ∃ β ∈ e8Ht24Roots, e8Inner β (e8Rho + (2 : ℤ) • c) = 0 := fun c hc hnr => by
     have hnotL : c ∉ e8Adams2RegList := fun h => hnr (List.mem_toFinset.mpr h)
     have hchk (P : List (Fin 8 → ℤ)) (hP : ∀ x ∈ P, x ∈ e8Adams2RegList ∨ ∃ β ∈ e8Ht24Roots, e8Inner β (e8Rho + (2 : ℤ) • x) = 0)
         (hx : c ∈ P) : ∃ β ∈ e8Ht24Roots, e8Inner β (e8Rho + (2 : ℤ) • c) = 0 := (hP c hx).resolve_left hnotL
-    rw [CompactE8.e8Roots, List.mem_toFinset, e8RootsList] at hc
+    rw [E8.e8Roots, List.mem_toFinset, e8RootsList] at hc
     simp only [e8Roots0List, e7RootsList, List.map_append, List.mem_append, List.mem_singleton] at hc
     rcases hc with ((((rfl | h1) | ((h0 | hp2) | hm2)) | hm1) | rfl)
     · exact hchk [e8Omega7] (by decide) (by simp)
@@ -121,7 +121,7 @@ theorem e8_char248_adams2_ext2_sym2 (θ : Fin 8 → ℝ) :
       (hC248.comp (continuous_const_smul (2 : ℕ)))
       ((((continuous_const.sub hC248).add (e8WeylChar_props _).1).add (e8WeylChar_props _).1).sub (e8WeylChar_props _).1)
       (fun x => by
-        let S2 : Finset (Fin 8 → ℤ) := CompactE8.e8Roots.image (fun c => (2 : ℤ) • c)
+        let S2 : Finset (Fin 8 → ℤ) := E8.e8Roots.image (fun c => (2 : ℤ) • c)
         have hinj : Function.Injective (fun c : Fin 8 → ℤ => (2 : ℤ) • c) := fun a b h => funext fun i => by
           have hi := congrFun h i; simp only [Pi.smul_apply, smul_eq_mul] at hi; omega
         have h2e (c : Fin 8 → ℤ) : torusChar 8 c (2 • x) = torusChar 8 ((2 : ℤ) • c) x := by
@@ -131,11 +131,11 @@ theorem e8_char248_adams2_ext2_sym2 (θ : Fin 8 → ℝ) :
         have hS2_inv (w : E8Weyl) (d : Fin 8 → ℤ) (hd : d ∈ S2) : w • d ∈ S2 := by
           obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hd
           exact Finset.mem_image.mpr ⟨w • c, e8Weyl_mem_roots w hc, by change (2 : ℤ) • (w.val *ᵥ c) = w.val *ᵥ ((2 : ℤ) • c); rw [Matrix.mulVec_smul]⟩
-        have hmul2 : e8WeylDenom x * (∑ d ∈ S2, torusChar 8 d x) = ∑ c ∈ CompactE8.e8Roots, e8WeylAlt (e8Rho + (2 : ℤ) • c) x := by
+        have hmul2 : e8WeylDenom x * (∑ d ∈ S2, torusChar 8 d x) = ∑ c ∈ E8.e8Roots, e8WeylAlt (e8Rho + (2 : ℤ) • c) x := by
           rw [show e8WeylDenom x * (∑ d ∈ S2, torusChar 8 d x) = ∑ d ∈ S2, e8WeylAlt (e8Rho + d) x by
             simpa [e8WeylDenom, e8WeylAlt] using weylAlt_mul_invariant_char e8CompactWeylData e8Rho S2 (fun _ => 1) hS2_inv (fun _ _ _ => rfl) x,
             Finset.sum_image fun a _ b _ h => hinj h]
-        have hsum11 : ∑ c ∈ CompactE8.e8Roots, e8WeylAlt (e8Rho + (2 : ℤ) • c) x =
+        have hsum11 : ∑ c ∈ E8.e8Roots, e8WeylAlt (e8Rho + (2 : ℤ) • c) x =
             (e8Adams2RegList.map fun c => e8WeylAlt (e8Rho + (2 : ℤ) • c) x).sum := by
           rw [← List.sum_toFinset _ (by decide : e8Adams2RegList.Nodup)]
           exact (Finset.sum_subset hreg_sub fun c hc hnr =>
@@ -335,7 +335,7 @@ theorem e8_to_e6_su3_char_branching (φ₆ : Fin 6 → ℝ) (u₁ u₂ : ℝ) :
   have hbr (ψ₆ : Fin 6 → ℝ) (a b : ℝ) :
       e8WeylChar e8AdjFundWt (e8E6SU3Angle ψ₆ a b) =
         e6Char78 ψ₆ + su3AdjChar a b + e6Char27 ψ₆ * su3FundChar a b + e6Char27Bar ψ₆ * star (su3FundChar a b) := by
-    rw [e8WeylChar_adj_eq_e8Char248, e8Char248, CompactE8.e8Roots, List.sum_toFinset _ e8RootsList_nodup]
+    rw [e8WeylChar_adj_eq_e8Char248, e8Char248, E8.e8Roots, List.sum_toFinset _ e8RootsList_nodup]
     have hq_e6R (x : Fin 6 → ℤ) (hx : x ∈ e6RootsList) :
         e7Proj6 (e8Proj7 (e8FromE7Q (e7FromE6Q x 0) 0)) = x ∧
         e7ChargeQ (e8Proj7 (e8FromE7Q (e7FromE6Q x 0) 0)) = 0 ∧
@@ -374,8 +374,8 @@ theorem e8_to_e6_su3_char_branching (φ₆ : Fin 6 → ℝ) (u₁ u₂ : ℝ) :
     have hmap_mul (L : List (Fin 6 → ℤ)) (f : (Fin 6 → ℤ) → ℂ) (k : ℂ) : (L.map fun x => f x * k).sum = (L.map f).sum * k := by
       induction L with | nil => simp | cons h t ih => simp [ih, add_mul]
     have hR72 : ((e7Roots0List.map fun r => e8FromE7Q r 0).map fun c => torusChar 8 c (e8E6SU3Angle ψ₆ a b)).sum =
-        ∑ r ∈ CompactE6.e6Roots, torusChar 6 r ψ₆ := by
-      rw [e7Roots0List, List.map_map, List.map_map, CompactE6.e6Roots, List.sum_toFinset _ e6RootsList_nodup]
+        ∑ r ∈ E6.e6Roots, torusChar 6 r ψ₆ := by
+      rw [e7Roots0List, List.map_map, List.map_map, E6.e6Roots, List.sum_toFinset _ e6RootsList_nodup]
       congr 1; refine List.map_congr_left fun x hx => ?_
       obtain ⟨hp, h7, h8⟩ := hq_e6R x hx
       simp only [Function.comp_def, torusChar_e8E6SU3Angle, hp, h7, h8]; simp
@@ -394,7 +394,7 @@ theorem e8_to_e6_su3_char_branching (φ₆ : Fin 6 → ℝ) (u₁ u₂ : ℝ) :
       e7RootsP2List, e7RootsM2List, List.map_append, List.sum_append, List.map_cons, List.map_nil,
       List.sum_cons, List.sum_nil, add_zero]
     rw [show (List.map (fun c => torusChar 8 c (e8E6SU3Angle ψ₆ a b)) (List.map (fun r => e8FromE7Q r 0) e7Roots0List)).sum =
-      ∑ r ∈ CompactE6.e6Roots, torusChar 6 r ψ₆ from hR72]
+      ∑ r ∈ E6.e6Roots, torusChar 6 r ψ₆ from hR72]
     simp only [List.map_map, Function.comp_def]
     rw [h27sum (fun x => e8FromE7Q (e7FromE6Q x 2) 0) (Complex.exp ((a : ℂ) * Complex.I)) (fun x hx => by
           obtain ⟨⟨hp, h7, h8⟩, _⟩ := hq_27 x hx; rw [torusChar_e8E6SU3Angle, hp, h7, h8]; congr 2; push_cast; ring),

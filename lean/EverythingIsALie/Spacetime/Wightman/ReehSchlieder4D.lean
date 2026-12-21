@@ -30,7 +30,9 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex Matrix MeasureTheory Filter Topology Metric
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open Matrix MeasureTheory Filter Topology Metric
+open _root_.Complex hiding eta
 open scoped Matrix InnerProductSpace ENNReal
 
 noncomputable section
@@ -87,7 +89,7 @@ private lemma exists_cone_margin_ball {y₀ : Momentum} (hy₀ : y₀ ∈ Spacet
       (isOpen_Ioi.mem_nhds (show c y₀ / 2 < c y₀ by linarith)))
   refine ⟨r, hr_pos, c y₀ / 2, half_pos hc_pos, fun y hy p hp => ?_⟩
   have hcy : c y₀ / 2 < c y := hball hy
-  have hy_open : y ∈ Wightman4D.OpenForwardCone := by
+  have hy_open : y ∈ Spacetime.Wightman.OpenForwardCone := by
     have hsq_lt : Real.sqrt (y 1 ^ 2 + y 2 ^ 2 + y 3 ^ 2) < y 0 := by
       have : 0 < c y := lt_trans (half_pos hc_pos) hcy; unfold c at this; linarith
     refine ⟨lt_of_le_of_lt (Real.sqrt_nonneg _) hsq_lt, ?_⟩
@@ -248,15 +250,15 @@ variable (hcont : ∀ ψ : H, Continuous fun a : Momentum => U (poincareTrans a)
 
 /-- Under `P.E ClosedForwardCone = 1`, every SNAG diagonal measure is supported on `ClosedForwardCone`. -/
 theorem snagDiagMeasure_support_forwardCone
-    (hspec : (snagCovariantMomentumPVM U hcont).E Wightman4D.ClosedForwardCone = 1) (ψ : H) :
+    (hspec : (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardCone = 1) (ψ : H) :
     snagDiagMeasure U hcont ψ Spacetime.WightmanTube.ClosedForwardConeᶜ = 0 := by
   rw [← closedForwardCone_eq]
-  have hcompl : (snagCovariantMomentumPVM U hcont).E Wightman4D.ClosedForwardConeᶜ ψ = 0 := by
+  have hcompl : (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardConeᶜ ψ = 0 := by
     have h := congr_arg (fun T : H →L[ℂ] H => T ψ) (pvm_compl (snagCovariantMomentumPVM U hcont) closedForwardCone_measurable)
     rw [hspec] at h; simpa using h
-  have hreal : (snagDiagMeasure U hcont ψ).real Wightman4D.ClosedForwardConeᶜ = 0 := by
-    have h1 := inner_snagProj_self U hcont Wightman4D.ClosedForwardConeᶜ ψ
-    change ⟪ψ, (snagCovariantMomentumPVM U hcont).E Wightman4D.ClosedForwardConeᶜ ψ⟫_ℂ = _ at h1
+  have hreal : (snagDiagMeasure U hcont ψ).real Spacetime.Wightman.ClosedForwardConeᶜ = 0 := by
+    have h1 := inner_snagProj_self U hcont Spacetime.Wightman.ClosedForwardConeᶜ ψ
+    change ⟪ψ, (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardConeᶜ ψ⟫_ℂ = _ at h1
     rw [hcompl, inner_zero_right] at h1; exact_mod_cast h1.symm
   rw [Measure.real, ENNReal.toReal_eq_zero_iff] at hreal
   exact hreal.resolve_right (measure_ne_top _ _)
@@ -269,7 +271,7 @@ def snagMatrixElementHolo (Ψ χ : H) (z : Fin 1 → (Fin 4 → ℂ)) : ℂ :=
      fourierLaplace 1 ((snagDiagMeasure U hcont (Ψ - χ)).map embed1) (fun _ => 1) z -
      I * (fourierLaplace 1 ((snagDiagMeasure U hcont (Ψ + I • χ)).map embed1) (fun _ => 1) z -
           fourierLaplace 1 ((snagDiagMeasure U hcont (Ψ - I • χ)).map embed1) (fun _ => 1) z))
-private lemma map_embed1_support (hspec : (snagCovariantMomentumPVM U hcont).E Wightman4D.ClosedForwardCone = 1)
+private lemma map_embed1_support (hspec : (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardCone = 1)
     (φ : H) : (snagDiagMeasure U hcont φ).map embed1 (ClosedForwardConeConfig 1)ᶜ = 0 := by
   have hem : Measurable embed1 := measurable_pi_lambda _ fun _ => measurable_id
   rw [Measure.map_apply hem (closedForwardConeConfig_measurable 1).compl,
@@ -296,7 +298,7 @@ theorem snagMatrixElementHolo_real (Ψ χ : H) (a : Momentum) :
   ring_nf; simp [Complex.I_sq]; ring
 /-- `snagMatrixElementHolo` is holomorphic on `ForwardTube 1` and continuous on `ClosedForwardTube 1`. -/
 theorem snagMatrixElementHolo_holo
-    (hspec : (snagCovariantMomentumPVM U hcont).E Wightman4D.ClosedForwardCone = 1) (Ψ χ : H) :
+    (hspec : (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardCone = 1) (Ψ χ : H) :
     DifferentiableOn ℂ (snagMatrixElementHolo U hcont Ψ χ) (Spacetime.WightmanTube.ForwardTube 1) ∧
     ContinuousOn (snagMatrixElementHolo U hcont Ψ χ) (ClosedForwardTube 1) := by
   have hint (φ : H) : Integrable (fun _ : Fin 1 → Momentum => (1 : ℂ)) ((snagDiagMeasure U hcont φ).map embed1) := by
@@ -308,7 +310,7 @@ theorem snagMatrixElementHolo_holo
     ((((hc (Ψ + χ)).sub (hc (Ψ - χ))).sub (((hc (Ψ + I • χ)).sub (hc (Ψ - I • χ))).const_mul I))).const_mul (1 / 4 : ℂ)⟩
 /-- **1-Point SNAG Edge-of-the-Wedge Vanishing:** Vanishing on any nonempty open `V ⊆ ℝ⁴` forces vanishing on `ℝ⁴`. -/
 theorem snag_matrixElement_eq_zero_of_open_vanishing
-    (hspec : (snagCovariantMomentumPVM U hcont).E Wightman4D.ClosedForwardCone = 1)
+    (hspec : (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardCone = 1)
     (Ψ χ : H) {V : Set Momentum} (hV_open : IsOpen V) (hV_ne : V.Nonempty)
     (hzero : ∀ a ∈ V, ⟪Ψ, U (poincareTrans a) χ⟫_ℂ = 0) :
     ∀ a : Momentum, ⟪Ψ, U (poincareTrans a) χ⟫_ℂ = 0 := by
@@ -366,7 +368,7 @@ private lemma transOpProd_eq_shiftedGapProd (Ω : H) (hΩ : ∀ g : PoincareCove
 /-- **Unconditional All-`n` SNAG Reeh–Schlieder Vanishing:** Vanishing of
 `⟪Ψ, U(ξ₀) A₀ ⋯ U(ξ_{n-1}) A_{n-1} Ω⟫_ℂ` on a nonempty open `V ⊆ ℝ⁴` forces vanishing on all of `(ℝ⁴)^n`. -/
 theorem reeh_schlieder_gapProd_vanishing
-    (hspec : (snagCovariantMomentumPVM U hcont).E Wightman4D.ClosedForwardCone = 1)
+    (hspec : (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardCone = 1)
     {n : ℕ} (A : Fin n → (H →L[ℂ] H)) (Ω : H) {V : Set Momentum} (hV_open : IsOpen V) (hV_ne : V.Nonempty) :
     ∀ Ψ : H, (∀ ξ : Fin n → Momentum, (∀ k, ξ k ∈ V) → ⟪Ψ, shiftedGapProd U A ξ Ω⟫_ℂ = 0) →
       ∀ ξ : Fin n → Momentum, ⟪Ψ, shiftedGapProd U A ξ Ω⟫_ℂ = 0 := by
@@ -389,7 +391,7 @@ theorem reeh_schlieder_gapProd_vanishing
 /-- **Unconditional 4D Reeh–Schlieder Vanishing (Bounded Local Operators):** Vanishing of
 `⟪Ψ, α_{a₁}(A₁) ⋯ α_{a_n}(A_n) Ω⟫_ℂ` for `‖a_k‖ < ε` forces vanishing for ALL `a_k ∈ ℝ⁴`. -/
 theorem reeh_schlieder_bounded_npoint_vanishing
-    (hspec : (snagCovariantMomentumPVM U hcont).E Wightman4D.ClosedForwardCone = 1)
+    (hspec : (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardCone = 1)
     (Ω : H) (hΩ : ∀ g : PoincareCover, U g Ω = Ω)
     {n : ℕ} (A : Fin n → (H →L[ℂ] H)) {ε : ℝ} (hε : 0 < ε) (Ψ : H)
     (hlocal : ∀ a : Fin n → Momentum, (∀ k, ‖a k‖ < ε) → ⟪Ψ, transOpProd U A a Ω⟫_ℂ = 0) :
@@ -424,7 +426,7 @@ theorem reeh_schlieder_bounded_npoint_vanishing
 /-- **4D Reeh–Schlieder Cyclicity Theorem (Bounded Local Algebras):** Local cyclicity follows from
 global cyclicity of the translated algebra on `Ω`. -/
 theorem reeh_schlieder_bounded_cyclicity
-    (hspec : (snagCovariantMomentumPVM U hcont).E Wightman4D.ClosedForwardCone = 1)
+    (hspec : (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardCone = 1)
     (Ω : H) (hΩ : ∀ g : PoincareCover, U g Ω = Ω) {G : Set (H →L[ℂ] H)} {ε : ℝ} (hε : 0 < ε) (S_loc : Submodule ℂ H)
     (hloc : ∀ (n : ℕ) (A : Fin n → (H →L[ℂ] H)), (∀ k, A k ∈ G) → ∀ a : Fin n → Momentum, (∀ k, ‖a k‖ < ε) → transOpProd U A a Ω ∈ S_loc)
     (hglob_dense : Dense (Submodule.span ℂ

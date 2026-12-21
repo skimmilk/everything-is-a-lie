@@ -25,7 +25,6 @@ proves:
 namespace EverythingIsALie.YangMills2D.FierzIdentities
 open EverythingIsALie.CompactLie
 open scoped Matrix Real BigOperators
-open EverythingIsALie.Lie
 noncomputable section
 
 /-! ### 1. Explicit Orthonormal Hermitian Bases of `u(N)` and `su(N)` -/

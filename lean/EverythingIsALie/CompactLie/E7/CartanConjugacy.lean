@@ -46,11 +46,11 @@ private lemma e7WeylMatR_mul (u v : E7Weyl) : e7WeylMatR (u * v) = e7WeylMatR u 
   ext i j; change ((u.val * v.val) i j : ℝ) = _; simp [e7WeylMatR, Matrix.mul_apply]
 
 private lemma e7GramR_symm (i j : Fin 7) : e7GramR i j = e7GramR j i := by
-  have h : CompactE7.e7Gram i j = CompactE7.e7Gram j i := by fin_cases i <;> fin_cases j <;> decide
+  have h : E7.e7Gram i j = E7.e7Gram j i := by fin_cases i <;> fin_cases j <;> decide
   simp only [e7GramR, Matrix.map_apply]; exact_mod_cast h
 
 private lemma e7CartanR_symm (i j : Fin 7) : e7CartanR i j = e7CartanR j i := by
-  have h : CompactE7.e7Cartan i j = CompactE7.e7Cartan j i := by fin_cases i <;> fin_cases j <;> decide
+  have h : E7.e7Cartan i j = E7.e7Cartan j i := by fin_cases i <;> fin_cases j <;> decide
   simp only [e7CartanR, Matrix.map_apply]; exact_mod_cast h
 
 private lemma e7WeylMatR_orth (w : E7Weyl) : (e7WeylMatR w)ᵀ * e7GramR * e7WeylMatR w = e7GramR := by
@@ -88,14 +88,14 @@ private lemma e7Inner_ofCartan_eq_gram (ψ₁ ψ₂ : Fin 7 → ℝ) :
   rw [hsym]; ring
 
 private lemma e7GramR_mulVec_simpleRoot (k : Fin 7) :
-    e7GramR *ᵥ (fun i => (CompactE7.e7SimpleRoot k i : ℝ)) = (2 : ℝ) • Pi.single k 1 := by
+    e7GramR *ᵥ (fun i => (E7.e7SimpleRoot k i : ℝ)) = (2 : ℝ) • Pi.single k 1 := by
   funext i
-  have h := congrFun (congrFun CompactE7.e7Gram_mul_e7Cartan i) k
-  simp only [e7GramR, CompactE7.e7SimpleRoot, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.mul_apply,
+  have h := congrFun (congrFun E7.e7Gram_mul_e7Cartan i) k
+  simp only [e7GramR, E7.e7SimpleRoot, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.mul_apply,
     Matrix.smul_apply, Matrix.one_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul] at h ⊢
-  have hsym (j : Fin 7) : CompactE7.e7Cartan k j = CompactE7.e7Cartan j k := by fin_cases k <;> fin_cases j <;> decide
-  have hcast : ∑ j : Fin 7, (CompactE7.e7Gram i j : ℝ) * (CompactE7.e7Cartan k j : ℝ) =
-      (((∑ j : Fin 7, CompactE7.e7Gram i j * CompactE7.e7Cartan j k : ℤ) : ℝ)) := by
+  have hsym (j : Fin 7) : E7.e7Cartan k j = E7.e7Cartan j k := by fin_cases k <;> fin_cases j <;> decide
+  have hcast : ∑ j : Fin 7, (E7.e7Gram i j : ℝ) * (E7.e7Cartan k j : ℝ) =
+      (((∑ j : Fin 7, E7.e7Gram i j * E7.e7Cartan j k : ℤ) : ℝ)) := by
     simp only [Int.cast_sum, Int.cast_mul, hsym]
   rw [hcast, h]; by_cases hik : i = k <;> simp [hik]
 
@@ -116,15 +116,15 @@ theorem e7_exists_conj_dominant_cartan (X : E7LieAlg) :
     rw [map_zero]; simpa [e7CoordBracket, e7AdO133_mulVec, LinearEquiv.symm_apply_apply] using hcomm
   obtain ⟨ψ, hψ⟩ := (e7_bracket_reg_eq_zero_iff (e7AdAct g X)).mp hbr
   refine ⟨g, ψ, fun k => ?_, hψ⟩
-  obtain ⟨gw, hgw⟩ := e7_weyl_realize_cartan (CompactE7.e7Refl k)
+  obtain ⟨gw, hgw⟩ := e7_weyl_realize_cartan (E7.e7Refl k)
   have hle := hmax (e7AdO133 (gw * g)) ⟨gw * g, rfl⟩
   rw [map_mul, show (e7AdO133 gw * e7AdO133 g).1 = (e7AdO133 gw).1 * (e7AdO133 g).1 from rfl,
     ← Matrix.mulVec_mulVec, e7AdO133_mulVec, e7AdO133_mulVec, hψ, hgw,
     dotProduct_e7Coord, dotProduct_e7Coord, e7RegCartan, e7Inner_ofCartan_eq_gram, e7Inner_ofCartan_eq_gram,
     e7SimpleRootPair_weylAngleAct] at hle
-  have hsr : e7WeylMatR (CompactE7.e7Refl k) *ᵥ e7SimpleRootPair ψ =
-      e7SimpleRootPair ψ - e7SimpleRootPair ψ k • (fun i => (CompactE7.e7SimpleRoot k i : ℝ)) := by
-    funext i; simp only [e7WeylMatR, CompactE7.e7Refl, CompactE7.e7ReflMat, CompactE7.e7SimpleRoot,
+  have hsr : e7WeylMatR (E7.e7Refl k) *ᵥ e7SimpleRootPair ψ =
+      e7SimpleRootPair ψ - e7SimpleRootPair ψ k • (fun i => (E7.e7SimpleRoot k i : ℝ)) := by
+    funext i; simp only [e7WeylMatR, E7.e7Refl, E7.e7ReflMat, E7.e7SimpleRoot,
       Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, Int.cast_sub, Int.cast_ite,
       Int.cast_one, Int.cast_zero, sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul,
       Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
@@ -132,7 +132,7 @@ theorem e7_exists_conj_dominant_cartan (X : E7LieAlg) :
   have hdot_sym (v : Fin 7 → ℝ) : v ⬝ᵥ (e7GramR *ᵥ fun _ => 1) = (fun _ => (1 : ℝ)) ⬝ᵥ (e7GramR *ᵥ v) := by
     simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]; rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [e7GramR_symm i j]; ring
-  rw [hsr, hrho, sub_dotProduct, smul_dotProduct, smul_eq_mul, hdot_sym (fun i => (CompactE7.e7SimpleRoot k i : ℝ)),
+  rw [hsr, hrho, sub_dotProduct, smul_dotProduct, smul_eq_mul, hdot_sym (fun i => (E7.e7SimpleRoot k i : ℝ)),
     e7GramR_mulVec_simpleRoot k, dotProduct_smul, dotProduct_single, mul_one, smul_eq_mul] at hle
   linarith
 
@@ -170,13 +170,13 @@ theorem e7_real_chamber_disjoint (y z : Fin 7 → ℝ)
     have : (N : ℝ) = (Nat.ceil (2 * M / m) : ℝ) + 1 := by simp [N]
     linarith
   let c₁ : Fin 7 → ℤ := fun i => ⌊(N : ℝ) * y i⌋
-  have hc₁_pos (i : Fin 7) : 0 < CompactE7.e7SimpleCoroots i ⬝ᵥ c₁ := by
-    simp only [CompactE7.e7SimpleCoroots, single_dotProduct, one_mul]
+  have hc₁_pos (i : Fin 7) : 0 < E7.e7SimpleCoroots i ⬝ᵥ c₁ := by
+    simp only [E7.e7SimpleCoroots, single_dotProduct, one_mul]
     have hfl : (N : ℝ) * y i - 1 < (c₁ i : ℝ) := Int.sub_one_lt_floor _
     have hMy : (N : ℝ) * m ≤ (N : ℝ) * y i := mul_le_mul_of_nonneg_left (hm_y i) (Nat.cast_nonneg N)
     exact_mod_cast (show (0 : ℝ) < (c₁ i : ℝ) by linarith)
-  have hc₂_pos (i : Fin 7) : 0 < CompactE7.e7SimpleCoroots i ⬝ᵥ (w.val *ᵥ c₁) := by
-    simp only [CompactE7.e7SimpleCoroots, single_dotProduct, one_mul]
+  have hc₂_pos (i : Fin 7) : 0 < E7.e7SimpleCoroots i ⬝ᵥ (w.val *ᵥ c₁) := by
+    simp only [E7.e7SimpleCoroots, single_dotProduct, one_mul]
     have hcast : (((w.val *ᵥ c₁) i : ℤ) : ℝ) =
         (N : ℝ) * z i + ∑ j : Fin 7, (w.val i j : ℝ) * ((c₁ j : ℝ) - (N : ℝ) * y j) := by
       have hzi : z i = ∑ j : Fin 7, (w.val i j : ℝ) * y j := by
@@ -201,7 +201,7 @@ theorem e7_real_chamber_disjoint (y z : Fin 7 → ℝ)
     have hlow := (abs_le.mp herr).1
     have hMz : (N : ℝ) * m ≤ (N : ℝ) * z i := mul_le_mul_of_nonneg_left (hm_z i) (Nat.cast_nonneg N)
     exact_mod_cast (show (0 : ℝ) < (((w.val *ᵥ c₁) i : ℤ) : ℝ) by linarith)
-  have hw1 : w = 1 := (CompactE7.e7_chamber_disjoint c₁ (w.val *ᵥ c₁) hc₁_pos hc₂_pos w rfl).2
+  have hw1 : w = 1 := (E7.e7_chamber_disjoint c₁ (w.val *ᵥ c₁) hc₁_pos hc₂_pos w rfl).2
   subst hw1; rw [e7WeylMatR_one, Matrix.one_mulVec] at hw; exact ⟨hw, rfl⟩
 
 private lemma e7_weyl_dominant_dot_le_strict (x y : Fin 7 → ℝ)
@@ -211,61 +211,61 @@ private lemma e7_weyl_dominant_dot_le_strict (x y : Fin 7 → ℝ)
     (fun u : E7Weyl => x ⬝ᵥ (e7GramR *ᵥ (e7WeylMatR u *ᵥ y)))
   let z : Fin 7 → ℝ := e7WeylMatR w₀ *ᵥ y
   have hz_pos (k : Fin 7) : 0 < z k := by
-    have hstep : e7WeylMatR (CompactE7.e7Refl k * w₀) *ᵥ y =
-        z - z k • (fun i => (CompactE7.e7SimpleRoot k i : ℝ)) := by
+    have hstep : e7WeylMatR (E7.e7Refl k * w₀) *ᵥ y =
+        z - z k • (fun i => (E7.e7SimpleRoot k i : ℝ)) := by
       rw [e7WeylMatR_mul, ← Matrix.mulVec_mulVec]; funext i
-      simp only [z, e7WeylMatR, CompactE7.e7Refl, CompactE7.e7ReflMat, CompactE7.e7SimpleRoot,
+      simp only [z, e7WeylMatR, E7.e7Refl, E7.e7ReflMat, E7.e7SimpleRoot,
         Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, Int.cast_sub, Int.cast_ite,
         Int.cast_one, Int.cast_zero, sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul,
         Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
-    have hle := hw₀_max (CompactE7.e7Refl k * w₀)
+    have hle := hw₀_max (E7.e7Refl k * w₀)
     rw [hstep, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_sub, dotProduct_smul, smul_eq_mul,
       e7GramR_mulVec_simpleRoot k, dotProduct_smul, dotProduct_single, mul_one, smul_eq_mul] at hle
     have hnn : 0 ≤ z k := by nlinarith [hx k]
     have hne : z k ≠ 0 := fun h0 => by
-      have hsk_mem : CompactE7.e7SimpleRoot k ∈ CompactE7.e7Roots :=
-        CompactE7.e7_mem_roots_of_norm4 (by fin_cases k <;> decide)
-      let r : Fin 7 → ℤ := w₀⁻¹ • CompactE7.e7SimpleRoot k
-      have hr_mem : r ∈ CompactE7.e7Roots := CompactE7.e7Weyl_mem_roots w₀⁻¹ hsk_mem
+      have hsk_mem : E7.e7SimpleRoot k ∈ E7.e7Roots :=
+        E7.e7_mem_roots_of_norm4 (by fin_cases k <;> decide)
+      let r : Fin 7 → ℤ := w₀⁻¹ • E7.e7SimpleRoot k
+      have hr_mem : r ∈ E7.e7Roots := E7.e7Weyl_mem_roots w₀⁻¹ hsk_mem
       have hr_dot : (fun i => (r i : ℝ)) ⬝ᵥ (e7GramR *ᵥ y) = 0 := by
-        have hr_eq : (fun i => (r i : ℝ)) = e7WeylMatR w₀⁻¹ *ᵥ fun i => (CompactE7.e7SimpleRoot k i : ℝ) := by
-          funext i; change (((w₀⁻¹.val *ᵥ CompactE7.e7SimpleRoot k) i : ℤ) : ℝ) = _
+        have hr_eq : (fun i => (r i : ℝ)) = e7WeylMatR w₀⁻¹ *ᵥ fun i => (E7.e7SimpleRoot k i : ℝ) := by
+          funext i; change (((w₀⁻¹.val *ᵥ E7.e7SimpleRoot k) i : ℤ) : ℝ) = _
           simp [e7WeylMatR, Matrix.mulVec, dotProduct]
-        have h1 : e7WeylMatR w₀ *ᵥ (e7WeylMatR w₀⁻¹ *ᵥ fun i => (CompactE7.e7SimpleRoot k i : ℝ)) =
-            fun i => (CompactE7.e7SimpleRoot k i : ℝ) := by
+        have h1 : e7WeylMatR w₀ *ᵥ (e7WeylMatR w₀⁻¹ *ᵥ fun i => (E7.e7SimpleRoot k i : ℝ)) =
+            fun i => (E7.e7SimpleRoot k i : ℝ) := by
           rw [Matrix.mulVec_mulVec, ← e7WeylMatR_mul, mul_inv_cancel, e7WeylMatR_one, Matrix.one_mulVec]
         rw [hr_eq, ← e7WeylMatR_gram_dot w₀, h1]
-        have hsym2 : (fun i => (CompactE7.e7SimpleRoot k i : ℝ)) ⬝ᵥ (e7GramR *ᵥ z) =
-            z ⬝ᵥ (e7GramR *ᵥ fun i => (CompactE7.e7SimpleRoot k i : ℝ)) := by
+        have hsym2 : (fun i => (E7.e7SimpleRoot k i : ℝ)) ⬝ᵥ (e7GramR *ᵥ z) =
+            z ⬝ᵥ (e7GramR *ᵥ fun i => (E7.e7SimpleRoot k i : ℝ)) := by
           simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]; rw [Finset.sum_comm]
           exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [e7GramR_symm i j]; ring
         rw [hsym2, e7GramR_mulVec_simpleRoot k, dotProduct_smul, dotProduct_single, mul_one, smul_eq_mul, h0, mul_zero]
-      have hgram_ne : CompactE7.e7Gram *ᵥ r ≠ 0 := fun hgr0 => by
-        have h4 := (CompactE7.e7_root_and_weight_cards.2.2.2.2.2.2.1 r hr_mem).1
+      have hgram_ne : E7.e7Gram *ᵥ r ≠ 0 := fun hgr0 => by
+        have h4 := (E7.e7_root_and_weight_cards.2.2.2.2.2.2.1 r hr_mem).1
         rw [hgr0, dotProduct_zero] at h4; norm_num at h4
-      have hdot_sym : (fun i => (r i : ℝ)) ⬝ᵥ (e7GramR *ᵥ y) = ∑ i : Fin 7, ((CompactE7.e7Gram *ᵥ r) i : ℝ) * y i := by
+      have hdot_sym : (fun i => (r i : ℝ)) ⬝ᵥ (e7GramR *ᵥ y) = ∑ i : Fin 7, ((E7.e7Gram *ᵥ r) i : ℝ) * y i := by
         simp only [dotProduct, Matrix.mulVec, e7GramR, Matrix.map_apply, Finset.mul_sum, Int.cast_sum, Int.cast_mul, Finset.sum_mul]
         rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by
-          have hs : CompactE7.e7Gram i j = CompactE7.e7Gram j i := by fin_cases i <;> fin_cases j <;> decide
+          have hs : E7.e7Gram i j = E7.e7Gram j i := by fin_cases i <;> fin_cases j <;> decide
           rw [hs]; ring
       rw [hdot_sym] at hr_dot
-      rw [← CompactE7.e7_root_and_weight_cards.2.2.2.2.1] at hr_mem
+      rw [← E7.e7_root_and_weight_cards.2.2.2.2.1] at hr_mem
       rcases Finset.mem_union.mp hr_mem with hp | hn
-      · have hge := CompactE7.e7_root_and_weight_cards.2.2.2.2.2.2.2.2.1 r hp
-        obtain ⟨j, hj⟩ : ∃ j : Fin 7, 0 < (CompactE7.e7Gram *ᵥ r) j := by
+      · have hge := E7.e7_root_and_weight_cards.2.2.2.2.2.2.2.2.1 r hp
+        obtain ⟨j, hj⟩ : ∃ j : Fin 7, 0 < (E7.e7Gram *ᵥ r) j := by
           by_contra hall; push Not at hall; exact hgram_ne (funext fun i => le_antisymm (hall i) (hge i))
-        have hpos : 0 < ∑ i : Fin 7, ((CompactE7.e7Gram *ᵥ r) i : ℝ) * y i :=
+        have hpos : 0 < ∑ i : Fin 7, ((E7.e7Gram *ᵥ r) i : ℝ) * y i :=
           Finset.sum_pos' (fun i _ => mul_nonneg (by exact_mod_cast hge i) (le_of_lt (hy i)))
             ⟨j, Finset.mem_univ j, mul_pos (by exact_mod_cast hj) (hy j)⟩
         linarith
-      · have hle' := CompactE7.e7_root_and_weight_cards.2.2.2.2.2.2.2.2.2 r hn
-        obtain ⟨j, hj⟩ : ∃ j : Fin 7, (CompactE7.e7Gram *ᵥ r) j < 0 := by
+      · have hle' := E7.e7_root_and_weight_cards.2.2.2.2.2.2.2.2.2 r hn
+        obtain ⟨j, hj⟩ : ∃ j : Fin 7, (E7.e7Gram *ᵥ r) j < 0 := by
           by_contra hall; push Not at hall; exact hgram_ne (funext fun i => le_antisymm (hle' i) (hall i))
-        have hneg : 0 < ∑ i : Fin 7, (-((CompactE7.e7Gram *ᵥ r) i : ℝ)) * y i :=
+        have hneg : 0 < ∑ i : Fin 7, (-((E7.e7Gram *ᵥ r) i : ℝ)) * y i :=
           Finset.sum_pos' (fun i _ => mul_nonneg (neg_nonneg.mpr (by exact_mod_cast hle' i)) (le_of_lt (hy i)))
             ⟨j, Finset.mem_univ j, mul_pos (neg_pos.mpr (by exact_mod_cast hj)) (hy j)⟩
-        have hneg' : ∑ i : Fin 7, (-((CompactE7.e7Gram *ᵥ r) i : ℝ)) * y i = -(∑ i : Fin 7, ((CompactE7.e7Gram *ᵥ r) i : ℝ) * y i) := by
+        have hneg' : ∑ i : Fin 7, (-((E7.e7Gram *ᵥ r) i : ℝ)) * y i = -(∑ i : Fin 7, ((E7.e7Gram *ᵥ r) i : ℝ) * y i) := by
           simp [neg_mul, Finset.sum_neg_distrib]
         linarith
     exact lt_of_le_of_ne hnn (Ne.symm hne)
@@ -389,8 +389,8 @@ theorem e7_conj_cartan_iff_weyl (ψ₁ ψ₂ : Fin 7 → ℝ) :
       have hc := is_const_of_deriv_eq_zero (fun s => (hconst s).differentiableAt) (fun s => (hconst s).deriv) t 0
       simpa [zero_smul, NormedSpace.exp_zero] using hc
     have hcomm_cartan (a b : Fin 7 → ℝ) : e7Bracket (e7OfCartan a) (e7OfCartan b) = 0 := by
-      have h := e7Bracket_ofCartan_param a ((su3DiagAlg (e7CartanA b) (CompactE6GUT.e6TriA_sum _), su3DiagAlg (e7CartanB b) (CompactE6GUT.e6TriB_sum _), su3DiagAlg (e7CartanC b) (CompactE6GUT.e6TriC_sum _), 0), e7AngleToU1 b, 0)
-      have h0 : e7CartanBracketParam a ((su3DiagAlg (e7CartanA b) (CompactE6GUT.e6TriA_sum _), su3DiagAlg (e7CartanB b) (CompactE6GUT.e6TriB_sum _), su3DiagAlg (e7CartanC b) (CompactE6GUT.e6TriC_sum _), 0), e7AngleToU1 b, 0) = 0 :=
+      have h := e7Bracket_ofCartan_param a ((su3DiagAlg (e7CartanA b) (E6GUT.e6TriA_sum _), su3DiagAlg (e7CartanB b) (E6GUT.e6TriB_sum _), su3DiagAlg (e7CartanC b) (E6GUT.e6TriC_sum _), 0), e7AngleToU1 b, 0)
+      have h0 : e7CartanBracketParam a ((su3DiagAlg (e7CartanA b) (E6GUT.e6TriA_sum _), su3DiagAlg (e7CartanB b) (E6GUT.e6TriB_sum _), su3DiagAlg (e7CartanC b) (E6GUT.e6TriC_sum _), 0), e7AngleToU1 b, 0) = 0 :=
         Prod.ext (Prod.ext (Subtype.ext <| by ext i j; by_cases hij : i = j <;> simp [e7CartanBracketParam, su3CartanBr, su3DiagAlg, hij])
           (Prod.ext (Subtype.ext <| by ext i j; by_cases hij : i = j <;> simp [e7CartanBracketParam, su3CartanBr, su3DiagAlg, hij])
             (Prod.ext (Subtype.ext <| by ext i j; by_cases hij : i = j <;> simp [e7CartanBracketParam, su3CartanBr, su3DiagAlg, hij]) (by funext i j k; simp [e7CartanBracketParam]))))

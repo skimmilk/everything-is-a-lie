@@ -24,7 +24,7 @@ Proves the complete cohomological classification of 2-group flat bundles on `T³
 
 namespace EverythingIsALie.GeneralizedSymmetries.HigherTwoGroup4D
 
-open EverythingIsALie.Gauge EverythingIsALie.TQFT.ToricCode3DZN
+open EverythingIsALie.TQFT.ToricCode3DZN
 
 section Cohomology2AndObstruction
 variable {Lx Ly Lz : ℕ} [NeZero Lx] [NeZero Ly] [NeZero Lz]

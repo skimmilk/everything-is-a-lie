@@ -53,14 +53,14 @@ private lemma posRoot_exists_sep {r s : E8PosRoot} (hrs : s ≠ r) :
       have hi := congrFun heq i; simp only [halfVec, Pi.neg_apply, negE8Root_val, Int.cast_neg] at hi ⊢; linarith
     exact isPosE8Root_not_neg r.2 (hneg ▸ s.2)
 
-private lemma e8Conj_e8Conj (Z : CompactE8Group.E8C) : e8Conj (e8Conj Z) = Z := by ext i <;> simp [e8Conj]
-private lemma e8Conj_add (X Y : CompactE8Group.E8C) : e8Conj (X + Y) = e8Conj X + e8Conj Y := by ext i <;> simp [e8Conj, add_comm]
-private lemma e8Conj_smul (c : ℂ) (X : CompactE8Group.E8C) : e8Conj (c • X) = star c • e8Conj X := by ext i <;> simp [e8Conj]
+private lemma e8Conj_e8Conj (Z : E8Group.E8C) : e8Conj (e8Conj Z) = Z := by ext i <;> simp [e8Conj]
+private lemma e8Conj_add (X Y : E8Group.E8C) : e8Conj (X + Y) = e8Conj X + e8Conj Y := by ext i <;> simp [e8Conj, add_comm]
+private lemma e8Conj_smul (c : ℂ) (X : E8Group.E8C) : e8Conj (c • X) = star c • e8Conj X := by ext i <;> simp [e8Conj]
 
-private lemma e8C_eq_fromReal_add_I (Z : CompactE8Group.E8C) :
+private lemma e8C_eq_fromReal_add_I (Z : E8Group.E8C) :
     ∃ x y : Vec248R, Z = e8FromReal x + Complex.I • e8FromReal y := by
-  let A : CompactE8Group.E8C := (1 / 2 : ℂ) • (Z + e8Conj Z)
-  let B : CompactE8Group.E8C := (-(Complex.I / 2) : ℂ) • (Z - e8Conj Z)
+  let A : E8Group.E8C := (1 / 2 : ℂ) • (Z + e8Conj Z)
+  let B : E8Group.E8C := (-(Complex.I / 2) : ℂ) • (Z - e8Conj Z)
   have hA : e8Conj A = A := by
     simp only [A, e8Conj_smul, e8Conj_add, e8Conj_e8Conj]
     rw [show star (1 / 2 : ℂ) = (1 / 2 : ℂ) by simp, add_comm]
@@ -263,11 +263,11 @@ theorem compactE8_centralizer_cartan_eq_torus (h : CompactE8)
       rw [dotProduct_neg, show (e8SimplePosRoot k).1.1 = e8SimpleVec k from rfl, hφ_simple k]
     simp only [χ', hdot, χ, dif_pos (e8SimplePosRoot k).2, ← hz_eq, ← Complex.exp_add, Complex.ofReal_neg]
     rw [show (-(a k : ℂ)) * Complex.I + (a k : ℂ) * Complex.I = 0 by ring, Complex.exp_zero]
-  let h'C : CompactE8Group.E8C → CompactE8Group.E8C := fun Z => (Z.1, fun α => χ' α * Z.2 α)
-  have h'C_add (A B : CompactE8Group.E8C) : h'C (A + B) = h'C A + h'C B := by ext i <;> simp [h'C, mul_add]
-  have h'C_smul (q : ℂ) (A : CompactE8Group.E8C) : h'C (q • A) = q • h'C A := by ext i <;> simp [h'C]; ring
+  let h'C : E8Group.E8C → E8Group.E8C := fun Z => (Z.1, fun α => χ' α * Z.2 α)
+  have h'C_add (A B : E8Group.E8C) : h'C (A + B) = h'C A + h'C B := by ext i <;> simp [h'C, mul_add]
+  have h'C_smul (q : ℂ) (A : E8Group.E8C) : h'C (q • A) = q • h'C A := by ext i <;> simp [h'C]; ring
   have h'C_fromReal (u : Vec248R) : h'C (e8FromReal u) = e8FromReal (h'.1.1 *ᵥ u) := (h'_fromReal u).symm
-  have h'C_bracket (A B : CompactE8Group.E8C) : h'C (e8CBracket A B) = e8CBracket (h'C A) (h'C B) := by
+  have h'C_bracket (A B : E8Group.E8C) : h'C (e8CBracket A B) = e8CBracket (h'C A) (h'C B) := by
     obtain ⟨x₁, y₁, rfl⟩ := e8C_eq_fromReal_add_I A
     obtain ⟨x₂, y₂, rfl⟩ := e8C_eq_fromReal_add_I B
     have hRR (u v : Vec248R) : h'C (e8CBracket (e8FromReal u) (e8FromReal v)) = e8CBracket (h'C (e8FromReal u)) (h'C (e8FromReal v)) := by

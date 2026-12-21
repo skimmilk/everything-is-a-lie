@@ -18,7 +18,7 @@ Builds on `CompactE8AdjointBase` to establish:
    and conjugation `e8ChevalleyInv * e8Torus θ * e8ChevalleyInv⁻¹ = e8Torus (-θ)` realizing
    `-1 ∈ W(E₈)` concretely inside `CompactE8`.
 3. Rank-8 maximal torus `e8TorusRaw` / `e8Torus` / `e8TorusHom`, matching `e8Exp (e8OfCartan φ) 1`,
-   exact 248-term trace matching `CompactE8.e8Char248 θ` via an explicit linear isomorphism on `ℝ⁸`,
+   exact 248-term trace matching `E8.e8Char248 θ` via an explicit linear isomorphism on `ℝ⁸`,
    concrete `so(16)` / `Spin(16)/ℤ₂` trace branching `248 = 120 ⊕ 128`, non-vacuity checks, and the master theorem
    `compact_e8_adjoint_group_master`.
 -/
@@ -415,9 +415,9 @@ theorem e8TorusRaw_trace (φ : Fin 8 → ℝ) :
     change e8VPart (e8TorusAct φ _) r = _; rw [e8TorusAct, e8VPart_mk]; simp [e8UPart, e8VPart]
   rw [h1, h2, h3, ← Finset.sum_add_distrib]; congr 1; exact Finset.sum_congr rfl fun _ _ => by ring
 
-/-- Explicit linear isomorphism `e8AngleFromCartan : ℝ⁸ ≃ₗ[ℝ] ℝ⁸` matching `e8Torus` to `CompactE8.e8Char248`. -/
+/-- Explicit linear isomorphism `e8AngleFromCartan : ℝ⁸ ≃ₗ[ℝ] ℝ⁸` matching `e8Torus` to `E8.e8Char248`. -/
 def e8AngleFromCartan (θ : Fin 8 → ℝ) : Fin 8 → ℝ := fun i => ∑ j : Fin 8, halfVec ℝ (e8SimpleVec j) i * θ j
-def e8CartanFromAngle (φ : Fin 8 → ℝ) : Fin 8 → ℝ := fun k => ∑ j : Fin 8, (CompactE8.e8Gram k j : ℝ) * dotProduct (halfVec ℝ (e8SimpleVec j)) φ
+def e8CartanFromAngle (φ : Fin 8 → ℝ) : Fin 8 → ℝ := fun k => ∑ j : Fin 8, (E8.e8Gram k j : ℝ) * dotProduct (halfVec ℝ (e8SimpleVec j)) φ
 
 lemma e8AngleFromCartan_add (θ₁ θ₂ : Fin 8 → ℝ) : e8AngleFromCartan (θ₁ + θ₂) = e8AngleFromCartan θ₁ + e8AngleFromCartan θ₂ :=
   funext fun i => by simp only [e8AngleFromCartan, Pi.add_apply, mul_add, Finset.sum_add_distrib]
@@ -426,20 +426,20 @@ lemma e8AngleFromCartan_neg (θ : Fin 8 → ℝ) : e8AngleFromCartan (-θ) = -e8
   funext fun i => by simp [e8AngleFromCartan, Finset.sum_neg_distrib]
 
 theorem e8CartanFromAngle_left_inv (θ : Fin 8 → ℝ) : e8CartanFromAngle (e8AngleFromCartan θ) = θ := by
-  have hdot (j m : Fin 8) : dotProduct (halfVec ℝ (e8SimpleVec j)) (halfVec ℝ (e8SimpleVec m)) = (CompactE8.e8Cartan j m : ℝ) := by
+  have hdot (j m : Fin 8) : dotProduct (halfVec ℝ (e8SimpleVec j)) (halfVec ℝ (e8SimpleVec m)) = (E8.e8Cartan j m : ℝ) := by
     have h := dot_halfVec_eq_int ℝ (e8SimpleVec_isE8Vec j) (e8SimpleVec_isE8Vec m)
-    have h4 : dotZ (e8SimpleVec j) (e8SimpleVec m) / 4 = CompactE8.e8Cartan j m := by fin_cases j <;> fin_cases m <;> decide
+    have h4 : dotZ (e8SimpleVec j) (e8SimpleVec m) / 4 = E8.e8Cartan j m := by fin_cases j <;> fin_cases m <;> decide
     simpa [dotProduct, h4] using h
   funext k; simp only [e8CartanFromAngle, e8AngleFromCartan, dotProduct]
   have hd (j : Fin 8) : ∑ i : Fin 8, halfVec ℝ (e8SimpleVec j) i * ∑ m : Fin 8, halfVec ℝ (e8SimpleVec m) i * θ m =
-      ∑ m : Fin 8, (CompactE8.e8Cartan j m : ℝ) * θ m := by
+      ∑ m : Fin 8, (E8.e8Cartan j m : ℝ) * θ m := by
     simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun m _ => ?_; rw [← hdot j m, dotProduct, Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => by ring
   simp_rw [hd, Finset.mul_sum]; rw [Finset.sum_comm]
-  have hgm (m : Fin 8) : ∑ j : Fin 8, (CompactE8.e8Gram k j : ℝ) * (CompactE8.e8Cartan j m : ℝ) = if k = m then 1 else 0 := by
-    have h := congrFun (congrFun CompactE8.e8Gram_mul_e8Cartan k) m; simp only [Matrix.mul_apply, Matrix.one_apply] at h; exact_mod_cast h
-  calc ∑ m : Fin 8, ∑ j : Fin 8, (CompactE8.e8Gram k j : ℝ) * ((CompactE8.e8Cartan j m : ℝ) * θ m)
-      = ∑ m : Fin 8, (∑ j : Fin 8, (CompactE8.e8Gram k j : ℝ) * (CompactE8.e8Cartan j m : ℝ)) * θ m :=
+  have hgm (m : Fin 8) : ∑ j : Fin 8, (E8.e8Gram k j : ℝ) * (E8.e8Cartan j m : ℝ) = if k = m then 1 else 0 := by
+    have h := congrFun (congrFun E8.e8Gram_mul_e8Cartan k) m; simp only [Matrix.mul_apply, Matrix.one_apply] at h; exact_mod_cast h
+  calc ∑ m : Fin 8, ∑ j : Fin 8, (E8.e8Gram k j : ℝ) * ((E8.e8Cartan j m : ℝ) * θ m)
+      = ∑ m : Fin 8, (∑ j : Fin 8, (E8.e8Gram k j : ℝ) * (E8.e8Cartan j m : ℝ)) * θ m :=
           Finset.sum_congr rfl fun m _ => by rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => by ring
     _ = θ k := by simp [hgm]
 
@@ -452,12 +452,12 @@ def e8TorusHom : Multiplicative (Fin 8 → ℝ) →* CompactE8 where
 theorem e8ChevalleyInv_conj_e8Torus (θ : Fin 8 → ℝ) : e8ChevalleyInv * e8Torus θ * e8ChevalleyInv⁻¹ = e8Torus (-θ) := by
   simp only [e8Torus, e8AngleFromCartan_neg]; exact e8ChevalleyInv_conj_e8TorusRaw _
 
-private def e8RootToWeight (α : E8Root) : Fin 8 → ℤ := CompactE8.e8Cartan *ᵥ e8CoordsZ α.1
-private lemma e8RootToWeight_mem (α : E8Root) : e8RootToWeight α ∈ CompactE8.e8Roots := by
-  rw [← CompactE8.e8_mem_roots_of_norm2, e8RootToWeight, Matrix.mulVec_mulVec, CompactE8.e8Gram_mul_e8Cartan, Matrix.one_mulVec,
+private def e8RootToWeight (α : E8Root) : Fin 8 → ℤ := E8.e8Cartan *ᵥ e8CoordsZ α.1
+private lemma e8RootToWeight_mem (α : E8Root) : e8RootToWeight α ∈ E8.e8Roots := by
+  rw [← E8.e8_mem_roots_of_norm2, e8RootToWeight, Matrix.mulVec_mulVec, E8.e8Gram_mul_e8Cartan, Matrix.one_mulVec,
     dotProduct_comm, e8CoordsZ_cartan_dot, rootDot_self]
 private lemma e8RootToWeight_inj : Function.Injective e8RootToWeight := fun α β h => Subtype.ext <| by
-  have hc : e8CoordsZ α.1 = e8CoordsZ β.1 := by simpa [e8RootToWeight, Matrix.mulVec_mulVec, CompactE8.e8Gram_mul_e8Cartan] using congrArg (CompactE8.e8Gram *ᵥ ·) h
+  have hc : e8CoordsZ α.1 = e8CoordsZ β.1 := by simpa [e8RootToWeight, Matrix.mulVec_mulVec, E8.e8Gram_mul_e8Cartan] using congrArg (E8.e8Gram *ᵥ ·) h
   rw [e8_decomp_Z α.2.1, e8_decomp_Z β.2.1, hc]
 
 private lemma e8RootToWeight_dot (α : E8Root) (θ : Fin 8 → ℝ) :
@@ -470,9 +470,9 @@ private lemma e8RootToWeight_dot (α : E8Root) (θ : Fin 8 → ℝ) :
         rw [Finset.sum_eq_single j]; · simp [sj]
         · intro m _ hmj; simp [hmj]
         · intro h'; exact (h' (Finset.mem_univ _)).elim)
-      have hsym : ∀ a b : Fin 8, CompactE8.e8Cartan a b = CompactE8.e8Cartan b a := by intro a b; fin_cases a <;> fin_cases b <;> decide
+      have hsym : ∀ a b : Fin 8, E8.e8Cartan a b = E8.e8Cartan b a := by intro a b; fin_cases a <;> fin_cases b <;> decide
       have hcd := e8CoordsZ_cartan_dot α sj; rw [hsj] at hcd
-      change rootDot α sj = (CompactE8.e8Cartan *ᵥ e8CoordsZ α.1) j
+      change rootDot α sj = (E8.e8Cartan *ᵥ e8CoordsZ α.1) j
       rw [← hcd]; simp only [dotProduct, Matrix.mulVec, Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, hsym]
       exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
     simpa [dotProduct, hcart] using hdot.symm
@@ -483,13 +483,13 @@ private lemma two_cos_eq_exp_add (x : ℝ) :
     2 * (Real.cos x : ℂ) = Complex.exp ((x : ℂ) * Complex.I) + Complex.exp (((-x : ℝ) : ℂ) * Complex.I) := by
   rw [Complex.exp_mul_I, Complex.exp_mul_I, Complex.ofReal_neg, Complex.cos_neg, Complex.sin_neg, Complex.ofReal_cos]; ring
 
-/-- **Exact `E₈` Adjoint Character Identity:** `Tr_{248}(e8Torus θ) = CompactE8.e8Char248 θ`. -/
+/-- **Exact `E₈` Adjoint Character Identity:** `Tr_{248}(e8Torus θ) = E8.e8Char248 θ`. -/
 theorem e8Torus_trace_eq_e8Char248 (θ : Fin 8 → ℝ) :
-    ((e8Torus θ).1.1.trace : ℂ) = CompactE8.e8Char248 θ := by
-  rw [e8Torus, e8TorusRaw_trace, CompactE8.e8Char248]
-  have hbij : Function.Bijective (fun α : E8Root => (⟨e8RootToWeight α, e8RootToWeight_mem α⟩ : {c // c ∈ CompactE8.e8Roots})) :=
-    (Fintype.bijective_iff_injective_and_card _).mpr ⟨fun _ _ h => e8RootToWeight_inj (congrArg Subtype.val h), by rw [e8Roots_card, Fintype.card_coe, CompactE8.card_e8Roots]⟩
-  have hsumR : ∑ c ∈ CompactE8.e8Roots, torusChar 8 c θ = ∑ α : E8Root, Complex.exp (((dotProduct (halfVec ℝ α.1) (e8AngleFromCartan θ) : ℝ) : ℂ) * Complex.I) := by
+    ((e8Torus θ).1.1.trace : ℂ) = E8.e8Char248 θ := by
+  rw [e8Torus, e8TorusRaw_trace, E8.e8Char248]
+  have hbij : Function.Bijective (fun α : E8Root => (⟨e8RootToWeight α, e8RootToWeight_mem α⟩ : {c // c ∈ E8.e8Roots})) :=
+    (Fintype.bijective_iff_injective_and_card _).mpr ⟨fun _ _ h => e8RootToWeight_inj (congrArg Subtype.val h), by rw [e8Roots_card, Fintype.card_coe, E8.card_e8Roots]⟩
+  have hsumR : ∑ c ∈ E8.e8Roots, torusChar 8 c θ = ∑ α : E8Root, Complex.exp (((dotProduct (halfVec ℝ α.1) (e8AngleFromCartan θ) : ℝ) : ℂ) * Complex.I) := by
     rw [← Finset.sum_coe_sort, ← Equiv.sum_comp (Equiv.ofBijective _ hbij)]
     refine Finset.sum_congr rfl fun α _ => ?_
     simp only [Equiv.ofBijective_apply, torusChar, e8RootToWeight_dot, Complex.ofReal_sum, Complex.ofReal_mul, Complex.ofReal_intCast, Finset.sum_mul, Complex.exp_sum]
@@ -565,7 +565,7 @@ theorem e8Torus_nontrivial : e8Torus ![Real.pi, 0, 0, 0, 0, 0, 0, 0] ≠ 1 := fu
   rw [e8TorusRawMat_mulVec, Matrix.one_mulVec] at hr2
   have hdot2 : dotProduct (halfVec ℝ r2.1.1) (e8AngleFromCartan ![Real.pi, 0, 0, 0, 0, 0, 0, 0]) = -Real.pi := by
     rw [e8RootToWeight_dot, Fin.sum_univ_eight]; simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero, add_zero]
-    rw [show e8RootToWeight r2.1 0 = -1 by change (CompactE8.e8Cartan *ᵥ e8CoordsZ (e8SimpleVec 2)) 0 = -1; rw [hc2]; decide]; simp
+    rw [show e8RootToWeight r2.1 0 = -1 by change (E8.e8Cartan *ᵥ e8CoordsZ (e8SimpleVec 2)) 0 = -1; rw [hc2]; decide]; simp
   simp only [e8TorusAct, e8BasisU, e8UPart_mk, e8VPart_mk, Pi.single_eq_same, Pi.zero_apply, mul_one, mul_zero, sub_zero, hdot2, Real.cos_neg, Real.cos_pi] at hr2
   norm_num at hr2
 
@@ -580,7 +580,7 @@ theorem compact_e8_adjoint_group_master :
     (e8ChevalleyInv ^ 2 = 1 ∧ e8ChevalleyInv ≠ 1 ∧ e8ChevalleyInv.1.1.trace = -8) ∧
     (∀ θ : Fin 8 → ℝ, e8ChevalleyInv * e8Torus θ * e8ChevalleyInv⁻¹ = e8Torus (-θ)) ∧
     (∀ φ : Fin 8 → ℝ, e8TorusRaw φ = e8Exp (e8OfCartan φ) 1) ∧
-    (∀ θ : Fin 8 → ℝ, ((e8Torus θ).1.1.trace : ℂ) = CompactE8.e8Char248 θ) ∧
+    (∀ θ : Fin 8 → ℝ, ((e8Torus θ).1.1.trace : ℂ) = E8.e8Char248 θ) ∧
     (∀ φ : Fin 8 → ℝ, (e8TorusRaw φ).1.1.trace =
       (8 + ∑ p : D8Pair, (2 * Real.cos (φ p.1.1 + φ p.1.2) + 2 * Real.cos (φ p.1.1 - φ p.1.2))) +
       (∑ s : PosChiralState 8, Real.cos (dotProduct (halfVec ℝ (spinorVec s.1)) φ))) ∧

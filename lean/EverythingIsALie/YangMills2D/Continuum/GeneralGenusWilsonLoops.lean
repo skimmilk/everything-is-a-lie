@@ -35,7 +35,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Matrix Real ENNReal BigOperators
-open MeasureTheory Filter Topology
+open MeasureTheory Filter _root_.Topology
 open EverythingIsALie.Lie EverythingIsALie.YangMills2D.CompactGroup
 open EverythingIsALie.YangMills2D.WittenSymplecticVolume
 open EverythingIsALie.YangMills2D.SUN EverythingIsALie.YangMills2D.SU2

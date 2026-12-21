@@ -31,7 +31,7 @@ namespace EverythingIsALie.TQFT.SUNLevelOne
 open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix BigOperators
-open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT EverythingIsALie.TQFT.SU2LevelK
+open EverythingIsALie.TQFT.AbelianTQFT EverythingIsALie.TQFT.SU2LevelK
 
 /-! ### Local Helpers -/
 

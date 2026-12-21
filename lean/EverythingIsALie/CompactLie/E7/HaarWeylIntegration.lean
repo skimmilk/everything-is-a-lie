@@ -75,12 +75,12 @@ theorem e7GroupIrrepChar_star (lam : Fin 7 → ℕ) (g : CompactE7) :
 /-- Exact `ℤ₂`-center parity on `CompactE7`:
 `χ_lam (e7NegOne * g) = (-1)^{parity(lam)} * χ_lam g` for ALL `lam : Fin 7 → ℕ` and `g : CompactE7`. -/
 theorem e7GroupIrrepChar_center_mul (lam : Fin 7 → ℕ) (g : CompactE7) :
-    e7GroupIrrepChar lam (CompactE7Group.e7NegOne * g) =
-      (-1 : ℂ) ^ (e7CenterCharge (CompactE7Chars.e7DomWeight lam)).val * e7GroupIrrepChar lam g := by
+    e7GroupIrrepChar lam (E7Group.e7NegOne * g) =
+      (-1 : ℂ) ^ (e7CenterCharge (E7Chars.e7DomWeight lam)).val * e7GroupIrrepChar lam g := by
   obtain ⟨h, ψ, hconj⟩ := compactE7_maximal_torus_conjugacy g
-  have hcent : h * (CompactE7Group.e7NegOne * g) * h⁻¹ = CompactE7Group.e7NegOne * (h * g * h⁻¹) := by
+  have hcent : h * (E7Group.e7NegOne * g) * h⁻¹ = E7Group.e7NegOne * (h * g * h⁻¹) := by
     rw [← mul_assoc, Subgroup.mem_center_iff.mp e7NegOne_mem_center h]; group
-  rw [← e7GroupIrrepChar_conj lam h (CompactE7Group.e7NegOne * g), hcent, hconj,
+  rw [← e7GroupIrrepChar_conj lam h (E7Group.e7NegOne * g), hcent, hconj,
     ← e7TorusAngle_centerAngle, ← e7TorusAngle_add, add_comm,
     e7GroupIrrepChar_torus, (e7WeylChar_props lam).2.2.2.2.1 ψ,
     ← e7GroupIrrepChar_torus, ← hconj, e7GroupIrrepChar_conj]
@@ -118,15 +118,15 @@ theorem e7IrrepSpace_fundamental_dims :
 such as `56`) and any odd exponent `n`, `∫ g, χ_lam(g)^n ∂e7HaarMeasure = 0` directly from left
 translation invariance under `e7NegOne = -I₅₆ ∈ Z(CompactE7)`. -/
 theorem compactE7_haar_odd_center_vanishes (lam : Fin 7 → ℕ)
-    (hodd : e7CenterCharge (CompactE7Chars.e7DomWeight lam) = 1) {n : ℕ} (hn : Odd n) :
+    (hodd : e7CenterCharge (E7Chars.e7DomWeight lam) = 1) {n : ℕ} (hn : Odd n) :
     ∫ g : CompactE7, e7GroupIrrepChar lam g ^ n ∂e7HaarMeasure = 0 := by
-  have hneg (g : CompactE7) : e7GroupIrrepChar lam (CompactE7Group.e7NegOne * g) ^ n =
+  have hneg (g : CompactE7) : e7GroupIrrepChar lam (E7Group.e7NegOne * g) ^ n =
       -(e7GroupIrrepChar lam g ^ n) := by
     rw [e7GroupIrrepChar_center_mul, hodd, show (1 : ZMod 2).val = 1 by decide, pow_one, neg_one_mul,
       Odd.neg_pow hn]
-  have htr : ∫ g : CompactE7, e7GroupIrrepChar lam (CompactE7Group.e7NegOne * g) ^ n ∂e7HaarMeasure =
+  have htr : ∫ g : CompactE7, e7GroupIrrepChar lam (E7Group.e7NegOne * g) ^ n ∂e7HaarMeasure =
       ∫ g : CompactE7, e7GroupIrrepChar lam g ^ n ∂e7HaarMeasure :=
-    integral_mul_left_eq_self (fun g => e7GroupIrrepChar lam g ^ n) CompactE7Group.e7NegOne
+    integral_mul_left_eq_self (fun g => e7GroupIrrepChar lam g ^ n) E7Group.e7NegOne
   simp_rw [hneg, integral_neg] at htr
   exact mul_left_cancel₀ (by norm_num : (2 : ℂ) ≠ 0) (by linear_combination -htr)
 
@@ -264,8 +264,8 @@ theorem compact_e7_haar_weyl_integration_master :
     (∀ (lam : Fin 7 → ℕ) (ψ : Fin 7 → ℝ), e7GroupIrrepChar lam (e7TorusAngle ψ) = e7WeylChar lam ψ) ∧
     (∀ (lam : Fin 7 → ℕ) (g : CompactE7),
       star (e7GroupIrrepChar lam g) = e7GroupIrrepChar lam g ∧
-      e7GroupIrrepChar lam (CompactE7Group.e7NegOne * g) =
-        (-1 : ℂ) ^ (e7CenterCharge (CompactE7Chars.e7DomWeight lam)).val * e7GroupIrrepChar lam g) ∧
+      e7GroupIrrepChar lam (E7Group.e7NegOne * g) =
+        (-1 : ℂ) ^ (e7CenterCharge (E7Chars.e7DomWeight lam)).val * e7GroupIrrepChar lam g) ∧
     (Module.finrank ℂ (e7IrrepSpace ![0, 0, 0, 0, 0, 0, 0]) = 1 ∧
       Module.finrank ℂ (e7IrrepSpace ![0, 0, 0, 0, 0, 0, 1]) = 56 ∧
       Module.finrank ℂ (e7IrrepSpace ![1, 0, 0, 0, 0, 0, 0]) = 133 ∧

@@ -29,7 +29,8 @@ exact Lorentz-covariant spinor structure, Dirac PDE, and Spin-Statistics microca
 namespace EverythingIsALie.Spacetime.WightmanTube
 open EverythingIsALie.Spacetime.Wigner
 open EverythingIsALie.Spacetime.Symmetries
-open Complex Matrix MeasureTheory Filter
+open Matrix MeasureTheory Filter
+open _root_.Complex hiding eta
 open scoped Matrix InnerProductSpace ENNReal Topology ComplexOrder
 noncomputable section
 

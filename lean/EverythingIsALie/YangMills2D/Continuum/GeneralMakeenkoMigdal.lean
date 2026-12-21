@@ -27,8 +27,8 @@ open EverythingIsALie.Lie.Anomalies
 open EverythingIsALie.Lie.Algebras
 
 open scoped Matrix Real ENNReal BigOperators
-open MeasureTheory Filter Topology
-open EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
+open MeasureTheory Filter _root_.Topology
+open EverythingIsALie.CompactLie EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.YangMills2D.FierzIdentities
 open EverythingIsALie.YangMills2D.CompactGroup EverythingIsALie.YangMills2D.SUN
 open EverythingIsALie.YangMills2D.AbelianContinuum
@@ -336,11 +336,11 @@ theorem makeenko_migdal_suN_disjoint_fig8 {N : ℕ} (hN : 2 ≤ N) {A₁ A₂ : 
   simp only [c, Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_pow, Complex.ofReal_natCast, Complex.ofReal_one, Complex.ofReal_mul, Complex.ofReal_ofNat]
   field_simp [hN0]; ring
 
-/-- Exact `N = 2` consistency check with `YangMills2DMakeenkoMigdal.fig8DisjointLoop`. -/
+/-- Exact `N = 2` consistency check with `MakeenkoMigdal.fig8DisjointLoop`. -/
 theorem suNDisjointFig8Loop_two_eq_su2 {A₁ A₂ : ℝ} (hA₁ : 0 < A₁) (hA₂ : 0 < A₂) :
-    suNDisjointFig8Loop 2 (le_refl 2) A₁ A₂ = (YangMills2DMakeenkoMigdal.fig8DisjointLoop 1 A₁ A₂ : ℂ) := by
-  rw [suNDisjointFig8Loop_eq (le_refl 2) hA₁ hA₂, YangMills2DMakeenkoMigdal.fig8DisjointLoop_eq hA₁ hA₂ 1]
-  simp only [YangMills2DSU2.su2Casimir, Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_one]; norm_num
+    suNDisjointFig8Loop 2 (le_refl 2) A₁ A₂ = (MakeenkoMigdal.fig8DisjointLoop 1 A₁ A₂ : ℂ) := by
+  rw [suNDisjointFig8Loop_eq (le_refl 2) hA₁ hA₂, MakeenkoMigdal.fig8DisjointLoop_eq hA₁ hA₂ 1]
+  simp only [SU2.su2Casimir, Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_one]; norm_num
 
 /-- Exact all-`N` (`N ≥ 1`) `U(N)` fundamental Wilson loop area law: `N exp(-A N / 2)`. -/
 theorem uN_wilsonLoop_fund_trace {N : ℕ} [NeZero N] {A : ℝ} (hA : 0 < A) :
@@ -482,7 +482,7 @@ theorem yang_mills_2d_general_makeenko_migdal_master :
       -(deriv (fun a => suNDisjointFig8Loop N hN a A₂) A₁ + deriv (fun b => suNDisjointFig8Loop N hN A₁ b) A₂) =
         suNSplitDisjointFig8Loop N hN A₁ A₂ - (1 / (N : ℂ)) * suNDisjointFig8Loop N hN A₁ A₂) ∧
     (∀ (A₁ A₂ : ℝ), 0 < A₁ → 0 < A₂ →
-      suNDisjointFig8Loop 2 (le_refl 2) A₁ A₂ = (YangMills2DMakeenkoMigdal.fig8DisjointLoop 1 A₁ A₂ : ℂ)) ∧
+      suNDisjointFig8Loop 2 (le_refl 2) A₁ A₂ = (MakeenkoMigdal.fig8DisjointLoop 1 A₁ A₂ : ℂ)) ∧
     (∀ (N : ℕ) [NeZero N] (A : ℝ), 0 < A →
       ∫ W : CompactU N, uNHeatKernel N A W * star W.1.trace ∂(uNHaarMeasure N) =
         (N : ℂ) * (Real.exp (-A * (N : ℝ) / 2) : ℂ)) :=

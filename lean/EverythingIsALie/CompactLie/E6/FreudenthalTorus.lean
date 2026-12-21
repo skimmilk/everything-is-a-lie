@@ -14,7 +14,7 @@ Builds on `CompactE6FreudenthalBase` to construct:
    `e6ChargeConj` inverts `e6CenterGen` and is therefore a genuine outer automorphism of `CompactE6`.
 2. Commuting 2D diagonal phase torus `e6PhaseTorus` and rank-6 maximal torus
    `e6Torus : ℝ → ℝ → (Fin 4 → ℝ) → CompactE6` (`det = 1`) hitting the full `ℤ₃` center and
-   matching `CompactE6.e6Char27` and `CompactE6.e6Char27Bar` identically via an explicit linear
+   matching `E6.e6Char27` and `E6.e6Char27Bar` identically via an explicit linear
    angle bijection `e6TorusToAngle` / `e6AngleToTorus`.
 -/
 
@@ -273,7 +273,7 @@ theorem e6Torus_trace_27 (α₁ α₂ : ℝ) (θ : Fin 4 → ℝ) :
     rw [hmc, htrR, Fin.sum_univ_four]; simp only [phaseC_add_neg]; push_cast; ring
   rw [htr8, htr8, htr8]; simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, smul_eq_mul]
 
-/-- Explicit invertible linear bijection between `(α₁, α₂, θ)` and the 6 `CompactE6.e6Char27` angles `φ`. -/
+/-- Explicit invertible linear bijection between `(α₁, α₂, θ)` and the 6 `E6.e6Char27` angles `φ`. -/
 def e6TorusToAngle (α₁ α₂ : ℝ) (θ : Fin 4 → ℝ) : Fin 6 → ℝ :=
   ![2 * α₁, θ 0 + α₁ - α₂, -θ 0 + θ 1 + θ 2 + θ 3 + 2 * α₁ - α₂,
     θ 2 + θ 3 + 2 * α₁ - 2 * α₂, θ 3 + α₁ - 2 * α₂, -2 * α₂]
@@ -290,8 +290,8 @@ private lemma torusChar_e6TorusToAngle (c : Fin 6 → ℤ) (α₁ α₂ : ℝ) (
   simp only [torusChar, Fin.prod_univ_six, ← Complex.exp_add, phaseC]
   congr 1; simp only [e6TorusToAngle, e6ToU, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; push_cast; ring
 
-/-- **Exact Character Match (`27` and `27̄`):** the trace of `e6Torus α₁ α₂ θ` matches `CompactE6.e6Char27`
-identically, and `e6ChargeConj` swaps it to `CompactE6.e6Char27Bar`. -/
+/-- **Exact Character Match (`27` and `27̄`):** the trace of `e6Torus α₁ α₂ θ` matches `E6.e6Char27`
+identically, and `e6ChargeConj` swaps it to `E6.e6Char27Bar`. -/
 theorem e6Torus_trace_eq_e6Char27 (α₁ α₂ : ℝ) (θ : Fin 4 → ℝ) :
     (e6Torus α₁ α₂ θ).1.1.trace = e6Char27 (e6TorusToAngle α₁ α₂ θ) := by
   rw [e6Char27, e6Weights27, List.sum_toFinset _ e6Weights27List_nodup, List.map_congr_left fun c _ => torusChar_e6TorusToAngle c α₁ α₂ θ]

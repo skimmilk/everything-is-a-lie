@@ -27,7 +27,7 @@ defects `𝒟_{p/N}` (`gcd(|p|, N) = 1`, `N ≥ 1`), building on `AbelianTQFTCon
 
 namespace EverythingIsALie.GeneralizedSymmetries.ABJDefects4D
 
-open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT
+open EverythingIsALie.TQFT.AbelianTQFT
 open EverythingIsALie.TQFT.EvenAbelianTQFT
 open scoped Matrix
 

@@ -31,7 +31,7 @@ heat-kernel (Villain) gauge theory from first principles:
 namespace EverythingIsALie.YangMills2D.U1ThetaVacuum
 
 open scoped Real BigOperators
-open Filter Topology EverythingIsALie.Topology.VanDerBlij
+open Filter _root_.Topology EverythingIsALie.Topology.VanDerBlij
 
 noncomputable section
 

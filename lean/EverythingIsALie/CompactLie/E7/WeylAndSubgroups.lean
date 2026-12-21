@@ -146,7 +146,7 @@ theorem e7Spin12SU2Inv_eq_torus :
   unfold e7TorusAngle; rw [hA]; exact hmul
 
 theorem e7Spin12SU2Inv_props :
-    e7Spin12SU2Inv ^ 2 = 1 ∧ e7Spin12SU2Inv ≠ 1 ∧ e7Spin12SU2Inv ≠ CompactE7Group.e7NegOne ∧
+    e7Spin12SU2Inv ^ 2 = 1 ∧ e7Spin12SU2Inv ≠ 1 ∧ e7Spin12SU2Inv ≠ E7Group.e7NegOne ∧
     e7Spin12SU2Inv ∉ Subgroup.center CompactE7 ∧ e7Spin12SU2Inv.1.1.trace = 8 ∧
     (Finset.univ.filter fun i : Fin 56 => isSpin12Blk24 i = true).card = 24 ∧
     (Finset.univ.filter fun i : Fin 56 => isSpin12Blk24 i = false).card = 32 := by
@@ -158,7 +158,7 @@ theorem e7Spin12SU2Inv_props :
   have hne1 : e7Spin12SU2Inv ≠ 1 := fun h => by
     have h0 := congrFun (congrFun (congrArg (fun f : CompactE7 => f.1.1) h) 0) 0
     rw [e7Spin12SU2Inv_diag] at h0; simp [isSpin12Blk24] at h0; norm_num at h0
-  have hnem1 : e7Spin12SU2Inv ≠ CompactE7Group.e7NegOne := fun h => by
+  have hnem1 : e7Spin12SU2Inv ≠ E7Group.e7NegOne := fun h => by
     have h4 := congrFun (congrFun (congrArg (fun f : CompactE7 => f.1.1) h) 4) 4
     rw [e7Spin12SU2Inv_diag] at h4; change (if isSpin12Blk24 4 then (-1 : ℂ) else 1) = (-(1 : Mat56C)) 4 4 at h4
     simp [isSpin12Blk24] at h4; norm_num at h4
@@ -379,7 +379,7 @@ theorem e7Spin12SU2Torus_trace_branching (η : Fin 6 → ℝ) (τ : ℝ) :
 theorem e7Spin12SU2Torus_global_witnesses :
     e7Spin12SU2Torus 0 Real.pi = e7Spin12SU2Inv ∧
     e7Spin12SU2Torus ![Real.pi, Real.pi, Real.pi, Real.pi, Real.pi, Real.pi] Real.pi = 1 ∧
-    e7Spin12SU2Torus ![0, 0, 0, 0, 2 * Real.pi, 0] Real.pi = CompactE7Group.e7NegOne := by
+    e7Spin12SU2Torus ![0, 0, 0, 0, 2 * Real.pi, 0] Real.pi = E7Group.e7NegOne := by
   have hp (r : ℝ) (k : ℤ) (c : ℂ) (hr : r = k * Real.pi) (hc : (-1 : ℂ) ^ k = c) : phaseC r = c := by rw [hr, phaseC_int_pi, hc]
   refine ⟨?_, Subtype.ext <| Subtype.ext ?_, Subtype.ext <| Subtype.ext ?_⟩
   · rw [e7Spin12SU2Inv_eq_torus.2]; unfold e7Spin12SU2Torus e7TorusAngle
@@ -402,7 +402,7 @@ theorem e7Spin12SU2Torus_global_witnesses :
         by rw [hp _ (-1) (-1) (by push_cast; ring) (by norm_num)]; ring, by simp⟩
       ⟨-1, rot8Mat_int_pi _ ![1, -1, -1, -1] (-1) (fun i => by fin_cases i <;> (simp [f4Ang3]; ring)) (fun i => by fin_cases i <;> norm_num),
         by rw [hp _ 1 (-1) (by push_cast; ring) (by norm_num)]; ring, by simp⟩
-  · rw [show CompactE7Group.e7NegOne.1.1 = (-1 : ℂ) • (1 : Mat56C) by change -(1 : Mat56C) = _; simp]
+  · rw [show E7Group.e7NegOne.1.1 = (-1 : ℂ) • (1 : Mat56C) by change -(1 : Mat56C) = _; simp]
     unfold e7Spin12SU2Torus; simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     exact e7Torus_eq_scalar _ _ _ _ (-1) (by simp)
       (hp _ 1 (-1) (by push_cast; ring) (by norm_num)) (hp _ 1 (-1) (by push_cast; ring) (by norm_num))
@@ -506,7 +506,7 @@ theorem e7SU8Torus_trace_branching (lam : Fin 8 → ℝ) (hsum : ∑ i : Fin 8, 
 theorem e7SU8Torus_global_witnesses :
     e7SU8Torus ![Real.pi, Real.pi, Real.pi, Real.pi, -Real.pi, -Real.pi, -Real.pi, -Real.pi] = 1 ∧
     e7SU8Torus ![Real.pi / 2, Real.pi / 2, Real.pi / 2, Real.pi / 2, Real.pi / 2, Real.pi / 2, -(3 * Real.pi / 2), -(3 * Real.pi / 2)] =
-      CompactE7Group.e7NegOne := by
+      E7Group.e7NegOne := by
   have hp (r : ℝ) (k : ℤ) (c : ℂ) (hr : r = k * Real.pi) (hc : (-1 : ℂ) ^ k = c) : phaseC r = c := by rw [hr, phaseC_int_pi, hc]
   refine ⟨Subtype.ext <| Subtype.ext ?_, Subtype.ext <| Subtype.ext ?_⟩
   · rw [show (1 : CompactE7).1.1 = (1 : ℂ) • (1 : Mat56C) by simp]
@@ -520,7 +520,7 @@ theorem e7SU8Torus_global_witnesses :
         by rw [hp _ 0 1 (by push_cast; ring) (by norm_num), mul_one], by simp⟩
       ⟨1, rot8Mat_int_pi _ 0 1 (fun i => by fin_cases i <;> simp [f4Ang3]) (fun i => by fin_cases i <;> norm_num),
         by rw [hp _ (-2) 1 (by push_cast; ring) (by norm_num), mul_one], by simp⟩
-  · rw [show CompactE7Group.e7NegOne.1.1 = (-1 : ℂ) • (1 : Mat56C) by change -(1 : Mat56C) = _; simp]
+  · rw [show E7Group.e7NegOne.1.1 = (-1 : ℂ) • (1 : Mat56C) by change -(1 : Mat56C) = _; simp]
     unfold e7SU8Torus e7Spin12SU2Torus; simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     exact e7Torus_eq_scalar _ _ _ _ (-1) (by simp)
       (hp _ 1 (-1) (by push_cast; ring) (by norm_num)) (hp _ (-1) (-1) (by push_cast; ring) (by norm_num))
@@ -542,7 +542,7 @@ theorem compact_e7_weyl_and_subgroups_master :
       (∀ w : E7Weyl, ∃ g : CompactE7, ∀ ψ : Fin 7 → ℝ, g * e7TorusAngle ψ * g⁻¹ = e7TorusAngle (e7WeylAngleAct w ψ)) ∧
       (∀ w₁ w₂ : E7Weyl, (∀ ψ, e7TorusAngle (e7WeylAngleAct w₁ ψ) = e7TorusAngle (e7WeylAngleAct w₂ ψ)) → w₁ = w₂) ∧
       (∀ ψ : Fin 7 → ℝ, e7FlipJ * e7TorusAngle ψ * e7FlipJ⁻¹ = e7TorusAngle (e7WeylAngleAct e7FlipJWeyl ψ)) ∧
-      (∀ ψ : Fin 7 → ℝ, e7NegOneWeylElem * e7TorusAngle ψ * e7NegOneWeylElem⁻¹ = e7TorusAngle (e7WeylAngleAct CompactE7.e7NegOne ψ)) ∧
+      (∀ ψ : Fin 7 → ℝ, e7NegOneWeylElem * e7TorusAngle ψ * e7NegOneWeylElem⁻¹ = e7TorusAngle (e7WeylAngleAct E7.e7NegOne ψ)) ∧
       (∀ (f : CompactE7 → ℂ), (∀ g h, f (g * h * g⁻¹) = f h) → ∀ w ψ, f (e7TorusAngle (e7WeylAngleAct w ψ)) = f (e7TorusAngle ψ)) ∧
       (∀ w : E7Weyl, ∀ ψ : Fin 7 → ℝ, e7Char56 (e7WeylAngleAct w ψ) = e7Char56 ψ)) ∧
     (Nat.card e6U1ToE7.ker = 3 ∧ E7E6U1Centralizer = e6U1ToE7.range ∧
@@ -560,7 +560,7 @@ theorem compact_e7_weyl_and_subgroups_master :
         (e7SU8Torus lam).1.1.trace = ∑ p ∈ su8Pairs28, 2 * (Real.cos (lam p.1 + lam p.2) : ℂ)) ∧
       e7SU8Torus ![Real.pi, Real.pi, Real.pi, Real.pi, -Real.pi, -Real.pi, -Real.pi, -Real.pi] = 1 ∧
       e7SU8Torus ![Real.pi / 2, Real.pi / 2, Real.pi / 2, Real.pi / 2, Real.pi / 2, Real.pi / 2, -(3 * Real.pi / 2), -(3 * Real.pi / 2)] =
-        CompactE7Group.e7NegOne) :=
+        E7Group.e7NegOne) :=
   ⟨⟨card_e7Weyl, e7SimpleRefl_conj, compactE7_realizes_all_weyl, e7Weyl_action_faithful_on_e7Torus,
     e7FlipJ_conj_e7TorusAngle, e7NegOneWeylElem_conj, e7_classFn_weyl_invariant, e7_char56_realized_weyl_invariant⟩,
    ⟨e6U1ToE7_ker_card, e7E6U1Centralizer_eq_range, e6U1ToE7_trace_branching⟩,

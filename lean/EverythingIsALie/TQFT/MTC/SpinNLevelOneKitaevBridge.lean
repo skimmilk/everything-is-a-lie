@@ -27,7 +27,7 @@ Connects the root-system `Spin(N)_1` (`N ≥ 3`) Kac–Moody WZW / Chern–Simon
    Constructs the exact group isomorphism `Equiv.Perm (Fin 3) ≃* spin8TrialityGroup` (order 6)
    of all braided modular autoequivalences of the 3-fermion `Spin(8)_1` theory.
 4. **Exact `(E₈)_1` Invertible Bosonic Phase & `Spin(16)_1` Condensation (`e8_level1_invertible_phase`):**
-   From `CompactE8.e8Cartan`, `e8Gram`, `e8Roots` (`dim = 248`), and highest root `θ_{E₈} = e8Omega7`
+   From `E8.e8Cartan`, `e8Gram`, `e8Roots` (`dim = 248`), and highest root `θ_{E₈} = e8Omega7`
    (dual Kac labels `(2, 3, 4, 6, 5, 4, 3, 2)`, all `≥ 2`, `h∨ = 30`), proves `λ = 0` is the unique
    level-1 primary, `c((E₈)_1) = 8`, trivial `1 × 1` `(S, T)`, and exact spinor condensation of
    `Spin(16)_1` onto `(E₈)_1`.
@@ -453,7 +453,7 @@ theorem spin8_level1_s3_triality :
 
 /-! ### 4. Exact `(E₈)_1` Invertible Bosonic Phase (`c_- = 8`) & `Spin(16)_1` Spinor Condensation -/
 
-/-- Dual Kac labels (comarks) of `E₈` in Bourbaki numbering from `CompactE8.e8Gram *ᵥ e8Omega7`:
+/-- Dual Kac labels (comarks) of `E₈` in Bourbaki numbering from `E8.e8Gram *ᵥ e8Omega7`:
 `a∨ = (2, 3, 4, 6, 5, 4, 3, 2)` (every `a_i∨ ≥ 2`). -/
 def e8DualKacLabel : Fin 8 → ℕ := ![2, 3, 4, 6, 5, 4, 3, 2]
 def e8Dim : ℕ := 8 + e8Roots.card

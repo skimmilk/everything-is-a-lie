@@ -33,7 +33,9 @@ Constructs the 4D free massive Klein–Gordon scalar quantum field (`m > 0`) as 
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex MeasureTheory Filter Topology
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open MeasureTheory Filter Topology
+open _root_.Complex hiding eta
 open scoped Classical InnerProductSpace ENNReal ContDiff
 
 noncomputable section

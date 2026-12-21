@@ -28,7 +28,7 @@ Completes the non-Abelian quaternion SymTFT classification and comparison with `
 namespace EverythingIsALie.GeneralizedSymmetries.RepQ8
 
 open scoped Matrix
-open EverythingIsALie.Gauge EverythingIsALie.GeneralizedSymmetries.RepD8
+open EverythingIsALie.GeneralizedSymmetries.RepD8
 open EverythingIsALie.GeneralizedSymmetries.SymTFTD8 (ZGauss)
 
 /-! ### 1. Bosonic Lagrangian Boundary Vectors and the 6 Canonical Solutions -/

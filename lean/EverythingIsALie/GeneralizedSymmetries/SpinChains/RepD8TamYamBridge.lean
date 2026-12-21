@@ -35,7 +35,7 @@ Explicit `D₈`-equivariant Clebsch–Gordan intertwiners and exact 6j recouplin
 
 namespace EverythingIsALie.GeneralizedSymmetries.RepD8
 
-open EverythingIsALie.Gauge Matrix
+open Matrix
 
 lemma zmod2_cases : ∀ x : ZMod 2, x = 0 ∨ x = 1 := by decide
 lemma zmod4_cases : ∀ k : ZMod 4, k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by decide

@@ -24,6 +24,7 @@ chessboard inequality:
 -/
 
 namespace EverythingIsALie.QFT2D.Phi42D
+open EverythingIsALie.LatticeGauge
 
 open scoped Real ENNReal NNReal BigOperators
 open MeasureTheory ProbabilityTheory Filter Topology

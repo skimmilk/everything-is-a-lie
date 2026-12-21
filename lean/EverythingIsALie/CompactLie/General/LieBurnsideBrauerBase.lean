@@ -26,7 +26,6 @@ Foundational analytic layer for the general compact Lie group Burnside–Brauer 
 namespace EverythingIsALie.CompactLie.LieGeneralHaar
 
 open scoped Matrix BigOperators
-open EverythingIsALie.Lie
 noncomputable section
 
 /-! ### 1. Unitary Trace Rigidity and Realification `V ⊕ V̄` -/

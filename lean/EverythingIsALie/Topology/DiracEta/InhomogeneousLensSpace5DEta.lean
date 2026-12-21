@@ -29,7 +29,7 @@ open EverythingIsALie.CompactLie
 
 noncomputable section
 open EverythingIsALie.Lie Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-! ### 1. Weighted `Spin(6)` Action, Supertrace & Dirac Equivariance -/
 

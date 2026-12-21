@@ -37,7 +37,7 @@ open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.ContinuumOS
 open EverythingIsALie.YangMills2D.DriverBrownian
-open MeasureTheory Filter Topology
+open MeasureTheory Filter _root_.Topology
 
 noncomputable section
 

@@ -31,7 +31,7 @@ Establishes the full boundary classification and symmetry structure of the 22-an
 namespace EverythingIsALie.GeneralizedSymmetries.SymTFTD8
 
 open scoped Matrix
-open EverythingIsALie.Gauge EverythingIsALie.GeneralizedSymmetries.RepD8
+open EverythingIsALie.GeneralizedSymmetries.RepD8
 
 /-! ### 1. Bosonic Lagrangian Boundary Vectors and the 11 Canonical Solutions -/
 

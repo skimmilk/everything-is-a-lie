@@ -26,7 +26,7 @@ nonzero isotropic spatial and temporal coupling `β > 0` across all finite open-
 namespace EverythingIsALie.LatticeGauge.SU2D4Gap
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.LatticeGauge.PolymerCluster
 open EverythingIsALie.LatticeGauge.Z2D4 (Plaq4D Link4D plaq4DEdges plaqSharesEdge4D plaqNeighbors4D

@@ -20,6 +20,7 @@ For every `N ≥ 2` and every dominant partition `lam : Fin N → ℕ` (`Antiton
 -/
 
 namespace EverythingIsALie.CompactLie
+open EverythingIsALie.Lie
 open EverythingIsALie.Lie.Representations
 open EverythingIsALie.Lie.Anomalies
 open EverythingIsALie.Lie.Algebras

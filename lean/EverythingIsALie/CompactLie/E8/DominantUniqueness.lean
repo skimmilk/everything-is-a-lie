@@ -32,51 +32,51 @@ noncomputable section
 /-! ### 1. Euclidean `W(E₈)` Action, Realization on `t₈`, and Real Chamber Disjointness -/
 
 /-- Euclidean Cartan action of `W(E₈)` on `ℝ⁸`, conjugate to `e8WeylAngleAct`. -/
-def e8WeylCartanAct (w : CompactE8.E8Weyl) (φ : Fin 8 → ℝ) : Fin 8 → ℝ :=
+def e8WeylCartanAct (w : E8.E8Weyl) (φ : Fin 8 → ℝ) : Fin 8 → ℝ :=
   e8AngleFromCartan (e8WeylAngleAct w (e8CartanFromAngle φ))
 
-private abbrev weylMatR (w : CompactE8.E8Weyl) : Matrix (Fin 8) (Fin 8) ℝ :=
+private abbrev weylMatR (w : E8.E8Weyl) : Matrix (Fin 8) (Fin 8) ℝ :=
   w.val.map (Int.cast : ℤ → ℝ)
 
-private lemma e8Refl_val (k : Fin 8) : (CompactE8.e8Refl k).val = CompactE8.e8ReflMat k := rfl
+private lemma e8Refl_val (k : Fin 8) : (E8.e8Refl k).val = E8.e8ReflMat k := rfl
 
-private lemma weylMatR_orth (w : CompactE8.E8Weyl) :
+private lemma weylMatR_orth (w : E8.E8Weyl) :
     (weylMatR w)ᵀ * e8GramR * weylMatR w = e8GramR := by
   ext i j
   have h := congrFun (congrFun w.orth i) j
   simp only [weylMatR, e8GramR, Matrix.mul_apply, Matrix.transpose_apply, Matrix.map_apply] at h ⊢
   exact_mod_cast h
 
-private lemma weylMatR_mul (w₁ w₂ : CompactE8.E8Weyl) :
+private lemma weylMatR_mul (w₁ w₂ : E8.E8Weyl) :
     weylMatR (w₁ * w₂) = weylMatR w₁ * weylMatR w₂ := by
   ext i j; change (((w₁.val * w₂.val) i j : ℤ) : ℝ) = _; simp [weylMatR, Matrix.mul_apply]
 
-private lemma weylMatR_one : weylMatR (1 : CompactE8.E8Weyl) = 1 := by
+private lemma weylMatR_one : weylMatR (1 : E8.E8Weyl) = 1 := by
   ext i j; change (((1 : Matrix (Fin 8) (Fin 8) ℤ) i j : ℤ) : ℝ) = _
   simp only [Matrix.one_apply]; split_ifs <;> simp
 
-private lemma weylMatR_gram_dot (w : CompactE8.E8Weyl) (u v : Fin 8 → ℝ) :
+private lemma weylMatR_gram_dot (w : E8.E8Weyl) (u v : Fin 8 → ℝ) :
     (weylMatR w *ᵥ u) ⬝ᵥ (e8GramR *ᵥ (weylMatR w *ᵥ v)) = u ⬝ᵥ (e8GramR *ᵥ v) := by
   rw [Matrix.dotProduct_mulVec, ← Matrix.vecMul_transpose (weylMatR w) u, Matrix.vecMul_vecMul,
     Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul, weylMatR_orth, ← Matrix.dotProduct_mulVec]
 
 private lemma e8GramR_mulVec_simpleRoot (k j : Fin 8) :
-    (e8GramR *ᵥ fun i => (CompactE8.e8SimpleRoot k i : ℝ)) j = if j = k then 1 else 0 := by
-  have hsym : ∀ a b : Fin 8, CompactE8.e8Cartan a b = CompactE8.e8Cartan b a := by
+    (e8GramR *ᵥ fun i => (E8.e8SimpleRoot k i : ℝ)) j = if j = k then 1 else 0 := by
+  have hsym : ∀ a b : Fin 8, E8.e8Cartan a b = E8.e8Cartan b a := by
     intro a b; fin_cases a <;> fin_cases b <;> decide
-  have h := congrFun (congrFun CompactE8.e8Gram_mul_e8Cartan j) k
-  simp only [CompactE8.e8SimpleRoot, e8GramR, Matrix.mulVec, dotProduct, Matrix.mul_apply,
+  have h := congrFun (congrFun E8.e8Gram_mul_e8Cartan j) k
+  simp only [E8.e8SimpleRoot, e8GramR, Matrix.mulVec, dotProduct, Matrix.mul_apply,
     Matrix.map_apply, Matrix.one_apply, hsym k] at h ⊢
   exact_mod_cast h
 
-lemma e8SimpleRootPair_weylCartanAct (w : CompactE8.E8Weyl) (φ : Fin 8 → ℝ) :
+lemma e8SimpleRootPair_weylCartanAct (w : E8.E8Weyl) (φ : Fin 8 → ℝ) :
     e8SimpleRootPair (e8WeylCartanAct w φ) = weylMatR w *ᵥ e8SimpleRootPair φ := by
   rw [e8WeylCartanAct, e8SimpleRootPair_angleFromCartan, e8WeylAngleAct,
     e8CartanFromAngle_eq_gram_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
   congr 1
   have htrans : (w⁻¹).valᵀ.map (Int.cast : ℤ → ℝ) * e8GramR = e8GramR * weylMatR w := by
     have hmul : (w⁻¹).valᵀ.map (Int.cast : ℤ → ℝ) * (weylMatR w)ᵀ = 1 := by
-      have hz : (w * w⁻¹).val = 1 := congrArg CompactE8.E8Weyl.val (mul_inv_cancel w)
+      have hz : (w * w⁻¹).val = 1 := congrArg E8.E8Weyl.val (mul_inv_cancel w)
       have ht := congrArg Matrix.transpose hz; rw [Matrix.transpose_one] at ht
       change (w.val * (w⁻¹).val)ᵀ = 1 at ht; rw [Matrix.transpose_mul] at ht
       ext i j; have hij := congrFun (congrFun ht i) j
@@ -92,35 +92,35 @@ lemma e8SimpleRootPair_weylCartanAct (w : CompactE8.E8Weyl) (φ : Fin 8 → ℝ)
 lemma e8WeylCartanAct_one (φ : Fin 8 → ℝ) : e8WeylCartanAct 1 φ = φ := by
   rw [e8WeylCartanAct, e8WeylAngleAct_one, e8AngleFromCartan_right_inv]
 
-lemma e8WeylCartanAct_mul (w₁ w₂ : CompactE8.E8Weyl) (φ : Fin 8 → ℝ) :
+lemma e8WeylCartanAct_mul (w₁ w₂ : E8.E8Weyl) (φ : Fin 8 → ℝ) :
     e8WeylCartanAct (w₁ * w₂) φ = e8WeylCartanAct w₁ (e8WeylCartanAct w₂ φ) := by
   rw [e8WeylCartanAct, e8WeylCartanAct, e8WeylCartanAct, e8CartanFromAngle_left_inv, e8WeylAngleAct_mul]
 
 /-- Every element of `W(E₈)` is realized on the Cartan subalgebra `t₈` by an element of `CompactE8`. -/
-theorem compactE8_realizes_all_weyl_cartan (w : CompactE8.E8Weyl) :
+theorem compactE8_realizes_all_weyl_cartan (w : E8.E8Weyl) :
     ∃ g : CompactE8, ∀ φ : Fin 8 → ℝ, g.1.1 *ᵥ e8OfCartan φ = e8OfCartan (e8WeylCartanAct w φ) := by
   have hrefl (k : Fin 8) (φ : Fin 8 → ℝ) :
       (e8RootRefl (e8SimplePosRoot k)).1.1 *ᵥ e8OfCartan φ =
-        e8OfCartan (e8WeylCartanAct (CompactE8.e8Refl k) φ) := by
+        e8OfCartan (e8WeylCartanAct (E8.e8Refl k) φ) := by
     rw [e8RootRefl_mulVec_cartan]; congr 1; apply e8SimpleRootPair_injective
     rw [e8SimpleRootPair_weylCartanAct]
     have hdot (i : Fin 8) :
-        dotProduct (halfVec ℝ (e8SimpleVec i)) (halfVec ℝ (e8SimpleVec k)) = (CompactE8.e8Cartan k i : ℝ) := by
+        dotProduct (halfVec ℝ (e8SimpleVec i)) (halfVec ℝ (e8SimpleVec k)) = (E8.e8Cartan k i : ℝ) := by
       have h := dot_halfVec_eq_int ℝ (e8SimpleVec_isE8Vec i) (e8SimpleVec_isE8Vec k)
-      have h4 : dotZ (e8SimpleVec i) (e8SimpleVec k) / 4 = CompactE8.e8Cartan k i := by
+      have h4 : dotZ (e8SimpleVec i) (e8SimpleVec k) / 4 = E8.e8Cartan k i := by
         fin_cases i <;> fin_cases k <;> decide
       simpa [dotProduct, h4] using h
     funext i
     have hL : e8SimpleRootPair (e8RootReflect (e8SimplePosRoot k) φ) i =
-        e8SimpleRootPair φ i - e8SimpleRootPair φ k * (CompactE8.e8Cartan k i : ℝ) := by
+        e8SimpleRootPair φ i - e8SimpleRootPair φ k * (E8.e8Cartan k i : ℝ) := by
       simp only [e8SimpleRootPair, e8RootReflect, e8SimplePosRoot]
       rw [dotProduct_sub, dotProduct_smul, smul_eq_mul, hdot i]
     rw [hL]
-    simp only [weylMatR, e8Refl_val, CompactE8.e8ReflMat, Matrix.mulVec, dotProduct,
+    simp only [weylMatR, e8Refl_val, E8.e8ReflMat, Matrix.mulVec, dotProduct,
       Matrix.map_apply, Matrix.of_apply, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero,
       sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
       Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]; ring
-  let H : Subgroup CompactE8.E8Weyl :=
+  let H : Subgroup E8.E8Weyl :=
     { carrier := { u | ∃ g : CompactE8, ∀ φ, g.1.1 *ᵥ e8OfCartan φ = e8OfCartan (e8WeylCartanAct u φ) }
       one_mem' := ⟨1, fun φ => by simp [e8WeylCartanAct_one]⟩
       mul_mem' := by
@@ -135,7 +135,7 @@ theorem compactE8_realizes_all_weyl_cartan (w : CompactE8.E8Weyl) :
         rw [← e8WeylCartanAct_mul, mul_inv_cancel, e8WeylCartanAct_one] at h
         change g.1.1ᵀ *ᵥ e8OfCartan φ = _
         rw [← h, Matrix.mulVec_mulVec, orth_t_mul g.1, Matrix.one_mulVec] }
-  have hgen : Set.range CompactE8.e8Refl ⊆ (H : Set CompactE8.E8Weyl) := by
+  have hgen : Set.range E8.e8Refl ⊆ (H : Set E8.E8Weyl) := by
     rintro _ ⟨k, rfl⟩; exact ⟨e8RootRefl (e8SimplePosRoot k), hrefl k⟩
   have htop : H = ⊤ := eq_top_iff.mpr <| by
     rw [← e8Weyl_generated_by_simple_refls]; exact (Subgroup.closure_le H).mpr hgen
@@ -145,7 +145,7 @@ theorem compactE8_realizes_all_weyl_cartan (w : CompactE8.E8Weyl) :
 via explicit floor approximation. -/
 theorem e8_real_chamber_disjoint (y z : Fin 8 → ℝ)
     (hy : ∀ i : Fin 8, 0 < y i) (hz : ∀ i : Fin 8, 0 < z i)
-    (w : CompactE8.E8Weyl) (hw : weylMatR w *ᵥ y = z) : y = z ∧ w = 1 := by
+    (w : E8.E8Weyl) (hw : weylMatR w *ᵥ y = z) : y = z ∧ w = 1 := by
   let m : ℝ := Finset.univ.inf' Finset.univ_nonempty fun i : Fin 8 => min (y i) (z i)
   have hm_pos : 0 < m := (Finset.lt_inf'_iff Finset.univ_nonempty).mpr fun i _ => lt_min (hy i) (hz i)
   have hm_y (i : Fin 8) : m ≤ y i := le_trans (Finset.inf'_le _ (Finset.mem_univ i)) (min_le_left _ _)
@@ -161,13 +161,13 @@ theorem e8_real_chamber_disjoint (y z : Fin 8 → ℝ)
     have : (N : ℝ) = (Nat.ceil (2 * M / m) : ℝ) + 1 := by simp [N]
     linarith
   let c₁ : Fin 8 → ℤ := fun i => ⌊(N : ℝ) * y i⌋
-  have hc₁_pos (i : Fin 8) : 0 < CompactE8.e8SimpleCoroots i ⬝ᵥ c₁ := by
-    simp only [CompactE8.e8SimpleCoroots, single_dotProduct, one_mul]
+  have hc₁_pos (i : Fin 8) : 0 < E8.e8SimpleCoroots i ⬝ᵥ c₁ := by
+    simp only [E8.e8SimpleCoroots, single_dotProduct, one_mul]
     have hfl : (N : ℝ) * y i - 1 < (c₁ i : ℝ) := Int.sub_one_lt_floor _
     have hMy : (N : ℝ) * m ≤ (N : ℝ) * y i := mul_le_mul_of_nonneg_left (hm_y i) (Nat.cast_nonneg N)
     exact_mod_cast (show (0 : ℝ) < (c₁ i : ℝ) by linarith)
-  have hc₂_pos (i : Fin 8) : 0 < CompactE8.e8SimpleCoroots i ⬝ᵥ (w.val *ᵥ c₁) := by
-    simp only [CompactE8.e8SimpleCoroots, single_dotProduct, one_mul]
+  have hc₂_pos (i : Fin 8) : 0 < E8.e8SimpleCoroots i ⬝ᵥ (w.val *ᵥ c₁) := by
+    simp only [E8.e8SimpleCoroots, single_dotProduct, one_mul]
     have hcast : (((w.val *ᵥ c₁) i : ℤ) : ℝ) =
         (N : ℝ) * z i + ∑ j : Fin 8, (w.val i j : ℝ) * ((c₁ j : ℝ) - (N : ℝ) * y j) := by
       have hzi : z i = ∑ j : Fin 8, (w.val i j : ℝ) * y j := by
@@ -194,78 +194,78 @@ theorem e8_real_chamber_disjoint (y z : Fin 8 → ℝ)
     have hlow := (abs_le.mp herr).1
     have hMz : (N : ℝ) * m ≤ (N : ℝ) * z i := mul_le_mul_of_nonneg_left (hm_z i) (Nat.cast_nonneg N)
     exact_mod_cast (show (0 : ℝ) < (((w.val *ᵥ c₁) i : ℤ) : ℝ) by linarith)
-  have hw1 : w = 1 := (CompactE8.e8_chamber_disjoint c₁ (w.val *ᵥ c₁) hc₁_pos hc₂_pos w rfl).2
+  have hw1 : w = 1 := (E8.e8_chamber_disjoint c₁ (w.val *ᵥ c₁) hc₁_pos hc₂_pos w rfl).2
   subst hw1; rw [weylMatR_one, Matrix.one_mulVec] at hw; exact ⟨hw, rfl⟩
 
 /-! ### 2. Closed-Chamber Dominance Inequality and `W(E₈)`-Orbit Uniqueness -/
 
 private lemma e8_weyl_dominant_dot_le_strict (x y : Fin 8 → ℝ)
-    (hx : ∀ i : Fin 8, 0 < x i) (hy : ∀ i : Fin 8, 0 < y i) (w : CompactE8.E8Weyl) :
+    (hx : ∀ i : Fin 8, 0 < x i) (hy : ∀ i : Fin 8, 0 < y i) (w : E8.E8Weyl) :
     x ⬝ᵥ (e8GramR *ᵥ (weylMatR w *ᵥ y)) ≤ x ⬝ᵥ (e8GramR *ᵥ y) := by
-  have hfin : (Set.univ : Set CompactE8.E8Weyl).Finite := Set.toFinite _
+  have hfin : (Set.univ : Set E8.E8Weyl).Finite := Set.toFinite _
   obtain ⟨w₀, _, hw₀_max⟩ := hfin.toFinset.exists_max_image
-    (fun u : CompactE8.E8Weyl => x ⬝ᵥ (e8GramR *ᵥ (weylMatR u *ᵥ y))) ⟨1, hfin.mem_toFinset.mpr trivial⟩
+    (fun u : E8.E8Weyl => x ⬝ᵥ (e8GramR *ᵥ (weylMatR u *ᵥ y))) ⟨1, hfin.mem_toFinset.mpr trivial⟩
   let z : Fin 8 → ℝ := weylMatR w₀ *ᵥ y
   have hz_pos (k : Fin 8) : 0 < z k := by
-    have hstep : weylMatR (CompactE8.e8Refl k * w₀) *ᵥ y =
-        z - z k • (fun i => (CompactE8.e8SimpleRoot k i : ℝ)) := by
+    have hstep : weylMatR (E8.e8Refl k * w₀) *ᵥ y =
+        z - z k • (fun i => (E8.e8SimpleRoot k i : ℝ)) := by
       rw [weylMatR_mul, ← Matrix.mulVec_mulVec]; funext i
-      simp only [z, weylMatR, e8Refl_val, CompactE8.e8ReflMat, CompactE8.e8SimpleRoot,
+      simp only [z, weylMatR, e8Refl_val, E8.e8ReflMat, E8.e8SimpleRoot,
         Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, Int.cast_sub, Int.cast_ite,
         Int.cast_one, Int.cast_zero, sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul,
         Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Pi.sub_apply,
         Pi.smul_apply, smul_eq_mul]; ring
-    have hsr : x ⬝ᵥ (e8GramR *ᵥ fun i => (CompactE8.e8SimpleRoot k i : ℝ)) = x k := by
+    have hsr : x ⬝ᵥ (e8GramR *ᵥ fun i => (E8.e8SimpleRoot k i : ℝ)) = x k := by
       simp [dotProduct, e8GramR_mulVec_simpleRoot]
-    have hle := hw₀_max (CompactE8.e8Refl k * w₀) (hfin.mem_toFinset.mpr trivial)
+    have hle := hw₀_max (E8.e8Refl k * w₀) (hfin.mem_toFinset.mpr trivial)
     rw [hstep, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_sub, dotProduct_smul, smul_eq_mul, hsr] at hle
     have hnn : 0 ≤ z k := by nlinarith [hx k]
     have hne : z k ≠ 0 := fun h0 => by
-      have hsk_mem : CompactE8.e8SimpleRoot k ∈ CompactE8.e8Roots := by
-        rw [← CompactE8.e8_mem_roots_of_norm2]; fin_cases k <;> decide
-      let r : Fin 8 → ℤ := w₀⁻¹ • CompactE8.e8SimpleRoot k
-      have hr_mem : r ∈ CompactE8.e8Roots := CompactE8.e8Weyl_mem_roots w₀⁻¹ hsk_mem
+      have hsk_mem : E8.e8SimpleRoot k ∈ E8.e8Roots := by
+        rw [← E8.e8_mem_roots_of_norm2]; fin_cases k <;> decide
+      let r : Fin 8 → ℤ := w₀⁻¹ • E8.e8SimpleRoot k
+      have hr_mem : r ∈ E8.e8Roots := E8.e8Weyl_mem_roots w₀⁻¹ hsk_mem
       have hr_dot : (fun i => (r i : ℝ)) ⬝ᵥ (e8GramR *ᵥ y) = 0 := by
-        have hr_eq : (fun i => (r i : ℝ)) = weylMatR w₀⁻¹ *ᵥ fun i => (CompactE8.e8SimpleRoot k i : ℝ) := by
-          funext i; change (((w₀⁻¹.val *ᵥ CompactE8.e8SimpleRoot k) i : ℤ) : ℝ) = _
+        have hr_eq : (fun i => (r i : ℝ)) = weylMatR w₀⁻¹ *ᵥ fun i => (E8.e8SimpleRoot k i : ℝ) := by
+          funext i; change (((w₀⁻¹.val *ᵥ E8.e8SimpleRoot k) i : ℤ) : ℝ) = _
           simp [weylMatR, Matrix.mulVec, dotProduct]
-        have h1 : weylMatR w₀ *ᵥ (weylMatR w₀⁻¹ *ᵥ fun i => (CompactE8.e8SimpleRoot k i : ℝ)) =
-            fun i => (CompactE8.e8SimpleRoot k i : ℝ) := by
+        have h1 : weylMatR w₀ *ᵥ (weylMatR w₀⁻¹ *ᵥ fun i => (E8.e8SimpleRoot k i : ℝ)) =
+            fun i => (E8.e8SimpleRoot k i : ℝ) := by
           rw [Matrix.mulVec_mulVec, ← weylMatR_mul, mul_inv_cancel, weylMatR_one, Matrix.one_mulVec]
         rw [hr_eq, ← weylMatR_gram_dot w₀, h1]
-        have hsym2 : (fun i => (CompactE8.e8SimpleRoot k i : ℝ)) ⬝ᵥ (e8GramR *ᵥ z) =
-            z ⬝ᵥ (e8GramR *ᵥ fun i => (CompactE8.e8SimpleRoot k i : ℝ)) := by
+        have hsym2 : (fun i => (E8.e8SimpleRoot k i : ℝ)) ⬝ᵥ (e8GramR *ᵥ z) =
+            z ⬝ᵥ (e8GramR *ᵥ fun i => (E8.e8SimpleRoot k i : ℝ)) := by
           simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]; rw [Finset.sum_comm]
           exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [e8GramR_symm i j]; ring
         rw [hsym2]; simp [dotProduct, e8GramR_mulVec_simpleRoot, h0]
-      have hgram_ne : CompactE8.e8Gram *ᵥ r ≠ 0 := fun hgr0 => by
-        have h2 := (CompactE8.e8_mem_roots_of_norm2 r).mpr hr_mem
+      have hgram_ne : E8.e8Gram *ᵥ r ≠ 0 := fun hgr0 => by
+        have h2 := (E8.e8_mem_roots_of_norm2 r).mpr hr_mem
         rw [hgr0, dotProduct_zero] at h2; norm_num at h2
       have hdot_sym : (fun i => (r i : ℝ)) ⬝ᵥ (e8GramR *ᵥ y) =
-          ∑ i : Fin 8, ((CompactE8.e8Gram *ᵥ r) i : ℝ) * y i := by
+          ∑ i : Fin 8, ((E8.e8Gram *ᵥ r) i : ℝ) * y i := by
         simp only [dotProduct, Matrix.mulVec, e8GramR, Matrix.map_apply, Finset.mul_sum,
           Int.cast_sum, Int.cast_mul, Finset.sum_mul]; rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by
-          have hs : CompactE8.e8Gram i j = CompactE8.e8Gram j i := by fin_cases i <;> fin_cases j <;> decide
+          have hs : E8.e8Gram i j = E8.e8Gram j i := by fin_cases i <;> fin_cases j <;> decide
           rw [hs]; ring
       rw [hdot_sym] at hr_dot
-      rw [← CompactE8.e8_root_partition_and_positivity.2.2.2.2.1] at hr_mem
+      rw [← E8.e8_root_partition_and_positivity.2.2.2.2.1] at hr_mem
       rcases Finset.mem_union.mp hr_mem with hp | hn
-      · have hge := CompactE8.e8_root_partition_and_positivity.2.2.2.2.2.2.1 r hp
-        obtain ⟨j, hj⟩ : ∃ j : Fin 8, 0 < (CompactE8.e8Gram *ᵥ r) j := by
+      · have hge := E8.e8_root_partition_and_positivity.2.2.2.2.2.2.1 r hp
+        obtain ⟨j, hj⟩ : ∃ j : Fin 8, 0 < (E8.e8Gram *ᵥ r) j := by
           by_contra hall; push Not at hall; exact hgram_ne (funext fun i => le_antisymm (hall i) (hge i))
-        have hpos : 0 < ∑ i : Fin 8, ((CompactE8.e8Gram *ᵥ r) i : ℝ) * y i :=
+        have hpos : 0 < ∑ i : Fin 8, ((E8.e8Gram *ᵥ r) i : ℝ) * y i :=
           Finset.sum_pos' (fun i _ => mul_nonneg (by exact_mod_cast hge i) (le_of_lt (hy i)))
             ⟨j, Finset.mem_univ j, mul_pos (by exact_mod_cast hj) (hy j)⟩
         linarith
-      · have hle' := CompactE8.e8_root_partition_and_positivity.2.2.2.2.2.2.2 r hn
-        obtain ⟨j, hj⟩ : ∃ j : Fin 8, (CompactE8.e8Gram *ᵥ r) j < 0 := by
+      · have hle' := E8.e8_root_partition_and_positivity.2.2.2.2.2.2.2 r hn
+        obtain ⟨j, hj⟩ : ∃ j : Fin 8, (E8.e8Gram *ᵥ r) j < 0 := by
           by_contra hall; push Not at hall; exact hgram_ne (funext fun i => le_antisymm (hle' i) (hall i))
-        have hneg : 0 < ∑ i : Fin 8, (-((CompactE8.e8Gram *ᵥ r) i : ℝ)) * y i :=
+        have hneg : 0 < ∑ i : Fin 8, (-((E8.e8Gram *ᵥ r) i : ℝ)) * y i :=
           Finset.sum_pos' (fun i _ => mul_nonneg (neg_nonneg.mpr (by exact_mod_cast hle' i)) (le_of_lt (hy i)))
             ⟨j, Finset.mem_univ j, mul_pos (neg_pos.mpr (by exact_mod_cast hj)) (hy j)⟩
-        have hneg' : ∑ i : Fin 8, (-((CompactE8.e8Gram *ᵥ r) i : ℝ)) * y i =
-            -(∑ i : Fin 8, ((CompactE8.e8Gram *ᵥ r) i : ℝ) * y i) := by simp [neg_mul, Finset.sum_neg_distrib]
+        have hneg' : ∑ i : Fin 8, (-((E8.e8Gram *ᵥ r) i : ℝ)) * y i =
+            -(∑ i : Fin 8, ((E8.e8Gram *ᵥ r) i : ℝ) * y i) := by simp [neg_mul, Finset.sum_neg_distrib]
         linarith
     exact lt_of_le_of_ne hnn (Ne.symm hne)
   have hw₀_one : w₀ = 1 := (e8_real_chamber_disjoint y z hy hz_pos w₀ rfl).2
@@ -276,7 +276,7 @@ private lemma e8_weyl_dominant_dot_le_strict (x y : Fin 8 → ℝ)
 /-- **Fundamental Closed-Chamber Dominance Inequality for `W(E₈)`:**
 for any two vectors in the closed dominant chamber, `⟨w · φ₁, φ₂⟩ ≤ ⟨φ₁, φ₂⟩`. -/
 theorem e8_weyl_dominant_dot_le {φ₁ φ₂ : Fin 8 → ℝ}
-    (h₁ : IsDominantE8Cartan φ₁) (h₂ : IsDominantE8Cartan φ₂) (w : CompactE8.E8Weyl) :
+    (h₁ : IsDominantE8Cartan φ₁) (h₂ : IsDominantE8Cartan φ₂) (w : E8.E8Weyl) :
     dotProduct (e8WeylCartanAct w φ₁) φ₂ ≤ dotProduct φ₁ φ₂ := by
   let x := e8SimpleRootPair φ₂; let y := e8SimpleRootPair φ₁; let u : Fin 8 → ℝ := fun _ => 1
   have hquad (ε : ℝ) (hε : 0 < ε) :
@@ -320,7 +320,7 @@ theorem e8_weyl_dominant_dot_le {φ₁ φ₂ : Fin 8 → ℝ}
 two closed dominant Cartan vectors in the same `W(E₈)`-orbit are equal. -/
 theorem e8_weyl_dominant_unique {φ₁ φ₂ : Fin 8 → ℝ}
     (h₁ : IsDominantE8Cartan φ₁) (h₂ : IsDominantE8Cartan φ₂)
-    {w : CompactE8.E8Weyl} (hw : e8WeylCartanAct w φ₁ = φ₂) : φ₁ = φ₂ := by
+    {w : E8.E8Weyl} (hw : e8WeylCartanAct w φ₁ = φ₂) : φ₁ = φ₂ := by
   have hle : dotProduct φ₂ φ₂ ≤ dotProduct φ₁ φ₂ := by
     have h := e8_weyl_dominant_dot_le h₁ h₂ w; rwa [hw] at h
   have hnorm : dotProduct φ₂ φ₂ = dotProduct φ₁ φ₁ := by
@@ -353,10 +353,10 @@ private lemma sq_dotProduct_eq_iff {a b : Fin 8 → ℝ}
 
 /-- **Normalizer-to-Weyl Theorem (`N_{CompactE8}(t₈) → W(E₈)`):**
 every `g ∈ CompactE8` preserving the Cartan subalgebra `t₈` acts on `t₈` via a Weyl element
-`w : CompactE8.E8Weyl`. -/
+`w : E8.E8Weyl`. -/
 theorem e8_normalizer_induces_weyl (g : CompactE8)
     (hnorm : ∀ φ : Fin 8 → ℝ, ∃ φ' : Fin 8 → ℝ, g.1.1 *ᵥ e8OfCartan φ = e8OfCartan φ') :
-    ∃ w : CompactE8.E8Weyl, ∀ φ : Fin 8 → ℝ,
+    ∃ w : E8.E8Weyl, ∀ φ : Fin 8 → ℝ,
       g.1.1 *ᵥ e8OfCartan φ = e8OfCartan (e8WeylCartanAct w φ) := by
   let L : (Fin 8 → ℝ) →ₗ[ℝ] (Fin 8 → ℝ) :=
     { toFun := fun φ => e8CartanPart (g.1.1 *ᵥ e8OfCartan φ)
@@ -437,7 +437,7 @@ theorem e8_normalizer_induces_weyl (g : CompactE8)
     have h1 : e8SimpleRootPair (L φ) i = dotProduct (L' (halfVec ℝ (e8SimpleVec i))) φ := by
       change dotProduct (halfVec ℝ (e8SimpleVec i)) (L φ) = _; rw [← hL'_dot, hL'_L]
     rw [h1, hβ i, e8Root_dot_eq_sum_simple]; simp [Wval, Matrix.mulVec, dotProduct]
-  have hWorth : Wvalᵀ * CompactE8.e8Gram * Wval = CompactE8.e8Gram := by
+  have hWorth : Wvalᵀ * E8.e8Gram * Wval = E8.e8Gram := by
     ext i j
     have hdot (x y : Fin 8 → ℝ) :
         (Wval.map (Int.cast : ℤ → ℝ) *ᵥ x) ⬝ᵥ (e8GramR *ᵥ (Wval.map (Int.cast : ℤ → ℝ) *ᵥ y)) =
@@ -485,7 +485,7 @@ two Cartan vectors `φ₁, φ₂ ∈ ℝ⁸` (regular or singular) are `CompactE
 in the same `W(E₈)`-orbit. -/
 theorem e8_conj_cartan_iff_weyl (φ₁ φ₂ : Fin 8 → ℝ) :
     (∃ g : CompactE8, g.1.1 *ᵥ e8OfCartan φ₁ = e8OfCartan φ₂) ↔
-      (∃ w : CompactE8.E8Weyl, e8WeylCartanAct w φ₁ = φ₂) := by
+      (∃ w : E8.E8Weyl, e8WeylCartanAct w φ₁ = φ₂) := by
   constructor
   · rintro ⟨g, hg⟩
     let K : Subgroup (Matrix.orthogonalGroup (Fin 248) ℝ) :=
@@ -571,7 +571,7 @@ theorem compact_e8_cartan_conjugacy_master :
     (∀ X : Vec248R, ∃! φ : Fin 8 → ℝ, IsDominantE8Cartan φ ∧ ∃ g : CompactE8, g.1.1 *ᵥ X = e8OfCartan φ) ∧
     (∀ (X : Vec248R) (t : ℝ), ∃ (g : CompactE8) (θ : Fin 8 → ℝ), g * e8Exp X t * g⁻¹ = e8Torus θ) ∧
     (∀ φ₁ φ₂ : Fin 8 → ℝ, (∃ g : CompactE8, g.1.1 *ᵥ e8OfCartan φ₁ = e8OfCartan φ₂) ↔
-      ∃ w : CompactE8.E8Weyl, e8WeylCartanAct w φ₁ = φ₂) ∧
+      ∃ w : E8.E8Weyl, e8WeylCartanAct w φ₁ = φ₂) ∧
     (∀ f₁ f₂ : Vec248R → ℂ, (∀ (g : CompactE8) (X : Vec248R), f₁ (g.1.1 *ᵥ X) = f₁ X) →
       (∀ (g : CompactE8) (X : Vec248R), f₂ (g.1.1 *ᵥ X) = f₂ X) →
       (∀ φ : Fin 8 → ℝ, IsDominantE8Cartan φ → f₁ (e8OfCartan φ) = f₂ (e8OfCartan φ)) → f₁ = f₂) ∧

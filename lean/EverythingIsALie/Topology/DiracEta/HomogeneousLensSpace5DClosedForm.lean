@@ -27,7 +27,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open EverythingIsALie.Lie
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-! ## Part 1: Real Trigonometric Reduction -/
 

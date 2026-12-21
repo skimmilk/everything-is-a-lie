@@ -27,7 +27,6 @@ Builds on the `ℤ_N` clock-chain operator algebra and duality operator `D_N` fr
 
 namespace EverythingIsALie.GeneralizedSymmetries.ClockChainKW
 
-open EverythingIsALie.Gauge
 
 /-! ### 1. Exact Self-Duality & Critical Commutation of the `ℤ_N` Quantum Clock / Potts Hamiltonian -/
 

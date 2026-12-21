@@ -36,7 +36,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Real BigOperators
-open MeasureTheory Filter Topology EverythingIsALie.Lie
+open MeasureTheory Filter _root_.Topology EverythingIsALie.Lie
 open EverythingIsALie.YangMills2D.U1ThetaVacuum EverythingIsALie.YangMills2D.U1Wilson
 open EverythingIsALie.YangMills2D.CompactGroup
 

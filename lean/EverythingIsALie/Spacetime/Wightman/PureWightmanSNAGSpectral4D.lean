@@ -16,7 +16,9 @@ Schwartz continuity, and real Poincaré covariance — zero spectral-data axiom)
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex Matrix MeasureTheory Filter Topology Metric Function
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open Matrix MeasureTheory Filter Topology Metric Function
+open _root_.Complex hiding eta
 open scoped ENNReal InnerProductSpace Matrix
 
 noncomputable section

@@ -49,7 +49,7 @@ fermionic path integral) and classical/semiclassical consequences of the 2D Schw
 namespace EverythingIsALie.QFT2D.Schwinger2D
 
 open scoped Real BigOperators
-open MeasureTheory Filter Topology EverythingIsALie.YangMills2D.U1ThetaVacuum
+open MeasureTheory Filter _root_.Topology EverythingIsALie.YangMills2D.U1ThetaVacuum
 
 noncomputable section
 

@@ -90,7 +90,7 @@ theorem e7Refl_closure_eq_top : Subgroup.closure (Set.range e7Refl) = ⊤ := by
     | nil => exact one_mem _
     | cons k ks ih => exact mul_mem (hr k) ih
   have hstab (A : E6Weyl) : e7Stab A ∈ S := by
-    have hA : A ∈ Subgroup.closure (Set.range e6Refl) := by rw [CompactE6Haar.e6Refl_closure_eq_top]; trivial
+    have hA : A ∈ Subgroup.closure (Set.range e6Refl) := by rw [E6Haar.e6Refl_closure_eq_top]; trivial
     refine Subgroup.closure_induction (p := fun u _ => e7Stab u ∈ S) ?_ ?_ ?_ ?_ hA
     · rintro _ ⟨k, rfl⟩
       have heq : e7Stab (e6Refl k) = e7Refl k.castSucc := by fin_cases k <;> decide
@@ -98,12 +98,12 @@ theorem e7Refl_closure_eq_top : Subgroup.closure (Set.range e7Refl) = ⊤ := by
     · rw [e7Stab_one]; exact one_mem _
     · intro a b _ _ ha hb; rw [e7Stab_mul]; exact mul_mem ha hb
     · intro a _ ha; rw [← e7Stab_inv]; exact inv_mem ha
-  have hneg : CompactE7.e7NegOne ∈ S := by
+  have hneg : E7.e7NegOne ∈ S := by
     have hact : e7Word e7NegWord • e7Omega6 = -e7Omega6 := by rw [e7Word_smul]; decide
-    have hfix : ((e7Word e7NegWord)⁻¹ * CompactE7.e7NegOne) • e7Omega6 = e7Omega6 := by
+    have hfix : ((e7Word e7NegWord)⁻¹ * E7.e7NegOne) • e7Omega6 = e7Omega6 := by
       rw [mul_smul, e7NegOne_smul, ← hact, inv_smul_smul]
     obtain ⟨A, hA⟩ := e7Weyl_eq_stab_of_fix_omega6 hfix
-    rw [show CompactE7.e7NegOne = e7Word e7NegWord * e7Stab A by rw [← hA, mul_inv_cancel_left]]
+    rw [show E7.e7NegOne = e7Word e7NegWord * e7Stab A by rw [← hA, mul_inv_cancel_left]]
     exact mul_mem (hword e7NegWord) (hstab A)
   have hsurj : ∀ x ∈ e6Weights27List, ∃ i : Fin 27, e7WordAct6 (e6BarWords i) ![0, 0, 0, 0, 0, 1] = -x := by decide
   have hs6 : e7Refl 6 • e7Omega6 = ![0, 0, 0, 0, 0, 1, -1] := by rw [e7Refl_mulVec]; decide
@@ -123,7 +123,7 @@ theorem e7Refl_closure_eq_top : Subgroup.closure (Set.range e7Refl) = ⊤ := by
     rw [show M = C * e7Stab A by rw [← hA, mul_inv_cancel_left]]
     exact mul_mem (mul_mem (hstab _) (hr 6)) (hstab A)
   · obtain ⟨i, hi⟩ := hsurj x hx
-    let C : E7Weyl := CompactE7.e7NegOne * e7Stab (e7Word6 (e6BarWords i)) * e7Refl 6
+    let C : E7Weyl := E7.e7NegOne * e7Stab (e7Word6 (e6BarWords i)) * e7Refl 6
     have hC : C • e7Omega6 = M • e7Omega6 := by
       rw [← heq]; simp only [C, mul_smul, hs6, e7Stab_smul, e7StabAct, hp6, hq6, e7Word6_smul, hi, e7NegOne_smul]
       exact e7Proj6_chargeQ_injective
@@ -135,9 +135,9 @@ theorem e7Refl_closure_eq_top : Subgroup.closure (Set.range e7Refl) = ⊤ := by
     obtain ⟨A, hA⟩ := e7Weyl_eq_stab_of_fix_omega6 (N := C⁻¹ * M) (by rw [mul_smul, ← hC, inv_smul_smul])
     rw [show M = C * e7Stab A by rw [← hA, mul_inv_cancel_left]]
     exact mul_mem (mul_mem (mul_mem hneg (hstab _)) (hr 6)) (hstab A)
-  · obtain ⟨A, hA⟩ := e7Weyl_eq_stab_of_fix_omega6 (N := CompactE7.e7NegOne⁻¹ * M)
+  · obtain ⟨A, hA⟩ := e7Weyl_eq_stab_of_fix_omega6 (N := E7.e7NegOne⁻¹ * M)
       (by rw [mul_smul, heq, e7NegOne_inv, e7NegOne_smul, neg_neg])
-    rw [show M = CompactE7.e7NegOne * e7Stab A by rw [← hA, mul_inv_cancel_left]]
+    rw [show M = E7.e7NegOne * e7Stab A by rw [← hA, mul_inv_cancel_left]]
     exact mul_mem hneg (hstab A)
 
 /-! ### 2. Exact Weyl Group Isomorphism `E7Weyl ≃* (IsKilling.rootSystem e7CartanC).weylGroup` -/

@@ -214,10 +214,10 @@ def dPrimaryToZ4 : DPrimary ≃ ZMod 4 where
 theorem dFusionMul_matches_spin_center (r : ℕ) (hr : 2 ≤ r) :
     (∀ a b : DPrimary, dPrimaryToZ2xZ2 (dFusionMul true a b) = dPrimaryToZ2xZ2 a + dPrimaryToZ2xZ2 b) ∧
     (∀ a b : DPrimary, dPrimaryToZ4 (dFusionMul false a b) = dPrimaryToZ4 a + dPrimaryToZ4 b) ∧
-    (Even r → Nonempty (Subgroup.center (CompactSpin.CompactSpin (2 * r)) ≃* Multiplicative (ZMod 2 × ZMod 2))) ∧
-    (Odd r → Nonempty (Subgroup.center (CompactSpin.CompactSpin (2 * r)) ≃* Multiplicative (ZMod 4))) :=
+    (Even r → Nonempty (Subgroup.center (EverythingIsALie.CompactLie.Spin.CompactSpin (2 * r)) ≃* Multiplicative (ZMod 2 × ZMod 2))) ∧
+    (Odd r → Nonempty (Subgroup.center (EverythingIsALie.CompactLie.Spin.CompactSpin (2 * r)) ≃* Multiplicative (ZMod 4))) :=
   ⟨fun a b => by revert a b; decide, fun a b => by revert a b; decide,
-    fun he => ⟨CompactSpin.centerEquivKlein4 hr he⟩, fun ho => ⟨CompactSpin.centerEquivZMod4 hr ho⟩⟩
+    fun he => ⟨EverythingIsALie.CompactLie.Spin.centerEquivKlein4 hr he⟩, fun ho => ⟨EverythingIsALie.CompactLie.Spin.centerEquivZMod4 hr ho⟩⟩
 
 /-! ### 2. Unified All-`N ≥ 3` `Spin(N)_1` WZW / Chern–Simons MTC Data -/
 

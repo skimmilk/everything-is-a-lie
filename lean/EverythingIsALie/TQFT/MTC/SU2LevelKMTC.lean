@@ -28,7 +28,7 @@ namespace EverythingIsALie.TQFT.SU2LevelK
 open EverythingIsALie.GeneralizedSymmetries
 
 open scoped Matrix BigOperators
-open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT
+open EverythingIsALie.TQFT.AbelianTQFT
 open EverythingIsALie.TQFT.EvenAbelianTQFT EverythingIsALie.TQFT.NonGroupMTC
 
 /-! ### 1. Topological Spins, Exact Modular `(S T)³`, & Universal Chiral Obstruction -/

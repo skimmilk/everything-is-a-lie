@@ -23,7 +23,6 @@ exceptional Lie algebra `E₆` using `CompactE6WeylGroup`:
 -/
 
 namespace EverythingIsALie.CompactLie.E6
-open EverythingIsALie.Lie
 open scoped Matrix BigOperators
 noncomputable section
 

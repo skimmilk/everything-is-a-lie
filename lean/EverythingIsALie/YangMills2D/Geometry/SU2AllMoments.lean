@@ -34,7 +34,7 @@ open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal NNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.Topology.VanDerBlij EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
-open EverythingIsALie.YangMills2D.SU2 MeasureTheory Filter Topology Set
+open EverythingIsALie.YangMills2D.SU2 MeasureTheory Filter _root_.Topology Set
 noncomputable section
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)

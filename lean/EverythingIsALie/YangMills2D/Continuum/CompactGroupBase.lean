@@ -28,7 +28,7 @@ representation `ρ : G →* Module.End ℂ W`:
 namespace EverythingIsALie.YangMills2D.CompactGroup
 
 open scoped Matrix Real ENNReal BigOperators
-open MeasureTheory EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
+open MeasureTheory EverythingIsALie.CompactLie EverythingIsALie.CompactLie.LieGeneralHaar
 noncomputable section
 
 private lemma continuous_integral_compact_complex {X Y : Type*}

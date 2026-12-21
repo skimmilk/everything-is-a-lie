@@ -30,7 +30,7 @@ for compact connected matrix Lie groups:
 namespace EverythingIsALie.CompactLie.LieGeneralHaar
 
 open scoped Matrix BigOperators
-open LieAlgebra LieModule Module EverythingIsALie.Lie
+open LieAlgebra LieModule Module
 noncomputable section
 
 /-! ### 1. General `k`-Fold Kronecker Tensor Power `V^{⊗ k}` and ODE `exp`-Invariance -/

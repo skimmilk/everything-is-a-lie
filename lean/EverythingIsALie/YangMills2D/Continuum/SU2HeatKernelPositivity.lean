@@ -30,7 +30,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
-open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory Filter Topology
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory Filter _root_.Topology
 noncomputable section
 
 /-! ### 1. Unconditional Strict Positivity Everywhere on `SU(2)` -/

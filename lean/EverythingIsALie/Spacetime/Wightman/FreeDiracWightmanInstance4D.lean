@@ -18,7 +18,9 @@ exclusion of `RealOpSpacelikeComm` via `spin_statistics_4d_from_op_locality_ferm
 
 namespace EverythingIsALie.Spacetime.Wightman
 
-open EverythingIsALie.Spacetime Complex Matrix MeasureTheory Filter Topology
+open EverythingIsALie.Spacetime.Symmetries EverythingIsALie.Spacetime.Wigner EverythingIsALie.Spacetime.WightmanTube
+open Matrix MeasureTheory Filter Topology
+open _root_.Complex hiding eta
 open scoped Classical Matrix InnerProductSpace ENNReal
 
 noncomputable section

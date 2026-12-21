@@ -24,7 +24,7 @@ exceptional Lie algebra `E₈` using `CompactE8WeylGroup`:
 -/
 
 namespace EverythingIsALie.CompactLie.E8
-open EverythingIsALie.Lie EverythingIsALie.CompactLie.E6 EverythingIsALie.CompactLie.E7
+open EverythingIsALie.CompactLie.E6 EverythingIsALie.CompactLie.E7
 open scoped Matrix BigOperators
 noncomputable section
 

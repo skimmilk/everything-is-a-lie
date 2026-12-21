@@ -19,7 +19,7 @@ theorem.
 
 namespace EverythingIsALie.Topology.VanDerBlij
 
-open Matrix Complex Real MeasureTheory Filter Topology
+open Matrix Complex Real MeasureTheory Filter _root_.Topology
 open scoped Matrix BigOperators Real
 
 noncomputable section

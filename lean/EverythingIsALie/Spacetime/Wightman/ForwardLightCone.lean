@@ -22,7 +22,8 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 namespace EverythingIsALie.Spacetime.WightmanTube
 open EverythingIsALie.Spacetime.Wigner
 open EverythingIsALie.Spacetime.Symmetries
-open Complex Matrix
+open Matrix
+open _root_.Complex hiding eta
 open scoped Matrix
 noncomputable section
 

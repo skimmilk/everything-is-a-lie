@@ -45,17 +45,17 @@ theorem e6ToE7_conj_e7TorusAngle {g : CompactE6} {A : E6Weyl}
 def e7FlipS4 : EvenSignedPerm 5 := ⟨(1, ![true, true, true, true, false]), by decide⟩
 
 /-- Exact Weyl element realized on `T⁷` by the concrete symplectic flip `e7FlipJ ∈ CompactE7`. -/
-def e7FlipJWeyl : E7Weyl := CompactE7.e7NegOne * e7Stab (e6Stab e7FlipS4)
+def e7FlipJWeyl : E7Weyl := E7.e7NegOne * e7Stab (e6Stab e7FlipS4)
 
 private lemma e6ChargeConj_e6TorusV (v : Fin 6 → ℝ) :
-    CompactE6Group.e6ChargeConj (e6TorusV v) = e6TorusV ![v 0, v 1, v 2, v 3, -v 4, -v 5] := by
+    E6Group.e6ChargeConj (e6TorusV v) = e6TorusV ![v 0, v 1, v 2, v 3, -v 4, -v 5] := by
   have hpc (t : ℝ) : (starRingEnd ℂ) (phaseC t) = phaseC (-t) := (phaseC_neg t).symm
   unfold e6TorusV; rw [e6Torus, e6Torus, map_mul]
-  have hf4 : CompactE6Group.e6ChargeConj (f4ToE6 (f4Torus (f4SO8ToTorus ![v 0, v 1, v 2, v 3]))) =
+  have hf4 : E6Group.e6ChargeConj (f4ToE6 (f4Torus (f4SO8ToTorus ![v 0, v 1, v 2, v 3]))) =
       f4ToE6 (f4Torus (f4SO8ToTorus ![v 0, v 1, v 2, v 3])) := Subtype.ext <| Subtype.ext <| by
     ext i j; change (starRingEnd ℂ) ((f4ToE6 (f4Torus (f4SO8ToTorus ![v 0, v 1, v 2, v 3]))).1.1 i j) = _
     simp [f4ToE6]
-  have hph : CompactE6Group.e6ChargeConj (e6PhaseTorus (v 5) (-(v 4 + v 5) / 2)) =
+  have hph : E6Group.e6ChargeConj (e6PhaseTorus (v 5) (-(v 4 + v 5) / 2)) =
       e6PhaseTorus (-v 5) (-(-v 4 + -v 5) / 2) := Subtype.ext <| Subtype.ext <| by
     have hneg : -(-(v 4 + v 5) / 2) = -(-v 4 + -v 5) / 2 := by ring
     rw [← hneg]
@@ -73,7 +73,7 @@ private lemma e6ChargeConj_e6TorusV (v : Fin 6 → ℝ) :
   rw [hf4, hph]; rfl
 
 private lemma e6ChargeConj_e6TorusAngle (φ : Fin 6 → ℝ) :
-    CompactE6Group.e6ChargeConj (e6TorusAngle φ) = e6TorusAngle (-(e6WeylAngleAct (e6Stab e7FlipS4) φ)) := by
+    E6Group.e6ChargeConj (e6TorusAngle φ) = e6TorusAngle (-(e6WeylAngleAct (e6Stab e7FlipS4) φ)) := by
   rw [e6TorusAngle_eq_e6TorusV φ, e6ChargeConj_e6TorusV, e6TorusAngle_eq_e6TorusV]
   congr 1; rw [show e6AngleToV (-(e6WeylAngleAct (e6Stab e7FlipS4) φ)) = -(e6AngleToV (e6WeylAngleAct (e6Stab e7FlipS4) φ)) by
     ext i; fin_cases i <;> (simp [e6AngleToV]; ring), e6AngleToV_stab]
@@ -123,7 +123,7 @@ theorem e6Flip0123Elem_conj (φ : Fin 6 → ℝ) :
   have h := hall φ; rw [hc_inv, hw] at h; exact h
 
 theorem e7NegOneWeylElem_conj (ψ : Fin 7 → ℝ) :
-    e7NegOneWeylElem * e7TorusAngle ψ * e7NegOneWeylElem⁻¹ = e7TorusAngle (e7WeylAngleAct CompactE7.e7NegOne ψ) := by
+    e7NegOneWeylElem * e7TorusAngle ψ * e7NegOneWeylElem⁻¹ = e7TorusAngle (e7WeylAngleAct E7.e7NegOne ψ) := by
   have hsq : e6Stab e7FlipS4 * e6Stab e7FlipS4 = 1 := by decide
   rw [e7NegOneWeylElem, show e7FlipJ * e6ToE7 e6Flip0123Elem * e7TorusAngle ψ * (e7FlipJ * e6ToE7 e6Flip0123Elem)⁻¹ =
       e7FlipJ * (e6ToE7 e6Flip0123Elem * e7TorusAngle ψ * (e6ToE7 e6Flip0123Elem)⁻¹) * e7FlipJ⁻¹ by group,
@@ -183,7 +183,7 @@ theorem e7RealizedWeyl_eq_top : e7RealizedWeyl = ⊤ := by
     obtain ⟨g, hg⟩ := compactE6_realizes_all_weyl A
     exact ⟨e6ToE7 g, e6ToE7_conj_e7TorusAngle hg⟩
   have hr6 : e7Refl 6 ∈ e7RealizedWeyl := ⟨e7SeventhRefl, e7SeventhRefl_conj_e7TorusAngle⟩
-  have hneg : CompactE7.e7NegOne ∈ e7RealizedWeyl := ⟨e7NegOneWeylElem, e7NegOneWeylElem_conj⟩
+  have hneg : E7.e7NegOne ∈ e7RealizedWeyl := ⟨e7NegOneWeylElem, e7NegOneWeylElem_conj⟩
   have hsurj : ∀ x ∈ e6Weights27List, ∃ i : Fin 27, e6WordAct7 (e6BarWords7 i) ![0, 0, 0, 0, 0, 1] = -x := by decide
   have hs6 : e7Refl 6 • e7Omega6 = ![0, 0, 0, 0, 0, 1, -1] := by rw [e7Refl_mulVec]; decide
   have hp6 : e7Proj6 ![0, 0, 0, 0, 0, 1, -1] = ![0, 0, 0, 0, 0, 1] := by decide
@@ -202,7 +202,7 @@ theorem e7RealizedWeyl_eq_top : e7RealizedWeyl = ⊤ := by
     rw [show M = C * e7Stab A by rw [← hA, mul_inv_cancel_left]]
     exact mul_mem (mul_mem (hstab _) hr6) (hstab A)
   · obtain ⟨i, hi⟩ := hsurj x hx
-    let C : E7Weyl := CompactE7.e7NegOne * e7Stab (e6Word7 (e6BarWords7 i)) * e7Refl 6
+    let C : E7Weyl := E7.e7NegOne * e7Stab (e6Word7 (e6BarWords7 i)) * e7Refl 6
     have hC : C • e7Omega6 = M • e7Omega6 := by
       rw [← heq]; simp only [C, mul_smul, hs6, e7Stab_smul, e7StabAct, hp6, hq6, e6Word7_smul, hi, e7NegOne_smul]
       exact e7Proj6_chargeQ_injective
@@ -214,9 +214,9 @@ theorem e7RealizedWeyl_eq_top : e7RealizedWeyl = ⊤ := by
     obtain ⟨A, hA⟩ := e7Weyl_eq_stab_of_fix_omega6 (N := C⁻¹ * M) (by rw [mul_smul, ← hC, inv_smul_smul])
     rw [show M = C * e7Stab A by rw [← hA, mul_inv_cancel_left]]
     exact mul_mem (mul_mem (mul_mem hneg (hstab _)) hr6) (hstab A)
-  · obtain ⟨A, hA⟩ := e7Weyl_eq_stab_of_fix_omega6 (N := CompactE7.e7NegOne⁻¹ * M)
+  · obtain ⟨A, hA⟩ := e7Weyl_eq_stab_of_fix_omega6 (N := E7.e7NegOne⁻¹ * M)
       (by rw [mul_smul, heq, e7NegOne_inv, e7NegOne_smul, neg_neg])
-    rw [show M = CompactE7.e7NegOne * e7Stab A by rw [← hA, mul_inv_cancel_left]]
+    rw [show M = E7.e7NegOne * e7Stab A by rw [← hA, mul_inv_cancel_left]]
     exact mul_mem hneg (hstab A)
 
 theorem compactE7_realizes_all_weyl (w : E7Weyl) :
@@ -388,8 +388,8 @@ def e6U1ToE7 : CompactE6 × unitary ℂ →* CompactE7 where
   map_mul' p q := by
     have hcomm (g : CompactE6) (z : unitary ℂ) : e6ToE7 g * u1UnitaryToE7 z = u1UnitaryToE7 z * e6ToE7 g :=
       Subtype.ext <| Subtype.ext <| by
-        change blockFreud56 1 g.1.1 (CompactE6Group.e6ChargeConj g).1.1 1 * u1UnitaryMat z =
-          u1UnitaryMat z * blockFreud56 1 g.1.1 (CompactE6Group.e6ChargeConj g).1.1 1
+        change blockFreud56 1 g.1.1 (E6Group.e6ChargeConj g).1.1 1 * u1UnitaryMat z =
+          u1UnitaryMat z * blockFreud56 1 g.1.1 (E6Group.e6ChargeConj g).1.1 1
         simp [u1UnitaryMat, blockFreud56_mul]
     simp only [Prod.fst_mul, Prod.snd_mul, map_mul, mul_assoc]
     rw [← mul_assoc (e6ToE7 q.1), hcomm, mul_assoc]
@@ -400,7 +400,7 @@ theorem e6U1ToE7_ker_card : Nat.card e6U1ToE7.ker = 3 := by
   have hwU_val : wU.1 = omega3 ^ 2 := by change phaseC (-(2 * Real.pi / 3)) = _; rw [phaseC_neg]; exact omega3_star
   have hmem (k : Fin 3) : (e6CenterGen ^ k.1, wU ^ k.1) ∈ e6U1ToE7.ker := by
     rw [MonoidHom.mem_ker]; apply Subtype.ext; apply Subtype.ext
-    change blockFreud56 1 (e6CenterGen ^ k.1).1.1 (CompactE6Group.e6ChargeConj (e6CenterGen ^ k.1)).1.1 1 * u1UnitaryMat (wU ^ k.1) = 1
+    change blockFreud56 1 (e6CenterGen ^ k.1).1.1 (E6Group.e6ChargeConj (e6CenterGen ^ k.1)).1.1 1 * u1UnitaryMat (wU ^ k.1) = 1
     rw [u1UnitaryMat, blockFreud56_mul, one_mul, one_mul, Matrix.mul_smul, Matrix.mul_one, Matrix.mul_smul, Matrix.mul_one,
       e6CenterGen_pow_val, map_pow, e6ChargeConj_centerGen, ← pow_mul, e6CenterGen_pow_val]
     have hwpow : ∀ n : ℕ, (wU ^ n).1 = omega3 ^ (2 * n) := fun n => by
@@ -424,9 +424,9 @@ theorem e6U1ToE7_ker_card : Nat.card e6U1ToE7.ker = 3 := by
       | exact absurd hg (by simpa using e6CenterGen_sq_ne_one) | exact absurd hg.symm (by simpa using e6CenterGen_sq_ne_one),
     fun ⟨⟨g, z⟩, hgz⟩ => by
       rw [MonoidHom.mem_ker] at hgz
-      have hmat : blockFreud56 (star z.1 ^ 3) (z.1 • g.1.1) (star z.1 • (CompactE6Group.e6ChargeConj g).1.1) (z.1 ^ 3) = 1 := by
+      have hmat : blockFreud56 (star z.1 ^ 3) (z.1 • g.1.1) (star z.1 • (E6Group.e6ChargeConj g).1.1) (z.1 ^ 3) = 1 := by
         have h1 := congrArg (fun x : CompactE7 => x.1.1) hgz
-        change blockFreud56 1 g.1.1 (CompactE6Group.e6ChargeConj g).1.1 1 * u1UnitaryMat z = 1 at h1
+        change blockFreud56 1 g.1.1 (E6Group.e6ChargeConj g).1.1 1 * u1UnitaryMat z = 1 at h1
         simpa [u1UnitaryMat, blockFreud56_mul] using h1
       have hz3 : z.1 ^ 3 = 1 := by
         simpa [toFreud56_blockFreud56_mulVec] using congrArg (fun M : Mat56C => (toFreud56 (M *ᵥ ofFreud56 (0, 0, 0, 1))).2.2.2) hmat
@@ -575,7 +575,7 @@ theorem e7E6U1Centralizer_eq_range : E7E6U1Centralizer = e6U1ToE7.range := by
     let z : unitary ℂ := u1PhaseUnitary (-(Complex.arg lA / 3))
     have hz_val : z.1 = star μ := phaseC_neg _
     refine ⟨(g, z), Subtype.ext <| Subtype.ext ?_⟩
-    change blockFreud56 1 g.1.1 (CompactE6Group.e6ChargeConj g).1.1 1 * u1UnitaryMat z = h.1.1
+    change blockFreud56 1 g.1.1 (E6Group.e6ChargeConj g).1.1 1 * u1UnitaryMat z = h.1.1
     rw [u1UnitaryMat, blockFreud56_mul, one_mul, one_mul, Matrix.mul_smul, Matrix.mul_one, Matrix.mul_smul, Matrix.mul_one,
       hh_block, hz_val, star_star, hμ3, hlB_eq, ← hμ3, star_pow]
     congr 1
@@ -591,7 +591,7 @@ theorem e7E6U1Centralizer_eq_range : E7E6U1Centralizer = e6U1ToE7.range := by
 theorem e6U1ToE7_trace_branching (g : CompactE6) (z : unitary ℂ) :
     (e6U1ToE7 (g, z)).1.1.trace =
       star z.1 ^ 3 + z.1 * g.1.1.trace + star z.1 * star g.1.1.trace + z.1 ^ 3 := by
-  change (blockFreud56 1 g.1.1 (CompactE6Group.e6ChargeConj g).1.1 1 * u1UnitaryMat z).trace = _
+  change (blockFreud56 1 g.1.1 (E6Group.e6ChargeConj g).1.1 1 * u1UnitaryMat z).trace = _
   rw [u1UnitaryMat, blockFreud56_mul, blockFreud56_trace, one_mul, one_mul, Matrix.mul_smul, Matrix.mul_one,
     Matrix.mul_smul, Matrix.mul_one, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul, e6ChargeConj_trace]
 

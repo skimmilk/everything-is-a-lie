@@ -268,33 +268,33 @@ instance e7C_isKilling : LieAlgebra.IsKilling ℂ E7C := by
 /-! ### 2. Concrete 7D Cartan Subalgebra `e7CartanC` and `[e7CartanC.IsCartanSubalgebra]` -/
 
 /-- Complex `E₇` Cartan matrix and inverse Gram matrix (`e7CartanCMat * e7GramCMat = 2 • 1`). -/
-def e7CartanCMat : Matrix (Fin 7) (Fin 7) ℂ := CompactE7.e7Cartan.map (Int.cast : ℤ → ℂ)
-def e7GramCMat : Matrix (Fin 7) (Fin 7) ℂ := CompactE7.e7Gram.map (Int.cast : ℤ → ℂ)
+def e7CartanCMat : Matrix (Fin 7) (Fin 7) ℂ := E7.e7Cartan.map (Int.cast : ℤ → ℂ)
+def e7GramCMat : Matrix (Fin 7) (Fin 7) ℂ := E7.e7Gram.map (Int.cast : ℤ → ℂ)
 
 lemma e7CartanCMat_mul_gram : e7CartanCMat * e7GramCMat = (2 : ℂ) • (1 : Matrix (Fin 7) (Fin 7) ℂ) := by
   ext i j
-  have h := congrFun (congrFun CompactE7.e7Cartan_mul_e7Gram i) j
+  have h := congrFun (congrFun E7.e7Cartan_mul_e7Gram i) j
   simp only [e7CartanCMat, e7GramCMat, Matrix.mul_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at h ⊢
-  have hc : ∑ k : Fin 7, (CompactE7.e7Cartan i k : ℂ) * (CompactE7.e7Gram k j : ℂ) =
-      (((∑ k : Fin 7, CompactE7.e7Cartan i k * CompactE7.e7Gram k j : ℤ) : ℂ)) := by simp
+  have hc : ∑ k : Fin 7, (E7.e7Cartan i k : ℂ) * (E7.e7Gram k j : ℂ) =
+      (((∑ k : Fin 7, E7.e7Cartan i k * E7.e7Gram k j : ℤ) : ℂ)) := by simp
   rw [hc, h]; by_cases hij : i = j <;> simp [hij]
 
 lemma e7GramCMat_mul_cartan : e7GramCMat * e7CartanCMat = (2 : ℂ) • (1 : Matrix (Fin 7) (Fin 7) ℂ) := by
   ext i j
-  have h := congrFun (congrFun CompactE7.e7Gram_mul_e7Cartan i) j
+  have h := congrFun (congrFun E7.e7Gram_mul_e7Cartan i) j
   simp only [e7CartanCMat, e7GramCMat, Matrix.mul_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at h ⊢
-  have hc : ∑ k : Fin 7, (CompactE7.e7Gram i k : ℂ) * (CompactE7.e7Cartan k j : ℂ) =
-      (((∑ k : Fin 7, CompactE7.e7Gram i k * CompactE7.e7Cartan k j : ℤ) : ℂ)) := by simp
+  have hc : ∑ k : Fin 7, (E7.e7Gram i k : ℂ) * (E7.e7Cartan k j : ℂ) =
+      (((∑ k : Fin 7, E7.e7Gram i k * E7.e7Cartan k j : ℤ) : ℂ)) := by simp
   rw [hc, h]; by_cases hij : i = j <;> simp [hij]
 
 lemma e7CartanCMat_symm (i j : Fin 7) : e7CartanCMat i j = e7CartanCMat j i := by
   simp only [e7CartanCMat, Matrix.map_apply]
-  have h : CompactE7.e7Cartan i j = CompactE7.e7Cartan j i := by fin_cases i <;> fin_cases j <;> decide
+  have h : E7.e7Cartan i j = E7.e7Cartan j i := by fin_cases i <;> fin_cases j <;> decide
   rw [h]
 
 lemma e7GramCMat_symm (i j : Fin 7) : e7GramCMat i j = e7GramCMat j i := by
   simp only [e7GramCMat, Matrix.map_apply]
-  have h : CompactE7.e7Gram i j = CompactE7.e7Gram j i := by fin_cases i <;> fin_cases j <;> decide
+  have h : E7.e7Gram i j = E7.e7Gram j i := by fin_cases i <;> fin_cases j <;> decide
   rw [h]
 
 lemma e7OfCartan_bracket_zero (φ ψ : Fin 7 → ℝ) : e7Bracket (e7OfCartan φ) (e7OfCartan ψ) = 0 := by

@@ -567,12 +567,12 @@ theorem e8Exp_mem_e8E6SU3Centralizer {x : Vec248R} (hx : x ∈ e8E6SU3FixedSubsp
 theorem compact_e8_weyl_and_subgroups_master :
     (∀ (g : CompactE8) (x : Vec248R) (t : ℝ), g * e8Exp x t * g⁻¹ = e8Exp (g.1.1 *ᵥ x) t) ∧
     (∀ (r : E8PosRoot) (φ : Fin 8 → ℝ), e8RootRefl r * e8TorusRaw φ * (e8RootRefl r)⁻¹ = e8TorusRaw (e8RootReflect r φ)) ∧
-    (Fintype.card CompactE8.E8Weyl = 696729600 ∧
-      ∀ w : CompactE8.E8Weyl, ∃ g : CompactE8, ∀ θ : Fin 8 → ℝ, g * e8Torus θ * g⁻¹ = e8Torus (e8WeylAngleAct w θ)) ∧
-    (∀ w₁ w₂ : CompactE8.E8Weyl, (∀ θ : Fin 8 → ℝ, e8Torus (e8WeylAngleAct w₁ θ) = e8Torus (e8WeylAngleAct w₂ θ)) → w₁ = w₂) ∧
+    (Fintype.card E8.E8Weyl = 696729600 ∧
+      ∀ w : E8.E8Weyl, ∃ g : CompactE8, ∀ θ : Fin 8 → ℝ, g * e8Torus θ * g⁻¹ = e8Torus (e8WeylAngleAct w θ)) ∧
+    (∀ w₁ w₂ : E8.E8Weyl, (∀ θ : Fin 8 → ℝ, e8Torus (e8WeylAngleAct w₁ θ) = e8Torus (e8WeylAngleAct w₂ θ)) → w₁ = w₂) ∧
     (∀ (f : CompactE8 → ℂ), (∀ g h : CompactE8, f (g * h * g⁻¹) = f h) →
-      ∀ (w : CompactE8.E8Weyl) (θ : Fin 8 → ℝ), f (e8Torus (e8WeylAngleAct w θ)) = f (e8Torus θ)) ∧
-    (∀ (w : CompactE8.E8Weyl) (θ : Fin 8 → ℝ), CompactE8.e8Char248 (e8WeylAngleAct w θ) = CompactE8.e8Char248 θ) ∧
+      ∀ (w : E8.E8Weyl) (θ : Fin 8 → ℝ), f (e8Torus (e8WeylAngleAct w θ)) = f (e8Torus θ)) ∧
+    (∀ (w : E8.E8Weyl) (θ : Fin 8 → ℝ), E8.e8Char248 (e8WeylAngleAct w θ) = E8.e8Char248 θ) ∧
     (e8SO16Inv ^ 2 = 1 ∧ e8SO16Inv ≠ 1 ∧ e8SO16Inv.1.1.trace = -8 ∧
       Module.finrank ℝ e8SO16PlusSubspace = 120 ∧ Module.finrank ℝ e8SO16MinusSubspace = 128 ∧
       IsCompl e8SO16PlusSubspace e8SO16MinusSubspace ∧
@@ -585,7 +585,7 @@ theorem compact_e8_weyl_and_subgroups_master :
       (∀ g ∈ e8E6SU3Centralizer, (∀ x ∈ e8E6SU3FixedSubspace, g.1.1 *ᵥ x ∈ e8E6SU3FixedSubspace) ∧
         (∀ x ∈ e8E6SU3RotSubspace, g.1.1 *ᵥ x ∈ e8E6SU3RotSubspace)) ∧
       (∀ x ∈ e8E6SU3FixedSubspace, ∀ t : ℝ, e8Exp x t ∈ e8E6SU3Centralizer)) :=
-  ⟨e8Exp_conj, e8RootRefl_conj_e8TorusRaw, ⟨CompactE8.card_e8Weyl, compactE8_realizes_all_weyl⟩,
+  ⟨e8Exp_conj, e8RootRefl_conj_e8TorusRaw, ⟨E8.card_e8Weyl, compactE8_realizes_all_weyl⟩,
    fun _ _ h => e8Weyl_action_faithful_on_e8Torus h, e8_classFn_weyl_invariant, e8_char248_realized_weyl_invariant,
    ⟨e8SO16Inv_sq, e8SO16Inv_ne_one, e8SO16Inv_trace, finrank_e8SO16PlusSubspace, finrank_e8SO16MinusSubspace,
     isCompl_e8SO16Subspaces, fun _ hg => e8SO16Centralizer_preserves_subspaces hg, fun _ hx t => e8Exp_mem_e8SO16Centralizer hx t⟩,

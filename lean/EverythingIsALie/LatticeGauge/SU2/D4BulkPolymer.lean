@@ -25,7 +25,7 @@ Embeds coupled 4D non-Abelian `SU(2)` Wilson lattice gauge theory on arbitrary f
 namespace EverythingIsALie.LatticeGauge.SU2D4Bulk
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.LatticeGauge.PolymerCluster EverythingIsALie.LatticeGauge.Z2D4 MeasureTheory
 open EverythingIsALie.LatticeGauge.SU2D4Coupled

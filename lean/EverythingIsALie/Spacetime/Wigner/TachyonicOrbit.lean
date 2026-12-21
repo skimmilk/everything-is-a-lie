@@ -22,7 +22,8 @@ import EverythingIsALie.Spacetime.Wigner.ZeroOrbit
 
 namespace EverythingIsALie.Spacetime.Wigner
 open EverythingIsALie.Spacetime.Symmetries
-open Complex Matrix MeasureTheory
+open Matrix MeasureTheory
+open Complex hiding eta
 open scoped Matrix InnerProductSpace ENNReal Topology
 noncomputable section
 

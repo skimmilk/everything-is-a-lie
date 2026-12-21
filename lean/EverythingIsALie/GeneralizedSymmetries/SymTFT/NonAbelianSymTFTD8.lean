@@ -32,7 +32,7 @@ characterization, bulk dualities, and axiom-independence counterexamples live in
 namespace EverythingIsALie.GeneralizedSymmetries.SymTFTD8
 
 open scoped Matrix
-open EverythingIsALie.Gauge EverythingIsALie.GeneralizedSymmetries.RepD8
+open EverythingIsALie.GeneralizedSymmetries.RepD8
 
 /-! ### 1. Exact Gaussian Integer Arithmetic in `ℤ[i]` -/
 

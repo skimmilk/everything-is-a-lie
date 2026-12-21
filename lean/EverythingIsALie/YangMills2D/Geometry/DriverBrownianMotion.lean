@@ -35,8 +35,8 @@ open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
-open EverythingIsALie.YangMills2D.SU2 MeasureTheory Filter Topology
-open YangMills2DHolonomyMeasure (snocSU2 continuous_snocSU2 snocSU2_castSucc snocSU2_last
+open EverythingIsALie.YangMills2D.SU2 MeasureTheory Filter _root_.Topology
+open HolonomyMeasure (snocSU2 continuous_snocSU2 snocSU2_castSucc snocSU2_last
   integral_pi_fin_succ_last integral_heatKernel_mul_char_shift)
 noncomputable section
 

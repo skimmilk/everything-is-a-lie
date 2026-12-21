@@ -32,7 +32,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.Topology.VanDerBlij EverythingIsALie.LatticeGauge.SU2Temporal
-open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory Filter Topology
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory Filter _root_.Topology
 noncomputable section
 
 /-! ### 1. Exact Radial Laplace–Beltrami Operator and Character Eigenfunctions on `SU(2) ≅ S³` -/

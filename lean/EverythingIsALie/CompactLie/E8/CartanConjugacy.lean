@@ -32,23 +32,23 @@ noncomputable section
 
 /-! ### 1. Cartan Coordinates, Weyl Vector `e8RhoVec`, Dominance, and Exact Regularity -/
 
-abbrev e8GramR : Matrix (Fin 8) (Fin 8) ℝ := CompactE8.e8Gram.map (Int.cast : ℤ → ℝ)
-abbrev e8CartanR : Matrix (Fin 8) (Fin 8) ℝ := CompactE8.e8Cartan.map (Int.cast : ℤ → ℝ)
+abbrev e8GramR : Matrix (Fin 8) (Fin 8) ℝ := E8.e8Gram.map (Int.cast : ℤ → ℝ)
+abbrev e8CartanR : Matrix (Fin 8) (Fin 8) ℝ := E8.e8Cartan.map (Int.cast : ℤ → ℝ)
 
 lemma e8CartanR_mul_e8GramR : e8CartanR * e8GramR = 1 := by
   ext i j
-  have h := congrFun (congrFun CompactE8.e8Cartan_mul_e8Gram i) j
+  have h := congrFun (congrFun E8.e8Cartan_mul_e8Gram i) j
   simp only [e8CartanR, e8GramR, Matrix.mul_apply, Matrix.map_apply, Matrix.one_apply] at h ⊢
   exact_mod_cast h
 
 lemma e8GramR_mul_e8CartanR : e8GramR * e8CartanR = 1 := by
   ext i j
-  have h := congrFun (congrFun CompactE8.e8Gram_mul_e8Cartan i) j
+  have h := congrFun (congrFun E8.e8Gram_mul_e8Cartan i) j
   simp only [e8CartanR, e8GramR, Matrix.mul_apply, Matrix.map_apply, Matrix.one_apply] at h ⊢
   exact_mod_cast h
 
 lemma e8GramR_symm (i j : Fin 8) : e8GramR i j = e8GramR j i := by
-  have h : CompactE8.e8Gram i j = CompactE8.e8Gram j i := by fin_cases i <;> fin_cases j <;> decide
+  have h : E8.e8Gram i j = E8.e8Gram j i := by fin_cases i <;> fin_cases j <;> decide
   simp only [e8GramR, Matrix.map_apply]
   exact_mod_cast h
 
@@ -62,9 +62,9 @@ lemma e8CartanFromAngle_eq_gram_mulVec (φ : Fin 8 → ℝ) :
 lemma e8SimpleRootPair_angleFromCartan (θ : Fin 8 → ℝ) :
     e8SimpleRootPair (e8AngleFromCartan θ) = e8CartanR *ᵥ θ := by
   have hdot (j m : Fin 8) :
-      dotProduct (halfVec ℝ (e8SimpleVec j)) (halfVec ℝ (e8SimpleVec m)) = (CompactE8.e8Cartan j m : ℝ) := by
+      dotProduct (halfVec ℝ (e8SimpleVec j)) (halfVec ℝ (e8SimpleVec m)) = (E8.e8Cartan j m : ℝ) := by
     have h := dot_halfVec_eq_int ℝ (e8SimpleVec_isE8Vec j) (e8SimpleVec_isE8Vec m)
-    have h4 : dotZ (e8SimpleVec j) (e8SimpleVec m) / 4 = CompactE8.e8Cartan j m := by
+    have h4 : dotZ (e8SimpleVec j) (e8SimpleVec m) / 4 = E8.e8Cartan j m := by
       fin_cases j <;> fin_cases m <;> decide
     simpa [dotProduct, h4] using h
   funext k
@@ -158,21 +158,21 @@ theorem isStrictDominantE8Cartan_iff_posRoots (φ : Fin 8 → ℝ) :
 
 /-- Explicit Euclidean Weyl vector `ρ ∈ ℝ⁸` satisfying `α_k · ρ = 1` for all `8` simple roots. -/
 def e8RhoVec : Fin 8 → ℝ :=
-  e8AngleFromCartan (fun k => ((CompactE8.e8Gram *ᵥ CompactE8.e8Rho) k : ℝ))
+  e8AngleFromCartan (fun k => ((E8.e8Gram *ᵥ E8.e8Rho) k : ℝ))
 
 /-- Explicit regular Cartan element `T₀ = e8OfCartan e8RhoVec ∈ e₈^{comp}`. -/
 def e8RegCartan : Vec248R := e8OfCartan e8RhoVec
 
 theorem e8RhoVec_dot_simple (k : Fin 8) :
     dotProduct (halfVec ℝ (e8SimpleVec k)) e8RhoVec = 1 := by
-  have h1 := congrFun (e8SimpleRootPair_angleFromCartan (fun j => ((CompactE8.e8Gram *ᵥ CompactE8.e8Rho) j : ℝ))) k
+  have h1 := congrFun (e8SimpleRootPair_angleFromCartan (fun j => ((E8.e8Gram *ᵥ E8.e8Rho) j : ℝ))) k
   change dotProduct (halfVec ℝ (e8SimpleVec k)) e8RhoVec = _ at h1
   rw [h1]
-  have hz : (CompactE8.e8Cartan *ᵥ (CompactE8.e8Gram *ᵥ CompactE8.e8Rho)) k = 1 := by
-    rw [Matrix.mulVec_mulVec, CompactE8.e8Cartan_mul_e8Gram, Matrix.one_mulVec]
+  have hz : (E8.e8Cartan *ᵥ (E8.e8Gram *ᵥ E8.e8Rho)) k = 1 := by
+    rw [Matrix.mulVec_mulVec, E8.e8Cartan_mul_e8Gram, Matrix.one_mulVec]
     fin_cases k <;> rfl
-  have hr : (e8CartanR *ᵥ (fun j => ((CompactE8.e8Gram *ᵥ CompactE8.e8Rho) j : ℝ))) k =
-      (((CompactE8.e8Cartan *ᵥ (CompactE8.e8Gram *ᵥ CompactE8.e8Rho)) k : ℤ) : ℝ) := by
+  have hr : (e8CartanR *ᵥ (fun j => ((E8.e8Gram *ᵥ E8.e8Rho) j : ℝ))) k =
+      (((E8.e8Cartan *ᵥ (E8.e8Gram *ᵥ E8.e8Rho)) k : ℤ) : ℝ) := by
     simp [e8CartanR, Matrix.mulVec, dotProduct]
   rw [hr, hz]; norm_num
 

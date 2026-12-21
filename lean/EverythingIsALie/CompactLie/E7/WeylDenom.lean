@@ -24,7 +24,7 @@ Foundational root-system and group-ring infrastructure for the all-weight `E₇`
 namespace EverythingIsALie.CompactLie.E7Chars
 
 open scoped Matrix BigOperators
-open EverythingIsALie.Lie EverythingIsALie.CompactLie.E6 EverythingIsALie.CompactLie.E7
+open EverythingIsALie.CompactLie.E6 EverythingIsALie.CompactLie.E7
 noncomputable section
 
 abbrev E7Alg := AddMonoidAlgebra ℤ (Fin 7 → ℤ)
@@ -105,11 +105,11 @@ lemma e7Height_nonneg_of_isDom {c : Fin 7 → ℤ} (hc : e7IsDom c) : 0 ≤ e7He
 lemma e7Height_domWeight_nonneg (lam : Fin 7 → ℕ) : 0 ≤ e7Height (e7DomWeight lam) := e7Height_nonneg_of_isDom fun i => Int.natCast_nonneg (lam i)
 
 /-- The central inversion `-1 ∈ W(E₇)` has determinant `-1` (rank `7` is odd, length `63`). -/
-lemma e7NegOne_det : CompactE7.e7NegOne.val.det = -1 := by
+lemma e7NegOne_det : E7.e7NegOne.val.det = -1 := by
   change (-1 : Matrix (Fin 7) (Fin 7) ℤ).det = -1
   rw [Matrix.det_neg, Fintype.card_fin, Matrix.det_one]; norm_num
-lemma e7NegOne_sign : e7WeylSign CompactE7.e7NegOne = -1 := by simp [e7WeylSign, e7NegOne_det]
-lemma e7NegOne_mul_self : CompactE7.e7NegOne * CompactE7.e7NegOne = 1 := E7Weyl.ext (by decide)
+lemma e7NegOne_sign : e7WeylSign E7.e7NegOne = -1 := by simp [e7WeylSign, e7NegOne_det]
+lemma e7NegOne_mul_self : E7.e7NegOne * E7.e7NegOne = 1 := E7Weyl.ext (by decide)
 
 lemma e7_posRoots_height_pos : ∀ α ∈ e7PosRoots, 0 < e7Height α := fun α hα => by
   rw [e7PosRoots, List.mem_toFinset, e7PosRootsList] at hα

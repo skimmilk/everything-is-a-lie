@@ -32,7 +32,7 @@ import Mathlib.Data.Matrix.Basic
 
 noncomputable section
 namespace EverythingIsALie.Topology.LensSpace3DDiracEta
-open Complex Real Filter Topology Matrix MvPolynomial BigOperators
+open Complex Real Filter _root_.Topology Matrix MvPolynomial BigOperators
 
 /-! ## Part 1: Euclidean `Cl(4)`, Algebraic Dirac Operator, and `S³` Harmonic Spinors -/
 

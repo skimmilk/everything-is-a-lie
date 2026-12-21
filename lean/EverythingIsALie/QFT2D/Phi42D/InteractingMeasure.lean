@@ -30,6 +30,7 @@ for every mass `m > 0` and coupling `lam ≥ 0`:
 -/
 
 namespace EverythingIsALie.QFT2D.Phi42D
+open EverythingIsALie.LatticeGauge
 
 open scoped Real ENNReal NNReal BigOperators InnerProductSpace
 open MeasureTheory ProbabilityTheory Filter Topology

@@ -302,10 +302,10 @@ private lemma e6_weyl_dominant_dot_le_strict (x y : Fin 6 → ℝ)
     rw [hstep, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_sub, dotProduct_smul, smul_eq_mul, hsr] at hle
     have hnn : 0 ≤ z k := by nlinarith [hx k]
     have hne : z k ≠ 0 := fun h0 => by
-      have hsk_mem : e6SimpleRoot k ∈ CompactE6.e6Roots := by
+      have hsk_mem : e6SimpleRoot k ∈ E6.e6Roots := by
         fin_cases k <;> exact List.mem_toFinset.mpr (by decide)
       let r : Fin 6 → ℤ := w₀⁻¹ • e6SimpleRoot k
-      have hr_mem : r ∈ CompactE6.e6Roots := CompactE6.e6Weyl_mem_roots w₀⁻¹ hsk_mem
+      have hr_mem : r ∈ E6.e6Roots := E6.e6Weyl_mem_roots w₀⁻¹ hsk_mem
       have hr_dot : (fun i => (r i : ℝ)) ⬝ᵥ (e6GramR *ᵥ y) = 0 := by
         have hr_eq : (fun i => (r i : ℝ)) = weylMatR w₀⁻¹ *ᵥ fun i => (e6SimpleRoot k i : ℝ) := funext fun i => by
           change (((w₀⁻¹.val *ᵥ e6SimpleRoot k) i : ℤ) : ℝ) = _; simp [weylMatR, Matrix.mulVec, dotProduct]

@@ -9,7 +9,7 @@ import EverythingIsALie.CompactLie.E7.ComplexRootSystemBase
 
 Builds the structural foundation for the 133D Witt diagonalization of `𝔢₇(ℂ)`:
 1. Explicit integer root weights `e7PairWt : E7PairIdx → (Fin 7 → ℤ)` and
-   `e7Wt133Int : Fin 133 → (Fin 7 → ℤ)`, proving `(Finset.univ.image e7Wt133Int).erase 0 = CompactE7.e7Roots`.
+   `e7Wt133Int : Fin 133 → (Fin 7 → ℤ)`, proving `(Finset.univ.image e7Wt133Int).erase 0 = E7.e7Roots`.
 2. Orthonormal real basis `e7RealB : E7RealIdx → E7ParamR`, real orthogonal matrix
    `e7RealU133` (`e7RealU133ᵀ * e7RealU133 = 1`), block unitary `e7BlockU133`, and full
    `133 × 133` complex unitary Witt matrix `e7WittU133` (`e7WittU133ᴴ * e7WittU133 = 1`,
@@ -76,11 +76,11 @@ def e7Wt133Int (k : Fin 133) : Fin 7 → ℤ :=
   | Sum.inl _ => 0
   | Sum.inr (p, s) => if s = 0 then e7PairWt p else -e7PairWt p
 
-private lemma e7PairWt_norm4 (p : E7PairIdx) : e7PairWt p ⬝ᵥ (CompactE7.e7Gram *ᵥ e7PairWt p) = 4 := by
+private lemma e7PairWt_norm4 (p : E7PairIdx) : e7PairWt p ⬝ᵥ (E7.e7Gram *ᵥ e7PairWt p) = 4 := by
   revert p; decide
 
-lemma e7PairWt_mem_roots (p : E7PairIdx) : e7PairWt p ∈ CompactE7.e7Roots :=
-  CompactE7.e7_mem_roots_of_norm4 (e7PairWt_norm4 p)
+lemma e7PairWt_mem_roots (p : E7PairIdx) : e7PairWt p ∈ E7.e7Roots :=
+  E7.e7_mem_roots_of_norm4 (e7PairWt_norm4 p)
 
 lemma e7PairWt_ne_zero (p : E7PairIdx) : e7PairWt p ≠ 0 := by
   intro h; have h4 := e7PairWt_norm4 p; rw [h, Matrix.mulVec_zero, dotProduct_zero] at h4; norm_num at h4
@@ -101,7 +101,7 @@ private lemma e7_cov_rootsM2 : ∀ x ∈ e6Weights27List,
   decide
 
 lemma e7Wt133Int_mem_roots_of_ne_zero {k : Fin 133} (hk : e7Wt133Int k ≠ 0) :
-    e7Wt133Int k ∈ CompactE7.e7Roots := by
+    e7Wt133Int k ∈ E7.e7Roots := by
   unfold e7Wt133Int at hk ⊢
   generalize e7Idx133.symm k = x at hk ⊢
   rcases x with _ | ⟨p, s⟩
@@ -109,20 +109,20 @@ lemma e7Wt133Int_mem_roots_of_ne_zero {k : Fin 133} (hk : e7Wt133Int k ≠ 0) :
   · by_cases hs : s = 0
     · simp only [hs, ↓reduceIte]; exact e7PairWt_mem_roots p
     · simp only [hs, ↓reduceIte]
-      exact CompactE7.e7_mem_roots_of_norm4 (by simpa [Matrix.mulVec_neg] using e7PairWt_norm4 p)
+      exact E7.e7_mem_roots_of_norm4 (by simpa [Matrix.mulVec_neg] using e7PairWt_norm4 p)
 
-/-- Exact identification of the 126 nonzero weights of `e7Wt133Int` with `CompactE7.e7Roots`. -/
+/-- Exact identification of the 126 nonzero weights of `e7Wt133Int` with `E7.e7Roots`. -/
 theorem e7Wt133Int_image_erase_zero :
-    (Finset.univ.image e7Wt133Int).erase 0 = CompactE7.e7Roots := by
+    (Finset.univ.image e7Wt133Int).erase 0 = E7.e7Roots := by
   ext c; simp only [Finset.mem_erase, Finset.mem_image, Finset.mem_univ, true_and]
   constructor
   · rintro ⟨hne, k, rfl⟩; exact e7Wt133Int_mem_roots_of_ne_zero hne
   · intro hc
     have hne : c ≠ 0 := fun h0 => by
-      have h4 := (CompactE7.e7_root_and_weight_cards.2.2.2.2.2.2.1 c hc).1
+      have h4 := (E7.e7_root_and_weight_cards.2.2.2.2.2.2.1 c hc).1
       rw [h0, Matrix.mulVec_zero, dotProduct_zero] at h4; norm_num at h4
     refine ⟨hne, ?_⟩
-    rw [CompactE7.e7Roots, List.mem_toFinset, e7RootsList] at hc
+    rw [E7.e7Roots, List.mem_toFinset, e7RootsList] at hc
     rcases List.mem_append.mp hc with h0p | hm
     · rcases List.mem_append.mp h0p with h0 | hp
       · obtain ⟨a, ha, rfl⟩ := List.mem_map.mp h0

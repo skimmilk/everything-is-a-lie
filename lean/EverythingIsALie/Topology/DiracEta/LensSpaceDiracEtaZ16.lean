@@ -27,7 +27,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open EverythingIsALie.Lie
 noncomputable section
-open scoped Matrix ComplexOrder Topology
+open scoped Matrix ComplexOrder _root_.Topology
 open Filter
 
 /-! ### 1. 3-Mode Fock Space, `Cl(6)` Gamma Matrices & `Spin(6)` Lift -/

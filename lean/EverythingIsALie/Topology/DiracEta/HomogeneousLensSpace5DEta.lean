@@ -20,7 +20,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 open EverythingIsALie.Lie
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-- Multiplicity in the cyclic quotient, given by the dimension of the fixed space. -/
 noncomputable def homogeneousLensSpace5DMultiplicity (s : Bool) {ζ : ℂ} (hζ : ζ ≠ 0) (u : ℂ)

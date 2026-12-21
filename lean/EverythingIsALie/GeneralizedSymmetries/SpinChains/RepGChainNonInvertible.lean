@@ -32,7 +32,6 @@ Builds on `RepGChainDualityBase.lean` and `RepGChainGaugingSSB.lean` to prove:
 
 namespace EverythingIsALie.GeneralizedSymmetries.RepGChainDuality
 
-open EverythingIsALie.Gauge
 
 /-! ### 1. Unconditional Spectral Gap (`Δ ≥ 1`) & Tight Non-Abelian `E₀ + 1` Witness -/
 

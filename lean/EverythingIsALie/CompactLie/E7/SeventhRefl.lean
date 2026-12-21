@@ -58,13 +58,13 @@ lemma e7WeylAngleAct_mul (w₁ w₂ : E7Weyl) (ψ : Fin 7 → ℝ) :
 lemma e7Refl_mul_self (k : Fin 7) : e7Refl k * e7Refl k = 1 := E7Weyl.ext (by fin_cases k <;> decide)
 lemma e7Refl_inv (k : Fin 7) : (e7Refl k)⁻¹ = e7Refl k := inv_eq_of_mul_eq_one_right (e7Refl_mul_self k)
 
-lemma e7NegOne_inv : (CompactE7.e7NegOne)⁻¹ = CompactE7.e7NegOne :=
+lemma e7NegOne_inv : (E7.e7NegOne)⁻¹ = E7.e7NegOne :=
   inv_eq_of_mul_eq_one_right (E7Weyl.ext (by decide))
 
-lemma e7WeylAngleAct_negOne (ψ : Fin 7 → ℝ) : e7WeylAngleAct CompactE7.e7NegOne ψ = -ψ := by
+lemma e7WeylAngleAct_negOne (ψ : Fin 7 → ℝ) : e7WeylAngleAct E7.e7NegOne ψ = -ψ := by
   rw [e7WeylAngleAct, e7NegOne_inv]
-  have h : (CompactE7.e7NegOne.valᵀ.map (Int.cast : ℤ → ℝ)) = -(1 : Matrix (Fin 7) (Fin 7) ℝ) := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [CompactE7.e7NegOne]
+  have h : (E7.e7NegOne.valᵀ.map (Int.cast : ℤ → ℝ)) = -(1 : Matrix (Fin 7) (Fin 7) ℝ) := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [E7.e7NegOne]
   rw [h, Matrix.neg_mulVec, Matrix.one_mulVec]
 
 /-- Decomposition of fundamental-weight angles `ψ : Fin 7 → ℝ` into `U(1)` and `E₆` angles. -/
@@ -373,7 +373,7 @@ lemma toFreud56_e7Torus_mulVec (s₀ a₁ a₂ : ℝ) (θ : Fin 4 → ℝ) (v : 
     change e6PhaseMat a₁ a₂ * (f4ToE6 (f4Torus θ)).1.1 = _
     rw [e6PhaseMat, f4Torus_e6Mat, blockAlbertMatC_mul, Matrix.mul_one,
       Matrix.smul_mul, Matrix.one_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_mul, Matrix.one_mul]
-  have h6cmat : (CompactE6Group.e6ChargeConj (e6Torus a₁ a₂ θ)).1.1 =
+  have h6cmat : (E6Group.e6ChargeConj (e6Torus a₁ a₂ θ)).1.1 =
       blockAlbertMatC (Matrix.diagonal ![phaseC (-2 * a₁), phaseC (-2 * a₂), phaseC (2 * (a₁ + a₂))])
         (phaseC a₁ • (rot8Mat (f4Ang1 θ)).map Complex.ofReal)
         (phaseC a₂ • (rot8Mat (f4Ang2 θ)).map Complex.ofReal)
@@ -389,7 +389,7 @@ lemma toFreud56_e7Torus_mulVec (s₀ a₁ a₂ : ℝ) (θ : Fin 4 → ℝ) (v : 
     all_goals
       (simp only [Matrix.fromBlocks_apply₂₂, Matrix.fromBlocks_apply₁₁, Matrix.smul_apply, Matrix.map_apply,
          smul_eq_mul, map_mul, Complex.conj_ofReal, hpc]; congr 2; ring)
-  change toFreud56 ((u1E7Mat s₀ * blockFreud56 1 (e6Torus a₁ a₂ θ).1.1 (CompactE6Group.e6ChargeConj (e6Torus a₁ a₂ θ)).1.1 1) *ᵥ v) = _
+  change toFreud56 ((u1E7Mat s₀ * blockFreud56 1 (e6Torus a₁ a₂ θ).1.1 (E6Group.e6ChargeConj (e6Torus a₁ a₂ θ)).1.1 1) *ᵥ v) = _
   rw [u1E7Mat, blockFreud56_mul, mul_one, mul_one, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_mul, Matrix.one_mul,
     toFreud56_blockFreud56_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec]
   refine Prod.ext rfl (Prod.ext (albertC_ext ?_) (Prod.ext (albertC_ext ?_) rfl))

@@ -28,6 +28,7 @@ infinite-volume `ℝ²` interacting `φ⁴₂` theory for EVERY mass `m > 0` and
 -/
 
 namespace EverythingIsALie.QFT2D.Phi42D
+open EverythingIsALie.LatticeGauge
 
 open scoped Real ENNReal NNReal BigOperators InnerProductSpace
 open MeasureTheory ProbabilityTheory Filter Topology

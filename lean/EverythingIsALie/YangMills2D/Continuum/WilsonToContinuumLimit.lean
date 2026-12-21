@@ -46,7 +46,7 @@ open EverythingIsALie.Lie.Algebras
 open EverythingIsALie.CompactLie
 
 open scoped Real BigOperators
-open MeasureTheory Filter Topology
+open MeasureTheory Filter _root_.Topology
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
   EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
   EverythingIsALie.YangMills2D.U1Wilson

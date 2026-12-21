@@ -18,7 +18,7 @@ elementary strong-coupling summability bounds vanishing as `β → 0⁺`.
 namespace EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal MeasureTheory
+open EverythingIsALie.LatticeGauge.SU2Temporal MeasureTheory
 noncomputable section
 
 lemma hasSum_real_exp (x : ℝ) : HasSum (fun q : ℕ => x ^ q / (q.factorial : ℝ)) (Real.exp x) := by

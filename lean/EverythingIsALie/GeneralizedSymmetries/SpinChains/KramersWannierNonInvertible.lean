@@ -24,7 +24,6 @@ Builds on the spin-chain operator algebra and Seiberg–Shao duality operator `D
 
 namespace EverythingIsALie.GeneralizedSymmetries.KramersWannier
 
-open EverythingIsALie.Gauge
 
 /-! ### 1. Critical Transverse-Field Ising Hamiltonian and `g ↔ g⁻¹` Duality -/
 
