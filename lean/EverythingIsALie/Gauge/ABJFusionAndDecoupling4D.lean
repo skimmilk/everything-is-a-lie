@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import Mathlib.Tactic
-import EverythingIsALie.Gauge.EvenOrderAbelianTQFT
+import EverythingIsALie.TQFT.MTC.EvenOrderAbelianTQFT
 
 /-!
 # General 4D ABJ Rational-Angle Fusion & Orthogonal Witt/Gauging Reduction
@@ -27,8 +27,8 @@ defects `𝒟_{p/N}` (`gcd(|p|, N) = 1`, `N ≥ 1`), building on `AbelianTQFTCon
 
 namespace EverythingIsALie.Gauge.ABJDefects4D
 
-open EverythingIsALie.Gauge EverythingIsALie.Gauge.AbelianTQFT
-open EverythingIsALie.Gauge.EvenAbelianTQFT
+open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT
+open EverythingIsALie.TQFT.EvenAbelianTQFT
 open scoped Matrix
 
 /-! ### 1. Shared Phase Helpers & Universal Bosonic Spin Lift -/

@@ -30,7 +30,7 @@ Hamiltonian `H_2G c` on `T³(Lx, Ly, Lz)` (`Lx, Ly, Lz ≥ 2`):
 
 namespace EverythingIsALie.Gauge.HigherTwoGroup4D
 
-open EverythingIsALie.Gauge EverythingIsALie.Gauge.ToricCode3DZN
+open EverythingIsALie.Gauge EverythingIsALie.TQFT.ToricCode3DZN
 open EverythingIsALie.Gauge.DijkgraafWitten EverythingIsALie.Gauge.DijkgraafWittenTypeIII
 
 /-! ### 1. Unconditional Volume-Uniform Spectral Gap (`Δ ≥ 1`) -/

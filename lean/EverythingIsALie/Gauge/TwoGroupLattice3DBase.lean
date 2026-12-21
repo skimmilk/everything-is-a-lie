@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Gauge.ToricCode3DZNCohomology
+import EverythingIsALie.TQFT.ToricCode.ToricCode3DZNCohomology
 import EverythingIsALie.Gauge.TwistedTwoGroup
 
 /-!
@@ -28,7 +28,7 @@ Constructs the algebraic and local gauge-theoretic core of the 3+1D discrete abe
 
 namespace EverythingIsALie.Gauge.HigherTwoGroup4D
 
-open EverythingIsALie.Gauge EverythingIsALie.Gauge.ToricCode3DZN
+open EverythingIsALie.Gauge EverythingIsALie.TQFT.ToricCode3DZN
 
 /-! ### 1. Discrete 2-Group `(G = ℤ₂³, A = ℤ₂, β_c)` and Postnikov 3-Cocycle -/
 

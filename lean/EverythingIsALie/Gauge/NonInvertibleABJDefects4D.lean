@@ -32,8 +32,8 @@ rational angles `p / N ∈ ℚ / ℤ` (`gcd(|p|, N) = 1`, `N ≥ 1`), building o
 
 namespace EverythingIsALie.Gauge.ABJDefects4D
 
-open EverythingIsALie.Gauge EverythingIsALie.Gauge.AbelianTQFT
-open EverythingIsALie.Gauge.EvenAbelianTQFT
+open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT
+open EverythingIsALie.TQFT.EvenAbelianTQFT
 open scoped Matrix
 
 /-! ### 1. CRT Braided-TQFT Factorization (`gcd(N₁, N₂) = 1`) -/

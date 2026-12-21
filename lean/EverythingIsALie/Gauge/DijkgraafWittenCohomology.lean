@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Matrix.ConjTranspose
-import EverythingIsALie.Gauge.EvenOrderAbelianTQFT
+import EverythingIsALie.TQFT.MTC.EvenOrderAbelianTQFT
 
 /-!
 # Dijkgraaf–Witten Group 3-Cohomology `H³(G, U(1))`, Slant Product, and `𝒟^ω(ℤ_N)`
@@ -33,7 +33,7 @@ principles:
 
 namespace EverythingIsALie.Gauge.DijkgraafWitten
 
-open EverythingIsALie.Gauge EverythingIsALie.Gauge.AbelianTQFT EverythingIsALie.Gauge.EvenAbelianTQFT
+open EverythingIsALie.Gauge EverythingIsALie.TQFT.AbelianTQFT EverythingIsALie.TQFT.EvenAbelianTQFT
 open scoped Matrix
 
 /-! ### 1. Group 2- and 3-Cohomology, Slant Product, and Commutator Bicharacter -/

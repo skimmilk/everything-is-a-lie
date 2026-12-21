@@ -70,6 +70,7 @@ SECTION_ORDER = [
     "Spacetime symmetry",
     "The Standard Model and anomaly enumeration",
     "Gauge extensions, unification, and running couplings",
+    "TQFT and modular tensor categories",
     "Lattice gauge theory and experimental bridge",
     "2D continuum Yang-Mills theory",
     "Constructive 2D QFT",
@@ -89,6 +90,8 @@ def section_for_lean_path(rel: str) -> str:
         return "Spacetime symmetry"
     if rel in STANDARD_MODEL_GAUGE_FILES:
         return "The Standard Model and anomaly enumeration"
+    if rel.startswith("lean/EverythingIsALie/TQFT/"):
+        return "TQFT and modular tensor categories"
     if rel.startswith("lean/EverythingIsALie/Gauge/"):
         return "Gauge extensions, unification, and running couplings"
     if rel.startswith("lean/EverythingIsALie/YangMills2D/"):

@@ -26,7 +26,7 @@ and all strictly local Hermitian orthogonal projectors of the 3+1D discrete abel
 
 namespace EverythingIsALie.Gauge.HigherTwoGroup4D
 
-open EverythingIsALie.Gauge EverythingIsALie.Gauge.ToricCode3DZN
+open EverythingIsALie.Gauge EverythingIsALie.TQFT.ToricCode3DZN
 
 /-! ### 1. Hilbert Space, Inner Product, and Diagonal / Permutation Operator Primitives -/
 
