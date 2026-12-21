@@ -480,44 +480,92 @@ private abbrev smChecksProp
    12 / 100 < (fromLoopState z.2.2.2.2.1).lam ∧ 12 / 100 < (fromLoopState z.2.2.2.2.2.1).lam ∧
    12 / 100 < (fromLoopState z.2.2.2.2.2.2).lam)
 
-private def smC_4 : CoupledSMState := ⟨(1418581 / 1000000000 : ℚ), (1247099 / 500000000 : ℚ), (719471 / 125000000 : ℚ), (3797961 / 1000000000 : ℚ), (147 / 125000000 : ℚ), (329 / 500000000 : ℚ), (441901 / 1000000000 : ℚ)⟩
-private def smC_8 : CoupledSMState := ⟨(744351 / 500000000 : ℚ), (117453 / 50000000 : ℚ), (4334127 / 1000000000 : ℚ), (2902373 / 1000000000 : ℚ), (849 / 1000000000 : ℚ), (83 / 125000000 : ℚ), (243321 / 1000000000 : ℚ)⟩
-private def smC_12 : CoupledSMState := ⟨(391487 / 250000000 : ℚ), (138711 / 62500000 : ℚ), (3478517 / 1000000000 : ℚ), (2340281 / 1000000000 : ℚ), (131 / 200000000 : ℚ), (33 / 50000000 : ℚ), (120227 / 1000000000 : ℚ)⟩
-private def smC_16 : CoupledSMState := ⟨(412883 / 250000000 : ℚ), (1051483 / 500000000 : ℚ), (2906289 / 1000000000 : ℚ), (1950103 / 1000000000 : ℚ), (21 / 40000000 : ℚ), (649 / 1000000000 : ℚ), (41047 / 1000000000 : ℚ)⟩
-private def smC_20 : CoupledSMState := ⟨(1746923 / 1000000000 : ℚ), (499493 / 250000000 : ℚ), (2496373 / 1000000000 : ℚ), (1661359 / 1000000000 : ℚ), (433 / 1000000000 : ℚ), (633 / 1000000000 : ℚ), (-2483 / 250000000 : ℚ)⟩
-private def smC_24 : CoupledSMState := ⟨(1853939 / 1000000000 : ℚ), (1902837 / 1000000000 : ℚ), (2188157 / 1000000000 : ℚ), (719001 / 500000000 : ℚ), (183 / 500000000 : ℚ), (307 / 500000000 : ℚ), (-8359 / 200000000 : ℚ)⟩
-private def smC_28 : CoupledSMState := ⟨(1974863 / 1000000000 : ℚ), (90813 / 50000000 : ℚ), (7609 / 3906250 : ℚ), (78719 / 62500000 : ℚ), (157 / 500000000 : ℚ), (593 / 1000000000 : ℚ), (-30137 / 500000000 : ℚ)⟩
-private def smC_32 : CoupledSMState := ⟨(264077 / 125000000 : ℚ), (1737153 / 1000000000 : ℚ), (1755329 / 1000000000 : ℚ), (1113237 / 1000000000 : ℚ), (273 / 1000000000 : ℚ), (569 / 1000000000 : ℚ), (-2767 / 40000000 : ℚ)⟩
-private def smC_35 : CoupledSMState := ⟨(1114607 / 500000000 : ℚ), (1682169 / 1000000000 : ℚ), (1634227 / 1000000000 : ℚ), (509809 / 500000000 : ℚ), (31 / 125000000 : ℚ), (551 / 1000000000 : ℚ), (-71159 / 1000000000 : ℚ)⟩
-private def smC_39 : CoupledSMState := ⟨(1203131 / 500000000 : ℚ), (1614019 / 1000000000 : ℚ), (1496623 / 1000000000 : ℚ), (5697 / 6250000 : ℚ), (219 / 1000000000 : ℚ), (21 / 40000000 : ℚ), (-69043 / 1000000000 : ℚ)⟩
+/-!
+#### Segmented RK4 Checkpoint Witnesses
 
-private def smH_5 : CoupledSMState := ⟨(278781 / 200000000 : ℚ), (510619 / 200000000 : ℚ), (1313419 / 200000000 : ℚ), (2147363 / 500000000 : ℚ), (1363 / 1000000000 : ℚ), (163 / 250000000 : ℚ), (274561 / 500000000 : ℚ)⟩
-private def smH_10 : CoupledSMState := ⟨(2871 / 2000000 : ℚ), (153521 / 62500000 : ℚ), (5318699 / 1000000000 : ℚ), (176329 / 50000000 : ℚ), (269 / 250000000 : ℚ), (331 / 500000000 : ℚ), (15289 / 40000000 : ℚ)⟩
-private def smH_15 : CoupledSMState := ⟨(1479567 / 1000000000 : ℚ), (236631 / 100000000 : ℚ), (2235943 / 500000000 : ℚ), (1495489 / 500000000 : ℚ), (881 / 1000000000 : ℚ), (333 / 500000000 : ℚ), (263061 / 1000000000 : ℚ)⟩
-private def smH_20 : CoupledSMState := ⟨(38159 / 25000000 : ℚ), (2282431 / 1000000000 : ℚ), (30873 / 8000000 : ℚ), (1296529 / 500000000 : ℚ), (371 / 500000000 : ℚ), (333 / 500000000 : ℚ), (34973 / 200000000 : ℚ)⟩
-private def smH_25 : CoupledSMState := ⟨(1576159 / 1000000000 : ℚ), (2204141 / 1000000000 : ℚ), (848719 / 250000000 : ℚ), (571017 / 250000000 : ℚ), (637 / 1000000000 : ℚ), (331 / 500000000 : ℚ), (108337 / 1000000000 : ℚ)⟩
-private def smH_30 : CoupledSMState := ⟨(814637 / 500000000 : ℚ), (532733 / 250000000 : ℚ), (3030833 / 1000000000 : ℚ), (1018101 / 500000000 : ℚ), (111 / 200000000 : ℚ), (657 / 1000000000 : ℚ), (57727 / 1000000000 : ℚ)⟩
-private def smH_32 : CoupledSMState := ⟨(825763 / 500000000 : ℚ), (2102967 / 1000000000 : ℚ), (726571 / 250000000 : ℚ), (243763 / 125000000 : ℚ), (527 / 1000000000 : ℚ), (131 / 200000000 : ℚ), (20519 / 500000000 : ℚ)⟩
-private def smH_36 : CoupledSMState := ⟨(1697891 / 1000000000 : ℚ), (2049147 / 1000000000 : ℚ), (2685699 / 1000000000 : ℚ), (897903 / 500000000 : ℚ), (477 / 1000000000 : ℚ), (647 / 1000000000 : ℚ), (2539 / 200000000 : ℚ)⟩
-private def smH_40 : CoupledSMState := ⟨(436729 / 250000000 : ℚ), (1997973 / 1000000000 : ℚ), (249637 / 100000000 : ℚ), (20767 / 12500000 : ℚ), (87 / 200000000 : ℚ), (639 / 1000000000 : ℚ), (-9941 / 1000000000 : ℚ)⟩
-private def smH_44 : CoupledSMState := ⟨(1798839 / 1000000000 : ℚ), (97463 / 50000000 : ℚ), (2332079 / 1000000000 : ℚ), (385759 / 250000000 : ℚ), (399 / 1000000000 : ℚ), (631 / 1000000000 : ℚ), (-27847 / 1000000000 : ℚ)⟩
-private def smH_48 : CoupledSMState := ⟨(185393 / 100000000 : ℚ), (1902839 / 1000000000 : ℚ), (437631 / 200000000 : ℚ), (1438003 / 1000000000 : ℚ), (23 / 62500000 : ℚ), (623 / 1000000000 : ℚ), (-10451 / 250000000 : ℚ)⟩
-private def smH_53 : CoupledSMState := ⟨(481927 / 250000000 : ℚ), (923899 / 500000000 : ℚ), (81261 / 40000000 : ℚ), (330527 / 250000000 : ℚ), (67 / 200000000 : ℚ), (153 / 250000000 : ℚ), (-6831 / 125000000 : ℚ)⟩
-private def smH_58 : CoupledSMState := ⟨(2007583 / 1000000000 : ℚ), (897911 / 500000000 : ℚ), (1895889 / 1000000000 : ℚ), (1220297 / 1000000000 : ℚ), (153 / 500000000 : ℚ), (597 / 1000000000 : ℚ), (-7911 / 125000000 : ℚ)⟩
-private def smH_64 : CoupledSMState := ⟨(422521 / 200000000 : ℚ), (868577 / 500000000 : ℚ), (27427 / 15625000 : ℚ), (1113237 / 1000000000 : ℚ), (69 / 250000000 : ℚ), (579 / 1000000000 : ℚ), (-1081 / 15625000 : ℚ)⟩
-private def smH_70 : CoupledSMState := ⟨(1114601 / 500000000 : ℚ), (168217 / 100000000 : ℚ), (817113 / 500000000 : ℚ), (1019619 / 1000000000 : ℚ), (63 / 250000000 : ℚ), (561 / 1000000000 : ℚ), (-35583 / 500000000 : ℚ)⟩
+The three tables below (`smC_*`, `smH_*`, `smZ_*`) record intermediate states of `iterateRK4SM`
+along the three trajectories certified by the theorems in this section:
 
-private def smZ_4 : CoupledSMState := ⟨(283741 / 200000000 : ℚ), (1247269 / 500000000 : ℚ), (719771 / 125000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (163471 / 200000000 : ℚ)⟩
-private def smZ_8 : CoupledSMState := ⟨(1488939 / 1000000000 : ℚ), (1174791 / 500000000 : ℚ), (4336473 / 1000000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (418529 / 500000000 : ℚ)⟩
-private def smZ_12 : CoupledSMState := ⟨(1566297 / 1000000000 : ℚ), (2219997 / 1000000000 : ℚ), (1740263 / 500000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (858761 / 1000000000 : ℚ)⟩
-private def smZ_16 : CoupledSMState := ⟨(1651999 / 1000000000 : ℚ), (2103637 / 1000000000 : ℚ), (363497 / 125000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (176587 / 200000000 : ℚ)⟩
-private def smZ_20 : CoupledSMState := ⟨(1747521 / 1000000000 : ℚ), (399733 / 200000000 : ℚ), (624449 / 250000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (455039 / 500000000 : ℚ)⟩
-private def smZ_24 : CoupledSMState := ⟨(370937 / 200000000 : ℚ), (1903533 / 1000000000 : ℚ), (273671 / 125000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (117593 / 125000000 : ℚ)⟩
-private def smZ_28 : CoupledSMState := ⟨(987891 / 500000000 : ℚ), (454237 / 250000000 : ℚ), (121809 / 62500000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (243893 / 250000000 : ℚ)⟩
-private def smZ_32 : CoupledSMState := ⟨(105687 / 50000000 : ℚ), (1737827 / 1000000000 : ℚ), (219529 / 125000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (1015333 / 1000000000 : ℚ)⟩
-private def smZ_35 : CoupledSMState := ⟨(2230519 / 1000000000 : ℚ), (420707 / 250000000 : ℚ), (1635043 / 1000000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (1048951 / 1000000000 : ℚ)⟩
-private def smZ_39 : CoupledSMState := ⟨(120393 / 50000000 : ℚ), (25229 / 15625000 : ℚ), (1497343 / 1000000000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (1099763 / 1000000000 : ℚ)⟩
+- **`smC_k`** — Full Yukawa-coupled 2-loop SM flow from `smLoopInit` at step size `h = 1`
+  (`t = k = ln(μ / M_t)`), from `t = 4` to `t = 39` (`μ ≈ 1.5 × 10¹⁹ GeV ≈ M_Pl`).
+- **`smH_k`** — Half-step convergence trajectory from `smLoopInit` at step size `h = 1/2`
+  (`t = k / 2`), from `k = 5` (`t = 2.5`) to `k = 70` (`t = 35`, compared against `smC_35`).
+- **`smZ_k`** — Zero-Yukawa counterfactual flow from `smZeroYLoopInit` (`y_t = y_b = y_τ = 0`)
+  at step size `h = 1`, from `t = 4` to `t = 39`.
 
+**Units & format.** Because every `rk4StepSM` ends with `roundState rkGridScale`, every coordinate
+of an iterated state is an exact integer multiple of `1 / rkGridScale = 10⁻⁹` in loop-normalized
+units `(g₁², g₂², g₃², y_t², y_b², y_τ², λ) / (16π²)`. The helper `gridState` divides each integer
+column by `rkGridScale = 10⁹` so the flow of all seven couplings is directly legible: for example,
+in `smC_*` one can read `λ` crossing from `+41047 × 10⁻⁹` at `t = 16` to `-9932 × 10⁻⁹` at `t = 20`,
+while in `smZ_*` it rises monotonically from `+817355 × 10⁻⁹` to `+1099763 × 10⁻⁹`.
+
+**Why checkpoints exist (and why they add zero trust).** Evaluating all 148 RK4 steps inside a
+single kernel reduction retains a multi-gigabyte cache of intermediate rational expressions.
+Splitting each trajectory into 4–6 step segments lets `sm_all_trajectories_verified` verify each
+segment sequentially via `decide +kernel` and free the kernel reduction cache between segments,
+bounding peak compilation memory. The table entries are strictly proof witnesses, not unverified
+assumptions: every row is kernel-proved equal to `iterateRK4SM` applied to the previous row and
+chained via `iterateRK4SM_add` to recover the exact full-trajectory milestones. Altering any single
+digit in any row causes kernel typechecking to fail. If the beta functions or PDG boundary inputs
+are ever changed, regenerate the integer entries by evaluating `iterateRK4SM rkGridScale h k` and
+multiplying each coordinate by `rkGridScale`.
+-/
+
+/-- Construct a loop-normalized `CoupledSMState` on the `10⁻⁹` quantization grid:
+`gridState g1 g2 g3 yt yb ytau lam` represents
+`(g1, g2, g3, yt, yb, ytau, lam) / rkGridScale` in units of `1 / (16π²)`. -/
+private def gridState (g1 g2 g3 yt yb ytau lam : ℤ) : CoupledSMState :=
+  let D : ℚ := rkGridScale
+  ⟨g1 / D, g2 / D, g3 / D, yt / D, yb / D, ytau / D, lam / D⟩
+
+-- Trajectory 1: Full coupled 2-loop SM (`smLoopInit`, step size `h = 1`, `t = k`).
+--                                  g₁²      g₂²      g₃²     y_t²   y_b²  y_τ²        λ   (× 10⁻⁹ in 1/(16π²) units)
+private def smC_4  := gridState 1418581  2494198  5755768  3797961   1176   658   441901   -- t =  4
+private def smC_8  := gridState 1488702  2349060  4334127  2902373    849   664   243321   -- t =  8
+private def smC_12 := gridState 1565948  2219376  3478517  2340281    655   660   120227   -- t = 12
+private def smC_16 := gridState 1651532  2102966  2906289  1950103    525   649    41047   -- t = 16 (λ > 0)
+private def smC_20 := gridState 1746923  1997972  2496373  1661359    433   633  (-9932)   -- t = 20 (λ < 0; crossing in (16, 20))
+private def smC_24 := gridState 1853939  1902837  2188157  1438002    366   614 (-41795)   -- t = 24
+private def smC_28 := gridState 1974863  1816260  1947904  1259504    314   593 (-60274)   -- t = 28
+private def smC_32 := gridState 2112616  1737153  1755329  1113237    273   569 (-69175)   -- t = 32 (μ ≈ 1.4×10¹⁶ GeV)
+private def smC_35 := gridState 2229214  1682169  1634227  1019618    248   551 (-71159)   -- t = 35 (step-doubling check)
+private def smC_39 := gridState 2406262  1614019  1496623   911520    219   525 (-69043)   -- t = 39 (μ ≈ M_Pl)
+
+-- Trajectory 2: Half-step convergence check (`smLoopInit`, step size `h = 1/2`, `t = k / 2`).
+--                                  g₁²      g₂²      g₃²     y_t²   y_b²  y_τ²        λ   (× 10⁻⁹ in 1/(16π²) units)
+private def smH_5  := gridState 1393905  2553095  6567095  4294726   1363   652   549122   -- t =  2.5
+private def smH_10 := gridState 1435500  2456336  5318699  3526580   1076   662   382225   -- t =  5.0
+private def smH_15 := gridState 1479567  2366310  4471886  2990978    881   666   263061   -- t =  7.5
+private def smH_20 := gridState 1526360  2282431  3859125  2593058    742   666   174865   -- t = 10.0
+private def smH_25 := gridState 1576159  2204141  3394876  2284068    637   662   108337   -- t = 12.5
+private def smH_30 := gridState 1629274  2130932  3030833  2036202    555   657    57727   -- t = 15.0
+private def smH_32 := gridState 1651526  2102967  2906284  1950104    527   655    41038   -- t = 16.0 (matches smC_16; λ > 0)
+private def smH_36 := gridState 1697891  2049147  2685699  1795806    477   647    12695   -- t = 18.0
+private def smH_40 := gridState 1746916  1997973  2496370  1661360    435   639  (-9941)   -- t = 20.0 (matches smC_20; λ < 0)
+private def smH_44 := gridState 1798839  1949260  2332079  1543036    399   631 (-27847)   -- t = 22.0
+private def smH_48 := gridState 1853930  1902839  2188155  1438003    368   623 (-41804)   -- t = 24.0 (matches smC_24)
+private def smH_53 := gridState 1927708  1847798  2031525  1322108    335   612 (-54648)   -- t = 26.5
+private def smH_58 := gridState 2007583  1795822  1895889  1220297    306   597 (-63288)   -- t = 29.0
+private def smH_64 := gridState 2112605  1737154  1755328  1113237    276   579 (-69184)   -- t = 32.0 (matches smC_32)
+private def smH_70 := gridState 2229202  1682170  1634226  1019619    252   561 (-71166)   -- t = 35.0 (matches smC_35 to < 10⁻⁵)
+
+-- Trajectory 3: Zero-Yukawa counterfactual (`smZeroYLoopInit`, step size `h = 1`, `t = k`).
+--                                  g₁²      g₂²      g₃²     y_t²   y_b²  y_τ²        λ   (× 10⁻⁹ in 1/(16π²) units)
+private def smZ_4  := gridState 1418705  2494538  5758168        0      0     0   817355   -- t =  4
+private def smZ_8  := gridState 1488939  2349582  4336473        0      0     0   837058   -- t =  8
+private def smZ_12 := gridState 1566297  2219997  3480526        0      0     0   858761   -- t = 12
+private def smZ_16 := gridState 1651999  2103637  2907976        0      0     0   882935   -- t = 16
+private def smZ_20 := gridState 1747521  1998665  2497796        0      0     0   910078   -- t = 20
+private def smZ_24 := gridState 1854685  1903533  2189368        0      0     0   940744   -- t = 24
+private def smZ_28 := gridState 1975782  1816948  1948944        0      0     0   975572   -- t = 28
+private def smZ_32 := gridState 2113740  1737827  1756232        0      0     0  1015333   -- t = 32
+private def smZ_35 := gridState 2230519  1682828  1635043        0      0     0  1048951   -- t = 35
+private def smZ_39 := gridState 2407860  1614656  1497343        0      0     0  1099763   -- t = 39 (λ > 0.12 throughout)
+
+/-- Kernel-verified segmented integration of all three trajectories (`smC_*`, `smH_*`, `smZ_*`):
+each 2–6 step segment is checked by `decide +kernel`, chained into `rk4Milestones` /
+`rk4HalfMilestones` via `iterateRK4SM_add`, and then tested against `smChecksProp`. -/
 private theorem sm_all_trajectories_verified :
     smChecksProp (rk4Milestones smLoopInit) (rk4HalfMilestones smLoopInit)
       (rk4Milestones smZeroYLoopInit) := by
