@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 William DeGraaf. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 import EverythingIsALie.Bridge.WilsonFermionsHoppingLoop
 import EverythingIsALie.Bridge.LatticeSUND4StrongCoupling
 import EverythingIsALie.Bridge.LatticeSUND4CoupledAreaLaw

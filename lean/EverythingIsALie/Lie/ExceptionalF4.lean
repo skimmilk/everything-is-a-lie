@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 William DeGraaf. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 import Mathlib.Algebra.Lie.Weights.IsSimple
 import Mathlib.LinearAlgebra.Matrix.Cartan
 import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basis

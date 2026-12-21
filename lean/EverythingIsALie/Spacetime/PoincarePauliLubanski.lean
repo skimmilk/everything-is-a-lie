@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 William DeGraaf. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 import EverythingIsALie.Lie.SU2SpinRepBridge
 import EverythingIsALie.Spacetime.LorentzSL2CSpinorBridge
 import Mathlib.Algebra.Lie.Quotient

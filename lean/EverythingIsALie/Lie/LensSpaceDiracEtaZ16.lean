@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 William DeGraaf. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Data.Sym.Card

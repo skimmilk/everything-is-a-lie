@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 William DeGraaf. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 import EverythingIsALie.Spacetime.TubeHolomorphy4D
 import EverythingIsALie.Spacetime.SpinStatistics4D
 import Mathlib.Analysis.Calculus.ParametricIntegral

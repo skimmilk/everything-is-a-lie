@@ -165,6 +165,24 @@ def check_uninterpreted_prop_fields(cleaned: str) -> list[tuple[int, str]]:
     return errors
 
 
+COPYRIGHT_HEADER = (
+    "/-\n"
+    "Copyright (c) 2026 William DeGraaf. All rights reserved.\n"
+    "Released under Apache 2.0 license as described in the file LICENSE.\n"
+    "-/\n"
+)
+
+
+def check_copyright_header(path: Path, raw: str) -> list[str]:
+    """Enforce the Apache 2.0 William DeGraaf copyright header on tracked Lean files."""
+    rel = path.relative_to(ROOT).as_posix()
+    if not rel.startswith(("lean/", "statements/")):
+        return []
+    if not raw.startswith(COPYRIGHT_HEADER):
+        return [f"{rel}:1: missing or non-standard Apache 2.0 William DeGraaf copyright header"]
+    return []
+
+
 def check_history_patterns(path: Path, raw: str) -> list[str]:
     """Flag ledger/review/unit IDs and historical narration in non-archived code and scripts."""
     issues: list[str] = []
@@ -193,6 +211,7 @@ def lint_file(path: Path) -> list[str]:
     for lineno, msg in check_uninterpreted_prop_fields(cleaned):
         issues.append(f"{rel}:{lineno}: {msg}")
 
+    issues.extend(check_copyright_header(path, raw))
     issues.extend(check_history_patterns(path, raw))
     return issues
 

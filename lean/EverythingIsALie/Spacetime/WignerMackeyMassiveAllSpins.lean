@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 William DeGraaf. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 import EverythingIsALie.Spacetime.SU2PeterWeylClassification
 import EverythingIsALie.Spacetime.WignerMackeyUnitaryCocycle
 import EverythingIsALie.Spacetime.WignerL2Inequivalence
