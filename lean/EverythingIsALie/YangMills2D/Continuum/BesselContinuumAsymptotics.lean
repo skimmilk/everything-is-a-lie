@@ -24,7 +24,7 @@ namespace EverythingIsALie.YangMills2D.BesselContinuumAsymptotics
 
 open scoped Real BigOperators
 open MeasureTheory Filter Topology
-open EverythingIsALie.Bridge.SU2Temporal EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.LatticeGauge.SU2Temporal EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
   EverythingIsALie.YangMills2D.U1Wilson
 
 noncomputable section

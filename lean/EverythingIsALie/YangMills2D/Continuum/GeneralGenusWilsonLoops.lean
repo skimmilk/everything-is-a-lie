@@ -35,7 +35,7 @@ open MeasureTheory Filter Topology
 open EverythingIsALie.Lie EverythingIsALie.YangMills2D.CompactGroup
 open EverythingIsALie.YangMills2D.WittenSymplecticVolume
 open EverythingIsALie.YangMills2D.SUN EverythingIsALie.YangMills2D.SU2
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.AbelianContinuum
 
 noncomputable section

@@ -26,7 +26,7 @@ namespace EverythingIsALie.YangMills2D.NonOrientable
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology
 open EverythingIsALie.Lie EverythingIsALie.Lie.CompactLieGeneralHaar
-open EverythingIsALie.Bridge.SU2Temporal EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.LatticeGauge.SU2Temporal EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2 EverythingIsALie.YangMills2D.CompactGroup
 open EverythingIsALie.YangMills2D.AbelianContinuum EverythingIsALie.YangMills2D.SUN
 noncomputable section

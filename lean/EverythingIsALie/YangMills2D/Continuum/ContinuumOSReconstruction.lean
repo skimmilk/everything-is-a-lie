@@ -38,8 +38,8 @@ completion, and unitary isomorphism to `YM2DHilbert`):
 namespace EverythingIsALie.YangMills2D.ContinuumOS
 
 open scoped Matrix Real ENNReal BigOperators InnerProductSpace
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.U1ThetaVacuum
 open MeasureTheory Filter Topology

@@ -43,7 +43,7 @@ in `yang_mills_2d_sun_and_gww_master`.
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
 
 open MeasureTheory Set Filter Topology Real
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open scoped Real BigOperators
 
 /-! ### Section 1: Gross–Witten–Wadia Free Energy, Plaquette, and String Tension -/

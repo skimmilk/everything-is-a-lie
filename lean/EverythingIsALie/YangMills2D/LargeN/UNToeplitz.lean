@@ -28,7 +28,7 @@ namespace EverythingIsALie.YangMills2D.GrossWittenWadia
 
 open scoped BigOperators Matrix Real ENNReal
 open EverythingIsALie.Lie EverythingIsALie.YangMills2D.U1Wilson
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion MeasureTheory
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory
 
 noncomputable section
 

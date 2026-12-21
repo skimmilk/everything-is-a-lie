@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.Lie.VanDerBlijSpinCIndex
-import EverythingIsALie.Bridge.Torus4DCohomologyAndHodge
+import EverythingIsALie.LatticeGauge.Dualities.Torus4DCohomologyAndHodge
 
 /-!
 # 4D Pontryagin Square `𝒫(B₂)` on Symmetric Integer Intersection Forms
@@ -31,7 +31,7 @@ closed oriented 4-manifold intersection forms `(ℤʳ, Q)` (`Qᵀ = Q`), proving
 
 namespace EverythingIsALie.Gauge.GKKSAnomaly4D
 
-open Matrix EverythingIsALie.Lie.VanDerBlij EverythingIsALie.Bridge.WegnerDuality4D
+open Matrix EverythingIsALie.Lie.VanDerBlij EverythingIsALie.LatticeGauge.WegnerDuality4D
 open scoped Matrix BigOperators
 
 /-! ### 1. Intersection Pairing, Integer-Lift Pontryagin Square, and Evenness -/

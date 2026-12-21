@@ -95,7 +95,7 @@ def section_for_lean_path(rel: str) -> str:
         return "2D continuum Yang-Mills theory"
     if rel.startswith("lean/EverythingIsALie/QFT2D/"):
         return "Constructive 2D QFT"
-    if rel.startswith(("lean/EverythingIsALie/Bridge/", "lean/EverythingIsALie/Topology")):
+    if rel.startswith(("lean/EverythingIsALie/LatticeGauge/", "lean/EverythingIsALie/Bridge/", "lean/EverythingIsALie/Topology")):
         return "Lattice gauge theory and experimental bridge"
     if rel.startswith("statements/"):
         return "Open problem statements"

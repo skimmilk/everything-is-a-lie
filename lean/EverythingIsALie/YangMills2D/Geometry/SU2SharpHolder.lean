@@ -28,8 +28,8 @@ fourth-moment bound (`γ < 1/4`) to the sharp Brownian Hölder threshold `γ < 1
 
 namespace EverythingIsALie.YangMills2D.DriverBrownian
 open scoped Matrix Real ENNReal NNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2 MeasureTheory Filter Topology Set
 noncomputable section
 

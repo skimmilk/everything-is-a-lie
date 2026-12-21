@@ -27,8 +27,8 @@ instanton Poisson summation formula:
 
 namespace EverythingIsALie.YangMills2D.SU2
 open scoped Matrix Real ENNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.Lie.VanDerBlij EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion MeasureTheory Filter Topology
+open EverythingIsALie.Lie EverythingIsALie.Lie.VanDerBlij EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory Filter Topology
 noncomputable section
 
 /-! ### 1. Exact Radial Laplace–Beltrami Operator and Character Eigenfunctions on `SU(2) ≅ S³` -/

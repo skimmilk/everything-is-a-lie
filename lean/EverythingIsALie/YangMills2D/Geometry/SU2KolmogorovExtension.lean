@@ -35,8 +35,8 @@ Brownian motion on `SU(2)`:
 
 namespace EverythingIsALie.YangMills2D.DriverBrownian
 open scoped Matrix Real ENNReal BigOperators BoundedContinuousFunction
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2 MeasureTheory Filter Topology Set
 noncomputable section
 

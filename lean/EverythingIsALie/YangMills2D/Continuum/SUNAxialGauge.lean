@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Bridge.LatticeSUNTemporalTransfer
+import EverythingIsALie.LatticeGauge.SUN.TemporalTransfer
 
 /-!
 # 2D Open-Grid `SU(N)` Lattice Gauge Theory, Gauge Invariance, and Axial-Gauge Reduction
@@ -21,7 +21,7 @@ Constructs 2D `SU(N)` Wilson lattice gauge theory on an arbitrary finite open gr
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
 
 open scoped BigOperators Matrix Real ENNReal
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SUND4 EverythingIsALie.Bridge.SUNTemporal
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open MeasureTheory
 
 noncomputable section

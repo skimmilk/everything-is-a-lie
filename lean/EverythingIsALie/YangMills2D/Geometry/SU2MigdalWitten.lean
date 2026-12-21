@@ -27,8 +27,8 @@ Establishes the exact non-perturbative solution of 2D `SU(2)` Yang–Mills theor
 
 namespace EverythingIsALie.YangMills2D.SU2
 open scoped Matrix Real ENNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion MeasureTheory
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory
 noncomputable section
 
 /-! ### 1. Exact 2D `SU(2)` Wilson Partition Function on Arbitrary Genus-`g` Surfaces `Σ_g` -/

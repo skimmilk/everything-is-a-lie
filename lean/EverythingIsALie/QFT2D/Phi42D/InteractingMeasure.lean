@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.QFT2D.Phi42D.InteractingOS
 import EverythingIsALie.QFT2D.Phi42D.Lebowitz
-import EverythingIsALie.Bridge.MathlibOSInnerProduct
+import EverythingIsALie.LatticeGauge.AbelianAndCluster.MathlibOSInnerProduct
 import Mathlib.Analysis.InnerProductSpace.Completion
 
 /-!

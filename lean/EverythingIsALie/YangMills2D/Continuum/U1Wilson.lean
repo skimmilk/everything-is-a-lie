@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Bridge.LatticeSU2BesselCoefficients
+import EverythingIsALie.LatticeGauge.SU2.BesselCoefficients
 import Mathlib.Analysis.Normed.Group.Tannery
 
 /-!
@@ -28,7 +28,7 @@ This module develops the exact harmonic analysis and confinement area law of two
 namespace EverythingIsALie.YangMills2D.U1Wilson
 
 open scoped Real BigOperators
-open MeasureTheory Filter Topology EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open MeasureTheory Filter Topology EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 
 noncomputable section
 

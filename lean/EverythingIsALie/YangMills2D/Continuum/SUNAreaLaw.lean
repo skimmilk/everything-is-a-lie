@@ -22,7 +22,7 @@ universal lower bound `suNStringTension N β ≥ -log(1 - exp(-2 β))`.
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
 
 open scoped BigOperators Matrix Real ENNReal
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SUND4 EverythingIsALie.Bridge.SUNTemporal
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open MeasureTheory
 
 noncomputable section

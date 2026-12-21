@@ -28,8 +28,8 @@ Extends the fourth-moment estimate of `YangMills2DSU2FourthMoment` to ALL even m
 
 namespace EverythingIsALie.YangMills2D.DriverBrownian
 open scoped Matrix Real ENNReal NNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.Lie.VanDerBlij EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.Lie EverythingIsALie.Lie.VanDerBlij EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2 MeasureTheory Filter Topology Set
 noncomputable section
 

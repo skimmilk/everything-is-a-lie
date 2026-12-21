@@ -25,8 +25,8 @@ exact continuum Laplace–Beltrami heat kernel `heatKernel t U` on `SU(2) ≅ S�
 
 namespace EverythingIsALie.YangMills2D.SU2
 open scoped Matrix Real ENNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion MeasureTheory Filter Topology
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory Filter Topology
 noncomputable section
 
 /-! ### 1. Unconditional Strict Positivity Everywhere on `SU(2)` -/

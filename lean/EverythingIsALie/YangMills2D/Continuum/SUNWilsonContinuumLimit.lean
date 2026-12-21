@@ -23,7 +23,7 @@ tail suppression to prove the exact 2D `SU(N)` Wilson-lattice-to-continuum limit
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
 
 open scoped BigOperators Matrix Real ENNReal
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SUND4 EverythingIsALie.Bridge.SUNTemporal
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.YangMills2D.FierzIdentities EverythingIsALie.YangMills2D.SUN
 open EverythingIsALie.YangMills2D.U1Wilson MeasureTheory
 

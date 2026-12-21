@@ -21,7 +21,7 @@ namespace EverythingIsALie.YangMills2D.SUN
 
 open scoped BigOperators Matrix Real ENNReal
 open MeasureTheory
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SUND4 EverythingIsALie.Bridge.SUNTemporal
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.YangMills2D.GrossWittenWadia
 
 noncomputable section

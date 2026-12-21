@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.QFT2D.Phi42D.InfiniteVolumeR2
-import EverythingIsALie.Bridge.MathlibOSInnerProduct
+import EverythingIsALie.LatticeGauge.AbelianAndCluster.MathlibOSInnerProduct
 
 /-!
 # Positive-Time Polynomial Algebra and Infinite-Volume `ℝ²` OS Bilinear Pairing

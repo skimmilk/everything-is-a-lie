@@ -43,8 +43,8 @@ namespace EverythingIsALie.YangMills2D.WilsonToContinuumLimit
 
 open scoped Real BigOperators
 open MeasureTheory Filter Topology
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SU2Temporal
-  EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+  EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
   EverythingIsALie.YangMills2D.U1Wilson
   EverythingIsALie.YangMills2D.U1ThetaVacuum
   EverythingIsALie.YangMills2D.SU2

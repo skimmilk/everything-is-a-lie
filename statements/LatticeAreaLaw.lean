@@ -3,11 +3,11 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Bridge.LatticeZ2D3AreaLaw
-import EverythingIsALie.Bridge.LatticeZ2D3ReflectionPositivity
-import EverythingIsALie.Bridge.LatticeZ2D4AreaLaw
-import EverythingIsALie.Bridge.LatticeZ2D4ReflectionPositivity
-import EverythingIsALie.Bridge.LatticeSU2D3Plaquette
+import EverythingIsALie.LatticeGauge.AbelianAndCluster.Z2D3AreaLaw
+import EverythingIsALie.LatticeGauge.AbelianAndCluster.Z2D3ReflectionPositivity
+import EverythingIsALie.LatticeGauge.AbelianAndCluster.Z2D4AreaLaw
+import EverythingIsALie.LatticeGauge.AbelianAndCluster.Z2D4ReflectionPositivity
+import EverythingIsALie.LatticeGauge.SU2.D3Plaquette
 import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!
@@ -37,7 +37,7 @@ without closed-form decoupling shortcuts or uninterpreted hypotheses.
 
 namespace EverythingIsALie.Statements
 
-open EverythingIsALie.Bridge
+open EverythingIsALie.LatticeGauge
 open scoped BigOperators
 
 /-! ### 1. Proved Intermediate Target: Uniform-in-Volume 3D `ℤ₂` Strong-Coupling Area Law -/

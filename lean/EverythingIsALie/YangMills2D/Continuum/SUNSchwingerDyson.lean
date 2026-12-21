@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Bridge.LatticeSUNTemporalTransfer
+import EverythingIsALie.LatticeGauge.SUN.TemporalTransfer
 import EverythingIsALie.YangMills2D.Continuum.FierzIdentities
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
@@ -22,7 +22,7 @@ Constructs explicit smooth one-parameter subgroups `suNExpGen N a s : CompactSU 
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
 
 open scoped BigOperators Matrix Real ENNReal
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SUND4 EverythingIsALie.Bridge.SUNTemporal
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.YangMills2D.FierzIdentities MeasureTheory
 
 noncomputable section

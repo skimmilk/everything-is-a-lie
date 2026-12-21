@@ -24,8 +24,8 @@ Sengupta–Lévy continuum 2D `SU(2)` Yang–Mills holonomy measure on finite or
 
 namespace EverythingIsALie.YangMills2D.HolonomyMeasure
 open scoped Matrix Real ENNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2 MeasureTheory
 noncomputable section
 

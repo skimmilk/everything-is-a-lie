@@ -25,7 +25,7 @@ namespace EverythingIsALie.YangMills2D.GrossWittenWadia
 
 open scoped BigOperators Matrix Real
 open EverythingIsALie.YangMills2D.U1Wilson
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion Filter Topology
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion Filter Topology
 
 noncomputable section
 

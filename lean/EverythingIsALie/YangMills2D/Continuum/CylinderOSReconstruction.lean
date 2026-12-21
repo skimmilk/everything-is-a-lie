@@ -30,8 +30,8 @@ on the cylinder `S¹_L × ℝ` from the Euclidean cylinder form `cylOSForm` of
 namespace EverythingIsALie.YangMills2D.CylinderOS
 
 open scoped Matrix Real ENNReal BigOperators InnerProductSpace
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2
 open EverythingIsALie.YangMills2D.ContinuumOS
 open MeasureTheory Filter Topology

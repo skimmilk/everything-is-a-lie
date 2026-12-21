@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.Spacetime.FreeDiracWightman4D
-import EverythingIsALie.Bridge.MathlibOSInnerProduct
+import EverythingIsALie.LatticeGauge.AbelianAndCluster.MathlibOSInnerProduct
 
 /-!
 # Exact 4D Osterwalder–Schrader ↔ Wightman 2-Point Bridge & Master Theorem
@@ -184,7 +184,7 @@ private lemma schwinger4D_neg_space {m : ℝ} (hm : 0 < m) (τ : ℝ) (x : Fin 3
   exact (measurePreserving_neg_onShellMeasure m).integral_comp negFin3Equiv.measurableEmbedding
     (fun q : Fin 3 → ℝ => (Real.exp (-omegaMass m q * |τ|) : ℂ) * Complex.exp (I * ((q 0 * x 0 + q 1 * x 1 + q 2 * x 2 : ℝ) : ℂ)))
 
-def schwingerOSForm {m : ℝ} (hm : 0 < m) : EverythingIsALie.Bridge.OSBilinearForm EuclidPosTest where
+def schwingerOSForm {m : ℝ} (hm : 0 < m) : EverythingIsALie.LatticeGauge.OSBilinearForm EuclidPosTest where
   toFun u v := (u.sum fun p a => v.sum fun q b => ((a * b : ℝ) : ℂ) * schwinger4D hm (p.1.1 + q.1.1) (q.2 - p.2)).re
   add_left u₁ u₂ v := by
     have hadd : ∀ (p : EuclidPosPt) (a b : ℝ), (v.sum fun q c => (((a + b) * c : ℝ) : ℂ) * schwinger4D hm (p.1.1 + q.1.1) (q.2 - p.2)) =
@@ -332,7 +332,7 @@ theorem free_wightman_and_os_bridge_4d_master {m : ℝ} (hm : 0 < m) :
     (∀ (n : ℕ) (τ : Fin n → ℝ) (_ : ∀ i, 0 < τ i) (x : Fin n → Fin 3 → ℝ) (c : Fin n → ℂ),
       0 ≤ (∑ i, ∑ j, star (c i) * c j * schwinger4D hm (τ i + τ j) (x j - x i)).re) ∧
     (∀ (a : ℝ) (ha : 0 < a),
-      ‖EverythingIsALie.Bridge.osTransferCLM (schwingerOSForm hm).toMathlibBilinForm
+      ‖EverythingIsALie.LatticeGauge.osTransferCLM (schwingerOSForm hm).toMathlibBilinForm
         (schwingerOSForm hm).toMathlibBilinForm_isSymm (schwingerOSForm hm).toMathlibBilinForm_pos
         (euclidTimeShift a ha) (Real.exp (-m * a)) (Real.exp_pos _).le (schwingerOSForm_shift_contraction hm ha)‖ ≤ Real.exp (-m * a)) ∧
     (∀ {τ₀ τ : ℝ}, 0 < τ₀ → τ₀ ≤ |τ| → ∀ x, ‖schwinger4D hm τ x‖ ≤ schwingerClusterConst hm τ₀ * Real.exp (-m * |τ|)) :=
@@ -342,7 +342,7 @@ theorem free_wightman_and_os_bridge_4d_master {m : ℝ} (hm : 0 < m) :
    diracPosProj_covariant hm, fun _ hε => dirac_spacelike_kernel_comm_ne_zero hm hε,
    fun hτ x => freeScalarW2Kernel_wick_eq_schwinger4D hm hτ x,
    fun _ τ hτ x c => schwinger4D_os_reflection_positive hm τ hτ x c,
-   fun _ _ => EverythingIsALie.Bridge.osTransferCLM_opNorm_le _ _ _ _ _ (Real.exp_pos _).le _,
+   fun _ _ => EverythingIsALie.LatticeGauge.osTransferCLM_opNorm_le _ _ _ _ _ (Real.exp_pos _).le _,
    fun hτ₀ hτ x => schwinger4D_exp_clustering hm hτ₀ hτ x⟩
 
 end

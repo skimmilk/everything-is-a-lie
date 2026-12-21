@@ -27,7 +27,7 @@ namespace EverythingIsALie.YangMills2D.SUN
 open scoped BigOperators Matrix Real ENNReal
 open Filter Topology LieAlgebra LieModule
 open EverythingIsALie.Lie EverythingIsALie.Lie.SUNRepBridge
-open EverythingIsALie.Bridge.SUND4 EverythingIsALie.Bridge.SUNTemporal
+open EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.YangMills2D.FierzIdentities
 open EverythingIsALie.YangMills2D.LieGroupHeatEquation
 open EverythingIsALie.YangMills2D.GrossWittenWadia

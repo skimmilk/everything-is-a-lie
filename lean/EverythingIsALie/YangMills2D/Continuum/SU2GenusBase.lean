@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+import EverythingIsALie.LatticeGauge.SU2.CharacterExpansion
 import EverythingIsALie.Lie.SU2ClebschGordan
 import Mathlib.Topology.ContinuousMap.Weierstrass
 
@@ -26,8 +26,8 @@ on closed orientable surfaces `Σ_g` of arbitrary genus `g : ℕ`:
 
 namespace EverythingIsALie.YangMills2D.SU2
 open scoped Matrix Real ENNReal BigOperators
-open EverythingIsALie.Lie EverythingIsALie.Bridge.SU2Temporal
-open EverythingIsALie.Bridge.LatticeSU2CharacterExpansion MeasureTheory
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory
 noncomputable section
 
 instance instSecondCountableTopologyCompactSU2 : SecondCountableTopology (CompactSU 2) :=

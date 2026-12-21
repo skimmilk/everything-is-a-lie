@@ -31,7 +31,7 @@ and the strong-coupling ungapped phase `λ ≥ 2`):
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
 
 open MeasureTheory Set Filter Topology Real
-open EverythingIsALie.Lie EverythingIsALie.Bridge.LatticeSU2CharacterExpansion
+open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open scoped BigOperators Real
 
 noncomputable section
