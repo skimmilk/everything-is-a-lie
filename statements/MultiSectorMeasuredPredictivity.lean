@@ -3,12 +3,12 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Foundations.Parameters.Parameter
-import EverythingIsALie.Foundations.Parameters.ParameterBridge
-import EverythingIsALie.Foundations.Parameters.CorePhysicsParameters
-import EverythingIsALie.Gauge.Predictivity.JacobianPredictivityRank
-import EverythingIsALie.Gauge.Predictivity.CosmoAndAxionJacobianRank
-import EverythingIsALie.Gauge.Predictivity.FutureTestabilityOfPredictiveModels
+import EverythingIsALie.Parameters.Parameter
+import EverythingIsALie.Parameters.ParameterBridge
+import EverythingIsALie.Parameters.CorePhysicsParameters
+import EverythingIsALie.Predictivity.JacobianPredictivityRank
+import EverythingIsALie.Predictivity.CosmoAndAxionJacobianRank
+import EverythingIsALie.Predictivity.FutureTestabilityOfPredictiveModels
 
 /-!
 # Output-Side Parameter Counts, Multi-Sector Predictivity, and What Experiments Through 2045 Can Decide
@@ -16,7 +16,7 @@ import EverythingIsALie.Gauge.Predictivity.FutureTestabilityOfPredictiveModels
 - **Multi-Sector Compiler and Output-Side Counts:** Deterministic compiler
   `CompiledMultiSectorSpec → compiledObsMap` (physical slow-roll, cross-sector PQ–seesaw coupling,
   constant-oracle exclusion) together with the output-side `paramsOn`/`predictionsOn` analysis on
-  the fixed 10 pre-registered measured observables `MeasuredObs2025 := Foundations.Parameters.Obs 10`
+  the fixed 10 pre-registered measured observables `MeasuredObs2025 := EverythingIsALie.Parameters.Obs 10`
   (5 NuFIT 6.0 IC24 + 2 ACT/Planck `(A_s, n_s)` + 3 PDG 2024 gauge), strictly separated from partial
   upper bounds (`Σm_ν`, `r`) and unmeasured future tests (`m_{ββ}`, `δ_CP`, `α₂₁, α₃₁`, axion
   `(m_a, g_{aγγ})`), with two-sided parameter-count bounds and proof that coupled SMASH's local
@@ -25,9 +25,9 @@ import EverythingIsALie.Gauge.Predictivity.FutureTestabilityOfPredictiveModels
 -/
 
 namespace EverythingIsALie.Statements.MultiSectorMeasuredPredictivity
-open EverythingIsALie.Gauge.RG
-open EverythingIsALie.Gauge.Predictivity
-open EverythingIsALie.Gauge Matrix EverythingIsALie.Data
+open SymmetryPhysics.Gauge.RG
+open EverythingIsALie.Predictivity
+open SymmetryPhysics.Gauge Matrix EverythingIsALie.Data
 noncomputable section
 
 /-! ### 1. Models Ruled Out by 2025 Data vs. Surviving Predictive Models (`SurvivingPredictiveSectorsSummary`) -/
@@ -331,20 +331,20 @@ theorem multiSector_nonvacuity_and_anticircularity :
 
 /-! ### 6. Output-Side Parameter Dimension, Exact Sandwiches & Measured vs. Future Split -/
 
-/-- Pre-registered 10 currently measured observables (`Foundations.Parameters.Obs 10`): `0..4` = 5 NuFIT 6.0 IC24 oscillation, `5..6` = 2 ACT+Planck `(A_s, n_s)`,
+/-- Pre-registered 10 currently measured observables (`EverythingIsALie.Parameters.Obs 10`): `0..4` = 5 NuFIT 6.0 IC24 oscillation, `5..6` = 2 ACT+Planck `(A_s, n_s)`,
 `7..9` = 3 PDG 2024 gauge `(α_em⁻¹, sin²θ_W, α_s⁻¹)`. Excludes partial bounds (`Σm_ν`, `r`) and unmeasured future tests (`m_{ββ}`, `δ_CP`, `α₂₁, α₃₁`, axion `(m_a, g_{aγγ})`). -/
-abbrev MeasuredObs2025 := Foundations.Parameters.Obs 10
-abbrev FutureObs (k : ℕ) := Foundations.Parameters.Obs k
+abbrev MeasuredObs2025 := EverythingIsALie.Parameters.Obs 10
+abbrev FutureObs (k : ℕ) := EverythingIsALie.Parameters.Obs k
 private def measRow15 (i : Fin 10) : Fin 15 := ⟨if i.1 < 7 then i.1 + 4 else i.1 + 5, by split_ifs <;> omega⟩
 def compiledMeasuredProj (S : CompiledMultiSectorSpec) : (Fin (compiledObsDim S) → ℝ) →L[ℝ] MeasuredObs2025 := ContinuousLinearMap.pi fun i => ContinuousLinearMap.proj (Fin.castAdd (axionObsDim S.axion) (measRow15 i))
 def compiledMeasuredObsMap (S : CompiledMultiSectorSpec) (p : Fin (compiledParamDim S) → ℝ) : MeasuredObs2025 := compiledMeasuredProj S (compiledObsMap S p)
 def ClearsMeasured2025Box (y : MeasuredObs2025) : Prop := (∃ M U m1sq m2sq m3sq, (∀ k : Fin 5, y ⟨k.1, by omega⟩ = invObsChart9 M ⟨4 + k.1, by omega⟩) ∧ MatchesNuFIT60IC24OscOnly M U m1sq m2sq m3sq) ∧ (0 < y 5 ∧ (957 / 1000 : ℝ) ≤ y 6 ∧ y 6 ≤ 979 / 1000) ∧ InPDG2024MeasuredGaugeBox ![y 7, y 8, y 9]
 /-- **Output-Side Measured Ceiling & Counterexample:** a counterexample requires `0 < predictionsOn` (`volume = 0` in `ℝ¹⁰`) on open `D`. -/
-def OutputSideMeasuredCeiling : Prop := ∀ (S : CompiledMultiSectorSpec) (D : Set (Fin (compiledParamDim S) → ℝ)), IsOpen D → (∃ p ∈ D, ClearsMeasured2025Box (compiledMeasuredObsMap S p)) → Foundations.Parameters.predictionsOn (compiledMeasuredObsMap S) D = 0
-def OutputSideMeasuredCounterexample : Prop := ∃ (S : CompiledMultiSectorSpec) (D : Set (Fin (compiledParamDim S) → ℝ)), IsOpen D ∧ 0 < Foundations.Parameters.predictionsOn (compiledMeasuredObsMap S) D ∧ MeasureTheory.volume (compiledMeasuredObsMap S '' D) = 0 ∧ (∃ p ∈ D, ClearsMeasured2025Box (compiledMeasuredObsMap S p))
+def OutputSideMeasuredCeiling : Prop := ∀ (S : CompiledMultiSectorSpec) (D : Set (Fin (compiledParamDim S) → ℝ)), IsOpen D → (∃ p ∈ D, ClearsMeasured2025Box (compiledMeasuredObsMap S p)) → EverythingIsALie.Parameters.predictionsOn (compiledMeasuredObsMap S) D = 0
+def OutputSideMeasuredCounterexample : Prop := ∃ (S : CompiledMultiSectorSpec) (D : Set (Fin (compiledParamDim S) → ℝ)), IsOpen D ∧ 0 < EverythingIsALie.Parameters.predictionsOn (compiledMeasuredObsMap S) D ∧ MeasureTheory.volume (compiledMeasuredObsMap S '' D) = 0 ∧ (∃ p ∈ D, ClearsMeasured2025Box (compiledMeasuredObsMap S p))
 theorem outputSide_counterexample_iff : OutputSideMeasuredCounterexample ↔ ¬ OutputSideMeasuredCeiling := by
   unfold OutputSideMeasuredCounterexample OutputSideMeasuredCeiling
-  refine ⟨fun ⟨S, D, hO, hPos, _, hBox⟩ hAll => absurd (hAll S D hO hBox) (Nat.ne_of_gt hPos), fun hNot => by by_contra hNo; exact hNot fun S D hO hBox => by by_contra hNe; have hPos := Nat.pos_of_ne_zero hNe; exact hNo ⟨S, D, hO, hPos, Foundations.Parameters.volume_image_eq_zero_of_predictionsOn_pos hPos, hBox⟩⟩
+  refine ⟨fun ⟨S, D, hO, hPos, _, hBox⟩ hAll => absurd (hAll S D hO hBox) (Nat.ne_of_gt hPos), fun hNot => by by_contra hNo; exact hNot fun S D hO hBox => by by_contra hNe; have hPos := Nat.pos_of_ne_zero hNe; exact hNo ⟨S, D, hO, hPos, EverythingIsALie.Parameters.volume_image_eq_zero_of_predictionsOn_pos hPos, hBox⟩⟩
 def D_Star : Set (Fin 2 → ℝ) := {p | 0 < p 1}
 def D_PQ : Set (Fin 1 → ℝ) := {p | 0 < p 0}
 private lemma starobinsky2Param_contDiffOn : ContDiffOn ℝ 1 starobinsky2ParamObsMap D_Star := by
@@ -353,21 +353,21 @@ private lemma starobinsky2Param_contDiffOn : ContDiffOn ℝ 1 starobinsky2ParamO
   rw [contDiffOn_pi]; intro i; fin_cases i; exacts [((hp0.pow 2).mul (hp1.pow 2)).div_const 24, contDiffOn_const.sub (contDiffOn_const.div hp1 fun _ hp => ne_of_gt hp), contDiffOn_const.div (hp1.pow 2) fun _ hp => pow_ne_zero 2 (ne_of_gt hp)]
 /-- **Already-Tested Measured-Observable Sandwiches & Positive-Volume Contrast:** `SU(5)` (`paramsOn = 2`, `predictionsOn = 1`, `volume = 0`, PDG-falsified) vs. Majorana (`9`) & SM gauge (`3`). -/
 theorem tested_vs_future_outputSide_sandwich :
-    (Foundations.Parameters.paramsOn Foundations.Parameters.su5MeasuredMap Foundations.Parameters.D_SU5 = 2 ∧ Foundations.Parameters.predictionsOn Foundations.Parameters.su5MeasuredMap Foundations.Parameters.D_SU5 = 1 ∧ MeasureTheory.volume (Foundations.Parameters.su5MeasuredMap '' Foundations.Parameters.D_SU5) = 0 ∧ ∀ x ∈ Foundations.Parameters.D_SU5, ¬ InPDG2024MeasuredGaugeBox (Foundations.Parameters.su5MeasuredMap x)) ∧
-    ((Foundations.Parameters.paramDim Foundations.Parameters.A1PhysRegion = 9 ∧ 9 - Foundations.Parameters.paramDim Foundations.Parameters.A1PhysRegion = 0 ∧ MeasureTheory.volume Foundations.Parameters.A1PhysRegion ≠ 0) ∧ (Foundations.Parameters.paramDim PDG2024MeasuredGaugeBox = 3 ∧ 3 - Foundations.Parameters.paramDim PDG2024MeasuredGaugeBox = 0 ∧ MeasureTheory.volume PDG2024MeasuredGaugeBox ≠ 0)) :=
-  ⟨Foundations.Parameters.su5_measured_exact_params_volume_and_falsification, Foundations.Parameters.unconstrained_majorana_and_sm_gauge_contrast⟩
+    (EverythingIsALie.Parameters.paramsOn EverythingIsALie.Parameters.su5MeasuredMap EverythingIsALie.Parameters.D_SU5 = 2 ∧ EverythingIsALie.Parameters.predictionsOn EverythingIsALie.Parameters.su5MeasuredMap EverythingIsALie.Parameters.D_SU5 = 1 ∧ MeasureTheory.volume (EverythingIsALie.Parameters.su5MeasuredMap '' EverythingIsALie.Parameters.D_SU5) = 0 ∧ ∀ x ∈ EverythingIsALie.Parameters.D_SU5, ¬ InPDG2024MeasuredGaugeBox (EverythingIsALie.Parameters.su5MeasuredMap x)) ∧
+    ((EverythingIsALie.Parameters.paramDim EverythingIsALie.Parameters.A1PhysRegion = 9 ∧ 9 - EverythingIsALie.Parameters.paramDim EverythingIsALie.Parameters.A1PhysRegion = 0 ∧ MeasureTheory.volume EverythingIsALie.Parameters.A1PhysRegion ≠ 0) ∧ (EverythingIsALie.Parameters.paramDim PDG2024MeasuredGaugeBox = 3 ∧ 3 - EverythingIsALie.Parameters.paramDim PDG2024MeasuredGaugeBox = 0 ∧ MeasureTheory.volume PDG2024MeasuredGaugeBox ≠ 0)) :=
+  ⟨EverythingIsALie.Parameters.su5_measured_exact_params_volume_and_falsification, EverythingIsALie.Parameters.unconstrained_majorana_and_sm_gauge_contrast⟩
 /-- **Future-Test & Partially-Tested Output-Side Sandwiches:** BOTH halves proved separately from `MeasuredObs2025` for `A₁` (`5`, `+4`, DESI partial test), `R²` (`2`, `+1`), and QCD axion (`1`, `+1`). -/
 theorem future_test_predictions_sandwich :
-    ((Foundations.Parameters.paramDim Foundations.Parameters.A1PhysicalLocus = 5 ∧ 9 - Foundations.Parameters.paramDim Foundations.Parameters.A1PhysicalLocus = 4 ∧ MeasureTheory.volume Foundations.Parameters.A1PhysicalLocus = 0 ∧ ∃ y ∈ Foundations.Parameters.A1PhysicalLocus, ClearsNuFIT60IC24DESIPhys y) ∧ ((594 / 10000 : ℝ) < 72 / 1000 ∧ (72 / 1000 : ℝ) < 727 / 10000) ∧ Foundations.Parameters.a1PhysWitness 0 + Foundations.Parameters.a1PhysWitness 1 + Foundations.Parameters.a1PhysWitness 2 < 72 / 1000) ∧
-    (Foundations.Parameters.paramsOn starobinsky2ParamObsMap D_Star = 2 ∧ Foundations.Parameters.predictionsOn starobinsky2ParamObsMap D_Star = 1 ∧ MeasureTheory.volume (starobinsky2ParamObsMap '' D_Star) = 0 ∧ ∀ p ∈ D_Star, starobinsky2ParamObsMap p 2 = 3 * (1 - starobinsky2ParamObsMap p 1) ^ 2) ∧
-    (Foundations.Parameters.paramsOn pqAxionBandObsMap D_PQ = 1 ∧ Foundations.Parameters.predictionsOn pqAxionBandObsMap D_PQ = 1 ∧ MeasureTheory.volume (pqAxionBandObsMap '' D_PQ) = 0) := by
+    ((EverythingIsALie.Parameters.paramDim EverythingIsALie.Parameters.A1PhysicalLocus = 5 ∧ 9 - EverythingIsALie.Parameters.paramDim EverythingIsALie.Parameters.A1PhysicalLocus = 4 ∧ MeasureTheory.volume EverythingIsALie.Parameters.A1PhysicalLocus = 0 ∧ ∃ y ∈ EverythingIsALie.Parameters.A1PhysicalLocus, ClearsNuFIT60IC24DESIPhys y) ∧ ((594 / 10000 : ℝ) < 72 / 1000 ∧ (72 / 1000 : ℝ) < 727 / 10000) ∧ EverythingIsALie.Parameters.a1PhysWitness 0 + EverythingIsALie.Parameters.a1PhysWitness 1 + EverythingIsALie.Parameters.a1PhysWitness 2 < 72 / 1000) ∧
+    (EverythingIsALie.Parameters.paramsOn starobinsky2ParamObsMap D_Star = 2 ∧ EverythingIsALie.Parameters.predictionsOn starobinsky2ParamObsMap D_Star = 1 ∧ MeasureTheory.volume (starobinsky2ParamObsMap '' D_Star) = 0 ∧ ∀ p ∈ D_Star, starobinsky2ParamObsMap p 2 = 3 * (1 - starobinsky2ParamObsMap p 1) ^ 2) ∧
+    (EverythingIsALie.Parameters.paramsOn pqAxionBandObsMap D_PQ = 1 ∧ EverythingIsALie.Parameters.predictionsOn pqAxionBandObsMap D_PQ = 1 ∧ MeasureTheory.volume (pqAxionBandObsMap '' D_PQ) = 0) := by
   have hSN : D_Star ∈ nhds starobinsky2ParamWitness := (isOpen_lt continuous_const (continuous_apply 1)).mem_nhds (by simp [starobinsky2ParamWitness])
   have hSS : HasStrictFDerivAt starobinsky2ParamObsMap (ratJacobianCLM starobinsky2ParamJacobian) starobinsky2ParamWitness := by have h := (starobinsky2Param_contDiffOn.contDiffAt hSN).hasStrictFDerivAt one_ne_zero; rwa [starobinsky_twoParam_jacobian_predCount.1.fderiv] at h
-  have hSP : Foundations.Parameters.paramsOn starobinsky2ParamObsMap D_Star = 2 := le_antisymm (Foundations.Parameters.paramsOn_le_of_factorOn starobinsky2ParamObsMap (starobinsky2Param_contDiffOn.differentiableOn one_ne_zero) id fun _ h => h) (by have h := Foundations.Parameters.matrix_rank_le_paramsOn hSS hSN; rw [starobinsky2Param_real_rank] at h; exact h)
+  have hSP : EverythingIsALie.Parameters.paramsOn starobinsky2ParamObsMap D_Star = 2 := le_antisymm (EverythingIsALie.Parameters.paramsOn_le_of_factorOn starobinsky2ParamObsMap (starobinsky2Param_contDiffOn.differentiableOn one_ne_zero) id fun _ h => h) (by have h := EverythingIsALie.Parameters.matrix_rank_le_paramsOn hSS hSN; rw [starobinsky2Param_real_rank] at h; exact h)
   have hPN : D_PQ ∈ nhds (![1] : Fin 1 → ℝ) := (isOpen_lt continuous_const (continuous_apply 0)).mem_nhds (by simp)
   have hPQStrict : HasStrictFDerivAt pqAxionBandObsMap (ratJacobianCLM pqAxionBandJacobian) ![1] := by rw [pqAxionBand_eq_clm]; exact (ratJacobianCLM _).hasStrictFDerivAt
-  have hPP : Foundations.Parameters.paramsOn pqAxionBandObsMap D_PQ = 1 := le_antisymm (Foundations.Parameters.paramsOn_le_of_factorOn pqAxionBandObsMap (by rw [pqAxionBand_eq_clm]; exact (ratJacobianCLM _).differentiable.differentiableOn) id fun _ h => h) (by have h := Foundations.Parameters.matrix_rank_le_paramsOn hPQStrict hPN; rw [pqAxionBand_real_rank] at h; exact h)
-  exact ⟨⟨Foundations.Parameters.a1_physical_locus_exact_params_and_volume, Foundations.Parameters.a1_desi_partially_tests_mass_sum_prediction.2.1, Foundations.Parameters.a1_desi_partially_tests_mass_sum_prediction.2.2⟩, ⟨hSP, by unfold Foundations.Parameters.predictionsOn; omega, Foundations.Parameters.volume_image_eq_zero_of_predictionsOn_pos (by unfold Foundations.Parameters.predictionsOn; omega), fun p hp => starobinsky_twoParam_jacobian_predCount.2.2.2 p (ne_of_gt hp)⟩, ⟨hPP, by unfold Foundations.Parameters.predictionsOn; omega, Foundations.Parameters.volume_image_eq_zero_of_predictionsOn_pos (by unfold Foundations.Parameters.predictionsOn; omega)⟩⟩
+  have hPP : EverythingIsALie.Parameters.paramsOn pqAxionBandObsMap D_PQ = 1 := le_antisymm (EverythingIsALie.Parameters.paramsOn_le_of_factorOn pqAxionBandObsMap (by rw [pqAxionBand_eq_clm]; exact (ratJacobianCLM _).differentiable.differentiableOn) id fun _ h => h) (by have h := EverythingIsALie.Parameters.matrix_rank_le_paramsOn hPQStrict hPN; rw [pqAxionBand_real_rank] at h; exact h)
+  exact ⟨⟨EverythingIsALie.Parameters.a1_physical_locus_exact_params_and_volume, EverythingIsALie.Parameters.a1_desi_partially_tests_mass_sum_prediction.2.1, EverythingIsALie.Parameters.a1_desi_partially_tests_mass_sum_prediction.2.2⟩, ⟨hSP, by unfold EverythingIsALie.Parameters.predictionsOn; omega, EverythingIsALie.Parameters.volume_image_eq_zero_of_predictionsOn_pos (by unfold EverythingIsALie.Parameters.predictionsOn; omega), fun p hp => starobinsky_twoParam_jacobian_predCount.2.2.2 p (ne_of_gt hp)⟩, ⟨hPP, by unfold EverythingIsALie.Parameters.predictionsOn; omega, EverythingIsALie.Parameters.volume_image_eq_zero_of_predictionsOn_pos (by unfold EverythingIsALie.Parameters.predictionsOn; omega)⟩⟩
 private lemma prodMap_contDiffAt {p₁ p₂ o₁ o₂ : ℕ} {f₁ : (Fin p₁ → ℝ) → (Fin o₁ → ℝ)} {f₂ : (Fin p₂ → ℝ) → (Fin o₂ → ℝ)} {x₁ : Fin p₁ → ℝ} {x₂ : Fin p₂ → ℝ} (h₁ : ContDiffAt ℝ 1 f₁ x₁) (h₂ : ContDiffAt ℝ 1 f₂ x₂) : ContDiffAt ℝ 1 (prodMap f₁ f₂) (prodPt x₁ x₂) := by
   let pL : (Fin (p₁ + p₂) → ℝ) →L[ℝ] (Fin p₁ → ℝ) := ContinuousLinearMap.pi fun j => ContinuousLinearMap.proj (finSumFinEquiv (Sum.inl j))
   let pR : (Fin (p₁ + p₂) → ℝ) →L[ℝ] (Fin p₂ → ℝ) := ContinuousLinearMap.pi fun j => ContinuousLinearMap.proj (finSumFinEquiv (Sum.inr j))
@@ -399,15 +399,15 @@ private lemma gjlNu5_rank (q : Fin 11 → ℝ) (hFD : HasFDerivAt gjlInvObsMap (
 including `2` unmeasured axion coords `(m_a, g_{aγγ})`; on `MeasuredObs2025`, `paramsOn = 10` and `predictionsOn = 0`. -/
 theorem coupled_smash_local_rank_is_upper_bound_only :
     HasStrictFDerivAt (compiledObsMap compiledCoupledSMASH) (matrixRealCLM coupledSMASHJac) coupledSMASHPt ∧
-    (∀ D : Set (Fin (compiledParamDim compiledCoupledSMASH) → ℝ), D ∈ nhds coupledSMASHPt → Foundations.Parameters.predictionsOn (compiledObsMap compiledCoupledSMASH) D ≤ 6) ∧
-    Foundations.Parameters.predictions (compiledObsMap compiledCoupledSMASH) ≤ 6 ∧ axionObsDim compiledCoupledSMASH.axion = 2 ∧
-    (∀ D : Set (Fin (compiledParamDim compiledCoupledSMASH) → ℝ), D ∈ nhds coupledSMASHPt → Foundations.Parameters.paramsOn (compiledMeasuredObsMap compiledCoupledSMASH) D = 10 ∧ Foundations.Parameters.predictionsOn (compiledMeasuredObsMap compiledCoupledSMASH) D = 0) := by
+    (∀ D : Set (Fin (compiledParamDim compiledCoupledSMASH) → ℝ), D ∈ nhds coupledSMASHPt → EverythingIsALie.Parameters.predictionsOn (compiledObsMap compiledCoupledSMASH) D ≤ 6) ∧
+    EverythingIsALie.Parameters.predictions (compiledObsMap compiledCoupledSMASH) ≤ 6 ∧ axionObsDim compiledCoupledSMASH.axion = 2 ∧
+    (∀ D : Set (Fin (compiledParamDim compiledCoupledSMASH) → ℝ), D ∈ nhds coupledSMASHPt → EverythingIsALie.Parameters.paramsOn (compiledMeasuredObsMap compiledCoupledSMASH) D = 10 ∧ EverythingIsALie.Parameters.predictionsOn (compiledMeasuredObsMap compiledCoupledSMASH) D = 0) := by
   have hDetNe : (gjlMajoranaMR gjlMassA1Preimage).det ≠ 0 := fun h0 => by have h4 := congrFun gjlObsMap_massA1_hasFDerivAt_and_rank_five.2.1 4; have hInv0 : (gjlMajoranaMR gjlMassA1Preimage)⁻¹ = 0 := (by rw [Matrix.inv_def, h0, Ring.inverse_zero, zero_smul]); simp only [gjlInvObsMap, gjlSeesawMass, hInv0, Matrix.mul_zero, Matrix.zero_mul, neg_zero, invObsChart9, Matrix.zero_apply, map_zero] at h4; exact (Complex.normSq_pos.mpr a1Chart_phase_fixing_det_eq_four.2.2.2.1).ne' h4.symm
   have hG : ContDiffAt ℝ 1 smGaugeObsMap smGaugePDGPt := by have hp : ∀ j : Fin 3, ContDiffAt ℝ 1 (fun a : Fin 3 → ℝ => a j) smGaugePDGPt := fun j => (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) j).contDiff.contDiffAt; have hE := (contDiffAt_const (c := (5 / 3 : ℝ))).mul (hp 0) |>.add (hp 1); rw [contDiffAt_pi]; intro i; fin_cases i; exacts [hE, (hp 1).div hE (by simp [smGaugePDGPt]; norm_num), hp 2]
   have hDec : ContDiffAt ℝ 1 (decoupledObsMap compiledCoupledSMASH) (applyCoupling compiledCoupledSMASH coupledSMASHPt) := by rw [smashPt_fixed]; exact prodMap_contDiffAt (prodMap_contDiffAt (prodMap_contDiffAt (gjlInvObsMap_contDiffAt gjlMassA1Preimage hDetNe) (starobinsky2Param_contDiffOn.contDiffAt ((isOpen_lt continuous_const (continuous_apply 1)).mem_nhds (by simp [starobinsky2ParamWitness])))) hG) (by change ContDiffAt ℝ 1 pqAxionBandObsMap ![1]; rw [pqAxionBand_eq_clm]; exact (ratJacobianCLM _).contDiff.contDiffAt)
   have hCoup : ContDiffAt ℝ 1 (applyCoupling compiledCoupledSMASH) coupledSMASHPt := by rw [contDiffAt_pi]; intro i; have hi : ContDiffAt ℝ 1 (fun p : Fin 17 → ℝ => p i) coupledSMASHPt := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 17 => ℝ) i).contDiff.contDiffAt; have h16 : ContDiffAt ℝ 1 (fun p : Fin 17 → ℝ => p 16) coupledSMASHPt := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 17 => ℝ) (16 : Fin 17)).contDiff.contDiffAt; rw [show (fun p => applyCoupling compiledCoupledSMASH p i) = if isMRIdx i then fun p => (p 16)⁻¹ * p i else fun p => p i by funext p; rw [applyCoupling_smash_apply]; split_ifs <;> rfl]; split_ifs; exacts [(h16.inv (by rw [coupledSMASHPt_16]; norm_num)).mul hi, hi]
   have hStrict : HasStrictFDerivAt (compiledObsMap compiledCoupledSMASH) (matrixRealCLM coupledSMASHJac) coupledSMASHPt := by have h := (show ContDiffAt ℝ 1 (compiledObsMap compiledCoupledSMASH) coupledSMASHPt from hDec.comp coupledSMASHPt hCoup).hasStrictFDerivAt one_ne_zero; rwa [coupled_smash_hasFDerivAt.fderiv] at h
-  have hUpOn : ∀ D, D ∈ nhds coupledSMASHPt → Foundations.Parameters.predictionsOn (compiledObsMap compiledCoupledSMASH) D ≤ 6 := fun D hD => (Foundations.Parameters.predictionsOn_le_sub_matrix_rank hStrict hD).trans_eq (by rw [coupled_smash_rank_and_predCount_and_2045_closure.2.1]; rfl)
+  have hUpOn : ∀ D, D ∈ nhds coupledSMASHPt → EverythingIsALie.Parameters.predictionsOn (compiledObsMap compiledCoupledSMASH) D ≤ 6 := fun D hD => (EverythingIsALie.Parameters.predictionsOn_le_sub_matrix_rank hStrict hD).trans_eq (by rw [coupled_smash_rank_and_predCount_and_2045_closure.2.1]; rfl)
   let mRows : Fin 10 → Fin 17 := fun i => Fin.castAdd 2 (measRow15 i)
   have hMeasCLM : (compiledMeasuredProj compiledCoupledSMASH).comp (matrixRealCLM coupledSMASHJac) = matrixRealCLM (coupledSMASHJac.submatrix mRows id) := by ext v i; simp [compiledMeasuredProj, matrixRealCLM, Matrix.mulVec, dotProduct, mRows, axionObsDim]
   have hMeasStrict : HasStrictFDerivAt (compiledMeasuredObsMap compiledCoupledSMASH) (matrixRealCLM (coupledSMASHJac.submatrix mRows id)) coupledSMASHPt := hMeasCLM ▸ (compiledMeasuredProj compiledCoupledSMASH).hasStrictFDerivAt.comp coupledSMASHPt hStrict
@@ -435,7 +435,7 @@ theorem coupled_smash_local_rank_is_upper_bound_only :
   have hMeasRk : Matrix.rank (coupledSMASHJac.submatrix mRows id) = 10 := by
     have hSubMul : coupledSMASHJac.submatrix mRows id = (smashDecoupledJac.submatrix mRows id) * smashCouplingJac := by ext i j; simp [coupledSMASHJac, Matrix.mul_apply]
     exact (le_antisymm (by rw [hSubMul]; exact Matrix.rank_mul_le_left _ _) (by have h : smashDecoupledJac.submatrix mRows id = (coupledSMASHJac.submatrix mRows id) * (1 - smashNilp) := (by rw [hSubMul, Matrix.mul_assoc, smashCouplingJac_right_inv, Matrix.mul_one]); rw [h]; exact Matrix.rank_mul_le_left _ _)).trans hDecRk
-  exact ⟨hStrict, hUpOn, by simpa [Foundations.Parameters.predictions, Foundations.Parameters.params, Foundations.Parameters.predictionsOn, Foundations.Parameters.paramsOn, Set.image_univ] using hUpOn Set.univ Filter.univ_mem, rfl, fun D hD => by have hLo := Foundations.Parameters.matrix_rank_le_paramsOn hMeasStrict hD; rw [hMeasRk] at hLo; have hP : Foundations.Parameters.paramsOn (compiledMeasuredObsMap compiledCoupledSMASH) D = 10 := le_antisymm (Foundations.Parameters.paramDim_le _) hLo; exact ⟨hP, by unfold Foundations.Parameters.predictionsOn; omega⟩⟩
+  exact ⟨hStrict, hUpOn, by simpa [EverythingIsALie.Parameters.predictions, EverythingIsALie.Parameters.params, EverythingIsALie.Parameters.predictionsOn, EverythingIsALie.Parameters.paramsOn, Set.image_univ] using hUpOn Set.univ Filter.univ_mem, rfl, fun D hD => by have hLo := EverythingIsALie.Parameters.matrix_rank_le_paramsOn hMeasStrict hD; rw [hMeasRk] at hLo; have hP : EverythingIsALie.Parameters.paramsOn (compiledMeasuredObsMap compiledCoupledSMASH) D = 10 := le_antisymm (EverythingIsALie.Parameters.paramDim_le _) hLo; exact ⟨hP, by unfold EverythingIsALie.Parameters.predictionsOn; omega⟩⟩
 
 /-! ### 7. Exhaustive Finite-Catalog Output-Side Measured Ceiling -/
 
@@ -556,9 +556,9 @@ theorem outputSide_measured_ceiling_on_compiled_catalog_proved :
     have hCont : Continuous (fun u : Fin ((nuParamDim nu + infParamDim inf) + gaugeParamDim g) → ℝ => prodPt u q_ax) := continuous_pi fun j => by unfold prodPt; cases finSumFinEquiv.symm j <;> [exact continuous_apply _; exact continuous_const]
     have hSliceFD : HasStrictFDerivAt (fun u => compiledMeasuredObsMap S (prodPt u q_ax)) L u₀ := by rw [funext fun u => compiledMeasuredObsMap_slice S u q_ax]; rw [show (match S.coupling with | .decoupled => 1 | .sharedPQSeesaw => axionPQScale S.axion q_ax) = s by cases coup <;> rfl]; exact hLFD
     have hFR : Module.finrank ℝ (LinearMap.range (L.toLinearMap)) = 10 := by rw [LinearMap.range_eq_top.mpr hLS, finrank_top, Module.finrank_fin_fun]
-    have hLo : 10 ≤ Foundations.Parameters.paramDim ((fun u => compiledMeasuredObsMap S (prodPt u q_ax)) '' {u | prodPt u q_ax ∈ D}) := by have h := Foundations.Parameters.finrank_range_le_paramDim hSliceFD ((hO.preimage hCont).mem_nhds hqD); rw [hFR] at h; exact h
-    have hMono : Foundations.Parameters.paramDim ((fun u => compiledMeasuredObsMap S (prodPt u q_ax)) '' {u | prodPt u q_ax ∈ D}) ≤ Foundations.Parameters.paramsOn (compiledMeasuredObsMap S) D := Foundations.Parameters.paramDim_le_of_sweptBy ((Foundations.Parameters.paramDim_spec _).mono fun _ ⟨u, hu, hy⟩ => ⟨prodPt u q_ax, hu, hy⟩)
-    change Foundations.Parameters.predictionsOn (compiledMeasuredObsMap S) D = 0; unfold Foundations.Parameters.predictionsOn; omega
+    have hLo : 10 ≤ EverythingIsALie.Parameters.paramDim ((fun u => compiledMeasuredObsMap S (prodPt u q_ax)) '' {u | prodPt u q_ax ∈ D}) := by have h := EverythingIsALie.Parameters.finrank_range_le_paramDim hSliceFD ((hO.preimage hCont).mem_nhds hqD); rw [hFR] at h; exact h
+    have hMono : EverythingIsALie.Parameters.paramDim ((fun u => compiledMeasuredObsMap S (prodPt u q_ax)) '' {u | prodPt u q_ax ∈ D}) ≤ EverythingIsALie.Parameters.paramsOn (compiledMeasuredObsMap S) D := EverythingIsALie.Parameters.paramDim_le_of_sweptBy ((EverythingIsALie.Parameters.paramDim_spec _).mono fun _ ⟨u, hu, hy⟩ => ⟨prodPt u q_ax, hu, hy⟩)
+    change EverythingIsALie.Parameters.predictionsOn (compiledMeasuredObsMap S) D = 0; unfold EverythingIsALie.Parameters.predictionsOn; omega
   exact ⟨hCeil, outputSide_counterexample_iff.not.mpr (not_not.mpr hCeil)⟩
 end
 end EverythingIsALie.Statements.MultiSectorMeasuredPredictivity

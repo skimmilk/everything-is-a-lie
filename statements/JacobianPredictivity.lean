@@ -3,8 +3,8 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Gauge.Predictivity.JacobianPredictivityRank
-import EverythingIsALie.Gauge.Predictivity.SMAndGUTJacobianRank
+import EverythingIsALie.Predictivity.JacobianPredictivityRank
+import EverythingIsALie.Predictivity.SMAndGUTJacobianRank
 
 /-!
 # Unbiased Jacobian-Rank Predictivity Statement & Sector Summary
@@ -40,10 +40,10 @@ fields or arbitrary universe predicates.
 -/
 
 namespace EverythingIsALie.Statements
-open EverythingIsALie.Gauge.RG
-open EverythingIsALie.Gauge.Predictivity
+open SymmetryPhysics.Gauge.RG
+open EverythingIsALie.Predictivity
 
-open EverythingIsALie.Gauge EverythingIsALie.Data
+open SymmetryPhysics.Gauge EverythingIsALie.Data
 open Matrix
 
 /-! ### 1. Unbiased Sector Jacobian Predictivity Predicate & Invariance Laws -/

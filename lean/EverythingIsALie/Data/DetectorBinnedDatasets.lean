@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Foundations.RGAndLikelihood.DataProvenanceAndLimits
+import EverythingIsALie.Likelihood.DataProvenanceAndLimits
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -60,8 +60,8 @@ experimental domains, with strict `DataProvenance` separation between `rawDirect
 open Finset
 
 namespace EverythingIsALie.Data
-open EverythingIsALie.Foundations.RGAndLikelihood
-open EverythingIsALie.Foundations.Parameters
+open EverythingIsALie.Likelihood
+open EverythingIsALie.Parameters
 
 /-! ## 1. Pure-Data Binned Experimental Structures and Forward Response Matrices -/
 

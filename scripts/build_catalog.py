@@ -28,43 +28,11 @@ NS_RE = re.compile(r"^namespace\s+([A-Za-z0-9_.]+)")
 END_NS_RE = re.compile(r"^end\s+([A-Za-z0-9_.]+)")
 
 
-PARAMETER_AND_PREDICTIVITY_GAUGE_FILES = frozenset(
-    {
-        "lean/EverythingIsALie/Gauge/RG/UVFixedPoints.lean",
-        "lean/EverythingIsALie/Gauge/EmpiricalParamFloors.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/LagrangianParameterCount.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/ConstrainedSeesawPredictivity.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/TwoZeroTextureClassification.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/DataCompatibleA1Witness.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/TwoZeroDESIClassification.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/ThreeZeroTextureNoGo.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/UVFlavonPredictivity.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/GrimusLavouraSeesawUV.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/SMAndGUTJacobianRank.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/CKMAndQuarkJacobianRank.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/JacobianPredictivityRank.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/CosmoAndAxionJacobianRank.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/FutureTestabilityOfPredictiveModels.lean",
-        "lean/EverythingIsALie/Gauge/Predictivity/CosmologicalObstructions.lean",
-        "lean/EverythingIsALie/Gauge/Perturbative4DEFT.lean",
-        "lean/EverythingIsALie/Gauge/RedTeamLoopholes.lean",
-        "lean/EverythingIsALie/Gauge/ParetoViableWitnesses.lean",
-        "lean/EverythingIsALie/Gauge/SharedSectorRedTeam.lean",
-        "lean/EverythingIsALie/Gauge/RG/PDGCouplingBox.lean",
-    }
-)
-
-STANDARD_MODEL_GAUGE_FILES = frozenset(
-    {
-        "lean/EverythingIsALie/Gauge/StandardModel/StandardModelRigidity.lean",
-        "lean/EverythingIsALie/Gauge/StandardModel/CertifiedAnomalyEnumerator.lean",
-        "lean/EverythingIsALie/Gauge/StandardModel/CertifiedReductiveEnumerator.lean",
-        "lean/EverythingIsALie/Gauge/StandardModel/BoundedWeightEnumerator.lean",
-    }
-)
-
 SECTION_ORDER = [
-    "Foundations and parameter counting",
+    "Occam's-razor compiler",
+    "Model translators and invariant compilers",
+    "Parameter counting and predictivity",
+    "Likelihoods and forward maps",
     "Experimental datasets and benchmarks",
     "Lie algebras and representations",
     "Compact Lie groups and Haar-Weyl integration",
@@ -78,40 +46,46 @@ SECTION_ORDER = [
     "2D continuum Yang-Mills theory",
     "Constructive 2D QFT",
     "Open problem statements",
-    "Root module",
+    "Root modules",
 ]
 
 
 def section_for_lean_path(rel: str) -> str:
-    if rel.startswith("lean/EverythingIsALie/Foundations/") or rel in PARAMETER_AND_PREDICTIVITY_GAUGE_FILES:
-        return "Foundations and parameter counting"
+    if rel.startswith("lean/EverythingIsALie/Occam/"):
+        return "Occam's-razor compiler"
+    if rel.startswith("lean/EverythingIsALie/Translators/"):
+        return "Model translators and invariant compilers"
+    if rel.startswith(("lean/EverythingIsALie/Parameters/", "lean/EverythingIsALie/Predictivity/")):
+        return "Parameter counting and predictivity"
+    if rel.startswith("lean/EverythingIsALie/Likelihood/"):
+        return "Likelihoods and forward maps"
     if rel.startswith("lean/EverythingIsALie/Data/"):
         return "Experimental datasets and benchmarks"
-    if rel.startswith("lean/EverythingIsALie/CompactLie/"):
+    if rel.startswith("lean/SymmetryPhysics/CompactLie/"):
         return "Compact Lie groups and Haar-Weyl integration"
-    if rel.startswith("lean/EverythingIsALie/Lie/"):
+    if rel.startswith("lean/SymmetryPhysics/Lie/"):
         return "Lie algebras and representations"
-    if rel.startswith("lean/EverythingIsALie/Spacetime/"):
+    if rel.startswith("lean/SymmetryPhysics/Spacetime/"):
         return "Spacetime symmetry"
-    if rel in STANDARD_MODEL_GAUGE_FILES:
+    if rel.startswith("lean/SymmetryPhysics/Gauge/StandardModel/"):
         return "The Standard Model and anomaly enumeration"
-    if rel.startswith("lean/EverythingIsALie/GeneralizedSymmetries/"):
+    if rel.startswith("lean/SymmetryPhysics/GeneralizedSymmetries/"):
         return "Generalized symmetries, SymTFT, and spin chains"
-    if rel.startswith("lean/EverythingIsALie/TQFT/"):
+    if rel.startswith("lean/SymmetryPhysics/TQFT/"):
         return "TQFT and modular tensor categories"
-    if rel.startswith("lean/EverythingIsALie/Gauge/"):
+    if rel.startswith("lean/SymmetryPhysics/Gauge/"):
         return "Gauge extensions, unification, and running couplings"
-    if rel.startswith("lean/EverythingIsALie/YangMills2D/"):
+    if rel.startswith("lean/SymmetryPhysics/YangMills2D/"):
         return "2D continuum Yang-Mills theory"
-    if rel.startswith("lean/EverythingIsALie/QFT2D/"):
+    if rel.startswith("lean/SymmetryPhysics/QFT2D/"):
         return "Constructive 2D QFT"
-    if rel.startswith("lean/EverythingIsALie/Topology/"):
+    if rel.startswith("lean/SymmetryPhysics/Topology/"):
         return "Topology, bordism, and global anomalies"
-    if rel.startswith("lean/EverythingIsALie/LatticeGauge/"):
+    if rel.startswith("lean/SymmetryPhysics/LatticeGauge/"):
         return "Lattice gauge theory and experimental bridge"
     if rel.startswith("statements/"):
         return "Open problem statements"
-    return "Root module"
+    return "Root modules"
 
 
 def index_lean_file(path: Path) -> dict:

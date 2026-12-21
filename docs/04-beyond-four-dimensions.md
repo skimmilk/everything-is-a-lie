@@ -59,5 +59,5 @@ Ten-dimensional anomaly cancellation is remarkably rigid—fixing the entire sym
 
 | Result | Lean file |
 | --- | --- |
-| 5D Kawamura orbifold projection, 6D anomaly bounds, and 10D dimension-496 classification | [`HigherDimAndGreenSchwarz.lean`](../lean/EverythingIsALie/Gauge/StandardModel/HigherDimAndGreenSchwarz.lean) |
-| Direct matrix-algebra proof that quartic anomaly cancellation selects $\mathrm{SO}(32)$ | [`SO32GreenSchwarzQuartic.lean`](../lean/EverythingIsALie/Lie/Anomalies/SO32GreenSchwarzQuartic.lean) |
+| 5D Kawamura orbifold projection, 6D anomaly bounds, and 10D dimension-496 classification | [`HigherDimAndGreenSchwarz.lean`](../lean/SymmetryPhysics/Gauge/StandardModel/HigherDimAndGreenSchwarz.lean) |
+| Direct matrix-algebra proof that quartic anomaly cancellation selects $\mathrm{SO}(32)$ | [`SO32GreenSchwarzQuartic.lean`](../lean/SymmetryPhysics/Lie/Anomalies/SO32GreenSchwarzQuartic.lean) |

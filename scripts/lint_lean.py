@@ -183,6 +183,20 @@ def check_copyright_header(path: Path, raw: str) -> list[str]:
     return []
 
 
+def check_one_way_boundary(path: Path, cleaned: str) -> list[str]:
+    """Forbid the static `SymmetryPhysics` reference library from importing `EverythingIsALie`."""
+    rel = path.relative_to(ROOT).as_posix()
+    if not (rel.startswith("lean/SymmetryPhysics/") or rel == "lean/SymmetryPhysics.lean"):
+        return []
+    issues: list[str] = []
+    for lineno, line in enumerate(cleaned.splitlines(), start=1):
+        if re.match(r"^\s*import\s+EverythingIsALie\b", line):
+            issues.append(
+                f"{rel}:{lineno}: one-way library boundary violation (`SymmetryPhysics` must not import `EverythingIsALie`)"
+            )
+    return issues
+
+
 def check_history_patterns(path: Path, raw: str) -> list[str]:
     """Flag ledger/review/unit IDs and historical narration in non-archived code and scripts."""
     issues: list[str] = []
@@ -212,6 +226,7 @@ def lint_file(path: Path) -> list[str]:
         issues.append(f"{rel}:{lineno}: {msg}")
 
     issues.extend(check_copyright_header(path, raw))
+    issues.extend(check_one_way_boundary(path, cleaned))
     issues.extend(check_history_patterns(path, raw))
     return issues
 

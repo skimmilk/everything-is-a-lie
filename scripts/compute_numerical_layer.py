@@ -2,7 +2,7 @@
 """Independent standard-library Python 3 verifier for the numerical-layer certificates.
 
 Computes exact rational and floating-point cross-checks for the 1-/2-loop precision
-observables formalized in `lean/EverythingIsALie/Foundations/RGAndLikelihood/NumericalLayerCertificates.lean`:
+observables formalized in `lean/EverythingIsALie/Likelihood/NumericalLayerCertificates.lean`:
 - Peskin-Takeuchi 1-loop oblique (S, T) shifts (degenerate chiral 4th generation,
   Y = 1 complex scalar triplet, Y = 0 real scalar triplet, split vector-like doublet)
 - Oblique M_W linear response Delta M_W(Delta S, Delta T, Delta U)

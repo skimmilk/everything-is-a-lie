@@ -91,30 +91,44 @@ def check_markdown_links() -> bool:
     return True
 
 
-def expected_library_modules() -> set[str]:
+def expected_library_modules(project_only: bool = False) -> set[str]:
     lean_root = ROOT / "lean"
     mods: set[str] = set()
     for path in discover_files(".lean", SKIP_LEAN_FILES, base=lean_root):
         rel = path.relative_to(lean_root).with_suffix("")
         mod_name = ".".join(rel.parts)
+        if project_only and not (mod_name == "EverythingIsALie" or mod_name.startswith("EverythingIsALie.")):
+            continue
         if mod_name not in SKIP_AXIOM_AUDIT_MODULES:
             mods.add(mod_name)
     return mods
 
 
-def run_axiom_audit() -> bool:
-    print("==> Running Lean 4 kernel axiom audit (all EverythingIsALie declarations)")
-    expected_mods = expected_library_modules()
+def run_axiom_audit(project_only: bool = False) -> bool:
+    scope_label = "EverythingIsALie" if project_only else "SymmetryPhysics + EverythingIsALie"
+    print(f"==> Running Lean 4 kernel axiom audit (all {scope_label} declarations)")
+    expected_mods = expected_library_modules(project_only=project_only)
     skip_expr = "NameSet.empty"
     for mod in sorted(SKIP_AXIOM_AUDIT_MODULES):
         skip_expr = f"({skip_expr}).insert `{mod}"
 
+    imports_block = (
+        "import EverythingIsALie"
+        if project_only
+        else "import SymmetryPhysics\nimport EverythingIsALie"
+    )
+    root_cond = (
+        "modName.getRoot == `EverythingIsALie"
+        if project_only
+        else "(modName.getRoot == `SymmetryPhysics || modName.getRoot == `EverythingIsALie)"
+    )
+
     audit_code = f"""import Lean.Util.CollectAxioms
-import EverythingIsALie
+{imports_block}
 
 open Lean
 
-def auditEverythingIsALie : CoreM Unit := do
+def auditLibraries : CoreM Unit := do
   let env ← getEnv
   let allowed : NameSet :=
     NameSet.empty.insert ``propext |>.insert ``Classical.choice |>.insert ``Quot.sound
@@ -124,7 +138,7 @@ def auditEverythingIsALie : CoreM Unit := do
   let mut bad : Array (Name × List Name) := #[]
   for idx in [:env.header.moduleNames.size] do
     let modName := env.header.moduleNames[idx]!
-    if modName.getRoot == `EverythingIsALie && !skipped.contains modName then
+    if {root_cond} && !skipped.contains modName then
       auditedMods := auditedMods.push modName
       let mdata := env.header.moduleData[idx]!
       for cName in mdata.constNames do
@@ -141,7 +155,7 @@ def auditEverythingIsALie : CoreM Unit := do
     throwError s!"disallowed axioms found in {{bad.size}} declaration(s)"
   IO.println s!"AXIOM_AUDIT_OK mods={{auditedMods.size}} consts={{checked}}"
 
-#eval auditEverythingIsALie
+#eval auditLibraries
 """
 
     with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False, encoding="utf-8") as tmp:
@@ -150,7 +164,7 @@ def auditEverythingIsALie : CoreM Unit := do
 
     try:
         res = subprocess.run(
-            ["nice", "-n", "19", "lake", "--no-ansi", "env", "lean", str(tmp_path)],
+            ["nice", "-n", "19", "lake", "--no-ansi", "env", "lean", "-M", "6144", str(tmp_path)],
             check=False,
             cwd=ROOT,
             capture_output=True,
@@ -168,7 +182,7 @@ def auditEverythingIsALie : CoreM Unit := do
         orphans = sorted(expected_mods - audited_mods)
         if orphans:
             print(
-                f"FAIL: orphan Lean modules under `lean/` not imported by `EverythingIsALie`: {orphans}",
+                f"FAIL: orphan Lean modules under `lean/` not imported by `{scope_label}`: {orphans}",
                 file=sys.stderr,
             )
             return False
@@ -191,6 +205,11 @@ def auditEverythingIsALie : CoreM Unit := do
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-lean", action="store_true", help="Skip lake build and Lean axiom audit")
+    parser.add_argument(
+        "--project-only",
+        action="store_true",
+        help="Build and axiom-audit only `EverythingIsALie` (plus its transitive `SymmetryPhysics` imports)",
+    )
     args = parser.parse_args()
 
     ok = True
@@ -201,11 +220,25 @@ def main() -> int:
     ok &= run_step("Human-facing writing style lint (WRITING.md)", [sys.executable, "scripts/lint_writing.py"])
 
     if not args.skip_lean:
-        ok &= run_step("Lean 4 build (`EverythingIsALie`)", ["nice", "-n", "19", "lake", "--no-ansi", "build", "EverythingIsALie"])
+        if args.project_only:
+            ok &= run_step(
+                "Lean 4 build (`EverythingIsALie`)",
+                ["nice", "-n", "19", "lake", "--no-ansi", "build", "EverythingIsALie"],
+            )
+        else:
+            ok &= run_step(
+                "Lean 4 build (`SymmetryPhysics` + `EverythingIsALie`)",
+                ["nice", "-n", "19", "lake", "--no-ansi", "build", "SymmetryPhysics", "EverythingIsALie"],
+            )
         for stmt in discover_files(".lean", SKIP_LEAN_FILES, base=ROOT / "statements"):
             rel = stmt.relative_to(ROOT).as_posix()
-            ok &= run_step(f"Lean 4 statement check (`{rel}`)", ["nice", "-n", "19", "lake", "--no-ansi", "env", "lean", rel])
-        ok &= run_axiom_audit()
+            if args.project_only and "import EverythingIsALie." not in stmt.read_text(encoding="utf-8"):
+                continue
+            ok &= run_step(
+                f"Lean 4 statement check (`{rel}`)",
+                ["nice", "-n", "19", "lake", "--no-ansi", "env", "lean", "-M", "6144", rel],
+            )
+        ok &= run_axiom_audit(project_only=args.project_only)
 
     if not ok:
         print("\nverify_all.py: FAILED", file=sys.stderr)
