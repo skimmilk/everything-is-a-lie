@@ -23,7 +23,7 @@ for coupled 4D compact `U(1)` Wilson lattice gauge theory on arbitrary finite op
 namespace EverythingIsALie.Bridge.U1D4Strong
 
 open scoped Real ENNReal BigOperators
-open MeasureTheory EverythingIsALie.Bridge.YangMills2DU1Wilson
+open MeasureTheory EverythingIsALie.YangMills2D.U1Wilson
 open EverythingIsALie.Bridge.PolymerCluster EverythingIsALie.Bridge.Z2D4
 open SU2D4Coupled (PolymerBox4D incompat4D incompat4D_refl incompat4D_symm site03 rectLink0 rectLink3
   rectLoopEdges4D card_rectLoopEdges4D_le bdryClusters4D forbiddenPolymers4D validExt4D

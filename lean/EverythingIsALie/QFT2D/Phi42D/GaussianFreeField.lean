@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Bridge.YangMills2DWhiteNoiseBase
+import EverythingIsALie.YangMills2D.Geometry.WhiteNoiseBase
 import EverythingIsALie.QFT2D.Phi42D.FourierBasis
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -31,7 +31,7 @@ namespace EverythingIsALie.QFT2D.Phi42D
 
 open scoped Real ENNReal NNReal BigOperators
 open MeasureTheory ProbabilityTheory Filter Topology
-open EverythingIsALie.Bridge.YangMills2DWhiteNoise
+open EverythingIsALie.YangMills2D.WhiteNoise
 
 noncomputable section
 

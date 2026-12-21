@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import EverythingIsALie.Bridge.LatticeU1D4StrongAreaLaw
 import EverythingIsALie.Bridge.LatticeU1D4StrongGap
 import EverythingIsALie.Bridge.LatticeU1D4SpinWave
-import EverythingIsALie.Bridge.YangMills2DU1ThetaVacuum
+import EverythingIsALie.YangMills2D.Continuum.U1ThetaVacuum
 
 /-!
 # 4D Compact `U(1)` Villain Duality, Magnetic Monopole Loops, and Confinement-vs-Photon Master Theorem
@@ -47,7 +47,7 @@ namespace EverythingIsALie.Bridge.U1D4Villain
 open scoped Real ENNReal BigOperators
 open MeasureTheory EverythingIsALie.Bridge.WegnerDuality4D EverythingIsALie.Bridge.U1D4Strong
 open EverythingIsALie.Bridge.U1D4Gap EverythingIsALie.Bridge.U1D4SpinWave
-open EverythingIsALie.Bridge.YangMills2DU1Wilson EverythingIsALie.Bridge.YangMills2DU1ThetaVacuum
+open EverythingIsALie.YangMills2D.U1Wilson EverythingIsALie.YangMills2D.U1ThetaVacuum
 open EverythingIsALie.Lie.VanDerBlij
 
 noncomputable section

@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Bridge.YangMills2DU1Wilson
+import EverythingIsALie.YangMills2D.Continuum.U1Wilson
 import EverythingIsALie.Bridge.LatticeSU2D4CoupledAreaLaw
 import EverythingIsALie.Bridge.LatticeZ2D4ReflectionPositivity
 import Mathlib.Analysis.Fourier.AddCircle
@@ -23,7 +23,7 @@ with `U1 := AddCircle (2 * Real.pi)` and normalized Haar measure `u1HaarMeasure`
 namespace EverythingIsALie.Bridge.U1D4Strong
 
 open scoped Real ENNReal BigOperators
-open MeasureTheory EverythingIsALie.Bridge.YangMills2DU1Wilson EverythingIsALie.Bridge.Z2D4
+open MeasureTheory EverythingIsALie.YangMills2D.U1Wilson EverythingIsALie.Bridge.Z2D4
 open SU2D4Coupled (plaqEdge1 plaqEdge2 plaqEdge3 plaqEdge4 plaq4DEdges_eq_four
   plaqEdge1_ne_edge2 plaqEdge1_ne_edge3 plaqEdge1_ne_edge4 plaqEdge2_ne_edge3
   plaqEdge2_ne_edge4 plaqEdge3_ne_edge4 stepSite_comm' singlePlaqBox singlePlaq0)

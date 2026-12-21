@@ -71,6 +71,7 @@ SECTION_ORDER = [
     "The Standard Model and anomaly enumeration",
     "Gauge extensions, unification, and running couplings",
     "Lattice gauge theory and experimental bridge",
+    "2D continuum Yang-Mills theory",
     "Constructive 2D QFT",
     "Open problem statements",
     "Root module",
@@ -90,6 +91,8 @@ def section_for_lean_path(rel: str) -> str:
         return "The Standard Model and anomaly enumeration"
     if rel.startswith("lean/EverythingIsALie/Gauge/"):
         return "Gauge extensions, unification, and running couplings"
+    if rel.startswith("lean/EverythingIsALie/YangMills2D/"):
+        return "2D continuum Yang-Mills theory"
     if rel.startswith("lean/EverythingIsALie/QFT2D/"):
         return "Constructive 2D QFT"
     if rel.startswith(("lean/EverythingIsALie/Bridge/", "lean/EverythingIsALie/Topology")):

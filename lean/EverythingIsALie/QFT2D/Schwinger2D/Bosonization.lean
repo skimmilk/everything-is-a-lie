@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.QFT2D.Schwinger2D.Anomaly
-import EverythingIsALie.Bridge.YangMills2DU1ThetaVacuum
+import EverythingIsALie.YangMills2D.Continuum.U1ThetaVacuum
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 
@@ -49,7 +49,7 @@ fermionic path integral) and classical/semiclassical consequences of the 2D Schw
 namespace EverythingIsALie.QFT2D.Schwinger2D
 
 open scoped Real BigOperators
-open MeasureTheory Filter Topology EverythingIsALie.Bridge.YangMills2DU1ThetaVacuum
+open MeasureTheory Filter Topology EverythingIsALie.YangMills2D.U1ThetaVacuum
 
 noncomputable section
 

@@ -35,7 +35,7 @@ namespace EverythingIsALie.QFT2D.Phi42D
 
 open scoped Real ENNReal NNReal BigOperators
 open MeasureTheory ProbabilityTheory Filter Topology
-open EverythingIsALie.Bridge.YangMills2DWhiteNoise
+open EverythingIsALie.YangMills2D.WhiteNoise
 
 noncomputable section
 
