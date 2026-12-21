@@ -16,6 +16,7 @@ and proves `(wilsonDirac U κ).det.re ^ Nf = ∏ E ∈ boxLinkClusters lo L, (1 
 -/
 
 namespace EverythingIsALie.LatticeGauge.WilsonFermions4D
+open EverythingIsALie.CompactLie
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.LatticeGauge.SUND4
 open EverythingIsALie.LatticeGauge.SUND4Coupled EverythingIsALie.LatticeGauge.SUND4Bulk
 open EverythingIsALie.LatticeGauge.Z2D4 EverythingIsALie.LatticeGauge.Z2D4Thermo EverythingIsALie.LatticeGauge.SU2D4Bulk

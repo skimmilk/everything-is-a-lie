@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.CompactGroupCharacters
+import EverythingIsALie.CompactLie.General.GroupCharacters
 import EverythingIsALie.Lie.SU2SpinRepBridge
 import Mathlib.Algebra.DualNumber
 import Mathlib.Algebra.Lie.DirectSum
@@ -23,6 +23,7 @@ Establishes the Clebsch–Gordan decomposition for all spin pairs `(m, n) : ℕ 
 -/
 
 namespace EverythingIsALie.Lie
+open EverythingIsALie.CompactLie
 open EverythingIsALie.Spacetime.Wigner
 open scoped Matrix BigOperators TensorProduct DirectSum
 open LieAlgebra EverythingIsALie.Lie.SU2SpinRepBridge EverythingIsALie.Lie.HighestWeight

@@ -67,6 +67,7 @@ SECTION_ORDER = [
     "Foundations and parameter counting",
     "Experimental datasets and benchmarks",
     "Lie algebras and representations",
+    "Compact Lie groups and Haar-Weyl integration",
     "Topology, bordism, and global anomalies",
     "Spacetime symmetry",
     "The Standard Model and anomaly enumeration",
@@ -86,6 +87,8 @@ def section_for_lean_path(rel: str) -> str:
         return "Foundations and parameter counting"
     if rel.startswith("lean/EverythingIsALie/Data/"):
         return "Experimental datasets and benchmarks"
+    if rel.startswith("lean/EverythingIsALie/CompactLie/"):
+        return "Compact Lie groups and Haar-Weyl integration"
     if rel.startswith("lean/EverythingIsALie/Lie/"):
         return "Lie algebras and representations"
     if rel.startswith("lean/EverythingIsALie/Spacetime/"):

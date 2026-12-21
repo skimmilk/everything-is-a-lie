@@ -37,6 +37,7 @@ A uniform-in-volume (`L → ∞`) lower bound and the continuum limit (`β → �
 -/
 
 namespace EverythingIsALie.LatticeGauge.SU2D4
+open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.Lie MeasureTheory
 open scoped BigOperators Real InnerProductSpace

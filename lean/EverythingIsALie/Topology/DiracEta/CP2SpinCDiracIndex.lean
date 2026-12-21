@@ -22,6 +22,7 @@ theorems in `sphere_and_cp2_dirac_index_master`.
 -/
 
 namespace EverythingIsALie.Topology.HomogeneousDiracIndex
+open EverythingIsALie.CompactLie
 
 open scoped Matrix BigOperators
 open LieAlgebra EverythingIsALie.Lie EverythingIsALie.Lie.SL3AllIrredsBridge

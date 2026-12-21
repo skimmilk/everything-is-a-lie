@@ -24,6 +24,7 @@ for all `U(N)` single-plaquette Wilson character coefficients:
 -/
 
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal
 open EverythingIsALie.Lie EverythingIsALie.YangMills2D.U1Wilson

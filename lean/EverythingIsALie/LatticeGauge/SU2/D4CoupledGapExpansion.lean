@@ -19,6 +19,7 @@ gauge theory (`LatticeSU2D4CoupledGap.lean`):
 -/
 
 namespace EverythingIsALie.LatticeGauge.SU2D4Gap
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

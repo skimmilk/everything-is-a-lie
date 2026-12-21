@@ -26,6 +26,7 @@ Establishes the exact non-perturbative solution of 2D `SU(2)` Yang–Mills theor
 -/
 
 namespace EverythingIsALie.YangMills2D.SU2
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory

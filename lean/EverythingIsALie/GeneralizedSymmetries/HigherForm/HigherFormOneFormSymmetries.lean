@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import Mathlib.Tactic
-import EverythingIsALie.Lie.GlobalQuotients
+import EverythingIsALie.CompactLie.General.GlobalQuotients
 import EverythingIsALie.Lie.SimpleLieData
 
 /-!
@@ -27,6 +27,7 @@ Formalizes line-operator lattices and discrete 1-form center symmetries in 4D ga
 -/
 
 namespace EverythingIsALie.GeneralizedSymmetries
+open EverythingIsALie.CompactLie
 open EverythingIsALie.Lie
 
 /-! ### 1. DSZ Symplectic Pairing & Aharony–Seiberg–Tachikawa Classification -/

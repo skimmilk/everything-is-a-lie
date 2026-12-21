@@ -33,6 +33,7 @@ continuous-path Brownian motion on `SU(2)`:
 -/
 
 namespace EverythingIsALie.YangMills2D.ProjectiveHolonomyField
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal NNReal BigOperators BoundedContinuousFunction
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

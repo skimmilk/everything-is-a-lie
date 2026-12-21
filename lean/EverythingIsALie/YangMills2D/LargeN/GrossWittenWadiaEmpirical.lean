@@ -24,6 +24,7 @@ and the Gross–Witten–Wadia continuum variational problem:
 -/
 
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
+open EverythingIsALie.CompactLie
 
 open MeasureTheory Set Filter Topology Real
 open EverythingIsALie.Lie

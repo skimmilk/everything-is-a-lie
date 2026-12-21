@@ -18,6 +18,7 @@ for every `N ≥ 2`, every `lam : SUNDomPart N`, every open grid `Lx × Ly`, eve
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal
 open MeasureTheory

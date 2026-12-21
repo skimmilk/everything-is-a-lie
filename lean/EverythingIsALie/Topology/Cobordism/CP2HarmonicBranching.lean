@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Lie.CompactSU3Characters
+import EverythingIsALie.CompactLie.Classical.SU3Characters
 
 /-!
 # `SU(3) → S(U(2) × U(1))` Quadratic Casimir and Harmonic Branching on `SL3Harmonic p q`
@@ -16,6 +16,7 @@ exact `U(2)`-singlet (`cp2SingletSpace p q y ≃ₗ[ℂ] ℂ` iff `y = 2(q - p)`
 -/
 
 namespace EverythingIsALie.Topology.HomogeneousDiracIndex
+open EverythingIsALie.CompactLie
 
 open scoped Matrix BigOperators
 open LieAlgebra EverythingIsALie.Lie EverythingIsALie.Lie.SL3AllIrredsBridge

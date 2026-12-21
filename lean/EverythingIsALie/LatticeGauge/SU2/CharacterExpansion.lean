@@ -24,6 +24,7 @@ on compact `SU(2)`:
 -/
 
 namespace EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal MeasureTheory
 noncomputable section

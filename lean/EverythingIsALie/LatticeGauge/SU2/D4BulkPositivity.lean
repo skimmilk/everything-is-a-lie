@@ -22,6 +22,7 @@ infinite-volume limit constructed in `LatticeSU2D4BulkLimit.lean`:
 -/
 
 namespace EverythingIsALie.LatticeGauge.SU2D4Bulk
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.LatticeGauge.SU2.D4Bianchi
-import EverythingIsALie.Lie.CompactSU2HaarWeylIntegration
+import EverythingIsALie.CompactLie.Classical.SU2HaarWeylIntegration
 import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!
@@ -26,6 +26,7 @@ probability measure `su2ConfigMeasure4D`:
 -/
 
 namespace EverythingIsALie.LatticeGauge.SU2D4
+open EverythingIsALie.CompactLie
 open EverythingIsALie.LatticeGauge EverythingIsALie.Lie MeasureTheory
 open scoped BigOperators Matrix Real InnerProductSpace
 noncomputable section

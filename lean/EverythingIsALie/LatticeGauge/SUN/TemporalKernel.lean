@@ -29,6 +29,7 @@ mean-zero observables:
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUNTemporal
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal
 open EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.Lie MeasureTheory

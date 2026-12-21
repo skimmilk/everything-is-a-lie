@@ -15,6 +15,7 @@ QCD) and ALL `N_f ≥ 1` throughout the explicit non-vacuous window `InCoupledQC
 -/
 
 namespace EverythingIsALie.LatticeGauge.WilsonFermions4D
+open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.LatticeGauge.SUND4
 open EverythingIsALie.LatticeGauge.SUNTemporal EverythingIsALie.LatticeGauge.SUND4Coupled

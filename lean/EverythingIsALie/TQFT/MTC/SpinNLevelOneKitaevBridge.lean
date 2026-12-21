@@ -7,7 +7,7 @@ import Mathlib.Tactic
 import EverythingIsALie.TQFT.MTC.SpinNLevelOneWZW
 import EverythingIsALie.TQFT.MTC.KitaevSixteenfoldWay
 import EverythingIsALie.TQFT.MTC.KitaevSixteenfoldStacking
-import EverythingIsALie.Lie.CompactE8WeylGroup
+import EverythingIsALie.CompactLie.E8.WeylGroup
 
 /-!
 # Kitaev 16-Fold Way Realization (`Spin(N)_1 ≃ ℳ_{N mod 16}`), `Spin(8)_1` `S₃` Triality, & `(E₈)_1`
@@ -37,7 +37,7 @@ namespace EverythingIsALie.TQFT.SpinNLevelOne
 open EverythingIsALie.Topology
 
 open scoped Matrix BigOperators
-open EverythingIsALie.TQFT.SixteenfoldWay EverythingIsALie.Lie EverythingIsALie.Lie.CompactE8
+open EverythingIsALie.TQFT.SixteenfoldWay EverythingIsALie.Lie EverythingIsALie.CompactLie.E8
 
 /-! ### 1. Exact All-`N ≥ 3` Realization of Kitaev's 16-Fold Way (`Spin(N)_1 ≃ ℳ_{N mod 16}`) -/
 

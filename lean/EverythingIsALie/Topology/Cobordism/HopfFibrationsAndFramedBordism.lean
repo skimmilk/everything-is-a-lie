@@ -32,7 +32,7 @@ Builds on `HopfFibrationsBase` (`S³ → S²`, `S⁷ → S⁴`, `S¹⁵ → S⁸
 namespace EverythingIsALie.Topology.HopfFibrationsAndFramedBordism
 
 open scoped BigOperators
-open EverythingIsALie.Lie.CompactF4Group EverythingIsALie.Topology.Hirzebruch
+open EverythingIsALie.CompactLie.F4Group EverythingIsALie.Topology.Hirzebruch
 open EverythingIsALie.Topology.WuAdemCobordism
 
 noncomputable section

@@ -25,6 +25,7 @@ for all `N : ℕ`:
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4OSBulk
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.LatticeGauge.Z2D4 Filter Topology MeasureTheory

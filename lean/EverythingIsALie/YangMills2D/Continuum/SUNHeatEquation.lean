@@ -24,6 +24,7 @@ Laplace–Beltrami heat equation on `CompactSU N` for every `N ≥ 2`:
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.CompactLie
 
 open scoped Matrix Real BigOperators Topology
 open Filter MeasureTheory
@@ -459,7 +460,7 @@ theorem suN_heat_equation_sanity_2_3 {t : ℝ} (ht : 0 < t) :
       rw [suNAngle_suNTorusProjAngles (by omega), havg, sub_zero]
     have hval : suNFullWeylDenom 2 ![Real.pi / 2, -(Real.pi / 2)] = 2 * Complex.I := by
       unfold suNFullWeylDenom; rw [← hang, suNFullWeylAlt_eq_lie_suNWeylAlt]
-      change EverythingIsALie.Lie.suNWeylDenom 2 (suNTorusProjAngles 2 _) = _
+      change EverythingIsALie.CompactLie.suNWeylDenom 2 (suNTorusProjAngles 2 _) = _
       rw [suNWeylDenom_eq_vandermonde]
       have hd : ∀ i : Fin 2, suNTorusDiag 2 (suNTorusProjAngles 2 ![Real.pi / 2, -(Real.pi / 2)]) i =
           (![Complex.I, -Complex.I] : Fin 2 → ℂ) i := fun i => by
@@ -477,7 +478,7 @@ theorem suN_heat_equation_sanity_2_3 {t : ℝ} (ht : 0 < t) :
       rw [suNAngle_suNTorusProjAngles (by omega), havg, sub_zero]
     have hval : suNFullWeylDenom 3 ![Real.pi / 2, 0, -(Real.pi / 2)] = -4 * Complex.I := by
       unfold suNFullWeylDenom; rw [← hang, suNFullWeylAlt_eq_lie_suNWeylAlt]
-      change EverythingIsALie.Lie.suNWeylDenom 3 (suNTorusProjAngles 3 _) = _
+      change EverythingIsALie.CompactLie.suNWeylDenom 3 (suNTorusProjAngles 3 _) = _
       rw [suNWeylDenom_eq_vandermonde]
       have hd : ∀ i : Fin 3, suNTorusDiag 3 (suNTorusProjAngles 3 ![Real.pi / 2, 0, -(Real.pi / 2)]) i =
           (![Complex.I, 1, -Complex.I] : Fin 3 → ℂ) i := fun i => by

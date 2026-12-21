@@ -29,7 +29,7 @@ continuum 2D Yang–Mills engine and area-dependent Atiyah–Segal 2D TQFT:
 namespace EverythingIsALie.YangMills2D.CompactGroup
 
 open scoped Matrix Real ENNReal BigOperators
-open MeasureTheory EverythingIsALie.Lie EverythingIsALie.Lie.CompactLieGeneralHaar
+open MeasureTheory EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.LatticeGauge.SU2Temporal EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
 open EverythingIsALie.YangMills2D.SU2
 noncomputable section

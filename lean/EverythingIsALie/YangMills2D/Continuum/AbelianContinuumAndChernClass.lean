@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import EverythingIsALie.YangMills2D.Continuum.U1ThetaVacuum
 import EverythingIsALie.YangMills2D.Continuum.U1Wilson
 import EverythingIsALie.YangMills2D.Continuum.CompactGroupHeatKernel
-import EverythingIsALie.Lie.CompactU2SO3HaarWeylIntegration
+import EverythingIsALie.CompactLie.Classical.U2SO3HaarWeylIntegration
 
 /-!
 # 2D Continuum Abelian `U(1)` Yang–Mills, First Chern Class Sectors, and Topological Susceptibility
@@ -30,6 +30,7 @@ sector decomposition `c₁ ∈ ℤ`, and the exact topological susceptibility `�
 -/
 
 namespace EverythingIsALie.YangMills2D.AbelianContinuum
+open EverythingIsALie.CompactLie
 
 open scoped Real BigOperators
 open MeasureTheory Filter Topology EverythingIsALie.Lie

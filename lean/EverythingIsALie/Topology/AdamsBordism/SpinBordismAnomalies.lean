@@ -6,7 +6,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Tactic
 import Mathlib.Data.ZMod.Basic
 import EverythingIsALie.Lie.SimpleLieData
-import EverythingIsALie.Lie.GlobalQuotients
+import EverythingIsALie.CompactLie.General.GlobalQuotients
 
 /-!
 # `ℤ₁₆` Anomaly Arithmetic Given the Encoded Witten / Wang–Wen–Witten Bordism Table
@@ -40,6 +40,7 @@ compatibility checks across all four Standard Model global quotients:
 -/
 
 namespace EverythingIsALie.Topology
+open EverythingIsALie.CompactLie
 open EverythingIsALie.Lie
 /-! ### 1. Finite-Order Bordism Groups & Canonical 5D Spin-Bordism Table -/
 

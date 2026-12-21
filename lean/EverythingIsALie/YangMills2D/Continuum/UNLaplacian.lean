@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.YangMills2D.Continuum.LieGroupHeatEquation
 import EverythingIsALie.YangMills2D.Continuum.AbelianContinuumAndChernClass
-import EverythingIsALie.Lie.CompactUNPSUNHaarWeylIntegration
+import EverythingIsALie.CompactLie.Classical.UNPSUNHaarWeylIntegration
 
 /-!
 # All-`N` (`N ≥ 1`) `U(N)` Bi-Invariant Laplacian, Heat Kernel Construction, and Diagonal Projections
@@ -20,7 +20,7 @@ namespace EverythingIsALie.YangMills2D.UNHeatEquation
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology LieAlgebra LieModule
-open EverythingIsALie.Lie EverythingIsALie.Lie.CompactLieGeneralHaar
+open EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.SUNRepBridge
 open EverythingIsALie.YangMills2D.FierzIdentities
 open EverythingIsALie.YangMills2D.CompactGroup EverythingIsALie.YangMills2D.SUN

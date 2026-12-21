@@ -32,6 +32,7 @@ Establishes the analytic core of Driver's (1989) continuum Brownian motion on `S
 -/
 
 namespace EverythingIsALie.YangMills2D.DriverBrownian
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

@@ -24,6 +24,7 @@ Constructs the concrete 4D Euclidean Dirac algebra and 4D gauged Wilson Dirac op
 -/
 
 namespace EverythingIsALie.LatticeGauge.WilsonFermions4D
+open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.LatticeGauge.SUND4
 open EverythingIsALie.Lie

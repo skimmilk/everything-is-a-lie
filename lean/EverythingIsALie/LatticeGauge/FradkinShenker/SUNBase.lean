@@ -23,6 +23,7 @@ theory on arbitrary finite open boxes `L : Fin 4 → ℕ` with fundamental and d
 -/
 
 namespace EverythingIsALie.LatticeGauge.FradkinShenkerSUN
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.LatticeGauge.SUND4Coupled EverythingIsALie.LatticeGauge.PolymerCluster

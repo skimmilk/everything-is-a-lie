@@ -26,6 +26,7 @@ algebras (`G₂` and `E₆`) and bundles all nine algebras beyond `sl₂(ℂ)` i
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.CompactLie
 
 section ExceptionalModels
 noncomputable section

@@ -40,6 +40,7 @@ Yang–Mills theory for both Abelian `U(1)` and non-Abelian `SU(2)`:
 -/
 
 namespace EverythingIsALie.YangMills2D.WilsonToContinuumLimit
+open EverythingIsALie.CompactLie
 
 open scoped Real BigOperators
 open MeasureTheory Filter Topology

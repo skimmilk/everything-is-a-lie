@@ -33,6 +33,7 @@ two-flavor (`u, d`) and single-flavor (`u`) Lattice QCD:
 -/
 
 namespace EverythingIsALie.LatticeGauge.WilsonFermions4D
+open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.LatticeGauge.SUND4
 open EverythingIsALie.LatticeGauge.Grassmann EverythingIsALie.Lie MeasureTheory

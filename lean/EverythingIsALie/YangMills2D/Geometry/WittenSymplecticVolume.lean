@@ -565,7 +565,7 @@ theorem yang_mills_2d_witten_symplectic_volume_master :
         (nhdsWithin 0 (Set.Ioi 0)) (nhds (wittenZetaSU3 g)) ∧
       0 < wittenZetaSU3 g) ∧
     (∀ (g₁ g₂ : ℕ) (A₁ A₂ : ℝ), 0 < A₁ → 0 < A₂ →
-      ∫ W : EverythingIsALie.Lie.CompactSU 2,
+      ∫ W : EverythingIsALie.CompactLie.CompactSU 2,
         puncturedSurfaceAmp su2YM2DSystem g₁ A₁ ![W] *
           puncturedSurfaceAmp su2YM2DSystem g₂ A₂ ![W⁻¹] ∂su2YM2DSystem.μ =
         migdalWittenZ su2YM2DSystem (g₁ + g₂) (A₁ + A₂)) :=

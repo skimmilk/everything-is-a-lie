@@ -25,6 +25,7 @@ on closed orientable surfaces `Σ_g` of arbitrary genus `g : ℕ`:
 -/
 
 namespace EverythingIsALie.YangMills2D.SU2
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory

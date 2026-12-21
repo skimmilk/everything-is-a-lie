@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import EverythingIsALie.Lie.CompactGroupCharacters
+import EverythingIsALie.CompactLie.General.GroupCharacters
 
 /-!
 # 2D Sphere `S² = SU(2)/U(1)` Monopole Dirac Spectrum and Atiyah–Singer Index Theorem
@@ -19,6 +19,7 @@ dimensions for every monopole charge `k ∈ ℤ`, and proves both the 2D Atiyah�
 -/
 
 namespace EverythingIsALie.Topology.HomogeneousDiracIndex
+open EverythingIsALie.CompactLie
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie

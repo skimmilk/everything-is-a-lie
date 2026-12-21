@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.YangMills2D.Continuum.U1Wilson
-import EverythingIsALie.Lie.CompactUNPSUNHaarWeylIntegration
+import EverythingIsALie.CompactLie.Classical.UNPSUNHaarWeylIntegration
 
 /-!
 # Exact All-`N` `U(N)` Heine–Szegő Toeplitz Bessel Determinant
@@ -25,6 +25,7 @@ in `YangMills2DUNChamberPaths.lean` and `YangMills2DUNStrongBound.lean`.
 -/
 
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal
 open EverythingIsALie.Lie EverythingIsALie.YangMills2D.U1Wilson

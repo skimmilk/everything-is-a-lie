@@ -38,6 +38,7 @@ compact space, not a Yang–Mills mass gap. The thermodynamic limit `L → ∞`,
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4
+open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.Lie MeasureTheory
 open scoped BigOperators Matrix Real InnerProductSpace

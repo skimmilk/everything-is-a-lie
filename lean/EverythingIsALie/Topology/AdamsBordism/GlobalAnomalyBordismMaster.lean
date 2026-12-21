@@ -49,6 +49,7 @@ modules in the library into a single verified architecture:
 -/
 
 namespace EverythingIsALie.Topology.GlobalAnomalyBordismMaster
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators
 open EverythingIsALie.Topology.SteenrodA1Algebra

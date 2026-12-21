@@ -24,6 +24,7 @@ Generalizes the 5D Dirac spectrum and Abel `η`-invariant from homogeneous lens 
 -/
 
 namespace EverythingIsALie.Topology.InhomogeneousLensSpace5D
+open EverythingIsALie.CompactLie
 
 noncomputable section
 open EverythingIsALie.Lie Filter

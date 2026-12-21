@@ -27,6 +27,7 @@ Builds on `AdamsExtSpinZ4Base` (`spinZ4Mod`, `spinZ4Res : MinimalA1Resolution sp
 -/
 
 namespace EverythingIsALie.Topology.AdamsExtSpinZ4
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators
 open EverythingIsALie.Topology.SteenrodA1Algebra

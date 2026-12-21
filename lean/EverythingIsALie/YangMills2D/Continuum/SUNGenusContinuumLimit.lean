@@ -30,6 +30,7 @@ dimension formula of `YangMills2DSUNCasimirAndWeyl` to establish three main theo
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal
 open MeasureTheory Filter Topology

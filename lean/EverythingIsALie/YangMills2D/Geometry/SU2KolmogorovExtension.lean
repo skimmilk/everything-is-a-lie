@@ -34,6 +34,7 @@ Brownian motion on `SU(2)`:
 -/
 
 namespace EverythingIsALie.YangMills2D.DriverBrownian
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators BoundedContinuousFunction
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

@@ -30,6 +30,7 @@ remaining classical algebras (`SU(3)`, `SU(4)`, `SU(5)`, `Sp(2)`, `SO(7)`, `SO(8
 -/
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.CompactLie
 
 /-! ### 1. Universal Decidable Constructors for `RootSysModel` and `CertifiedPosRoots` -/
 

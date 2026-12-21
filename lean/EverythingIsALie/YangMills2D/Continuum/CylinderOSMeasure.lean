@@ -26,6 +26,7 @@ Haar integration and the heat-kernel convolution semigroup `su2Conv_heatKernel`:
 -/
 
 namespace EverythingIsALie.YangMills2D.CylinderOS
+open EverythingIsALie.CompactLie
 
 open scoped Matrix Real ENNReal BigOperators InnerProductSpace
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal

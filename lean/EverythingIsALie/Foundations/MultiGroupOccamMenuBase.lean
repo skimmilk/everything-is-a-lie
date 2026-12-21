@@ -34,6 +34,7 @@ open EverythingIsALie.Gauge.CertifiedReductive
 open EverythingIsALie.Lie
 
 namespace EverythingIsALie.Parameter
+open EverythingIsALie.CompactLie
 open EverythingIsALie.Topology
 
 /-! ## 1. Global-Anomaly Consistency Filter (Witten `ℤ₂` & Wang–Wen–Witten `Spin-ℤ₄`) -/

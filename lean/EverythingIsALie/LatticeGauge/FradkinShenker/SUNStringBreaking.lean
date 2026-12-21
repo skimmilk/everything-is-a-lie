@@ -18,6 +18,7 @@ and string breaking (`suN_coupled_fundamental_higgs_perimeter_law`,
 -/
 
 namespace EverythingIsALie.LatticeGauge.FradkinShenkerSUN
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.LatticeGauge.SUND4Coupled EverythingIsALie.LatticeGauge.PolymerCluster

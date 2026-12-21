@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.Gauge.ClassicalBoundedEnumerator
-import EverythingIsALie.Lie.CompactGroupCharacters
+import EverythingIsALie.CompactLie.General.GroupCharacters
 import EverythingIsALie.Spacetime.Wigner.Representations
 
 /-!
@@ -24,6 +24,7 @@ evaluators in the library:
 -/
 
 namespace EverythingIsALie.Lie.WeylAndSU2ConsistencyBridge
+open EverythingIsALie.CompactLie
 open EverythingIsALie.Spacetime.Wigner
 
 open scoped Matrix BigOperators
@@ -44,7 +45,7 @@ def compactSU2EquivSU2 : CompactSU 2 ≃* Spacetime.Wigner.SU2 where
   map_mul' _ _ := Subtype.ext (Subtype.ext rfl)
 
 lemma compactSU2EquivSU2_val (U : CompactSU 2) : (compactSU2EquivSU2 U).1.1 = U.1 := rfl
-lemma compactSU2EquivSU2_negOne : compactSU2EquivSU2 Lie.su2NegOne = Spacetime.Wigner.su2NegOne := Subtype.ext (Subtype.ext rfl)
+lemma compactSU2EquivSU2_negOne : compactSU2EquivSU2 CompactLie.su2NegOne = Spacetime.Wigner.su2NegOne := Subtype.ext (Subtype.ext rfl)
 /-- Explicit `ℂ`-linear equivalence `SpinRep n ≃ₗ[ℂ] SU2SpinSpace n` built from `su2SpinBasis n`. -/
 noncomputable def su2SpinRepEquiv (n : ℕ) : SpinRep n ≃ₗ[ℂ] SU2SpinSpace n := (su2SpinBasis n).equivFun.symm
 /-- `su2SpinRepEquiv n` sends the standard basis vector `e_k` to `su2SpinBasis n k`. -/

@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.CompactSU3Characters
+import EverythingIsALie.CompactLie.Classical.SU3Characters
 
 /-!
 # Compact `SU(3)` Pieri Rules and Clebsch–Gordan Decompositions
@@ -18,6 +18,7 @@ maximal torus `T² ⊂ SU(3)` directly from `su3_compact_weyl_character_formula`
 -/
 
 namespace EverythingIsALie.Lie
+open EverythingIsALie.CompactLie
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie.SL3AllIrredsBridge

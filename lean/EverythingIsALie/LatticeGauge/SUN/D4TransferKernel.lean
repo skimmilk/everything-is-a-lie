@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.LatticeGauge.SU2.D4TransferKernel
-import EverythingIsALie.Lie.CompactSUNConjugacyAndDensity
+import EverythingIsALie.CompactLie.Classical.SUNConjugacyAndDensity
 
 /-!
 # All-Rank 4D Finite-Volume `SU(N)` Wilson Lattice Transfer Kernel & `L²` Transfer Operator
@@ -36,6 +36,7 @@ The thermodynamic limit `L → ∞`, continuum scaling `β → ∞`, and 4D Yang
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4
+open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.Lie MeasureTheory
 open scoped BigOperators Matrix Real InnerProductSpace ENNReal

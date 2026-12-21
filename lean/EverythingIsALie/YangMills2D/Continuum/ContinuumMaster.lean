@@ -78,6 +78,7 @@ Unifies the machine-checked two-dimensional continuum Yang–Mills library acros
 -/
 
 namespace EverythingIsALie.YangMills2D.Continuum
+open EverythingIsALie.CompactLie
 
 open scoped Real BigOperators
 open Filter Topology MeasureTheory

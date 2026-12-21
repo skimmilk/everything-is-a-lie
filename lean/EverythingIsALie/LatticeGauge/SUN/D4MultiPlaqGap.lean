@@ -19,6 +19,7 @@ for arbitrary bounded continuous observables supported on arbitrary finite plaqu
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4Gap
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.LatticeGauge.SUND4Coupled EverythingIsALie.LatticeGauge.PolymerCluster

@@ -32,6 +32,7 @@ exact continuum multi-loop observables of the finite-graph Driver–Gross–King
 -/
 
 namespace EverythingIsALie.YangMills2D.HolonomyMeasure
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

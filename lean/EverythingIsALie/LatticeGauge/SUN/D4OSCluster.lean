@@ -30,6 +30,7 @@ gap above `Ω`, and spatial and temporal cluster decomposition:
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4OSBulk
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators InnerProductSpace
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.Z2D4
 open EverythingIsALie.LatticeGauge.SUND4Bulk Filter Topology

@@ -28,6 +28,7 @@ locally `γ`-Hölder (`0 < γ < 1/4`) modification of Driver's continuum Brownia
 -/
 
 namespace EverythingIsALie.YangMills2D.DriverBrownian
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal NNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

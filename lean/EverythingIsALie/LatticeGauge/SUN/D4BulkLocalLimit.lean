@@ -28,6 +28,7 @@ covering both `SUND4Gap.InGapWindow β` and `SUND4Bulk.InBulkWindow β`):
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4OSBulk
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.LatticeGauge.PolymerCluster EverythingIsALie.LatticeGauge.Z2D4 Filter Topology MeasureTheory

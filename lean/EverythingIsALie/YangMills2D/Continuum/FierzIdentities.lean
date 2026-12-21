@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.CompactGroupCharacters
+import EverythingIsALie.CompactLie.General.GroupCharacters
 
 /-!
 # Exact All-`N` `U(N)` and `SU(N)` Orthonormal Hermitian Bases, Fierz Identities, and Large-`N` Planar Limit
@@ -23,6 +23,7 @@ proves:
 -/
 
 namespace EverythingIsALie.YangMills2D.FierzIdentities
+open EverythingIsALie.CompactLie
 open scoped Matrix Real BigOperators
 open EverythingIsALie.Lie
 noncomputable section

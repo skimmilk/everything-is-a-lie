@@ -25,6 +25,7 @@ planar master field on `ℝ²`:
 -/
 
 namespace EverythingIsALie.YangMills2D.BianeMasterField
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Topology Matrix
 open Filter MeasureTheory

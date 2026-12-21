@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 import EverythingIsALie.Gauge.BPSTInstantonZeroMode4D
-import EverythingIsALie.Lie.CompactSp2Characters
+import EverythingIsALie.CompactLie.Classical.Sp2Characters
 import EverythingIsALie.Topology.DiracEta.RP4PinPlusDiracEtaZ16
 
 /-!
@@ -36,6 +36,7 @@ using the compact `Sp(2) ≅ Spin(5)` character theory (`CompactSp2Characters`) 
 noncomputable section
 
 namespace EverythingIsALie.Gauge.Sphere4Dirac
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix
 open EverythingIsALie.Lie EverythingIsALie.Topology.RP4PinPlusDiracEta

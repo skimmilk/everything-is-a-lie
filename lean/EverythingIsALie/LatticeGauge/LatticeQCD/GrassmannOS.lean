@@ -22,6 +22,7 @@ arbitrary gauge–fermion composites) in 4D `SU(N)` Lattice QCD with `N_f` dynam
 -/
 
 namespace EverythingIsALie.LatticeGauge.WilsonFermions4D
+open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.LatticeGauge.SUND4
 open EverythingIsALie.LatticeGauge.Grassmann EverythingIsALie.Lie MeasureTheory

@@ -23,6 +23,7 @@ Derives the Wang–Wen–Witten `ℤ₁₆` anomaly lower bound directly from th
 -/
 
 namespace EverythingIsALie.Topology
+open EverythingIsALie.CompactLie
 open EverythingIsALie.Lie
 noncomputable section
 open scoped Matrix ComplexOrder Topology

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.YangMills2D.Continuum.CompactGroupHeatKernel
 import EverythingIsALie.YangMills2D.Geometry.SUNContinuumMigdalWitten
-import EverythingIsALie.Lie.CompactSUNHaarWeylIntegration
+import EverythingIsALie.CompactLie.Classical.SUNHaarWeylIntegration
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!
@@ -25,7 +25,7 @@ namespace EverythingIsALie.YangMills2D.SUN
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory LieAlgebra LieModule Module RootPairing
-open EverythingIsALie.Lie EverythingIsALie.Lie.CompactLieGeneralHaar
+open EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.WeylDimension
 open EverythingIsALie.Lie.ComplexWeylCharacterTheorem EverythingIsALie.Lie.SUNRepBridge
 open EverythingIsALie.Lie.UniversalSUNCubicAnomalyBridge

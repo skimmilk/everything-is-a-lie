@@ -27,6 +27,7 @@ Extends the fourth-moment estimate of `YangMills2DSU2FourthMoment` to ALL even m
 -/
 
 namespace EverythingIsALie.YangMills2D.DriverBrownian
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal NNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.Topology.VanDerBlij EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

@@ -17,6 +17,7 @@ expansion, volume-uniform Kotecký–Preiss deletion bound, exponential area dec
 -/
 
 namespace EverythingIsALie.LatticeGauge.SU2D4Coupled
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

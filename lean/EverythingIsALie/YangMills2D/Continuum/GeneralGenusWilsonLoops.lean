@@ -29,6 +29,7 @@ loops on arbitrary genus-`g` surfaces `Σ_g`, `S²`, and `T²` with unconditiona
 -/
 
 namespace EverythingIsALie.YangMills2D.GeneralGenusWilsonLoops
+open EverythingIsALie.CompactLie
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology

@@ -16,6 +16,7 @@ elementary strong-coupling summability bounds vanishing as `β → 0⁺`.
 -/
 
 namespace EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal MeasureTheory
 noncomputable section

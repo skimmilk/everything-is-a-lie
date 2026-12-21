@@ -8,7 +8,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import EverythingIsALie.TQFT.MTC.SpinNLevelOneRoots
-import EverythingIsALie.Lie.CompactSpinGroupClifford
+import EverythingIsALie.CompactLie.Classical.SpinGroupClifford
 
 /-!
 # All-Rank `Spin(N)_1` (`N ≥ 3`) WZW Fusion Rules, `Z(Spin(2r))` Match & Unified MTC Data
@@ -27,6 +27,7 @@ Kac–Moody WZW / Chern–Simons modular data:
 -/
 
 namespace EverythingIsALie.TQFT.SpinNLevelOne
+open EverythingIsALie.CompactLie
 
 open scoped Matrix BigOperators
 open EverythingIsALie.Lie

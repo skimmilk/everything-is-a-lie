@@ -22,6 +22,7 @@ Combines the Spin Atiyah–Hirzebruch `E³` page computations on `Bℤ_m` (from
 -/
 
 namespace EverythingIsALie.Topology.AHSSCyclicDifferentials
+open EverythingIsALie.CompactLie
 
 open EverythingIsALie.Topology.BordismHomology EverythingIsALie.Lie
 open EverythingIsALie.Topology.InhomogeneousLensSpace5D

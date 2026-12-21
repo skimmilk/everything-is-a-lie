@@ -34,7 +34,7 @@ of Euler characteristic `χ(N_k) = 2 - k`:
 namespace EverythingIsALie.YangMills2D.NonOrientable
 
 open scoped Matrix Real ENNReal BigOperators
-open MeasureTheory EverythingIsALie.Lie EverythingIsALie.Lie.CompactLieGeneralHaar
+open MeasureTheory EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.YangMills2D.CompactGroup
 noncomputable section
 

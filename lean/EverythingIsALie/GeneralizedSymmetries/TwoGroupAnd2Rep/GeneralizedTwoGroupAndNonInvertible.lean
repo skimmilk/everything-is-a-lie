@@ -32,6 +32,7 @@ Extends `HigherFormOneFormSymmetries.lean` to four higher/non-invertible symmetr
 -/
 
 namespace EverythingIsALie.GeneralizedSymmetries
+open EverythingIsALie.CompactLie
 open EverythingIsALie.Lie
 
 /-! ### Shared `ℤ_N` Phase Helper -/

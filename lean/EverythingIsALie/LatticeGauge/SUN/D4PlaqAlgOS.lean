@@ -39,6 +39,7 @@ Wilson loops are outside this polynomial algebra unless expressed as plaquette f
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4OSBulk
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators InnerProductSpace
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.Z2D4
 open EverythingIsALie.LatticeGauge.SUND4Coupled EverythingIsALie.LatticeGauge.SUND4Bulk Filter Topology MeasureTheory

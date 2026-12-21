@@ -18,7 +18,7 @@ namespace EverythingIsALie.YangMills2D.LieGroupHeatEquation
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology LieAlgebra LieModule RootPairing
-open EverythingIsALie.Lie EverythingIsALie.Lie.CompactLieGeneralHaar
+open EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.Lie.HighestWeight EverythingIsALie.Lie.SUNRepBridge
 open EverythingIsALie.Lie.ComplexWeylCharacterTheorem
 open EverythingIsALie.Lie.UniversalSUNCubicAnomalyBridge

@@ -16,6 +16,7 @@ fixed spaces. Its Abel limit is the average of the nonidentity equivariant terms
 -/
 
 namespace EverythingIsALie.Topology
+open EverythingIsALie.CompactLie
 open EverythingIsALie.Lie
 open Filter
 open scoped Topology

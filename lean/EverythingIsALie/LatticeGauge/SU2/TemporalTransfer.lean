@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.CompactSU2HaarWeylIntegration
+import EverythingIsALie.CompactLie.Classical.SU2HaarWeylIntegration
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Group.Integral
@@ -22,6 +22,7 @@ square Wilson loops.
 -/
 
 namespace EverythingIsALie.LatticeGauge.SU2Temporal
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal
 open EverythingIsALie.Lie MeasureTheory
 noncomputable section

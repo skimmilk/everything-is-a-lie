@@ -21,6 +21,7 @@ temporal-gauge Grassmann automorphism `slabGaugeAutom`, and proves:
 -/
 
 namespace EverythingIsALie.LatticeGauge.WilsonFermions4D
+open EverythingIsALie.CompactLie
 
 open EverythingIsALie.LatticeGauge EverythingIsALie.LatticeGauge.SU2D4 EverythingIsALie.LatticeGauge.SUND4
 open EverythingIsALie.LatticeGauge.Grassmann EverythingIsALie.Lie MeasureTheory

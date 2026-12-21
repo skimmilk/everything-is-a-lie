@@ -23,6 +23,7 @@ For every `N ≥ 2` and every irreducible representation `lam : SUNDomPart N`:
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal
 open MeasureTheory Filter Topology

@@ -23,6 +23,7 @@ conditions, in the explicit strong-coupling window `InBulkWindow β` (`0 < β` a
 -/
 
 namespace EverythingIsALie.LatticeGauge.SU2D4Bulk
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion

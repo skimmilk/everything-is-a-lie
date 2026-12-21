@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.Lie.SOOddComplexKilling
-import EverythingIsALie.Lie.CompactClassicalGeneralWeyl
+import EverythingIsALie.CompactLie.General.ClassicalGeneralWeyl
 import EverythingIsALie.Lie.ComplexWeylCharacterTheorem
 
 /-!
@@ -18,6 +18,7 @@ Establishes uniformly for every `k ≥ 1`:
 -/
 
 namespace EverythingIsALie.Lie
+open EverythingIsALie.CompactLie
 
 open scoped Matrix BigOperators
 open LieAlgebra LieModule Module RootPairing

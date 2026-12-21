@@ -26,6 +26,7 @@ instanton Poisson summation formula:
 -/
 
 namespace EverythingIsALie.YangMills2D.SU2
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.Topology.VanDerBlij EverythingIsALie.LatticeGauge.SU2Temporal
 open EverythingIsALie.LatticeGauge.LatticeSU2CharacterExpansion MeasureTheory Filter Topology

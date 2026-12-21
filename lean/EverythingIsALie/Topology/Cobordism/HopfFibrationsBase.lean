@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Quaternion
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import EverythingIsALie.Lie.CompactF4OctonionTriality
+import EverythingIsALie.CompactLie.F4.OctonionTriality
 
 /-!
 # Explicit Analytic Hopf Fibrations on Unit Spheres (`S³ → S²`, `S⁷ → S⁴`, `S¹⁵ → S⁸`)
@@ -25,7 +25,7 @@ Constructs the three division-algebra Hopf maps over `ℂ`, `ℍ`, and `𝕆` fr
 namespace EverythingIsALie.Topology.HopfFibrationsAndFramedBordism
 
 open scoped BigOperators
-open EverythingIsALie.Lie.CompactF4Group
+open EverythingIsALie.CompactLie.F4Group
 
 noncomputable section
 

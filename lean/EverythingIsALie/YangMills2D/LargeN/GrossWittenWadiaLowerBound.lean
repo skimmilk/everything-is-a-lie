@@ -19,6 +19,7 @@ quantile configuration `q_i = a_i` (`i : Fin N`) has the property that EVERY per
 -/
 
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
+open EverythingIsALie.CompactLie
 
 open MeasureTheory Set Filter Topology Real
 open EverythingIsALie.Lie

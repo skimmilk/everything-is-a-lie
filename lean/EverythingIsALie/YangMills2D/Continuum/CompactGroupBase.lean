@@ -2,7 +2,7 @@
 Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import EverythingIsALie.Lie.CompactLieGeneralHaarSchur
+import EverythingIsALie.CompactLie.General.LieGeneralHaarSchur
 
 /-!
 # General Compact-Group Schur Conjugacy-Averaging, Character Convolution, and Handle-Gluing
@@ -28,7 +28,7 @@ representation `ρ : G →* Module.End ℂ W`:
 namespace EverythingIsALie.YangMills2D.CompactGroup
 
 open scoped Matrix Real ENNReal BigOperators
-open MeasureTheory EverythingIsALie.Lie EverythingIsALie.Lie.CompactLieGeneralHaar
+open MeasureTheory EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 noncomputable section
 
 private lemma continuous_integral_compact_complex {X Y : Type*}

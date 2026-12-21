@@ -36,6 +36,7 @@ completion, and unitary isomorphism to `YM2DHilbert`):
 -/
 
 namespace EverythingIsALie.YangMills2D.ContinuumOS
+open EverythingIsALie.CompactLie
 
 open scoped Matrix Real ENNReal BigOperators InnerProductSpace
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SU2Temporal

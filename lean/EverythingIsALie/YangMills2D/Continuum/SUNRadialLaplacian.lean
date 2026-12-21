@@ -24,6 +24,7 @@ Establishes the differential-operator and character-eigenfunction layer on the m
 -/
 
 namespace EverythingIsALie.YangMills2D.SUN
+open EverythingIsALie.CompactLie
 
 open scoped Matrix Real BigOperators
 open EverythingIsALie.Lie
@@ -91,8 +92,8 @@ def suNShiftWeight (N : ℕ) (lam : Fin N → ℕ) (j : Fin N) : ℝ :=
   (lam j : ℝ) + (suNRho N j : ℝ) - suNPartAvg N lam
 
 lemma suNFullWeylAlt_eq_lie_suNWeylAlt (N : ℕ) (μ : Fin N → ℕ) (θ : Fin (N - 1) → ℝ) :
-    suNFullWeylAlt N μ (suNAngle N θ) = EverythingIsALie.Lie.suNWeylAlt N μ θ := by
-  unfold suNFullWeylAlt suNAltExp EverythingIsALie.Lie.suNWeylAlt
+    suNFullWeylAlt N μ (suNAngle N θ) = EverythingIsALie.CompactLie.suNWeylAlt N μ θ := by
+  unfold suNFullWeylAlt suNAltExp EverythingIsALie.CompactLie.suNWeylAlt
   refine Fintype.sum_equiv (Equiv.inv (Equiv.Perm (Fin N))) _ _ fun σ => ?_
   have hsgn : Equiv.Perm.sign σ⁻¹ = Equiv.Perm.sign σ := by
     rw [map_inv]; rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
@@ -129,13 +130,13 @@ theorem suNFullWeylDenom_mul_char_proj {N : ℕ} (hN : 2 ≤ N) (lam : SUNDomPar
   have hchar := suNGroupIrrep_torus_weyl_character hN lam.val (lam.dom hN) (suNTorusProjAngles N φ)
   have hfun : suNAngle N (suNTorusProjAngles N φ) = fun k => φ k - suNAngleAvg N φ :=
     funext (suNAngle_suNTorusProjAngles (by omega) φ)
-  have hden : EverythingIsALie.Lie.suNWeylDenom N (suNTorusProjAngles N φ) =
+  have hden : EverythingIsALie.CompactLie.suNWeylDenom N (suNTorusProjAngles N φ) =
       Complex.exp (-Complex.I * ((suNAngleAvg N φ * ∑ j : Fin N, (suNRho N j : ℝ) : ℝ) : ℂ)) *
         suNFullWeylDenom N φ := by
-    unfold EverythingIsALie.Lie.suNWeylDenom
+    unfold EverythingIsALie.CompactLie.suNWeylDenom
     rw [← suNFullWeylAlt_eq_lie_suNWeylAlt, hfun]
     exact suNAltExp_sub_const N (fun j => (suNRho N j : ℝ)) φ (suNAngleAvg N φ)
-  have hnum : EverythingIsALie.Lie.suNWeylAlt N (fun i => lam.val i + (N - 1 - i.1)) (suNTorusProjAngles N φ) =
+  have hnum : EverythingIsALie.CompactLie.suNWeylAlt N (fun i => lam.val i + (N - 1 - i.1)) (suNTorusProjAngles N φ) =
       Complex.exp (-Complex.I * ((suNAngleAvg N φ * ∑ j : Fin N, (suNRho N j : ℝ) : ℝ) : ℂ)) *
         suNAltExp N (suNShiftWeight N lam.val) φ := by
     rw [← suNFullWeylAlt_eq_lie_suNWeylAlt, hfun]; unfold suNFullWeylAlt suNAltExp
@@ -164,9 +165,9 @@ theorem suNFullWeylDenom_mul_char_proj {N : ℕ} (hN : 2 ≤ N) (lam : SUNDomPar
       rw [← Complex.ofReal_sum, ← Complex.ofReal_sum, ← Complex.ofReal_neg, ← Complex.ofReal_add]
       exact congrArg ((↑) : ℝ → ℂ) hsumR
     rw [hsumC]; ring
-  have hchar' : EverythingIsALie.Lie.suNWeylDenom N (suNTorusProjAngles N φ) *
+  have hchar' : EverythingIsALie.CompactLie.suNWeylDenom N (suNTorusProjAngles N φ) *
       (suNYM2DSystem N hN).char lam (suNTorusProj N φ) =
-      EverythingIsALie.Lie.suNWeylAlt N (fun i => lam.val i + (N - 1 - i.1)) (suNTorusProjAngles N φ) :=
+      EverythingIsALie.CompactLie.suNWeylAlt N (fun i => lam.val i + (N - 1 - i.1)) (suNTorusProjAngles N φ) :=
     hchar
   rw [hden, hnum, mul_assoc] at hchar'
   exact mul_left_cancel₀ (Complex.exp_ne_zero _) hchar'

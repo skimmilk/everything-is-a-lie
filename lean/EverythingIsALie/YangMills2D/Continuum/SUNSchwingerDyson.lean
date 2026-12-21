@@ -20,6 +20,7 @@ Constructs explicit smooth one-parameter subgroups `suNExpGen N a s : CompactSU 
 -/
 
 namespace EverythingIsALie.YangMills2D.GrossWittenWadia
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal

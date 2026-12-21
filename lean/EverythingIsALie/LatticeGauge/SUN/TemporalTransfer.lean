@@ -3,7 +3,7 @@ Copyright (c) 2026 William DeGraaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import EverythingIsALie.LatticeGauge.SUN.TemporalKernel
-import EverythingIsALie.Lie.CompactSUNHaarWeylIntegration
+import EverythingIsALie.CompactLie.Classical.SUNHaarWeylIntegration
 
 /-!
 # All-`N` `SU(N)` Temporal-Plaquette Gauge Invariance, Character Diagonalization, and Benchmarks
@@ -26,6 +26,7 @@ Builds on `LatticeSUNTemporalKernel` to prove for every `N ≥ 2` and `β ≥ 0`
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUNTemporal
+open EverythingIsALie.CompactLie
 
 open scoped BigOperators Matrix Real ENNReal
 open EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.Lie MeasureTheory

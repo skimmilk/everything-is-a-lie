@@ -23,6 +23,7 @@ for both `U(N)` and `SU(N)` 2D continuum Yang–Mills theory:
 -/
 
 namespace EverythingIsALie.YangMills2D.BianeAllK
+open EverythingIsALie.CompactLie
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology

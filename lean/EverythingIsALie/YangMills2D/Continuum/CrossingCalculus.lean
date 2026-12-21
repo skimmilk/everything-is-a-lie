@@ -17,7 +17,7 @@ namespace EverythingIsALie.YangMills2D.GeneralMakeenkoMigdal
 
 open scoped Matrix Real ENNReal BigOperators
 open MeasureTheory Filter Topology
-open EverythingIsALie.Lie EverythingIsALie.Lie.CompactLieGeneralHaar
+open EverythingIsALie.Lie EverythingIsALie.CompactLie.LieGeneralHaar
 open EverythingIsALie.YangMills2D.FierzIdentities
 open EverythingIsALie.YangMills2D.CompactGroup EverythingIsALie.YangMills2D.SUN
 open EverythingIsALie.YangMills2D.AbelianContinuum

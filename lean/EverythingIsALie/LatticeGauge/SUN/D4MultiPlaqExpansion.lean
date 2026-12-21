@@ -21,6 +21,7 @@ arbitrary finite open-boundary boxes `L : Fin 4 → ℕ`:
 -/
 
 namespace EverythingIsALie.LatticeGauge.SUND4Gap
+open EverythingIsALie.CompactLie
 open scoped Matrix Real ENNReal BigOperators
 open EverythingIsALie.Lie EverythingIsALie.LatticeGauge.SUND4 EverythingIsALie.LatticeGauge.SUNTemporal
 open EverythingIsALie.LatticeGauge.SUND4Coupled EverythingIsALie.LatticeGauge.PolymerCluster
