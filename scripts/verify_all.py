@@ -11,10 +11,10 @@ Checks:
 3. Paper LaTeX Lean-citation verification (`scripts/check_paper_citations.py`).
 4. Internal Markdown relative link integrity across all non-skipped `.md` files.
 5. Human-facing writing style & terminology enforcement (`scripts/lint_writing.py`).
-6. Lean 4 build (`nice -n 19 lake --no-ansi build EverythingIsALie`), standalone checks on
-   all non-skipped `statements/*.lean`, no-orphan verification under `lean/`, and a full
-   kernel axiom audit (`Lean.collectAxioms`) across every declaration in every non-skipped
-   `EverythingIsALie` module (unless `--skip-lean`).
+6. Lean 4 build (`nice -n 19 lake --no-ansi build SymmetryPhysics GeometricBordism EverythingIsALie`),
+   standalone checks on all non-skipped `statements/*.lean`, no-orphan verification under `lean/`,
+   and a full kernel axiom audit (`Lean.collectAxioms`) across every declaration in every
+   non-skipped module (unless `--skip-lean`).
 """
 
 from __future__ import annotations
@@ -105,7 +105,11 @@ def expected_library_modules(project_only: bool = False) -> set[str]:
 
 
 def run_axiom_audit(project_only: bool = False) -> bool:
-    scope_label = "EverythingIsALie" if project_only else "SymmetryPhysics + EverythingIsALie"
+    scope_label = (
+        "EverythingIsALie"
+        if project_only
+        else "SymmetryPhysics + GeometricBordism + EverythingIsALie"
+    )
     print(f"==> Running Lean 4 kernel axiom audit (all {scope_label} declarations)")
     expected_mods = expected_library_modules(project_only=project_only)
     skip_expr = "NameSet.empty"
@@ -115,7 +119,7 @@ def run_axiom_audit(project_only: bool = False) -> bool:
     imports_block = (
         "import EverythingIsALie"
         if project_only
-        else "import SymmetryPhysics\nimport EverythingIsALie"
+        else "import SymmetryPhysics\nimport SymmetryPhysics.Topology.GeometricBordism\nimport EverythingIsALie"
     )
     root_cond = (
         "modName.getRoot == `EverythingIsALie"
@@ -227,8 +231,18 @@ def main() -> int:
             )
         else:
             ok &= run_step(
-                "Lean 4 build (`SymmetryPhysics` + `EverythingIsALie`)",
-                ["nice", "-n", "19", "lake", "--no-ansi", "build", "SymmetryPhysics", "EverythingIsALie"],
+                "Lean 4 build (`SymmetryPhysics` + `GeometricBordism` + `EverythingIsALie`)",
+                [
+                    "nice",
+                    "-n",
+                    "19",
+                    "lake",
+                    "--no-ansi",
+                    "build",
+                    "SymmetryPhysics",
+                    "GeometricBordism",
+                    "EverythingIsALie",
+                ],
             )
         for stmt in discover_files(".lean", SKIP_LEAN_FILES, base=ROOT / "statements"):
             rel = stmt.relative_to(ROOT).as_posix()

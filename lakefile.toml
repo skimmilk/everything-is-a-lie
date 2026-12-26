@@ -11,5 +11,10 @@ name = "SymmetryPhysics"
 srcDir = "lean"
 
 [[lean_lib]]
+name = "GeometricBordism"
+srcDir = "lean"
+roots = ["SymmetryPhysics.Topology.GeometricBordism"]
+
+[[lean_lib]]
 name = "EverythingIsALie"
 srcDir = "lean"
