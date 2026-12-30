@@ -27,11 +27,25 @@ noncomputable section
 
 /-! ### Section 1: Countable Hilbert Basis & Strong-Operator Measurability -/
 
+lemma poincareCover_eq_trans_mul_rot (g : PoincareCover) :
+    g = poincareTrans g.trans * poincareRot g.rot :=
+  PoincareCover.ext (by change g.rot = 1 * g.rot; rw [one_mul])
+    (by change g.trans = g.trans + sl2Act 1 0; rw [sl2Act_zero, add_zero])
+
+lemma linearIsometryEquiv_adjoint {H₁ H₂ : Type*}
+    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂] (W : H₁ ≃ₗᵢ[ℂ] H₂) :
+    ContinuousLinearMap.adjoint W.toLinearIsometry.toContinuousLinearMap =
+      W.symm.toLinearIsometry.toContinuousLinearMap :=
+  ((ContinuousLinearMap.eq_adjoint_iff W.symm.toLinearIsometry.toContinuousLinearMap
+    W.toLinearIsometry.toContinuousLinearMap).mpr fun x y => by
+      simpa using (W.inner_map_map (W.symm x) y).symm).symm
+
 section SOTMeasurable
 variable {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] [SeparableSpace K]
 
 omit [CompleteSpace K] in
-private lemma countable_of_orthonormal {ι : Type*} {v : ι → K} (hv : Orthonormal ℂ v) : Countable ι := by
+lemma countable_of_orthonormal {ι : Type*} {v : ι → K} (hv : Orthonormal ℂ v) : Countable ι := by
   have : Nonempty K := ⟨0⟩
   obtain ⟨d, hd⟩ := TopologicalSpace.exists_dense_seq K
   have hex (i : ι) : ∃ n : ℕ, d n ∈ Metric.ball (v i) (1 / 2) :=
@@ -47,7 +61,7 @@ private lemma countable_of_orthonormal {ι : Type*} {v : ι → K} (hv : Orthono
   have hnorm_sq : ‖v i - v j‖ ^ 2 = 2 := by rw [norm_sub_sq (𝕜 := ℂ), hv.1 i, hv.1 j, hv.2 hne]; norm_num
   rw [dist_eq_norm] at hdist; nlinarith [norm_nonneg (v i - v j)]
 
-private lemma hasSum_encodable_tendsto {ι : Type*} [Encodable ι] {E : Type*} [NormedAddCommGroup E]
+lemma hasSum_encodable_tendsto {ι : Type*} [Encodable ι] {E : Type*} [NormedAddCommGroup E]
     {g : ι → E} {a : E} (hg : HasSum g a) :
     Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, Option.elim (Encodable.decode₂ ι n) 0 g) atTop (nhds a) := by
   classical
@@ -193,7 +207,7 @@ theorem continuous_lp_joint_measurable_hilb
     simpa [Function.comp_def, Real.sqrt_sq (norm_nonneg _)] using (Real.continuous_sqrt.tendsto 0).comp hsum_real.tendsto_atTop_zero
   exact (tendsto_iff_norm_sub_tendsto_zero.mpr hnorm0).limUnder_eq
 
-private lemma parseval_tsum_enorm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+lemma parseval_tsum_enorm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {w : Type*} (bH : HilbertBasis w ℂ H) (x : H) {c : w → ℂ} (hc : ∀ i, ⟪bH i, x⟫_ℂ = c i) :
     ∑' i : w, ‖c i‖ₑ ^ 2 = ENNReal.ofReal (‖x‖ ^ 2) := by
   have hre := Complex.reCLM.hasSum (bH.hasSum_inner_mul_inner x x)
@@ -205,7 +219,7 @@ private lemma parseval_tsum_enorm {H : Type*} [NormedAddCommGroup H] [InnerProdu
   exact tsum_congr fun i => by rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
 omit [SeparableSpace K] in
-private lemma orthonormal_complete_of_parseval {w : Type*} (b : HilbertBasis w ℂ K) {v : w → K}
+lemma orthonormal_complete_of_parseval {w : Type*} (b : HilbertBasis w ℂ K) {v : w → K}
     (hv : Orthonormal ℂ v) (hp : ∀ j : w, ∑' i : w, ‖⟪v i, b j⟫_ℂ‖ₑ ^ 2 = 1) :
     ⊤ ≤ (Submodule.span ℂ (Set.range v)).topologicalClosure := by
   let S : Submodule ℂ K := (Submodule.span ℂ (Set.range v)).topologicalClosure

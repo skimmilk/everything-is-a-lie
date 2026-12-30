@@ -27,8 +27,10 @@ import SymmetryPhysics.Spacetime.Wigner.MackeyIwasawaMeasure
 
 **Scope boundary:** This module proves the unconditional cyclic (multiplicity-1) massive Mackey
 converse by discharging measurable cocycle reduction on `SL(2, ℂ) = H_m⁺ · SU(2)`. General
-higher-multiplicity direct-integral decomposition, massless cocycle reduction, and SNAG existence
-of the covariant momentum PVM `P` remain open.
+higher-multiplicity direct-integral decomposition is proved downstream in
+`MackeyMultiplicity.lean` / `MackeyDirectIntegral.lean`, massless cocycle reduction in
+`MackeyMasslessCocycleReduction.lean`, and SNAG existence of the covariant momentum PVM `P` in
+`SNAGExistence.lean`.
 -/
 
 namespace SymmetryPhysics.Spacetime.Wigner

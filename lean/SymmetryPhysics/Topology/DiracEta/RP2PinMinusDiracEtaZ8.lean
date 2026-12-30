@@ -11,6 +11,7 @@ import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Data.Matrix.Basic
+import SymmetryPhysics.Topology.DiracEta.DiracEtaHelpers
 import SymmetryPhysics.Topology.DiracEta.RP4PinPlusDiracEtaZ16
 
 /-!
@@ -28,13 +29,14 @@ import SymmetryPhysics.Topology.DiracEta.RP4PinPlusDiracEtaZ16
 4. Defines `etaPinMinusRP2 : ℝ` directly from the proved Abel limit (`= 1/4`), proves exact `ℤ₈` Dai–Freed phase
    periodicity `exp(2πi N (η_{Pin⁻} / 2)) = 1 ↔ 8 ∣ N`, and links `ℝℙ²` to `ℝℙ⁴` via the Smith-cascade
    relation `η_{Pin⁻}(ℝℙ²) = 2 η_{Pin⁺}(ℝℙ⁴)`. That this phase is a bordism invariant on `Ω₂^{Pin⁻}`
-   (Kitaev 2009; Fidkowski–Kitaev 2010; Witten 2016, RMP 88, 035001 §III.B) is taken from the literature,
-   and bordism completeness remains open.
+   (Kitaev 2009; Fidkowski–Kitaev 2010; Witten 2016, RMP 88, 035001 §III.B) is taken from the literature;
+   APS bordism invariance of `η` remains open.
 -/
 
 noncomputable section
 namespace SymmetryPhysics.Topology.RP2PinMinusDiracEta
 open Complex Real Filter _root_.Topology Matrix MvPolynomial BigOperators
+open SymmetryPhysics.Topology.DiracEtaHelpers
 
 /-! ## Part 1: Explicit 3D Euclidean `Cl(3)` Pauli Matrices & Quaternionic Kramers Structure -/
 
@@ -135,11 +137,8 @@ theorem kramersVec2_orthogonal (ψ : Fin 2 → ℂ) : (∑ a : Fin 2, star (ψ a
 /-! ## Part 2: Algebraic 3D Euclidean Dirac Operator, Surjectivity, `S²` Harmonic Spinors & Kramers Invariance -/
 
 abbrev HomPoly3 (k : ℕ) := MvPolynomial.homogeneousSubmodule (Fin 3) ℂ k
-private def degN (n k : ℕ) : Finset (Fin (n + 1) → ℕ) := (Fintype.piFinset fun _ : Fin (n + 1) => Finset.range (k + 1)).filter fun d => ∑ i, d i = k
 def deg3 (k : ℕ) : Finset (Fin 3 → ℕ) := degN 2 k
 private abbrev toM3 (d : Fin 3 → ℕ) : Fin 3 →₀ ℕ := Finsupp.equivFunOnFinite.symm d
-private lemma mem_degN_iff {n k : ℕ} {d : Fin (n + 1) → ℕ} : d ∈ degN n k ↔ ∑ i, d i = k := by
-  simp only [degN, Finset.mem_filter, Fintype.mem_piFinset, Finset.mem_range, and_iff_right_iff_imp]; intro h i; have := Finset.single_le_sum (f := d) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i); omega
 private lemma mem_deg3_iff {k : ℕ} {d : Fin 3 → ℕ} : d ∈ deg3 k ↔ d 0 + d 1 + d 2 = k := by rw [deg3, mem_degN_iff, Fin.sum_univ_three]
 private lemma deg_eq_sum3 (d : Fin 3 →₀ ℕ) : d.degree = d 0 + d 1 + d 2 := by
   rw [Finsupp.degree_apply, ← Fin.sum_univ_three]; exact Finset.sum_subset (Finset.subset_univ _) fun i _ hi => Finsupp.notMem_support_iff.mp hi
@@ -165,21 +164,6 @@ def homPoly3Equiv (k : ℕ) : HomPoly3 k ≃ₗ[ℂ] ({ d // d ∈ deg3 k } → 
 def homPoly3Basis (k : ℕ) : Module.Basis { d // d ∈ deg3 k } ℂ (HomPoly3 k) := (Pi.basisFun ℂ { d // d ∈ deg3 k }).map (homPoly3Equiv k).symm
 private lemma homPoly3Basis_apply {k : ℕ} (d : { d // d ∈ deg3 k }) : homPoly3Basis k d = homMonom3 d := by simp [homPoly3Basis, homPoly3Equiv, Pi.single_apply]
 instance (k : ℕ) : Module.Finite ℂ (HomPoly3 k) := Module.Finite.of_basis (homPoly3Basis k)
-private lemma sum_choose_hockey (n k : ℕ) : ∑ j ∈ Finset.range (k + 1), Nat.choose (j + n) n = Nat.choose (k + n + 1) (n + 1) := by
-  induction k with | zero => simp | succ k ih => rw [Finset.sum_range_succ, ih, show k + 1 + n + 1 = (k + n + 1) + 1 by omega, Nat.choose_succ_succ (k + n + 1) n, show k + 1 + n = k + n + 1 by omega, add_comm]
-private lemma card_degN (n k : ℕ) : (degN n k).card = Nat.choose (k + n) n := by
-  induction n generalizing k with
-  | zero => rw [show degN 0 k = {fun _ : Fin 1 => k} by ext d; simp only [mem_degN_iff, Finset.mem_singleton]; exact ⟨fun h => funext fun i => by fin_cases i; simpa using h, fun h => by subst h; simp⟩, Finset.card_singleton, Nat.choose_zero_right]
-  | succ n ih =>
-    let snocN : ℕ → (Fin (n + 1) → ℕ) → (Fin (n + 2) → ℕ) := fun m f => Fin.snoc (α := fun _ => ℕ) f m
-    have hpart : degN (n + 1) k = (Finset.range (k + 1)).biUnion fun m => (degN n (k - m)).image (snocN m) := by
-      ext d; simp only [mem_degN_iff, Finset.mem_biUnion, Finset.mem_range, Finset.mem_image]
-      refine ⟨fun hd => ⟨d (Fin.last (n + 1)), by have := Finset.single_le_sum (f := d) (fun _ _ => Nat.zero_le _) (Finset.mem_univ (Fin.last (n + 1))); omega, Fin.init d, by rw [Fin.sum_univ_castSucc] at hd; change ∑ i : Fin (n + 1), d i.castSucc = k - d (Fin.last (n + 1)); omega, Fin.snoc_init_self d⟩,
-        fun ⟨m, hm, f, hf, hEq⟩ => by subst hEq; rw [Fin.sum_univ_castSucc]; simp only [snocN, Fin.snoc_castSucc, Fin.snoc_last]; omega⟩
-    have hdisj : Set.PairwiseDisjoint (↑(Finset.range (k + 1)) : Set ℕ) fun m => (degN n (k - m)).image (snocN m) := fun m₁ _ m₂ _ hne => by
-      change Disjoint _ _; rw [Finset.disjoint_left]; intro d h1 h2; rcases Finset.mem_image.mp h1 with ⟨_, _, rfl⟩; rcases Finset.mem_image.mp h2 with ⟨_, _, hEq⟩; have := congrFun hEq (Fin.last (n + 1)); simp [snocN] at this; exact hne this.symm
-    rw [hpart, Finset.card_biUnion hdisj, Finset.sum_congr rfl fun m _ => Finset.card_image_of_injective _ fun f g h => funext fun i => by simpa [snocN] using congrFun h (Fin.castSucc i), Finset.sum_congr rfl fun m _ => ih (k - m),
-      show ∑ m ∈ Finset.range (k + 1), Nat.choose (k - m + n) n = ∑ m ∈ Finset.range (k + 1), Nat.choose (k + 1 - 1 - m + n) n from rfl, Finset.sum_range_reflect (fun j => Nat.choose (j + n) n) (k + 1), sum_choose_hockey]; rfl
 theorem finrank_homPoly3 (k : ℕ) : Module.finrank ℂ (HomPoly3 k) = Nat.choose (k + 2) 2 := by rw [Module.finrank_eq_card_basis (homPoly3Basis k), Fintype.card_coe]; exact card_degN 2 k
 
 private lemma pderiv_mem_homPoly3 {k : ℕ} (μ : Fin 3) {p : MvPolynomial (Fin 3) ℂ} (hp : p ∈ HomPoly3 (k + 1)) : MvPolynomial.pderiv μ p ∈ HomPoly3 k := by
@@ -445,13 +429,12 @@ theorem even_finrank_rp2_surviving (s : Bool) (k : ℕ) : Even (Module.finrank �
   exact ⟨-kramersPoly3 k ψ, Submodule.neg_mem _ (kramersPoly3_mem_ker_dirac3D k hψ), by rw [map_neg, gammaRadial3_anticomm_kramersPoly3, neg_neg]⟩
 
 /-- Exact signed complex and Kramers-halved (`Pin⁻`) spectral asymmetries and Abel `η`-invariants on `ℝℙ²`. -/
-def rp2ComplexAsym (s : Bool) (k : ℕ) : ℂ := (Module.finrank ℂ (posSurviving s k) : ℂ) - (Module.finrank ℂ (negSurviving s k) : ℂ)
-def rp2PinMinusAsym (s : Bool) (k : ℕ) : ℂ := ((Module.finrank ℂ (posSurviving s k) / 2 : ℕ) : ℂ) - ((Module.finrank ℂ (negSurviving s k) / 2 : ℕ) : ℂ)
-theorem rp2PinMinusAsym_eq_half (s : Bool) (k : ℕ) : rp2PinMinusAsym s k = rp2ComplexAsym s k / 2 := by
-  obtain ⟨⟨m₁, hm₁⟩, ⟨m₂, hm₂⟩⟩ := even_finrank_rp2_surviving s k
-  rw [rp2PinMinusAsym, rp2ComplexAsym, hm₁, hm₂, show (m₁ + m₁) / 2 = m₁ by omega, show (m₂ + m₂) / 2 = m₂ by omega]; push_cast; ring
+def rp2ComplexAsym (s : Bool) (k : ℕ) : ℂ := finrankAsym (Module.finrank ℂ (posSurviving s k)) (Module.finrank ℂ (negSurviving s k))
+def rp2PinMinusAsym (s : Bool) (k : ℕ) : ℂ := halfFinrankAsym (Module.finrank ℂ (posSurviving s k)) (Module.finrank ℂ (negSurviving s k))
+theorem rp2PinMinusAsym_eq_half (s : Bool) (k : ℕ) : rp2PinMinusAsym s k = rp2ComplexAsym s k / 2 :=
+  halfFinrankAsym_eq_half (even_finrank_rp2_surviving s k).1 (even_finrank_rp2_surviving s k).2
 theorem rp2ComplexAsym_eq (s : Bool) (k : ℕ) : rp2ComplexAsym s k = (if s then (1 : ℂ) else -1) * ((-1 : ℂ) ^ k) * (2 * ((k + 1 : ℕ) : ℂ)) := by
-  rw [rp2ComplexAsym, finrank_posSurviving, finrank_negSurviving]; rcases Nat.even_or_odd k with he | ho
+  rw [rp2ComplexAsym, finrankAsym, finrank_posSurviving, finrank_negSurviving]; rcases Nat.even_or_odd k with he | ho
   · have ho1 : ¬ Even (k + 1) := Nat.not_even_iff_odd.mpr (he.add_odd odd_one); cases s <;> simp [he, ho1, he.neg_one_pow]
   · have hnot : ¬ Even k := Nat.not_even_iff_odd.mpr ho; have he1 : Even (k + 1) := ho.add_odd odd_one; cases s <;> simp [hnot, he1, ho.neg_one_pow]
 theorem rp2PinMinusAsym_eq (s : Bool) (k : ℕ) : rp2PinMinusAsym s k = (if s then (1 : ℂ) else -1) * ((-1 : ℂ) ^ k) * ((k + 1 : ℕ) : ℂ) := by rw [rp2PinMinusAsym_eq_half, rp2ComplexAsym_eq]; ring
@@ -467,24 +450,14 @@ theorem hasSum_rp2PinMinusAsym_eig (s : Bool) {t : ℝ} (ht : |t| < 1) : HasSum 
   have hs := (hasSum_rp2PinMinusAsym s ht).mul_right (t : ℂ)
   rwa [show (fun k : ℕ => rp2PinMinusAsym s k * (t : ℂ) ^ k * (t : ℂ)) = fun k : ℕ => rp2PinMinusAsym s k * (t : ℂ) ^ (k + 1) from funext fun k => by rw [pow_succ, mul_assoc],
        show (if s then (1 : ℂ) else -1) / (1 + (t : ℂ)) ^ 2 * (t : ℂ) = (if s then (1 : ℂ) else -1) * (t : ℂ) / (1 + (t : ℂ)) ^ 2 by ring] at hs
-private lemma tendsto_rp2_abel (f : ℕ → ℂ) (c : ℂ) (hsum : ∀ {t : ℝ}, |t| < 1 → HasSum (fun k : ℕ => f k * (t : ℂ) ^ k) (c / (1 + (t : ℂ)) ^ 2)) :
-    Tendsto (fun t : ℝ => ∑' k : ℕ, f k * (t : ℂ) ^ k) (nhdsWithin 1 (Set.Iio 1)) (nhds (c / 4)) ∧
-    Tendsto (fun t : ℝ => ∑' k : ℕ, f k * (t : ℂ) ^ (k + 1)) (nhdsWithin 1 (Set.Iio 1)) (nhds (c / 4)) := by
-  have hioo : Set.Ioo (0 : ℝ) 1 ∈ nhdsWithin (1 : ℝ) (Set.Iio 1) := by rw [show Set.Ioo (0 : ℝ) 1 = Set.Iio 1 ∩ Set.Ioi 0 by ext x; simp [and_comm]]; exact inter_mem_nhdsWithin (Set.Iio 1) (Ioi_mem_nhds zero_lt_one)
-  have hbase : Tendsto (fun t : ℝ => c / (1 + (t : ℂ)) ^ 2) (nhdsWithin 1 (Set.Iio 1)) (nhds (c / 4)) := by
-    have hcont : ContinuousAt (fun t : ℝ => c / (1 + (t : ℂ)) ^ 2) 1 := continuousAt_const.div ((continuousAt_const.add Complex.continuous_ofReal.continuousAt).pow 2) (by norm_num)
-    simpa [show (1 + (1 : ℂ)) ^ 2 = 4 by norm_num] using hcont.continuousWithinAt.tendsto
-  refine ⟨hbase.congr' (by filter_upwards [hioo] with t ⟨ht0, ht1⟩; exact (hsum (abs_lt.mpr ⟨by linarith, ht1⟩)).tsum_eq.symm), ?_⟩
-  have hmul : Tendsto (fun t : ℝ => (c / (1 + (t : ℂ)) ^ 2) * (t : ℂ)) (nhdsWithin 1 (Set.Iio 1)) (nhds (c / 4)) := by simpa using hbase.mul (Complex.continuous_ofReal.continuousAt.continuousWithinAt.tendsto)
-  exact hmul.congr' (by filter_upwards [hioo] with t ⟨ht0, ht1⟩; have hs := (hsum (abs_lt.mpr ⟨by linarith, ht1⟩)).mul_right (t : ℂ); rw [show (fun k : ℕ => f k * (t : ℂ) ^ k * (t : ℂ)) = fun k : ℕ => f k * (t : ℂ) ^ (k + 1) from funext fun k => by rw [pow_succ, mul_assoc]] at hs; exact hs.tsum_eq.symm)
 theorem rp2_complex_eta_abel_limit (s : Bool) :
     Tendsto (fun t : ℝ => ∑' k : ℕ, rp2ComplexAsym s k * (t : ℂ) ^ k) (nhdsWithin 1 (Set.Iio 1)) (nhds (if s then (1 / 2 : ℂ) else -(1 / 2 : ℂ))) ∧
     Tendsto (fun t : ℝ => ∑' k : ℕ, rp2ComplexAsym s k * (t : ℂ) ^ (k + 1)) (nhdsWithin 1 (Set.Iio 1)) (nhds (if s then (1 / 2 : ℂ) else -(1 / 2 : ℂ))) := by
-  simpa [show (if s then (2 : ℂ) else -2) / 4 = (if s then (1 / 2 : ℂ) else -(1 / 2 : ℂ)) by cases s <;> norm_num] using tendsto_rp2_abel (rp2ComplexAsym s) (if s then (2 : ℂ) else -2) (fun ht => hasSum_rp2ComplexAsym s ht)
+  simpa [show (if s then (2 : ℂ) else -2) / (2 : ℂ) ^ 2 = (if s then (1 / 2 : ℂ) else -(1 / 2 : ℂ)) by cases s <;> norm_num] using tendsto_abel_one_add_pow (rp2ComplexAsym s) (if s then (2 : ℂ) else -2) 2 1 (fun ht => hasSum_rp2ComplexAsym s ht)
 theorem rp2_pinMinus_eta_abel_limit (s : Bool) :
     Tendsto (fun t : ℝ => ∑' k : ℕ, rp2PinMinusAsym s k * (t : ℂ) ^ k) (nhdsWithin 1 (Set.Iio 1)) (nhds (if s then (1 / 4 : ℂ) else -(1 / 4 : ℂ))) ∧
     Tendsto (fun t : ℝ => ∑' k : ℕ, rp2PinMinusAsym s k * (t : ℂ) ^ (k + 1)) (nhdsWithin 1 (Set.Iio 1)) (nhds (if s then (1 / 4 : ℂ) else -(1 / 4 : ℂ))) := by
-  simpa [show (if s then (1 : ℂ) else -1) / 4 = (if s then (1 / 4 : ℂ) else -(1 / 4 : ℂ)) by cases s <;> norm_num] using tendsto_rp2_abel (rp2PinMinusAsym s) (if s then (1 : ℂ) else -1) (fun ht => hasSum_rp2PinMinusAsym s ht)
+  simpa [show (if s then (1 : ℂ) else -1) / (2 : ℂ) ^ 2 = (if s then (1 / 4 : ℂ) else -(1 / 4 : ℂ)) by cases s <;> norm_num] using tendsto_abel_one_add_pow (rp2PinMinusAsym s) (if s then (1 : ℂ) else -1) 2 1 (fun ht => hasSum_rp2PinMinusAsym s ht)
 
 /-! ## Part 4: Dai–Freed / Fidkowski–Kitaev `ℤ₈` Phase Periodicity, Smith Cascade & Master Theorem -/
 

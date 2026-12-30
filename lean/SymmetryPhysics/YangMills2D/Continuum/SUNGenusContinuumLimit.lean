@@ -24,7 +24,10 @@ dimension formula of `YangMills2DSUNCasimirAndWeyl` to establish three main theo
    proves `Summable (fun lam => (suNWeylDimReal N lam.val) ^ (-(2 * (g : ℝ) - 2)))`,
    strict positivity `0 < wittenZetaSUN N g`, exact `N = 2, 3` agreements, and
    `suNMigdalWittenZ N g A → wittenZetaSUN N g` as `A → 0⁺`.
-3. **All-`N` (`N ≥ 2`), genus-`g` (`g ≥ 2`) Wilson-to-continuum partition function limit:**
+3. **All-`N` (`N ≥ 2`), genus-`g` (`g ≥ 2`) Wilson-action character-series continuum partition function limit:**
+   where `suNWilsonPartitionNorm` is defined as the normalized character series
+   `∑_λ d_λ^{2-2g} c_λ(N, β)^P` (proved equal to the `2g`-handle Haar integral of `P`-fold Wilson
+   plaquette convolutions for `P ≥ N²`, `β > 0` in `SUNWilsonHaarLimit.lean`),
    `Tendsto (fun P : ℕ => suNWilsonPartitionNorm N hN g P (N * P / A)) atTop (nhds (suNMigdalWittenZ N g A))`
    for every `A > 0` by dominated convergence against `wittenZetaSUN N g`.
 -/
@@ -402,9 +405,9 @@ theorem summable_suNWilsonPartitionNorm {N g : ℕ} (hN : 2 ≤ N) (hg : 2 ≤ g
   exact mul_le_of_le_one_right (one_div_nonneg.mpr (pow_nonneg hd_pos.le _))
     (pow_le_one₀ (abs_nonneg _) (abs_suNPlaqCharRatioReal_le_one hN lam β))
 
-/-- **Exact All-`N` (`N ≥ 2`), Genus-`g` (`g ≥ 2`) Wilson-to-Continuum Partition Function Limit:**
-for every `N ≥ 2`, every genus `g ≥ 2`, and every continuum area `A > 0`,
-`suNWilsonPartitionNorm N hN g P (N * P / A) → suNMigdalWittenZ N g A` as `P → ∞`. -/
+/-- **Exact All-`N` (`N ≥ 2`), Genus-`g` (`g ≥ 2`) Wilson-Action Character-Series Continuum Limit:**
+for every `N ≥ 2`, every genus `g ≥ 2`, and every continuum area `A > 0`, the normalized character
+series satisfies `suNWilsonPartitionNorm N hN g P (N * P / A) → suNMigdalWittenZ N g A` as `P → ∞`. -/
 theorem tendsto_suN_wilsonPartition_continuum {N g : ℕ} (hN : 2 ≤ N) (hg : 2 ≤ g)
     {A : ℝ} (hA : 0 < A) :
     Tendsto (fun P : ℕ => suNWilsonPartitionNorm N hN g P ((N : ℝ) * (P : ℝ) / A))
@@ -448,11 +451,12 @@ theorem su2_su3_higher_rep_and_genus_benchmarks (g : ℕ) :
   exact ⟨h2a, h3a, h2c, h3c, by rw [wittenZetaSUN_two_eq, wittenModuliVolume_two], rfl⟩
 
 /-- **Master Theorem for All-`N` (`N ≥ 2`) Higher-Representation and Higher-Genus (`g ≥ 2`)
-2D `SU(N)` Wilson-Lattice-to-Continuum Limits:**
+2D `SU(N)` Continuum Limits:**
 packages the exact `β → ∞` plaquette character ratio asymptotic, higher-representation string
 tension limit, dynamical Casimir scaling, exact higher-representation refined rectangular
 Wilson-loop continuum limit, all-`N` Witten zeta convergence and zero-area limit, and the exact
-all-`N`, genus-`g` (`g ≥ 2`) Wilson-to-continuum partition function limit. -/
+all-`N`, genus-`g` (`g ≥ 2`) continuum limit of the Wilson-action character series
+`suNWilsonPartitionNorm`. -/
 theorem yang_mills_2d_suN_higher_rep_and_genus_master {N : ℕ} (hN : 2 ≤ N) :
     (∀ lam : SUNDomPart N,
       Tendsto (fun β : ℝ => (β / (N : ℝ)) * (1 - suNPlaqCharRatioReal N hN lam β))

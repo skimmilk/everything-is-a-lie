@@ -468,15 +468,18 @@ structure RareRadiativeDataset where
 def RareRadiativeDataset.chi2WithTheory (R : RareRadiativeDataset) (pred : ℚ) : ℚ :=
   (pred - R.expMean) ^ 2 / (R.expSigma ^ 2 + R.smTheorySigma ^ 2)
 
-/-- HFLAV 2024 world average `BR(B → X_s γ)_{E_γ > 1.6 GeV} = (3.49 ± 0.19) × 10⁻⁴` (`rawDirect`)
-paired with the NNLO SM prediction `(3.36 ± 0.23) × 10⁻⁴` (M. Misiak et al., *Phys. Rev. Lett.*
-**114**, 221801 (2015); *JHEP* **06**, 175 (2020)). -/
+/-- HFLAV 2024 world average `BR(B → X_s γ)_{E_γ > 1.6 GeV} = (3.49 ± 0.19) × 10⁻⁴`
+(`.modelInferred`: extrapolated to `E_γ > 1.6 GeV` using shape-function models per HFLAV
+`b → s γ` averaging note) paired with the NNLO SM prediction `(3.36 ± 0.23) × 10⁻⁴`
+(M. Misiak et al., *Phys. Rev. Lett.* **114**, 221801 (2015); *JHEP* **06**, 175 (2020)). -/
 def hflav2024BToXsGamma : RareRadiativeDataset where
   label := "HFLAV 2024 BR(B -> X_s gamma) [E_gamma > 1.6 GeV]"
   expMean := 349 / (10 ^ 6 : ℚ)
   expSigma := 19 / (10 ^ 6 : ℚ)
   expSigma_pos := by norm_num
-  expProvenance := .rawDirect "HFLAV 2024 world average (E_gamma > 1.6 GeV)"
+  expProvenance := .modelInferred
+    "HFLAV world average extrapolated to E_gamma > 1.6 GeV with shape-function models"
+    "HFLAV 2024 world average (E_gamma > 1.6 GeV)"
   smTheoryMean := 336 / (10 ^ 6 : ℚ)
   smTheorySigma := 23 / (10 ^ 6 : ℚ)
   smTheorySigma_pos := by norm_num
@@ -546,7 +549,7 @@ theorem rare_process_limits_sanity :
       rareProcessLimits2024.muEGamma.provenance.isDirectReading = true ∧
       rareProcessLimits2024.protonPi0.provenance.isDirectReading = true ∧
       rareProcessLimits2024.protonKnu.provenance.isDirectReading = true ∧
-      rareProcessLimits2024.bToXsGamma.expProvenance.isDirectReading = true ∧
+      rareProcessLimits2024.bToXsGamma.expProvenance.isModelInferred = true ∧
       (pdg2024ObliqueST.provenance 0).isModelInferred = true ∧
       (pdg2024ObliqueSTU.provenance 0).isModelInferred = true ∧
       (atlasRun2HiggsKappaVF.provenance 0).isModelInferred = true := by

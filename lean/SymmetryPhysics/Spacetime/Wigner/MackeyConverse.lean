@@ -24,10 +24,11 @@ import SymmetryPhysics.Spacetime.Wigner.MackeyCyclicModel
    (with `gaussianWavepacket hm`) and `wignerMasslessL2PVM k` (with `nullWavepacket`), and bundles
    the results in `wigner_mackey_converse_master`.
 
-**Scope boundary:** The measurable cocycle reduction lemma (showing every measurable `SL(2, ℂ)`
-cocycle on a transitive orbit is cohomologous to a little-group homomorphism, assumed as
-`hnorm_coc`), general higher-multiplicity direct-integral decomposition, and SNAG existence of `P`
-remain open.
+**Scope boundary:** In this module, the measurable cocycle reduction lemma is taken as hypothesis
+`hnorm_coc`; measurable cocycle reduction is proved downstream in `MackeyCocycleReduction.lean`
+and `MackeyMasslessCocycleReduction.lean`, general higher-multiplicity direct-integral
+decomposition in `MackeyMultiplicity.lean` / `MackeyDirectIntegral.lean`, and SNAG existence of
+`P` in `SNAGExistence.lean`.
 -/
 
 namespace SymmetryPhysics.Spacetime.Wigner
@@ -484,7 +485,8 @@ orbits, cyclic Radon–Nikodym unitary equivalence with exact translations and m
 `Circle`-valued `SL(2, ℂ)` cocycles, `SU(2)` character triviality, spin-0 normalization (under
 `hnorm_coc`), and concrete non-vacuity on `wignerMassiveL2PVM hm 0` and `wignerMasslessL2PVM k`.
 (Measurable cocycle reduction, general higher-multiplicity direct-integral decomposition, and SNAG
-existence of `P` remain open.) -/
+existence of `P` are proved downstream in `MackeyCocycleReduction.lean`, `MackeyMultiplicity.lean`,
+`MackeyDirectIntegral.lean`, and `SNAGExistence.lean`.) -/
 theorem wigner_mackey_converse_master {m : ℝ} (hm : 0 < m) (k : ℤ) :
     (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
       (U : PoincareCover →* (H →ₗᵢ[ℂ] H)) (P : CovariantMomentumPVM U),

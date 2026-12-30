@@ -263,13 +263,6 @@ private lemma tachyonVec_reconstruct_pub {μ : ℝ} {p : Momentum} (hp : minkNor
   rcases lt_or_gt_of_ne hp0 with hneg | hpos
   · simp [tachyonSign, not_lt.mpr hneg.le, Real.sqrt_sq_eq_abs, abs_of_neg hneg]
   · simp [tachyonSign, hpos, Real.sqrt_sq hpos.le]
-private lemma ae_mem_tachyonExt_pub (μ : ℝ) : ∀ᵐ x : TachyonChart ∂(lorentzTachyonicMeasure μ), x.2 ∈ tachyonExt μ := by
-  have hm : MeasurableSet {x : TachyonChart | x.2 ∉ tachyonExt μ} := ((isOpen_tachyonExt μ).preimage continuous_snd).measurableSet.compl
-  rw [ae_iff, lorentzTachyonicMeasure, Measure.prod_apply hm]; simp only [lintegral_count, tsum_fintype, Fintype.sum_bool, add_eq_zero]
-  have h1 (b : Bool) : tachyonSpatialMeasure μ (Prod.mk b ⁻¹' {x : TachyonChart | x.2 ∉ tachyonExt μ}) = 0 := by
-    rw [tachyonSpatialMeasure, withDensity_apply _ (measurable_prodMk_left hm)]
-    exact setLIntegral_eq_zero (measurable_prodMk_left hm) fun q hq => by have : ¬ (μ ^ 2 < ∑ i : Fin 3, q i ^ 2) := hq; simp [invTachyonDensity, this]
-  exact ⟨h1 true, h1 false⟩
 private lemma tachyon_measure_lt_top {μ δ R : ℝ} (hδ : 0 < δ) :
     lorentzTachyonicMeasure μ (Set.univ ×ˢ ({q : Fin 3 → ℝ | μ ^ 2 + δ ^ 2 ≤ ∑ i : Fin 3, q i ^ 2} ∩ Metric.closedBall 0 R)) < ∞ := by
   set Q : Set (Fin 3 → ℝ) := {q | μ ^ 2 + δ ^ 2 ≤ ∑ i : Fin 3, q i ^ 2} ∩ Metric.closedBall 0 R
@@ -298,7 +291,7 @@ private lemma exists_compact_tachyon_approx (μ : ℝ) (ψ : WignerTachyonicL2 �
   have htrunc : Filter.Tendsto (fun k => ∫ x, ‖ψ x - ψk k x‖ ^ 2 ∂ν) Filter.atTop (nhds 0) := by
     have hint : Integrable (fun x => ‖ψ x‖ ^ 2) ν := by simpa only [RCLike.re_eq_complex_re.symm, inner_self_eq_norm_sq] using (L2.integrable_inner (𝕜 := ℂ) ψ ψ).re
     have hlim : ∀ᵐ x ∂ν, Filter.Tendsto (fun k => ‖ψ x - ψk k x‖ ^ 2) Filter.atTop (nhds 0) := by
-      filter_upwards [ae_mem_tachyonExt_pub μ] with x hx
+      filter_upwards [ae_mem_tachyonExt μ] with x hx
       have hd : 0 < sqSum x.2 - μ ^ 2 := sub_pos.mpr hx; obtain ⟨N, hN⟩ := exists_nat_gt (max (1 / (sqSum x.2 - μ ^ 2)) (sqSum x.2))
       refine tendsto_atTop_of_eventually_const (i₀ := N) fun k hk => ?_
       have hNk : (N : ℝ) ≤ (k : ℝ) + 1 := by exact_mod_cast Nat.le_succ_of_le hk
@@ -428,7 +421,7 @@ private lemma tachyon_tendsto_one_of_compact {μ : ℝ} (hμ : 0 < μ) {f : Tach
             · exact h0_not_ext (hf_sub ((show boostTachyon μ (g (n + N)).rot⁻¹ y = (y.1, 0) by unfold boostTachyon; rw [if_neg hy_ext]) ▸ hmem)).2
           simp [hfy, hfAy])
       (by
-        filter_upwards [ae_mem_tachyonExt_pub μ] with y hy_ext
+        filter_upwards [ae_mem_tachyonExt μ] with y hy_ext
         have hrot_inv : Filter.Tendsto (fun n => (g (n + N)).rot⁻¹) Filter.atTop (nhds 1) := by simpa [Function.comp_def] using continuous_inv.continuousAt.tendsto.comp (hrot_tend.comp (Filter.tendsto_add_atTop_nat N))
         have hp_tend : Filter.Tendsto (fun n => sl2Act (g (n + N)).rot⁻¹ (tachyonVec μ y)) Filter.atTop (nhds (tachyonVec μ y)) := by simpa [Function.comp_def, sl2Act_one] using (continuous_sl2Act_joint.comp (continuous_id.prodMk continuous_const)).continuousAt.tendsto.comp hrot_inv
         have hp0_tend : Filter.Tendsto (fun n => (sl2Act (g (n + N)).rot⁻¹ (tachyonVec μ y)) 0) Filter.atTop (nhds (tachyonVec μ y 0)) := (continuous_apply 0).continuousAt.tendsto.comp hp_tend

@@ -125,11 +125,6 @@ end GaugeUnitary
 section Classification
 variable {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] [SeparableSpace K]
 
-private lemma poincareCover_eq_trans_mul_rot (g : PoincareCover) :
-    g = poincareTrans g.trans * poincareRot g.rot :=
-  PoincareCover.ext (by change g.rot = 1 * g.rot; rw [one_mul])
-    (by change g.trans = g.trans + sl2Act 1 0; rw [sl2Act_zero, add_zero])
-
 omit [CompleteSpace K] [SeparableSpace K] in
 private lemma cocycle_full_coeFn {m : ℝ} (hm : 0 < m)
     {U' : PoincareCover →* (Lp K 2 (lorentzInvMeasure m) →ₗᵢ[ℂ] Lp K 2 (lorentzInvMeasure m))}
@@ -226,15 +221,6 @@ private lemma lorentzInvMeasure_unitBall_lt_top {m : ℝ} (hm : 0 < m) :
   rw [setLIntegral_const]
   exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
     ((measure_mono Metric.ball_subset_closedBall).trans_lt (isCompact_closedBall (0 : Fin 3 → ℝ) 1).measure_lt_top)
-
-private lemma linearIsometryEquiv_adjoint {H₁ H₂ : Type*}
-    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁]
-    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂] (W : H₁ ≃ₗᵢ[ℂ] H₂) :
-    ContinuousLinearMap.adjoint W.toLinearIsometry.toContinuousLinearMap =
-      W.symm.toLinearIsometry.toContinuousLinearMap :=
-  ((ContinuousLinearMap.eq_adjoint_iff W.symm.toLinearIsometry.toContinuousLinearMap
-    W.toLinearIsometry.toContinuousLinearMap).mpr fun x y => by
-      simpa using (W.inner_map_map (W.symm x) y).symm).symm
 
 omit [SeparableSpace K] in
 /-- Irreducibility inheritance: if the massive cocycle system `(U', P)` is irreducible on

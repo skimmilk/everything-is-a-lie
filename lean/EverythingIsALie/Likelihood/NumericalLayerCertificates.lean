@@ -130,12 +130,13 @@ def sigmaGGH_ratio_4gen : ℚ := kappaG_4gen ^ 2
 
 /-- **Chiral 4th-Generation Exclusion Theorem:** `ΔS_4gen = 2 / (3 π) ∈ (1/5, 0.22)` (from
 `3.14 < π < 3.15`), and heavy-quark gluon fusion gives `κ_g = 3`, `σ(gg → H) = 9 σ_SM`, yielding
-`χ² > 150` against LHC Run 2 `κ_g = 1.01 ± 0.06` with `σ_th = 0.15`. -/
+`χ² > 150` against ATLAS Run-2 `κ_g = 1.015 (+0.050, -0.048)` (HEPData 130266 Aux. Fig. 19;
+conservative envelope `σ_exp = 0.050`) with `σ_th = 0.15`. -/
 theorem chiral4gen_oblique_and_higgs_excluded :
     deltaS_4gen = 2 / (3 * Real.pi) ∧
       (1 / 5 : ℝ) < deltaS_4gen ∧ deltaS_4gen < 22 / 100 ∧
       kappaG_4gen = 3 ∧ sigmaGGH_ratio_4gen = 9 ∧
-      (150 : ℝ) < ((kappaG_4gen : ℝ) - 101 / 100) ^ 2 / ((6 / 100 : ℝ) ^ 2 + (15 / 100 : ℝ) ^ 2) := by
+      (150 : ℝ) < ((kappaG_4gen : ℝ) - 1015 / 1000) ^ 2 / ((50 / 1000 : ℝ) ^ 2 + (15 / 100 : ℝ) ^ 2) := by
   have hpi_pos : (0 : ℝ) < Real.pi := Real.pi_pos
   have hpi_lo : (314 / 100 : ℝ) < Real.pi := by linarith [Real.pi_gt_d2]
   have hpi_hi : Real.pi < (315 / 100 : ℝ) := by linarith [Real.pi_lt_d2]

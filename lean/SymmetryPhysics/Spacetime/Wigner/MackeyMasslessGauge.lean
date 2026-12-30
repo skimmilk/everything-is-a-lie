@@ -121,11 +121,6 @@ end MasslessGaugeUnitary
 section MasslessGaugeConjugation
 variable {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
-private lemma poincareCover_eq_trans_mul_rot_null (g : PoincareCover) :
-    g = poincareTrans g.trans * poincareRot g.rot :=
-  PoincareCover.ext (by change g.rot = 1 * g.rot; rw [one_mul])
-    (by change g.trans = g.trans + sl2Act 1 0; rw [sl2Act_zero, add_zero])
-
 omit [CompleteSpace K] in
 private lemma cocycle_full_coeFn_null
     {U' : PoincareCover →* (Lp K 2 lorentzNullMeasure →ₗᵢ[ℂ] Lp K 2 lorentzNullMeasure)}
@@ -138,7 +133,7 @@ private lemma cocycle_full_coeFn_null
       Complex.exp (I * (minkDot g.trans (lightConeVec q) : ℂ)) • α g.rot q (φ (boostSpatialNull g.rot⁻¹ q)) := by
   have hg : U' g φ = U' (poincareTrans g.trans) (U' (poincareRot g.rot) φ) :=
     congr_arg (fun L : Lp K 2 lorentzNullMeasure →ₗᵢ[ℂ] Lp K 2 lorentzNullMeasure => L φ)
-      (show U' g = U' (poincareTrans g.trans) * U' (poincareRot g.rot) by rw [← map_mul, ← poincareCover_eq_trans_mul_rot_null])
+      (show U' g = U' (poincareTrans g.trans) * U' (poincareRot g.rot) by rw [← map_mul, ← poincareCover_eq_trans_mul_rot])
   rw [hg]; filter_upwards [hU'_trans g.trans (U' (poincareRot g.rot) φ), hU'_rot g.rot φ] with q h1 h2
   rw [h1, h2]
 
@@ -191,15 +186,6 @@ theorem massless_cocycle_gauge_conjugation [SeparableSpace K]
   congr 1; change ((u q)⁻¹ * (u q * σ₀ _ * (u (boostSpatialNull g.rot⁻¹ q))⁻¹ * u (boostSpatialNull g.rot⁻¹ q))) _ = _
   rw [mul_assoc, inv_mul_cancel, mul_one, inv_mul_cancel_left]
 
-private lemma linearIsometryEquiv_adjoint_null {H₁ H₂ : Type*}
-    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁]
-    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂] (W : H₁ ≃ₗᵢ[ℂ] H₂) :
-    ContinuousLinearMap.adjoint W.toLinearIsometry.toContinuousLinearMap =
-      W.symm.toLinearIsometry.toContinuousLinearMap :=
-  ((ContinuousLinearMap.eq_adjoint_iff W.symm.toLinearIsometry.toContinuousLinearMap
-    W.toLinearIsometry.toContinuousLinearMap).mpr fun x y => by
-      simpa using (W.inner_map_map (W.symm x) y).symm).symm
-
 private lemma iso2_rep_irreducible_of_conjugated_proj
     {U' : PoincareCover →* (Lp K 2 lorentzNullMeasure →ₗᵢ[ℂ] Lp K 2 lorentzNullMeasure)}
     {σ₀ : ISO2 →* (K ≃ₗᵢ[ℂ] K)} {M : Lp K 2 lorentzNullMeasure ≃ₗᵢ[ℂ] Lp K 2 lorentzNullMeasure}
@@ -238,7 +224,7 @@ private lemma iso2_rep_irreducible_of_conjugated_proj
     change M.symm (Q (M (M.symm (Q (M φ))))) = M.symm (Q (M φ))
     rw [M.apply_symm_apply]; exact congr_arg M.symm (congr_arg (fun L => L (M φ)) hQ_idem)
   have hQ'_sa : ContinuousLinearMap.adjoint Q' = Q' := by
-    simp only [Q', Q, MC, MCs, ContinuousLinearMap.adjoint_comp, linearIsometryEquiv_adjoint_null,
+    simp only [Q', Q, MC, MCs, ContinuousLinearMap.adjoint_comp, linearIsometryEquiv_adjoint,
       constMulCLM_adjoint, hQ₀_sa, LinearIsometryEquiv.symm_symm, ContinuousLinearMap.comp_assoc]
   have hQ'_commU (g : PoincareCover) : Q' ∘L (U' g).toContinuousLinearMap = (U' g).toContinuousLinearMap ∘L Q' := by
     refine ContinuousLinearMap.ext fun φ => M.injective ?_

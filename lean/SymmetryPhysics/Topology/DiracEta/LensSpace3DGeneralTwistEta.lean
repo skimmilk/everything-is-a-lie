@@ -25,6 +25,7 @@ noncomputable section
 namespace SymmetryPhysics.Topology.LensSpace3DGeneralTwist
 open Complex Real Filter _root_.Topology Matrix MvPolynomial BigOperators
 open SymmetryPhysics.Topology.LensSpace3DDiracEta
+open SymmetryPhysics.Topology.DiracEtaHelpers
 
 /-! ## Part 1: Weighted `Spin(4) × U(1)` Action, Dirac Equivariance, and Supertrace Asymmetry -/
 
@@ -179,12 +180,6 @@ theorem diracMinus_equivariant_gen (φp φm γ : ℝ) (k : ℕ) :
         smul_smul]
       congr 1 <;> (congr 1; field_simp [hp, hm])
 
-private lemma ker_inv_of_eq {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
-    {D : V →ₗ[ℂ] W} {gV : V →ₗ[ℂ] V} {gW : W →ₗ[ℂ] W} (heq : D.comp gV = gW.comp D) :
-    ∀ x ∈ LinearMap.ker D, gV x ∈ LinearMap.ker D := fun x hx => by
-  rw [LinearMap.mem_ker] at hx ⊢
-  have h := LinearMap.congr_fun heq x; simp only [LinearMap.comp_apply] at h; rw [h, hx, map_zero]
-
 /-- Restricted weighted `Spin(4) × U(1)` actions on `ker D_k^±` and harmonic spinor trace asymmetry. -/
 def gKerPlusGen (φp φm γ : ℝ) (k : ℕ) : LinearMap.ker (diracPlus k) →ₗ[ℂ] LinearMap.ker (diracPlus k) :=
   (gSpinPlusGen φp φm γ k).restrict (ker_inv_of_eq (diracPlus_equivariant_gen φp φm γ k))
@@ -193,44 +188,6 @@ def gKerMinusGen (φp φm γ : ℝ) (k : ℕ) : LinearMap.ker (diracMinus k) →
 def s3CharDiffGen (φp φm γ : ℝ) (k : ℕ) : ℂ :=
   LinearMap.trace ℂ (LinearMap.ker (diracPlus k)) (gKerPlusGen φp φm γ k) -
   LinearMap.trace ℂ (LinearMap.ker (diracMinus k)) (gKerMinusGen φp φm γ k)
-
-private lemma trace_prodMap_eq {V W : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
-    [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W] (f : V →ₗ[ℂ] V) (g : W →ₗ[ℂ] W) :
-    LinearMap.trace ℂ (V × W) (LinearMap.prodMap f g) = LinearMap.trace ℂ V f + LinearMap.trace ℂ W g := by
-  let bV := Module.finBasis ℂ V; let bW := Module.finBasis ℂ W
-  rw [LinearMap.trace_eq_matrix_trace ℂ (bV.prod bW), LinearMap.trace_eq_matrix_trace ℂ bV,
-    LinearMap.trace_eq_matrix_trace ℂ bW, Matrix.trace, Matrix.trace, Matrix.trace, Fintype.sum_sum_type]
-  simp [Matrix.diag, LinearMap.toMatrix_apply, Module.Basis.prod_repr_inl, Module.Basis.prod_repr_inr]
-
-private lemma trace_restrict_add_of_surjective {V W : Type*} [AddCommGroup V] [Module ℂ V]
-    [Module.Finite ℂ V] [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
-    (D : V →ₗ[ℂ] W) (hD : Function.Surjective D) (gV : V →ₗ[ℂ] V) (gW : W →ₗ[ℂ] W)
-    (heq : D.comp gV = gW.comp D) (hinv : ∀ x ∈ LinearMap.ker D, gV x ∈ LinearMap.ker D) :
-    LinearMap.trace ℂ (LinearMap.ker D) (gV.restrict hinv) + LinearMap.trace ℂ W gW = LinearMap.trace ℂ V gV := by
-  obtain ⟨s, hs⟩ := D.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hD)
-  have hsy : ∀ y : W, D (s y) = y := fun y => by simpa using LinearMap.congr_fun hs y
-  let e : (LinearMap.ker D × W) ≃ₗ[ℂ] V :=
-    { toFun := fun p => p.1.1 + s p.2
-      invFun := fun v => (⟨v - s (D v), by rw [LinearMap.mem_ker, map_sub, hsy, sub_self]⟩, D v)
-      left_inv := fun ⟨⟨x, hx⟩, y⟩ => by rw [LinearMap.mem_ker] at hx; exact Prod.ext (Subtype.ext (by simp [hx, hsy])) (by simp [hx, hsy])
-      right_inv := fun _ => by simp, map_add' := fun _ _ => by simp; abel, map_smul' := fun _ _ => by simp }
-  rw [(LinearMap.trace_conj' gV e.symm).symm]; let bK := Module.finBasis ℂ (LinearMap.ker D); let bW := Module.finBasis ℂ W
-  rw [LinearMap.trace_eq_matrix_trace ℂ (bK.prod bW), LinearMap.trace_eq_matrix_trace ℂ bK,
-    LinearMap.trace_eq_matrix_trace ℂ bW, Matrix.trace, Matrix.trace, Matrix.trace, Fintype.sum_sum_type]
-  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => ?_) (Finset.sum_congr rfl fun j _ => ?_)
-  · have hD0 : D (gV (bK i).1) = 0 := hinv _ (bK i).2
-    simp [Matrix.diag, LinearMap.toMatrix_apply, LinearEquiv.conj_apply, Module.Basis.prod_repr_inl,
-      show e (bK i, 0) = (bK i).1 by simp [e],
-      show (e.symm (gV (bK i).1)).1 = gV.restrict hinv (bK i) from Subtype.ext (by simp [e, hD0])]
-  · have hDs : D (gV (s (bW j))) = gW (bW j) := by
-      have h1 := LinearMap.congr_fun heq (s (bW j)); simp only [LinearMap.comp_apply] at h1; rw [h1, hsy]
-    simp [Matrix.diag, LinearMap.toMatrix_apply, LinearEquiv.conj_apply, e, hDs, Module.Basis.prod_repr_inr]
-
-private lemma trace_ker_eq_top {V : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
-    {K : Submodule ℂ V} (hK : K = ⊤) (g : V →ₗ[ℂ] V) (hinv : ∀ x ∈ K, g x ∈ K) :
-    LinearMap.trace ℂ K (g.restrict hinv) = LinearMap.trace ℂ V g := by
-  let e : K ≃ₗ[ℂ] V := (LinearEquiv.ofEq _ _ hK).trans Submodule.topEquiv
-  have hc := LinearMap.trace_conj' (g.restrict hinv) e; rw [show e.conj (g.restrict hinv) = g by ext; rfl] at hc; exact hc.symm
 
 /-- Exact factorization of the harmonic spinor trace asymmetry via the `Δ₄^±` supertrace. -/
 theorem s3CharDiffGen_eq_supertrace (φp φm γ : ℝ) (k : ℕ) :
@@ -254,13 +211,13 @@ theorem s3CharDiffGen_eq_supertrace (φp φm γ : ℝ) (k : ℕ) :
     have hP : LinearMap.trace ℂ (LinearMap.ker (diracPlus (k + 1))) (gKerPlusGen φp φm γ (k + 1)) =
         LinearMap.trace ℂ (HomPoly4 (k + 1) × HomPoly4 (k + 1)) (gSpinPlusGen φp φm γ (k + 1)) -
         LinearMap.trace ℂ (HomPoly4 k × HomPoly4 k) (gSpinMinusGen φp φm γ k) :=
-      eq_sub_of_add_eq (trace_restrict_add_of_surjective (diracPlus (k + 1)) (diracPlus_surjective k)
+      eq_sub_of_add_eq (trace_ker_add_codomain (diracPlus (k + 1)) (diracPlus_surjective k)
         (gSpinPlusGen φp φm γ (k + 1)) (gSpinMinusGen φp φm γ k) (diracPlus_equivariant_gen φp φm γ (k + 1))
         (ker_inv_of_eq (diracPlus_equivariant_gen φp φm γ (k + 1))))
     have hM : LinearMap.trace ℂ (LinearMap.ker (diracMinus (k + 1))) (gKerMinusGen φp φm γ (k + 1)) =
         LinearMap.trace ℂ (HomPoly4 (k + 1) × HomPoly4 (k + 1)) (gSpinMinusGen φp φm γ (k + 1)) -
         LinearMap.trace ℂ (HomPoly4 k × HomPoly4 k) (gSpinPlusGen φp φm γ k) :=
-      eq_sub_of_add_eq (trace_restrict_add_of_surjective (diracMinus (k + 1)) (diracMinus_surjective k)
+      eq_sub_of_add_eq (trace_ker_add_codomain (diracMinus (k + 1)) (diracMinus_surjective k)
         (gSpinMinusGen φp φm γ (k + 1)) (gSpinPlusGen φp φm γ k) (diracMinus_equivariant_gen φp φm γ (k + 1))
         (ker_inv_of_eq (diracMinus_equivariant_gen φp φm γ (k + 1))))
     unfold s3CharDiffGen; rw [hP, hM]
@@ -394,10 +351,6 @@ theorem hasSum_s3CharDiffGen (φp φm γ : ℝ) {t : ℝ} (ht : |t| < 1) :
   have hval : spinSupertrace φp φm γ * (G + (t : ℂ) * G) = s3EtaRatFnGen φp φm γ t := by
     simp only [s3EtaRatFnGen, G, α, β, div_eq_mul_inv]; ring
   rwa [hterm, hval] at hcomb
-
-private lemma ioo_mem_nhdsWithin_Iio : Set.Ioo (0 : ℝ) 1 ∈ nhdsWithin (1 : ℝ) (Set.Iio 1) := by
-  rw [show Set.Ioo (0 : ℝ) 1 = Set.Iio 1 ∩ Set.Ioi 0 by ext x; simp [and_comm]]
-  exact inter_mem_nhdsWithin (Set.Iio 1) (Ioi_mem_nhds zero_lt_one)
 
 /-- Exact Abel limit `t → 1⁻`: `-e^{iγ} / (2 sin((φ₊ + φ₋)/2) sin((φ₊ - φ₋)/2))`. -/
 theorem tendsto_s3CharDiffGen_abel (φp φm γ : ℝ)

@@ -385,14 +385,14 @@ theorem realSinglet_benchmarks_verified :
 
 /-- **Benchmark 4 (Chiral 4th Generation):** the mass-degenerate point `(ΔS, ΔT) = (0.21, 0)` is
 excluded on correlated `(S, T)` (`χ² ≈ 43.2 > 15`); separately, heavy-quark gluon fusion `κ_g = 3`
-(`χ² > 150` against LHC Run-2 `κ_g = 1.01 ± 0.06`) excludes the generic mass-split 4th generation
-(`chiral4gen_oblique_and_higgs_excluded`). -/
+(`χ² > 150` against ATLAS Run-2 `κ_g = 1.015 (+0.050, -0.048)`, HEPData 130266 Aux. Fig. 19)
+excludes the generic mass-split 4th generation (`chiral4gen_oblique_and_higgs_excluded`). -/
 theorem chiral4Gen_benchmark_excluded :
     15 < pdg2024ObliqueST.ratChi2Cov chiral4GenEntry.stPred ∧
       15 < jointCorrelatedChi2 chiral4GenEntry ∧
       passesCorrelatedNumerical chiral4GenEntry = false ∧
       ((1 / 5 : ℝ) < deltaS_4gen ∧ kappaG_4gen = 3 ∧ sigmaGGH_ratio_4gen = 9 ∧
-        (150 : ℝ) < ((kappaG_4gen : ℝ) - 101 / 100) ^ 2 / ((6 / 100 : ℝ) ^ 2 + (15 / 100 : ℝ) ^ 2)) := by
+        (150 : ℝ) < ((kappaG_4gen : ℝ) - 1015 / 1000) ^ 2 / ((50 / 1000 : ℝ) ^ 2 + (15 / 100 : ℝ) ^ 2)) := by
   have hst : 15 < pdg2024ObliqueST.ratChi2Cov chiral4GenEntry.stPred := by
     simp only [chiral4GenEntry, pdg2024ObliqueST_ratChi2Cov_eval]; norm_num
   have hjoint : 15 < jointCorrelatedChi2 chiral4GenEntry := by
@@ -483,7 +483,7 @@ theorem provenance_separation_verified :
       rareProcessLimits2024.muEGamma.provenance.isDirectReading = true ∧
       rareProcessLimits2024.protonPi0.provenance.isDirectReading = true ∧
       rareProcessLimits2024.protonKnu.provenance.isDirectReading = true ∧
-      rareProcessLimits2024.bToXsGamma.expProvenance.isDirectReading = true := by
+      rareProcessLimits2024.bToXsGamma.expProvenance.isModelInferred = true := by
   have h := rare_process_limits_sanity
   refine ⟨?_, ?_, h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2,
     h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1⟩

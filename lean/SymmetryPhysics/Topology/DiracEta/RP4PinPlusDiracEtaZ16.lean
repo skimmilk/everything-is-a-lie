@@ -11,6 +11,7 @@ import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Data.Matrix.Basic
+import SymmetryPhysics.Topology.DiracEta.DiracEtaHelpers
 
 /-!
 # 4D `ℝℙ⁴ = S⁴ / ℤ₂` `Pin⁺` Dirac Spectrum, Quaternionic Kramers Doubling, `η = ±1/8`, and `ℤ₁₆` Phase
@@ -25,26 +26,20 @@ import Mathlib.Data.Matrix.Basic
 4. Defines `etaPinPlusRP4` directly as the Abel limit (`= 1/8`) and proves that the Dai–Freed phase
    `exp(2πi N (η_{Pin⁺} / 2))` of `N` Majorana fermions on `ℝℙ⁴` equals `1` iff `16 ∣ N`. That this phase
    is a bordism invariant on `Ω₄^{Pin⁺}` (yielding a lower bound of order 16) is taken from the Dai–Freed /
-   Atiyah–Patodi–Singer literature (Stolz 1988; Witten 2016, RMP 88, 035001 §III.C), and bordism completeness remains open.
+   Atiyah–Patodi–Singer literature (Stolz 1988; Witten 2016, RMP 88, 035001 §III.C); APS bordism invariance
+   of `η` remains open.
 -/
 
 noncomputable section
 namespace SymmetryPhysics.Topology.RP4PinPlusDiracEta
 open Complex Real Filter _root_.Topology Matrix MvPolynomial BigOperators
+open SymmetryPhysics.Topology.DiracEtaHelpers
 
 /-! ## Part 1: Explicit 5D Euclidean `Cl(5)` Gamma Matrices & Quaternionic Kramers Structure -/
 
-private def sigmaBlock : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ
-  | 0 => !![1, 0; 0, 1] | 1 => !![0, I; I, 0] | 2 => !![0, 1; -1, 0] | 3 => !![I, 0; 0, -I]
-private def sigmaBarBlock : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ
-  | 0 => !![1, 0; 0, 1] | 1 => !![0, -I; -I, 0] | 2 => !![0, -1; 1, 0] | 3 => !![-I, 0; 0, I]
 private def epsBlock : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
 private abbrev blockTo4 (M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.reindexAlgEquiv ℂ ℂ (finSumFinEquiv (m := 2) (n := 2)) M
-private lemma sigma_anticomm (μ ν : Fin 4) :
-    sigmaBlock μ * sigmaBarBlock ν + sigmaBlock ν * sigmaBarBlock μ = (if μ = ν then (2 : ℂ) else 0) • 1 ∧
-    sigmaBarBlock μ * sigmaBlock ν + sigmaBarBlock ν * sigmaBlock μ = (if μ = ν then (2 : ℂ) else 0) • 1 := by
-  constructor <;> (fin_cases μ <;> fin_cases ν <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [sigmaBlock, sigmaBarBlock] <;> ring_nf)
 private lemma sigma_conjTranspose (μ : Fin 4) : (sigmaBlock μ)ᴴ = sigmaBarBlock μ ∧ (sigmaBarBlock μ)ᴴ = sigmaBlock μ := by
   constructor <;> (fin_cases μ <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [sigmaBlock, sigmaBarBlock, Matrix.conjTranspose_apply])
 private lemma eps_comm_conj_sigma (μ : Fin 4) :
@@ -171,11 +166,8 @@ theorem kramersVec_orthogonal (ψ : Fin 4 → ℂ) : (∑ a : Fin 4, star (ψ a)
 /-! ## Part 2: Algebraic 5D Euclidean Dirac Operator, Surjectivity, `S⁴` Harmonic Spinors & Kramers Invariance -/
 
 abbrev HomPoly5 (k : ℕ) := MvPolynomial.homogeneousSubmodule (Fin 5) ℂ k
-private def degN (n k : ℕ) : Finset (Fin (n + 1) → ℕ) := (Fintype.piFinset fun _ : Fin (n + 1) => Finset.range (k + 1)).filter fun d => ∑ i, d i = k
 def deg5 (k : ℕ) : Finset (Fin 5 → ℕ) := degN 4 k
 private abbrev toM5 (d : Fin 5 → ℕ) : Fin 5 →₀ ℕ := Finsupp.equivFunOnFinite.symm d
-private lemma mem_degN_iff {n k : ℕ} {d : Fin (n + 1) → ℕ} : d ∈ degN n k ↔ ∑ i, d i = k := by
-  simp only [degN, Finset.mem_filter, Fintype.mem_piFinset, Finset.mem_range, and_iff_right_iff_imp]; intro h i; have := Finset.single_le_sum (f := d) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i); omega
 private lemma mem_deg5_iff {k : ℕ} {d : Fin 5 → ℕ} : d ∈ deg5 k ↔ d 0 + d 1 + d 2 + d 3 + d 4 = k := by rw [deg5, mem_degN_iff, Fin.sum_univ_five]
 private lemma deg_eq_sum5 (d : Fin 5 →₀ ℕ) : d.degree = d 0 + d 1 + d 2 + d 3 + d 4 := by
   rw [Finsupp.degree_apply, ← Fin.sum_univ_five]; exact Finset.sum_subset (Finset.subset_univ _) fun i _ hi => Finsupp.notMem_support_iff.mp hi
@@ -201,21 +193,6 @@ def homPoly5Equiv (k : ℕ) : HomPoly5 k ≃ₗ[ℂ] ({ d // d ∈ deg5 k } → 
 def homPoly5Basis (k : ℕ) : Module.Basis { d // d ∈ deg5 k } ℂ (HomPoly5 k) := (Pi.basisFun ℂ { d // d ∈ deg5 k }).map (homPoly5Equiv k).symm
 private lemma homPoly5Basis_apply {k : ℕ} (d : { d // d ∈ deg5 k }) : homPoly5Basis k d = homMonom5 d := by simp [homPoly5Basis, homPoly5Equiv, Pi.single_apply]
 instance (k : ℕ) : Module.Finite ℂ (HomPoly5 k) := Module.Finite.of_basis (homPoly5Basis k)
-private lemma sum_choose_hockey (n k : ℕ) : ∑ j ∈ Finset.range (k + 1), Nat.choose (j + n) n = Nat.choose (k + n + 1) (n + 1) := by
-  induction k with | zero => simp | succ k ih => rw [Finset.sum_range_succ, ih, show k + 1 + n + 1 = (k + n + 1) + 1 by omega, Nat.choose_succ_succ (k + n + 1) n, show k + 1 + n = k + n + 1 by omega, add_comm]
-private lemma card_degN (n k : ℕ) : (degN n k).card = Nat.choose (k + n) n := by
-  induction n generalizing k with
-  | zero => rw [show degN 0 k = {fun _ : Fin 1 => k} by ext d; simp only [mem_degN_iff, Finset.mem_singleton]; exact ⟨fun h => funext fun i => by fin_cases i; simpa using h, fun h => by subst h; simp⟩, Finset.card_singleton, Nat.choose_zero_right]
-  | succ n ih =>
-    let snocN : ℕ → (Fin (n + 1) → ℕ) → (Fin (n + 2) → ℕ) := fun m f => Fin.snoc (α := fun _ => ℕ) f m
-    have hpart : degN (n + 1) k = (Finset.range (k + 1)).biUnion fun m => (degN n (k - m)).image (snocN m) := by
-      ext d; simp only [mem_degN_iff, Finset.mem_biUnion, Finset.mem_range, Finset.mem_image]
-      refine ⟨fun hd => ⟨d (Fin.last (n + 1)), by have := Finset.single_le_sum (f := d) (fun _ _ => Nat.zero_le _) (Finset.mem_univ (Fin.last (n + 1))); omega, Fin.init d, by rw [Fin.sum_univ_castSucc] at hd; change ∑ i : Fin (n + 1), d i.castSucc = k - d (Fin.last (n + 1)); omega, Fin.snoc_init_self d⟩,
-        fun ⟨m, hm, f, hf, hEq⟩ => by subst hEq; rw [Fin.sum_univ_castSucc]; simp only [snocN, Fin.snoc_castSucc, Fin.snoc_last]; omega⟩
-    have hdisj : Set.PairwiseDisjoint (↑(Finset.range (k + 1)) : Set ℕ) fun m => (degN n (k - m)).image (snocN m) := fun m₁ _ m₂ _ hne => by
-      change Disjoint _ _; rw [Finset.disjoint_left]; intro d h1 h2; rcases Finset.mem_image.mp h1 with ⟨_, _, rfl⟩; rcases Finset.mem_image.mp h2 with ⟨_, _, hEq⟩; have := congrFun hEq (Fin.last (n + 1)); simp [snocN] at this; exact hne this.symm
-    rw [hpart, Finset.card_biUnion hdisj, Finset.sum_congr rfl fun m _ => Finset.card_image_of_injective _ fun f g h => funext fun i => by simpa [snocN] using congrFun h (Fin.castSucc i), Finset.sum_congr rfl fun m _ => ih (k - m),
-      show ∑ m ∈ Finset.range (k + 1), Nat.choose (k - m + n) n = ∑ m ∈ Finset.range (k + 1), Nat.choose (k + 1 - 1 - m + n) n from rfl, Finset.sum_range_reflect (fun j => Nat.choose (j + n) n) (k + 1), sum_choose_hockey]; rfl
 theorem finrank_homPoly5 (k : ℕ) : Module.finrank ℂ (HomPoly5 k) = Nat.choose (k + 4) 4 := by rw [Module.finrank_eq_card_basis (homPoly5Basis k), Fintype.card_coe]; exact card_degN 4 k
 
 private lemma pderiv_mem_homPoly5 {k : ℕ} (μ : Fin 5) {p : MvPolynomial (Fin 5) ℂ} (hp : p ∈ HomPoly5 (k + 1)) : MvPolynomial.pderiv μ p ∈ HomPoly5 k := by
@@ -475,13 +452,12 @@ theorem even_finrank_rp4_surviving (s : Bool) (k : ℕ) : Even (Module.finrank �
   rcases hv.1 with ⟨ψ, hψ, rfl⟩; exact ⟨kramersPoly5 k ψ, kramersPoly5_mem_ker_dirac5D k hψ, gammaRadial_comm_kramersPoly5 k ψ⟩
 
 /-- Exact signed complex and Kramers-halved (`Pin⁺`) spectral asymmetries and Abel `η`-invariants on `ℝℙ⁴`. -/
-def rp4ComplexAsym (s : Bool) (k : ℕ) : ℂ := (Module.finrank ℂ (posSurviving s k) : ℂ) - (Module.finrank ℂ (negSurviving s k) : ℂ)
-def rp4PinPlusAsym (s : Bool) (k : ℕ) : ℂ := ((Module.finrank ℂ (posSurviving s k) / 2 : ℕ) : ℂ) - ((Module.finrank ℂ (negSurviving s k) / 2 : ℕ) : ℂ)
-theorem rp4PinPlusAsym_eq_half (s : Bool) (k : ℕ) : rp4PinPlusAsym s k = rp4ComplexAsym s k / 2 := by
-  obtain ⟨⟨m₁, hm₁⟩, ⟨m₂, hm₂⟩⟩ := even_finrank_rp4_surviving s k
-  rw [rp4PinPlusAsym, rp4ComplexAsym, hm₁, hm₂, show (m₁ + m₁) / 2 = m₁ by omega, show (m₂ + m₂) / 2 = m₂ by omega]; push_cast; ring
+def rp4ComplexAsym (s : Bool) (k : ℕ) : ℂ := finrankAsym (Module.finrank ℂ (posSurviving s k)) (Module.finrank ℂ (negSurviving s k))
+def rp4PinPlusAsym (s : Bool) (k : ℕ) : ℂ := halfFinrankAsym (Module.finrank ℂ (posSurviving s k)) (Module.finrank ℂ (negSurviving s k))
+theorem rp4PinPlusAsym_eq_half (s : Bool) (k : ℕ) : rp4PinPlusAsym s k = rp4ComplexAsym s k / 2 :=
+  halfFinrankAsym_eq_half (even_finrank_rp4_surviving s k).1 (even_finrank_rp4_surviving s k).2
 theorem rp4ComplexAsym_eq (s : Bool) (k : ℕ) : rp4ComplexAsym s k = (if s then (1 : ℂ) else -1) * ((-1 : ℂ) ^ k) * (4 * Nat.choose (k + 3) 3 : ℂ) := by
-  rw [rp4ComplexAsym, finrank_posSurviving, finrank_negSurviving]; rcases Nat.even_or_odd k with he | ho
+  rw [rp4ComplexAsym, finrankAsym, finrank_posSurviving, finrank_negSurviving]; rcases Nat.even_or_odd k with he | ho
   · have ho1 : ¬ Even (k + 1) := Nat.not_even_iff_odd.mpr (he.add_odd odd_one); cases s <;> simp [he, ho1, he.neg_one_pow]
   · have hnot : ¬ Even k := Nat.not_even_iff_odd.mpr ho; have he1 : Even (k + 1) := ho.add_odd odd_one; cases s <;> simp [hnot, he1, ho.neg_one_pow]
 theorem rp4PinPlusAsym_eq (s : Bool) (k : ℕ) : rp4PinPlusAsym s k = (if s then (1 : ℂ) else -1) * ((-1 : ℂ) ^ k) * (2 * Nat.choose (k + 3) 3 : ℂ) := by rw [rp4PinPlusAsym_eq_half, rp4ComplexAsym_eq]; ring
@@ -497,24 +473,14 @@ theorem hasSum_rp4PinPlusAsym_eig (s : Bool) {t : ℝ} (ht : |t| < 1) : HasSum (
   have hs := (hasSum_rp4PinPlusAsym s ht).mul_right ((t : ℂ) ^ 2)
   rwa [show (fun k : ℕ => rp4PinPlusAsym s k * (t : ℂ) ^ k * (t : ℂ) ^ 2) = fun k : ℕ => rp4PinPlusAsym s k * (t : ℂ) ^ (k + 2) from funext fun k => by rw [pow_add, mul_assoc],
        show (if s then (2 : ℂ) else -2) / (1 + (t : ℂ)) ^ 4 * (t : ℂ) ^ 2 = (if s then (2 : ℂ) else -2) * (t : ℂ) ^ 2 / (1 + (t : ℂ)) ^ 4 by ring] at hs
-private lemma tendsto_rp4_abel (f : ℕ → ℂ) (c : ℂ) (hsum : ∀ {t : ℝ}, |t| < 1 → HasSum (fun k : ℕ => f k * (t : ℂ) ^ k) (c / (1 + (t : ℂ)) ^ 4)) :
-    Tendsto (fun t : ℝ => ∑' k : ℕ, f k * (t : ℂ) ^ k) (nhdsWithin 1 (Set.Iio 1)) (nhds (c / 16)) ∧
-    Tendsto (fun t : ℝ => ∑' k : ℕ, f k * (t : ℂ) ^ (k + 2)) (nhdsWithin 1 (Set.Iio 1)) (nhds (c / 16)) := by
-  have hioo : Set.Ioo (0 : ℝ) 1 ∈ nhdsWithin (1 : ℝ) (Set.Iio 1) := by rw [show Set.Ioo (0 : ℝ) 1 = Set.Iio 1 ∩ Set.Ioi 0 by ext x; simp [and_comm]]; exact inter_mem_nhdsWithin (Set.Iio 1) (Ioi_mem_nhds zero_lt_one)
-  have hbase : Tendsto (fun t : ℝ => c / (1 + (t : ℂ)) ^ 4) (nhdsWithin 1 (Set.Iio 1)) (nhds (c / 16)) := by
-    have hcont : ContinuousAt (fun t : ℝ => c / (1 + (t : ℂ)) ^ 4) 1 := continuousAt_const.div ((continuousAt_const.add Complex.continuous_ofReal.continuousAt).pow 4) (by norm_num)
-    simpa [show (1 + (1 : ℂ)) ^ 4 = 16 by norm_num] using hcont.continuousWithinAt.tendsto
-  refine ⟨hbase.congr' (by filter_upwards [hioo] with t ⟨ht0, ht1⟩; exact (hsum (abs_lt.mpr ⟨by linarith, ht1⟩)).tsum_eq.symm), ?_⟩
-  have hmul : Tendsto (fun t : ℝ => (c / (1 + (t : ℂ)) ^ 4) * (t : ℂ) ^ 2) (nhdsWithin 1 (Set.Iio 1)) (nhds (c / 16)) := by simpa using hbase.mul ((Complex.continuous_ofReal.continuousAt.pow 2).continuousWithinAt.tendsto)
-  exact hmul.congr' (by filter_upwards [hioo] with t ⟨ht0, ht1⟩; have hs := (hsum (abs_lt.mpr ⟨by linarith, ht1⟩)).mul_right ((t : ℂ) ^ 2); rw [show (fun k : ℕ => f k * (t : ℂ) ^ k * (t : ℂ) ^ 2) = fun k : ℕ => f k * (t : ℂ) ^ (k + 2) from funext fun k => by rw [pow_add, mul_assoc]] at hs; exact hs.tsum_eq.symm)
 theorem rp4_complex_eta_abel_limit (s : Bool) :
     Tendsto (fun t : ℝ => ∑' k : ℕ, rp4ComplexAsym s k * (t : ℂ) ^ k) (nhdsWithin 1 (Set.Iio 1)) (nhds (if s then (1 / 4 : ℂ) else -(1 / 4 : ℂ))) ∧
     Tendsto (fun t : ℝ => ∑' k : ℕ, rp4ComplexAsym s k * (t : ℂ) ^ (k + 2)) (nhdsWithin 1 (Set.Iio 1)) (nhds (if s then (1 / 4 : ℂ) else -(1 / 4 : ℂ))) := by
-  simpa [show (if s then (4 : ℂ) else -4) / 16 = (if s then (1 / 4 : ℂ) else -(1 / 4 : ℂ)) by cases s <;> norm_num] using tendsto_rp4_abel (rp4ComplexAsym s) (if s then (4 : ℂ) else -4) (fun ht => hasSum_rp4ComplexAsym s ht)
+  simpa [show (if s then (4 : ℂ) else -4) / (2 : ℂ) ^ 4 = (if s then (1 / 4 : ℂ) else -(1 / 4 : ℂ)) by cases s <;> norm_num] using tendsto_abel_one_add_pow (rp4ComplexAsym s) (if s then (4 : ℂ) else -4) 4 2 (fun ht => hasSum_rp4ComplexAsym s ht)
 theorem rp4_pinPlus_eta_abel_limit (s : Bool) :
     Tendsto (fun t : ℝ => ∑' k : ℕ, rp4PinPlusAsym s k * (t : ℂ) ^ k) (nhdsWithin 1 (Set.Iio 1)) (nhds (if s then (1 / 8 : ℂ) else -(1 / 8 : ℂ))) ∧
     Tendsto (fun t : ℝ => ∑' k : ℕ, rp4PinPlusAsym s k * (t : ℂ) ^ (k + 2)) (nhdsWithin 1 (Set.Iio 1)) (nhds (if s then (1 / 8 : ℂ) else -(1 / 8 : ℂ))) := by
-  simpa [show (if s then (2 : ℂ) else -2) / 16 = (if s then (1 / 8 : ℂ) else -(1 / 8 : ℂ)) by cases s <;> norm_num] using tendsto_rp4_abel (rp4PinPlusAsym s) (if s then (2 : ℂ) else -2) (fun ht => hasSum_rp4PinPlusAsym s ht)
+  simpa [show (if s then (2 : ℂ) else -2) / (2 : ℂ) ^ 4 = (if s then (1 / 8 : ℂ) else -(1 / 8 : ℂ)) by cases s <;> norm_num] using tendsto_abel_one_add_pow (rp4PinPlusAsym s) (if s then (2 : ℂ) else -2) 4 2 (fun ht => hasSum_rp4PinPlusAsym s ht)
 
 /-! ## Part 4: Dai–Freed / Witten `ℤ₁₆` Phase Periodicity on `ℝℙ⁴` & Master Theorem -/
 

@@ -372,7 +372,7 @@ theorem minimal_su5_and_chiral4gen_multi_layer_exclusions :
       15 < pdg2024ObliqueST.ratChi2Cov chiral4GenEntry.stPred ∧
       passesCorrelatedNumerical chiral4GenEntry = false ∧
       kappaG_4gen = 3 ∧ sigmaGGH_ratio_4gen = 9 ∧
-      (150 : ℝ) < ((kappaG_4gen : ℝ) - 101 / 100) ^ 2 / ((6 / 100 : ℝ) ^ 2 + (15 / 100 : ℝ) ^ 2) ∧
+      (150 : ℝ) < ((kappaG_4gen : ℝ) - 1015 / 1000) ^ 2 / ((50 / 1000 : ℝ) ^ 2 + (15 / 100 : ℝ) ^ 2) ∧
       1000 < scoreSM4Gen.lepChi2 ∧ scoreSM4Gen.passesLEP = false ∧
       scoreSM4Gen.passesDirectJoint = false ∧ scoreSM4Gen.passesFullJoint = false) := by
   have hbm := automated_multi_group_benchmark_witnesses

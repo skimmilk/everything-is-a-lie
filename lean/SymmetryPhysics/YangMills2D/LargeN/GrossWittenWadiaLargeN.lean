@@ -46,10 +46,6 @@ private def torusIntegralR : (k : ℕ) → ((Fin k → ℝ) → ℝ) → ℝ
   | 0, f => f Fin.elim0
   | k + 1, f => ∫ t in (0 : ℝ)..(2 * Real.pi), torusIntegralR k (fun v => f (Fin.cons t v))
 
-private lemma continuous_finConsR (k : ℕ) :
-    Continuous (fun p : ℝ × (Fin k → ℝ) => (Fin.cons p.1 p.2 : Fin (k + 1) → ℝ)) :=
-  continuous_pi fun i => Fin.cases continuous_fst (fun j => (continuous_apply j).comp continuous_snd) i
-
 private lemma continuous_torusIntegralR {X : Type*} [TopologicalSpace X] :
     ∀ (k : ℕ) {F : X → (Fin k → ℝ) → ℝ}, Continuous (Function.uncurry F) →
       Continuous (fun x => torusIntegralR k (F x))
@@ -57,7 +53,7 @@ private lemma continuous_torusIntegralR {X : Type*} [TopologicalSpace X] :
   | k + 1, F, hF => intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
       (continuous_torusIntegralR k (F := fun (p : X × ℝ) v => F p.1 (Fin.cons p.2 v)) <|
         hF.comp ((continuous_fst.comp continuous_fst).prodMk
-          ((continuous_finConsR k).comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd))))
+          ((continuous_finCons k).comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd))))
       0 (2 * Real.pi)
 
 private lemma torusIntegral_ofReal :
@@ -68,10 +64,10 @@ private lemma torusIntegral_ofReal :
     simp only [torusIntegral, torusIntegralR]
     have hinner : ∀ t : ℝ, torusIntegral k (fun v => (f (Fin.cons t v) : ℂ)) =
         ((torusIntegralR k (fun v => f (Fin.cons t v)) : ℝ) : ℂ) := fun t =>
-      torusIntegral_ofReal k (hf.comp ((continuous_finConsR k).comp (continuous_const.prodMk continuous_id)))
+      torusIntegral_ofReal k (hf.comp ((continuous_finCons k).comp (continuous_const.prodMk continuous_id)))
     simp_rw [hinner]
     have hcont : Continuous (fun t : ℝ => torusIntegralR k (fun v => f (Fin.cons t v))) :=
-      continuous_torusIntegralR k (hf.comp (continuous_finConsR k))
+      continuous_torusIntegralR k (hf.comp (continuous_finCons k))
     simpa [Complex.ofRealCLM_apply] using Complex.ofRealCLM.intervalIntegral_comp_comm (hcont.intervalIntegrable 0 (2 * Real.pi))
 
 private lemma torusIntegralR_nonneg :
@@ -86,12 +82,12 @@ private lemma torusIntegralR_le_const :
   | 0, _, _, _, hle => by simpa [torusIntegralR] using hle Fin.elim0
   | k + 1, f, C, hf, hle => by
     have hcont : Continuous (fun t : ℝ => torusIntegralR k (fun v => f (Fin.cons t v))) :=
-      continuous_torusIntegralR k (hf.comp (continuous_finConsR k))
+      continuous_torusIntegralR k (hf.comp (continuous_finCons k))
     calc ∫ t in (0 : ℝ)..(2 * Real.pi), torusIntegralR k (fun v => f (Fin.cons t v))
         ≤ ∫ _t in (0 : ℝ)..(2 * Real.pi), (2 * Real.pi) ^ k * C :=
           intervalIntegral.integral_mono_on (by positivity) (hcont.intervalIntegrable _ _)
             intervalIntegrable_const fun t _ =>
-              torusIntegralR_le_const k (hf.comp ((continuous_finConsR k).comp (continuous_const.prodMk continuous_id)))
+              torusIntegralR_le_const k (hf.comp ((continuous_finCons k).comp (continuous_const.prodMk continuous_id)))
                 fun v => hle (Fin.cons t v)
       _ = (2 * Real.pi) ^ (k + 1) * C := by
           rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero, pow_succ']; ring
@@ -129,7 +125,7 @@ private lemma torusIntegralR_ge_box :
       simpa [torusIntegralR] using hm Fin.elim0 fun j => j.elim0
   | k + 1, f, hf, hnn, hper, δ, m, c, hδ0, hδpi, hm => by
       let g : ℝ → ℝ := fun t => torusIntegralR k (fun v => f (Fin.cons t v))
-      have hg_cont : Continuous g := continuous_torusIntegralR k (hf.comp (continuous_finConsR k))
+      have hg_cont : Continuous g := continuous_torusIntegralR k (hf.comp (continuous_finCons k))
       have hg_nn : ∀ t, 0 ≤ g t := fun t => torusIntegralR_nonneg k fun v => hnn (Fin.cons t v)
       have hg_per : Function.Periodic g (2 * Real.pi) := fun t => by
         dsimp only [g]; congr 1; funext v
@@ -141,7 +137,7 @@ private lemma torusIntegralR_ge_box :
         rwa [hupd] at h
       have hmid : ∀ t, |t - c 0| ≤ δ → (2 * δ) ^ k * m ≤ g t := fun t ht => by
         refine torusIntegralR_ge_box k
-          (hf.comp ((continuous_finConsR k).comp (continuous_const.prodMk continuous_id)))
+          (hf.comp ((continuous_finCons k).comp (continuous_const.prodMk continuous_id)))
           (fun v => hnn (Fin.cons t v))
           (fun j v => by
             have h := hper j.succ (Fin.cons t v)

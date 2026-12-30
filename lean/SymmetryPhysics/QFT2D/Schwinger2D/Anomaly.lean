@@ -466,7 +466,8 @@ theorem vacuumPolScalar_zero_mom (e : ℝ) {m : ℝ} (hm : m ≠ 0) :
     ((continuous_id.sub (continuous_pow 2)).intervalIntegrable 0 1)]
   norm_num; field_simp [Real.pi_ne_zero, hm]
 
-/-- Exact 2D Fujikawa heat-kernel spin-curvature matrix `(4π t)⁻¹ exp(t e F γ₅)` at diagonal. -/
+/-- Leading-order spin-curvature factor `(4π t)⁻¹ exp(t e F γ₅)` of the 2D heat kernel at the
+diagonal (omitting the scalar orbital factor `t e F / sinh(t e F) = 1 + O((t e F)²)`). -/
 def heatKernelDiag2D (t e F : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   (((4 * Real.pi * t : ℝ)⁻¹ : ℝ) : ℂ) •
     ((Real.cosh (t * e * F) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) +
@@ -479,7 +480,8 @@ theorem lichnerowicz_spin_curvature_2D (e F : ℝ) :
   rw [γ2E_commutator, smul_smul]; congr 1
   linear_combination ((e * F : ℝ) : ℂ) * Complex.I_mul_I.symm
 
-/-- Exact heat-kernel chiral trace `tr(γ₅ (4π t)⁻¹ exp(t e F γ₅)) = sinh(t e F) / (2π t)`. -/
+/-- Chiral trace of the leading spin-curvature factor:
+`tr(γ₅ (4π t)⁻¹ exp(t e F γ₅)) = sinh(t e F) / (2π t)`. -/
 theorem trace_γ52E_heatKernelDiag2D (t e F : ℝ) :
     Matrix.trace (γ52E * heatKernelDiag2D t e F) =
       ((Real.sinh (t * e * F) / (2 * Real.pi * t) : ℝ) : ℂ) := by
@@ -490,7 +492,7 @@ theorem trace_γ52E_heatKernelDiag2D (t e F : ℝ) :
     one_mul, zero_mul, add_zero, zero_add, mul_neg, neg_mul]
   push_cast; field_simp [Real.pi_ne_zero]; ring
 
-/-- **Exact 2D Fujikawa / Heat-Kernel Chiral Anomaly Density Limit (`t → 0`):**
+/-- **Small-Proper-Time Limit (`t → 0`) of the 2D Chiral Trace Density:**
 `tr(γ₅ (4π t)⁻¹ exp(t e F γ₅)) → e F / (2π)`. -/
 theorem tendsto_fujikawa_chiral_anomaly_2D (e F : ℝ) :
     Tendsto (fun t : ℝ => Real.sinh (t * e * F) / (2 * Real.pi * t))

@@ -31,7 +31,7 @@ private lemma integral_eI (k : ℤ) : ∫ θ in (0 : ℝ)..(2 * Real.pi), eI k �
 /-- Iterated `k`-dimensional `intervalIntegral` over `[0, 2π]^k` and parameter continuity. -/
 def torusIntegral : (k : ℕ) → ((Fin k → ℝ) → ℂ) → ℂ
   | 0, f => f Fin.elim0 | k + 1, f => ∫ t in (0 : ℝ)..(2 * Real.pi), torusIntegral k (fun v => f (Fin.cons t v))
-private lemma continuous_finCons (k : ℕ) : Continuous (fun p : ℝ × (Fin k → ℝ) => (Fin.cons p.1 p.2 : Fin (k + 1) → ℝ)) :=
+lemma continuous_finCons (k : ℕ) : Continuous (fun p : ℝ × (Fin k → ℝ) => (Fin.cons p.1 p.2 : Fin (k + 1) → ℝ)) :=
   continuous_pi fun i => Fin.cases continuous_fst (fun j => (continuous_apply j).comp continuous_snd) i
 theorem continuous_torusIntegral {X : Type*} [TopologicalSpace X] :
     ∀ (k : ℕ) {F : X → (Fin k → ℝ) → ℂ}, Continuous (Function.uncurry F) → Continuous (fun x => torusIntegral k (F x))

@@ -298,7 +298,9 @@ def smElectroweakStem5Order : SMGlobalQuotient → ℕ
   | .z2 | .z6 =>
       2 ^ (∑ s ∈ Finset.range 5, Module.finrank (ZMod 2) (AdamsExtGaugeGroups.bu2Res.ext s (s + 5)))
 
-/-- **First-Principles Global Anomaly Theorem Across All Four Standard Model Global Quotients:**
+/-- **First-Principles Electroweak-Factor Global Anomaly Theorem Across the Four Standard Model Quotients:**
+Note: items 2 and 3 analyze the electroweak classifying space (`BSU(2)` for `Γ ∈ {1, ℤ₃}` and
+`BU(2)` for `Γ ∈ {ℤ₂, ℤ₆}`), omitting the `SU(3)` factor and its quotient action for `Γ ∈ {ℤ₃, ℤ₆}`.
 1. All four `q : SMGlobalQuotient` accommodate all SM fermions and the Higgs doublet.
 2. For `Γ ∈ {1, ℤ₃}`, the electroweak factor has `BSU(2)` stem-5 Adams order `2`, cancelled for
    every `nGen` by `N_c = 3` even doublet parity (`smWittenDoubletCount nGen 3 = 4 * nGen`) and

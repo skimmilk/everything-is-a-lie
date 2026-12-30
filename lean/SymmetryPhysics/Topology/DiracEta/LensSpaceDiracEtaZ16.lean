@@ -9,6 +9,7 @@ import Mathlib.Data.Sym.Card
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic
 import SymmetryPhysics.Topology.AdamsBordism.SpinBordismAnomalies
+import SymmetryPhysics.Topology.DiracEta.DiracEtaHelpers
 
 /-!
 # First-Principles Dirac Spectrum & `η`-Invariant on `ℝℙ⁵ = S⁵/ℤ₂` and `L₅(4) = S⁵/ℤ₄`
@@ -19,7 +20,7 @@ Derives the Wang–Wen–Witten `ℤ₁₆` anomaly lower bound directly from th
 2. Explicit Euclidean Dirac operator `𝒟` on `P_k(ℂ³) ⊗ Δ₆^±`, surjectivity, `dim K_k^± = 4 * Nat.choose (k + 4) 4`, equivariant trace asymmetry.
 3. Exact `HasSum` series (`|t| < 1`) and `Filter.Tendsto` Abel limits (`t → 1⁻`) on `ℝℙ⁵` (`±1/8`, `η_DF = -1/16`) and `L₅(4)` (`±5/16, ±3/16`),
    giving `(∃ k : ℤ, (15 * nGen + nNuR) * η_DF(ℝℙ⁵) = k) ↔ nNuR ≡ nGen [MOD 16]` with no encoded table.
-   Proving that `Ω₅^{Spin-ℤ₄}` has no additional generators beyond `ℝℙ⁵` remains open.
+   APS bordism invariance of `η` itself remains outside scope.
 -/
 
 namespace SymmetryPhysics.Topology
@@ -341,32 +342,6 @@ lemma harmAction_neg_one (s : Bool) (k : ℕ) : harmAction s (neg_ne_zero.mpr on
     unfold polyPhase spinPhase; rw [zpow_mul, show (3 - 2 * (hammingWeight3 b : ℤ)) = 1 + 2 * (1 - (hammingWeight3 b : ℤ)) by ring, zpow_add₀ (by norm_num), zpow_mul]; norm_num
   cases k <;> (refine LinearMap.ext fun ⟨x, hx⟩ => Subtype.ext <| funext fun p => ?_; change (_ * x p) = x p; rw [h1, one_mul])
 
-private lemma trace_ker_add_codomain {V W : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V] [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
-    (D : V →ₗ[ℂ] W) (hD : Function.Surjective D) (TV : V →ₗ[ℂ] V) (TW : W →ₗ[ℂ] W) (hcomm : D.comp TV = TW.comp D)
-    (hinv : ∀ x ∈ LinearMap.ker D, TV x ∈ LinearMap.ker D) : LinearMap.trace ℂ (LinearMap.ker D) (TV.restrict hinv) + LinearMap.trace ℂ W TW = LinearMap.trace ℂ V TV := by
-  obtain ⟨C, hKC⟩ := Submodule.exists_isCompl (LinearMap.ker D); let eVC := Submodule.prodEquivOfIsCompl (LinearMap.ker D) C hKC
-  have hDC_bij : Function.Bijective (D.domRestrict C) := by
-    refine ⟨(injective_iff_map_eq_zero _).mpr fun ⟨c, hcC⟩ hc0 => Subtype.ext (by have h0 : c ∈ (⊥ : Submodule ℂ V) := hKC.inf_eq_bot ▸ ⟨hc0, hcC⟩; exact h0), fun w => ?_⟩
-    obtain ⟨v, rfl⟩ := hD w; obtain ⟨⟨k, c⟩, hkc⟩ := eVC.surjective v; refine ⟨c, ?_⟩; change D c.val = D v; rw [← hkc]; change D c.val = D (k.val + c.val); rw [map_add, k.property, zero_add]
-  let eCW : C ≃ₗ[ℂ] W := LinearEquiv.ofBijective (D.domRestrict C) hDC_bij; let M := eVC.symm.conj TV
-  have hprod : LinearMap.trace ℂ (LinearMap.ker D × C) M = LinearMap.trace ℂ (LinearMap.ker D) ((LinearMap.fst ℂ (LinearMap.ker D) C).comp (M.comp (LinearMap.inl ℂ (LinearMap.ker D) C))) + LinearMap.trace ℂ C ((LinearMap.snd ℂ (LinearMap.ker D) C).comp (M.comp (LinearMap.inr ℂ (LinearMap.ker D) C))) := by
-    let bA := Module.finBasis ℂ (LinearMap.ker D); let bB := Module.finBasis ℂ C
-    rw [LinearMap.trace_eq_matrix_trace ℂ (bA.prod bB), LinearMap.trace_eq_matrix_trace ℂ bA, LinearMap.trace_eq_matrix_trace ℂ bB]
-    simp only [Matrix.trace, Matrix.diag, Fintype.sum_sum_type, LinearMap.toMatrix_apply, Module.Basis.prod_apply, LinearMap.comp_apply, LinearMap.inl_apply, LinearMap.inr_apply, LinearMap.fst_apply, LinearMap.snd_apply, Module.Basis.prod_repr_inl, Module.Basis.prod_repr_inr, Sum.elim_inl, Sum.elim_inr, Function.comp_apply]
-  rw [← LinearMap.trace_conj' TV eVC.symm, hprod]
-  have h1 : (LinearMap.fst ℂ (LinearMap.ker D) C).comp (M.comp (LinearMap.inl ℂ (LinearMap.ker D) C)) = TV.restrict hinv := LinearMap.ext fun k => by
-    simp only [M, LinearMap.comp_apply, LinearMap.inl_apply, LinearMap.fst_apply, LinearEquiv.conj_apply, LinearEquiv.symm_symm, LinearEquiv.coe_coe, LinearMap.restrict_apply]
-    have hsymm := congrArg eVC.symm (show eVC (⟨TV k.val, hinv k.val k.property⟩, (0 : C)) = TV (eVC (k, 0)) by change TV k.val + 0 = TV (k.val + 0); simp)
-    rw [eVC.symm_apply_apply] at hsymm; exact congrArg Prod.fst hsymm.symm
-  have h2 : (LinearMap.snd ℂ (LinearMap.ker D) C).comp (M.comp (LinearMap.inr ℂ (LinearMap.ker D) C)) = eCW.symm.conj TW := LinearMap.ext fun c => by
-    simp only [M, LinearMap.comp_apply, LinearMap.inr_apply, LinearMap.snd_apply, LinearEquiv.conj_apply, LinearEquiv.symm_symm, LinearEquiv.coe_coe]
-    apply eCW.injective; rw [eCW.apply_symm_apply]; set p := eVC.symm (TV (eVC (0, c)))
-    have hp : p.1.val + p.2.val = TV c.val := by
-      have h0 : eVC (0, c) = c.val := by change 0 + c.val = c.val; simp
-      have ha := eVC.apply_symm_apply (TV (eVC (0, c))); rw [h0] at ha; change eVC p = TV c.val; simp [p, h0, ha]
-    change D p.2.val = TW (D c.val); rw [← show D (p.1.val + p.2.val) = D p.2.val by rw [map_add, p.1.property, zero_add], hp]; exact LinearMap.congr_fun hcomm c.val
-  rw [h1, h2, LinearMap.trace_conj']
-
 theorem finrank_invariant_eq_reynolds_trace {V : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
     {n : ℕ} (hn : 0 < n) (T : V →ₗ[ℂ] V) (hTn : T ^ n = 1) :
     (Module.finrank ℂ (LinearMap.ker (T - 1)) : ℂ) = ((n : ℂ)⁻¹) * ∑ j ∈ Finset.range n, LinearMap.trace ℂ V (T ^ j) := by
@@ -384,7 +359,7 @@ theorem finrank_invariant_eq_reynolds_trace {V : Type*} [AddCommGroup V] [Module
     have hTj : ∀ j : ℕ, (T ^ j) v = v := fun j => by induction j with | zero => simp | succ j ih => rw [pow_succ', Module.End.mul_apply, ih, hTv]
     simp only [P, S, LinearMap.smul_apply, LinearMap.sum_apply, hTj, Finset.sum_const, Finset.card_range, ← Nat.cast_smul_eq_nsmul ℂ, smul_smul, inv_mul_cancel₀ hn0, one_smul]
   have hinv : ∀ x ∈ LinearMap.ker P.rangeRestrict, P x ∈ LinearMap.ker P.rangeRestrict := fun x hx => by have hx0 : P x = 0 := congrArg Subtype.val (LinearMap.mem_ker.mp hx); simp [hx0]
-  have htrP := trace_ker_add_codomain P.rangeRestrict P.surjective_rangeRestrict P 1 (LinearMap.ext fun v => Subtype.ext (LinearMap.congr_fun hPP v)) hinv
+  have htrP := DiracEtaHelpers.trace_ker_add_codomain P.rangeRestrict P.surjective_rangeRestrict P 1 (LinearMap.ext fun v => Subtype.ext (LinearMap.congr_fun hPP v)) hinv
   have hzero : P.restrict hinv = 0 := LinearMap.ext fun ⟨x, hx⟩ => by have hx0 : P x = 0 := congrArg Subtype.val (LinearMap.mem_ker (f := P.rangeRestrict).mp hx); exact Subtype.ext hx0
   rw [hzero, map_zero, zero_add, LinearMap.trace_one, hrange] at htrP; rw [htrP]; simp only [P, S, map_smul, map_sum, smul_eq_mul]
 
@@ -404,8 +379,8 @@ theorem trace_harmAction_asymmetry {ζ : ℂ} (hζ : ζ ≠ 0) (u : ℂ) (k : �
       change LinearMap.trace ℂ (⊤ : Submodule ℂ (PolySpinorChiral s 0)) (harmAction s hζ u 0) = _; rw [← hc, LinearMap.trace_conj']
     rw [h0 false, h0 true, htr, htr, add_zero, ← trace_spinLift_neg_sub_pos hζ]; ring
   | succ k =>
-    have hP := trace_ker_add_codomain (diracChiral true k) (diracChiral_surjective true k) (actionChiral true ζ u (k + 1)) (actionChiral false ζ u k) (diracChiral_equivariant true hζ u k) (diracChiral_ker_inv true hζ u k)
-    have hN := trace_ker_add_codomain (diracChiral false k) (diracChiral_surjective false k) (actionChiral false ζ u (k + 1)) (actionChiral true ζ u k) (diracChiral_equivariant false hζ u k) (diracChiral_ker_inv false hζ u k)
+    have hP := DiracEtaHelpers.trace_ker_add_codomain (diracChiral true k) (diracChiral_surjective true k) (actionChiral true ζ u (k + 1)) (actionChiral false ζ u k) (diracChiral_equivariant true hζ u k) (diracChiral_ker_inv true hζ u k)
+    have hN := DiracEtaHelpers.trace_ker_add_codomain (diracChiral false k) (diracChiral_surjective false k) (actionChiral false ζ u (k + 1)) (actionChiral true ζ u k) (diracChiral_equivariant false hζ u k) (diracChiral_ker_inv false hζ u k)
     change LinearMap.trace ℂ (harmSpinor true (k + 1)) (harmAction true hζ u (k + 1)) + LinearMap.trace ℂ (PolySpinorChiral false k) (actionChiral false ζ u k) = _ at hP
     change LinearMap.trace ℂ (harmSpinor false (k + 1)) (harmAction false hζ u (k + 1)) + LinearMap.trace ℂ (PolySpinorChiral true k) (actionChiral true ζ u k) = _ at hN
     rw [htr, htr] at hP hN
@@ -444,18 +419,7 @@ theorem polyTrace_eq_range {ζ : ℂ} (hζ : ζ ≠ 0) (k : ℕ) :
     Finset.sum_const, hfiber a ha, nsmul_eq_mul]; push_cast; ring
 
 private lemma hasSum_choose_add_two {w : ℂ} (hw : ‖w‖ < 1) : HasSum (fun n : ℕ => (Nat.choose (n + 2) 2 : ℂ) * w ^ n) (((1 - w) ^ 3)⁻¹) := by
-  have h0n : Summable fun n : ℕ => ‖w ^ n‖ := by simpa [norm_pow] using summable_geometric_of_lt_one (norm_nonneg w) hw
-  have h0 := hasSum_geometric_of_norm_lt_one hw; have h1 := hasSum_sum_range_mul_of_summable_norm h0n h0n; rw [h0.tsum_eq] at h1
-  have h1eq : (fun n => ∑ i ∈ Finset.range (n + 1), w ^ i * w ^ (n - i)) = fun n => ((n + 1 : ℕ) : ℂ) * w ^ n := funext fun n => by
-    rw [Finset.sum_congr rfl (g := fun _ => w ^ n) fun i hi => by rw [← pow_add, Nat.add_sub_of_le (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))], Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  rw [h1eq] at h1; have h1n : Summable fun n : ℕ => ‖((n + 1 : ℕ) : ℂ) * w ^ n‖ := (summable_norm_sum_mul_range_of_summable_norm h0n h0n).congr fun n => by rw [congrFun h1eq n]
-  have h2 := hasSum_sum_range_mul_of_summable_norm h1n h0n; rw [h1.tsum_eq, h0.tsum_eq] at h2
-  have h2eq : (fun n => ∑ i ∈ Finset.range (n + 1), (((i + 1 : ℕ) : ℂ) * w ^ i) * w ^ (n - i)) = fun n => (Nat.choose (n + 2) 2 : ℂ) * w ^ n := funext fun n => by
-    have htri : ∑ i ∈ Finset.range (n + 1), (i + 1) = Nat.choose (n + 2) 2 := by
-      induction n with | zero => decide | succ n ih =>
-        rw [Finset.sum_range_succ, ih, show n + 1 + 2 = (n + 2) + 1 by omega]; have h : Nat.choose ((n + 2) + 1) 2 = Nat.choose (n + 2) 1 + Nat.choose (n + 2) 2 := Nat.choose_succ_succ (n + 2) 1; simp only [Nat.choose_one_right] at h; omega
-    rw [Finset.sum_congr rfl (g := fun i => ((i + 1 : ℕ) : ℂ) * w ^ n) fun i hi => by rw [mul_assoc, ← pow_add, Nat.add_sub_of_le (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))], ← Finset.sum_mul, ← Nat.cast_sum, htri]
-  rw [h2eq, show ((1 - w)⁻¹ * (1 - w)⁻¹) * (1 - w)⁻¹ = ((1 - w) ^ 3)⁻¹ by rw [← mul_inv, ← mul_inv, pow_three, mul_assoc]] at h2; exact h2
+  simpa [one_div] using hasSum_choose_mul_geometric_of_norm_lt_one 2 hw
 def eqAsymTerm (ζ u : ℂ) (t : ℝ) : ℂ := (1 + (t : ℂ)) * (u * (ζ⁻¹ - ζ) ^ 3) / ((1 - (t : ℂ) * ζ ^ 2) ^ 3 * (1 - (t : ℂ) * ζ⁻¹ ^ 2) ^ 3)
 theorem hasSum_equivariant_asymmetry {ζ : ℂ} (hζ1 : ‖ζ‖ = 1) (u : ℂ) {t : ℝ} (ht : |t| < 1) :
     HasSum (fun k : ℕ => (LinearMap.trace ℂ (harmSpinor false k) (harmAction false (norm_ne_zero_iff.mp (by rw [hζ1]; exact one_ne_zero)) u k) -

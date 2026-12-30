@@ -207,13 +207,13 @@ theorem compact_spinEven_haar_weyl_integration_pullback {k : ℕ} (hk : 2 ≤ k)
 
 /-! ### 2. Genuine All-Rank Clifford Spinor Group Representations and Chiral Splitting -/
 
-private abbrev q2c {α : Type*} (M : Matrix α α ℚ) : Matrix α α ℂ := M.map (algebraMap ℚ ℂ)
-private lemma q2c_mul {α : Type*} [Fintype α] (A B : Matrix α α ℚ) : q2c (A * B) = q2c A * q2c B := by
+abbrev q2c {α : Type*} (M : Matrix α α ℚ) : Matrix α α ℂ := M.map (algebraMap ℚ ℂ)
+lemma q2c_mul {α : Type*} [Fintype α] (A B : Matrix α α ℚ) : q2c (A * B) = q2c A * q2c B := by
   ext a b; simp [q2c, Matrix.mul_apply]
-private lemma q2c_add {α : Type*} (A B : Matrix α α ℚ) : q2c (A + B) = q2c A + q2c B := by ext a b; simp [q2c]
-private lemma q2c_one {α : Type*} [DecidableEq α] : q2c (1 : Matrix α α ℚ) = 1 := by
+lemma q2c_add {α : Type*} (A B : Matrix α α ℚ) : q2c (A + B) = q2c A + q2c B := by ext a b; simp [q2c]
+lemma q2c_one {α : Type*} [DecidableEq α] : q2c (1 : Matrix α α ℚ) = 1 := by
   ext a b; by_cases h : a = b <;> simp [q2c, Matrix.one_apply, h]
-private lemma q2c_smul {α : Type*} (r : ℚ) (A : Matrix α α ℚ) : q2c (r • A) = (r : ℂ) • q2c A := by ext a b; simp [q2c]
+lemma q2c_smul {α : Type*} (r : ℚ) (A : Matrix α α ℚ) : q2c (r • A) = (r : ℂ) • q2c A := by ext a b; simp [q2c]
 
 private def cliffordLiftOfGammas {n : ℕ} {α : Type*} [Fintype α] [DecidableEq α]
     (Γ : Fin n → Matrix α α ℂ)
@@ -251,13 +251,13 @@ private lemma cliffordLiftOfGammas_ι_basisVec {n : ℕ} {α : Type*} [Fintype �
   rw [Finset.sum_eq_single m (fun i _ hi => by simp [Pi.single_eq_of_ne hi]) (fun h => absurd (Finset.mem_univ _) h)]
   simp
 
-private def gammaEvenC (k : ℕ) (m : Fin (2 * k)) : Matrix (FockState k) (FockState k) ℂ :=
+def gammaEvenC (k : ℕ) (m : Fin (2 * k)) : Matrix (FockState k) (FockState k) ℂ :=
   if m.1 % 2 = 0 then Complex.I • q2c (gammaP k ⟨m.1 / 2, by omega⟩) else q2c (gammaM k ⟨m.1 / 2, by omega⟩)
 
 private def gammaOddC (k : ℕ) (m : Fin (2 * k + 1)) : Matrix (FockState k) (FockState k) ℂ :=
   if h : m.1 < 2 * k then gammaEvenC k ⟨m.1, h⟩ else Complex.I • q2c (chiralityOp k)
 
-private lemma gammaEvenC_anticomm (k : ℕ) (a b : Fin (2 * k)) :
+lemma gammaEvenC_anticomm (k : ℕ) (a b : Fin (2 * k)) :
     gammaEvenC k a * gammaEvenC k b + gammaEvenC k b * gammaEvenC k a = if a = b then (-2 : ℂ) • 1 else 0 := by
   let idx : Fin (2 * k) → Fin k ⊕ Fin k := fun m => if m.1 % 2 = 0 then Sum.inl ⟨m.1 / 2, by omega⟩ else Sum.inr ⟨m.1 / 2, by omega⟩
   have hidx_inj : Function.Injective idx := fun x y h => by
@@ -303,6 +303,9 @@ def spinOddSpinorChar (k : ℕ) (g : CompactSpin (2 * k + 1)) : ℂ := (spinOddS
 /-- Genuine `2^k`-dimensional Dirac spinor representation of `CompactSpin (2 * k)`. -/
 def spinEvenDiracAlgHom (k : ℕ) : Cl (2 * k) →ₐ[ℝ] Matrix (FockState k) (FockState k) ℂ :=
   cliffordLiftOfGammas (gammaEvenC k) (gammaEvenC_anticomm k)
+lemma spinEvenDiracAlgHom_ι_basisVec (k : ℕ) (m : Fin (2 * k)) :
+    spinEvenDiracAlgHom k (clι (2 * k) (Spin.basisVec m)) = gammaEvenC k m :=
+  cliffordLiftOfGammas_ι_basisVec (gammaEvenC k) (gammaEvenC_anticomm k) m
 def spinEvenDiracRep (k : ℕ) : CompactSpin (2 * k) →* Matrix (FockState k) (FockState k) ℂ where
   toFun g := spinEvenDiracAlgHom k g.1.val
   map_one' := map_one (spinEvenDiracAlgHom k)

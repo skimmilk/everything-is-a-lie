@@ -64,22 +64,18 @@ private lemma mul_exp_neg_le_inv {δ t : ℝ} (hδ : 0 < δ) : t * Real.exp (-δ
     (mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le).trans_eq (by rw [← Real.exp_add]; simp)
   rw [le_div_iff₀ hδ]; linarith
 private lemma continuous_exp_bilin_p {n : ℕ} (z : Fin n → (Fin 4 → ℂ)) :
-    Continuous fun p : Fin n → Momentum =>
-      Complex.exp (I * ∑ k : Fin n, minkowskiBilinC (ofRealVec (p k)) (z k)) := by
+    Continuous fun p : Fin n → Momentum => Complex.exp (I * ∑ k : Fin n, minkowskiBilinC (ofRealVec (p k)) (z k)) := by
   refine Complex.continuous_exp.comp (continuous_const.mul (continuous_finsetSum _ fun k _ => ?_))
   have hp (μ : Fin 4) : Continuous fun p : Fin n → Momentum => (p k μ : ℂ) :=
     Complex.continuous_ofReal.comp ((continuous_apply μ).comp (continuous_apply k))
   unfold minkowskiBilinC ofRealVec
-  exact (((hp 0).mul continuous_const).sub ((hp 1).mul continuous_const)).sub
-    ((hp 2).mul continuous_const) |>.sub ((hp 3).mul continuous_const)
+  exact (((hp 0).mul continuous_const).sub ((hp 1).mul continuous_const)).sub ((hp 2).mul continuous_const) |>.sub ((hp 3).mul continuous_const)
 private lemma continuous_exp_bilin_z {n : ℕ} (p : Fin n → Momentum) :
-    Continuous fun z : Fin n → (Fin 4 → ℂ) =>
-      Complex.exp (I * ∑ k : Fin n, minkowskiBilinC (ofRealVec (p k)) (z k)) := by
+    Continuous fun z : Fin n → (Fin 4 → ℂ) => Complex.exp (I * ∑ k : Fin n, minkowskiBilinC (ofRealVec (p k)) (z k)) := by
   refine Complex.continuous_exp.comp (continuous_const.mul (continuous_finsetSum _ fun k _ => ?_))
   have hz (μ : Fin 4) : Continuous fun z : Fin n → (Fin 4 → ℂ) => z k μ := (continuous_apply μ).comp (continuous_apply k)
   unfold minkowskiBilinC ofRealVec
-  exact ((continuous_const.mul (hz 0)).sub (continuous_const.mul (hz 1))).sub
-    (continuous_const.mul (hz 2)) |>.sub (continuous_const.mul (hz 3))
+  exact ((continuous_const.mul (hz 0)).sub (continuous_const.mul (hz 1))).sub (continuous_const.mul (hz 2)) |>.sub (continuous_const.mul (hz 3))
 private lemma exists_cone_margin_ball {y₀ : Momentum} (hy₀ : y₀ ∈ Spacetime.WightmanTube.ForwardCone) :
     ∃ r > 0, ∃ δ > 0, ∀ y, dist y y₀ < r → ∀ p ∈ Spacetime.WightmanTube.ClosedForwardCone, δ * p 0 ≤ minkowskiBilin p y := by
   let c : Momentum → ℝ := fun y => y 0 - Real.sqrt (y 1 ^ 2 + y 2 ^ 2 + y 3 ^ 2)
@@ -130,12 +126,8 @@ theorem fourierLaplace_differentiableOn_forwardTube {n : ℕ}
   choose rk hrk δk hδk hbd using fun k : Fin n => exists_cone_margin_ball (hz₀ k)
   let r : ℝ := if hn : n = 0 then 1 else Finset.univ.inf' ⟨⟨0, Nat.pos_of_ne_zero hn⟩, Finset.mem_univ _⟩ rk
   let δ : ℝ := if hn : n = 0 then 1 else Finset.univ.inf' ⟨⟨0, Nat.pos_of_ne_zero hn⟩, Finset.mem_univ _⟩ δk
-  have hr_pos : 0 < r := by
-    by_cases hn : n = 0; · simp [r, hn]
-    · simp only [r, dif_neg hn]; exact (Finset.lt_inf'_iff _).mpr fun k _ => hrk k
-  have hδ_pos : 0 < δ := by
-    by_cases hn : n = 0; · simp [δ, hn]
-    · simp only [δ, dif_neg hn]; exact (Finset.lt_inf'_iff _).mpr fun k _ => hδk k
+  have hr_pos : 0 < r := by by_cases hn : n = 0 <;> simp [r, hn]; exact (Finset.lt_inf'_iff _).mpr fun k _ => hrk k
+  have hδ_pos : 0 < δ := by by_cases hn : n = 0 <;> simp [δ, hn]; exact (Finset.lt_inf'_iff _).mpr fun k _ => hδk k
   have hball_bd : ∀ z ∈ Metric.ball z₀ r, ∀ p ∈ ClosedForwardConeConfig n,
       δ * ∑ k : Fin n, p k 0 ≤ ∑ k : Fin n, minkowskiBilin (p k) (imVec (z k)) := by
     intro z hz p hp; rw [Finset.mul_sum]; refine Finset.sum_le_sum fun k _ => ?_
@@ -232,7 +224,7 @@ theorem fourierLaplace_eq_zero_of_open_region_vanishing {n : ℕ}
 
 /-! ### Section 2: SNAG Spectral Continuation and Reeh–Schlieder Cyclicity -/
 
-private lemma eq_zero_of_orth_dense_span {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+lemma eq_zero_of_orth_dense_span {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     {S : Set H} (hdense : Dense (Submodule.span ℂ S : Set H)) {v : H}
     (horth : ∀ s ∈ S, ⟪v, s⟫_ℂ = 0) : v = 0 := by
   have hspan : ∀ χ ∈ Submodule.span ℂ S, ⟪v, χ⟫_ℂ = 0 := fun χ hχ =>
@@ -242,12 +234,17 @@ private lemma eq_zero_of_orth_dense_span {H : Type*} [NormedAddCommGroup H] [Inn
   exact inner_self_eq_zero.mp ((isClosed_eq (continuous_const.inner continuous_id) continuous_const).closure_subset
     (closure_mono hspan (hdense.closure_eq.symm ▸ Set.mem_univ v)))
 
-section SNAGContinuation
+lemma dense_span_of_orth_eq_zero {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {S : Set H} (h : ∀ Ψ : H, (∀ v ∈ S, ⟪Ψ, v⟫_ℂ = 0) → Ψ = 0) :
+    Dense (Submodule.span ℂ S : Set H) := by
+  rw [Submodule.dense_iff_topologicalClosure_eq_top, ← Submodule.orthogonal_eq_bot_iff, Submodule.eq_bot_iff]
+  intro Ψ hΨ; refine h Ψ fun v hv => ?_
+  rw [← inner_conj_symm, hΨ v (Submodule.le_topologicalClosure _ (Submodule.subset_span hv)), map_zero]
 
+section SNAGContinuation
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 variable (U : PoincareCover →* (H →ₗᵢ[ℂ] H))
 variable (hcont : ∀ ψ : H, Continuous fun a : Momentum => U (poincareTrans a) ψ)
-
 /-- Under `P.E ClosedForwardCone = 1`, every SNAG diagonal measure is supported on `ClosedForwardCone`. -/
 theorem snagDiagMeasure_support_forwardCone
     (hspec : (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardCone = 1) (ψ : H) :
@@ -260,9 +257,7 @@ theorem snagDiagMeasure_support_forwardCone
     have h1 := inner_snagProj_self U hcont Spacetime.Wightman.ClosedForwardConeᶜ ψ
     change ⟪ψ, (snagCovariantMomentumPVM U hcont).E Spacetime.Wightman.ClosedForwardConeᶜ ψ⟫_ℂ = _ at h1
     rw [hcompl, inner_zero_right] at h1; exact_mod_cast h1.symm
-  rw [Measure.real, ENNReal.toReal_eq_zero_iff] at hreal
-  exact hreal.resolve_right (measure_ne_top _ _)
-
+  rw [Measure.real, ENNReal.toReal_eq_zero_iff] at hreal; exact hreal.resolve_right (measure_ne_top _ _)
 private def embed1 (p : Momentum) : Fin 1 → Momentum := fun _ => p
 /-- Holomorphic 1-point Fourier–Laplace extension of `a ↦ ⟪Ψ, U(poincareTrans a) χ⟫_ℂ` to `ForwardTube 1`. -/
 def snagMatrixElementHolo (Ψ χ : H) (z : Fin 1 → (Fin 4 → ℂ)) : ℂ :=
@@ -388,6 +383,36 @@ theorem reeh_schlieder_gapProd_vanishing
     simpa [shiftedGapProd, hΨ'_eq] using
       ih (fun k => A k.succ) Ψ' (fun ξ' hξ' => by rw [hΨ'_eq]; exact hall0 (ξ 0) ξ' hξ') (fun k => ξ k.succ)
 
+/-- Successive difference (gap) variables `(a_0, a_1 - a_0, …, a_{n-1} - a_{n-2})` of an
+`n`-tuple of spacetime shifts `a : Fin n → Momentum`, matching the spectrum support `(V̄₊)^n`
+of `U(a_0) φ(f_0) U(a_1 - a_0) ⋯ U(a_{n-1} - a_{n-2}) φ(f_{n-1}) Ω`. -/
+def shiftGapConfig {n : ℕ} (a : Fin n → Momentum) : Fin n → Momentum :=
+  fun k => if hk : k.1 = 0 then a k else a k - a ⟨k.1 - 1, by omega⟩
+
+private lemma shiftGapConfig_prefixSum {n : ℕ} {ε : ℝ} (hε : 0 < ε) {ξ : Fin n → Momentum}
+    (hξ : ∀ k, ξ k ∈ Metric.ball (0 : Momentum) (ε / (n + 1 : ℝ))) :
+    let b : Fin n → Momentum := fun k => ∑ j : Fin n, if j.1 ≤ k.1 then ξ j else 0
+    shiftGapConfig b = ξ ∧ ∀ k : Fin n, ‖b k‖ < ε := by
+  intro b; constructor
+  · funext k; unfold shiftGapConfig; by_cases hk : k.1 = 0
+    · rw [dif_pos hk]; dsimp only [b]
+      simp_rw [show ∀ j : Fin n, (if j.1 ≤ k.1 then ξ j else 0) = if j = k then ξ j else 0 from fun j => by
+        by_cases hj : j = k <;> simp [hj, show j ≠ k → ¬ j.1 ≤ k.1 by intro h; omega]]; simp
+    · rw [dif_neg hk]; dsimp only [b]; rw [← Finset.sum_sub_distrib]
+      simp_rw [show ∀ j : Fin n, (if j.1 ≤ k.1 then ξ j else 0) - (if j.1 ≤ k.1 - 1 then ξ j else 0) = if j = k then ξ j else 0 from fun j => by
+        by_cases hj : j = k
+        · subst hj; simp [show ¬ j.1 ≤ j.1 - 1 by omega]
+        · by_cases hle : j.1 ≤ k.1 <;> simp [hj, hle, show j.1 ≤ k.1 → j.1 ≤ k.1 - 1 by intro; omega,
+            show ¬ j.1 ≤ k.1 → ¬ j.1 ≤ k.1 - 1 by intro; omega]]; simp
+  · intro k; have hδ : 0 < ε / (n + 1 : ℝ) := by positivity
+    calc ‖b k‖ ≤ ∑ j : Fin n, ‖if j.1 ≤ k.1 then ξ j else 0‖ := norm_sum_le _ _
+      _ ≤ ∑ _j : Fin n, (ε / (n + 1 : ℝ)) := Finset.sum_le_sum fun j _ => by
+          split_ifs
+          · exact (by simpa [Metric.mem_ball, dist_zero_right] using hξ j : ‖ξ j‖ < ε / (n + 1 : ℝ)).le
+          · rw [norm_zero]; exact hδ.le
+      _ = (n : ℝ) * (ε / (n + 1 : ℝ)) := by simp
+      _ < ε := by rw [mul_div_assoc', div_lt_iff₀ (by positivity : (0 : ℝ) < (n : ℝ) + 1)]; nlinarith
+
 /-- **Unconditional 4D Reeh–Schlieder Vanishing (Bounded Local Operators):** Vanishing of
 `⟪Ψ, α_{a₁}(A₁) ⋯ α_{a_n}(A_n) Ω⟫_ℂ` for `‖a_k‖ < ε` forces vanishing for ALL `a_k ∈ ℝ⁴`. -/
 theorem reeh_schlieder_bounded_npoint_vanishing
@@ -397,30 +422,9 @@ theorem reeh_schlieder_bounded_npoint_vanishing
     (hlocal : ∀ a : Fin n → Momentum, (∀ k, ‖a k‖ < ε) → ⟪Ψ, transOpProd U A a Ω⟫_ℂ = 0) :
     ∀ a : Fin n → Momentum, ⟪Ψ, transOpProd U A a Ω⟫_ℂ = 0 := by
   have hball : ∀ ξ : Fin n → Momentum, (∀ k, ξ k ∈ Metric.ball (0 : Momentum) (ε / (n + 1 : ℝ))) →
-      ⟪Ψ, shiftedGapProd U A ξ Ω⟫_ℂ = 0 := by
-    intro ξ hξ
-    let a : Fin n → Momentum := fun k => ∑ j : Fin n, if j.1 ≤ k.1 then ξ j else 0
-    have hgap : (fun k : Fin n => if _hk : k.1 = 0 then a k else a k - a ⟨k.1 - 1, by omega⟩) = ξ := by
-      funext k; by_cases hk : k.1 = 0
-      · rw [dif_pos hk]; dsimp only [a]
-        have honly (j : Fin n) : (if j.1 ≤ k.1 then ξ j else 0) = if j = k then ξ j else 0 := by
-          by_cases hj : j = k <;> simp [hj, show j ≠ k → ¬ j.1 ≤ k.1 by intro h; omega]
-        simp_rw [honly]; simp
-      · rw [dif_neg hk]; dsimp only [a]; rw [← Finset.sum_sub_distrib]
-        have honly (j : Fin n) : (if j.1 ≤ k.1 then ξ j else 0) - (if j.1 ≤ k.1 - 1 then ξ j else 0) = if j = k then ξ j else 0 := by
-          by_cases hj : j = k
-          · subst hj; simp [show ¬ j.1 ≤ j.1 - 1 by omega]
-          · by_cases hle : j.1 ≤ k.1 <;> simp [hj, hle, show j.1 ≤ k.1 → j.1 ≤ k.1 - 1 by intro; omega,
-              show ¬ j.1 ≤ k.1 → ¬ j.1 ≤ k.1 - 1 by intro; omega]
-        simp_rw [honly]; simp
-    rw [← hgap, ← transOpProd_eq_shiftedGapProd U Ω hΩ A a]; refine hlocal a fun k => ?_
-    have hterm (j : Fin n) : ‖if j.1 ≤ k.1 then ξ j else 0‖ ≤ ε / (n + 1 : ℝ) := by
-      split_ifs; · exact (by simpa [Metric.mem_ball, dist_zero_right] using hξ j : ‖ξ j‖ < ε / (n + 1 : ℝ)).le
-      · rw [norm_zero]; positivity
-    calc ‖a k‖ ≤ ∑ j : Fin n, ‖if j.1 ≤ k.1 then ξ j else 0‖ := norm_sum_le _ _
-      _ ≤ ∑ _j : Fin n, (ε / (n + 1 : ℝ)) := Finset.sum_le_sum fun j _ => hterm j
-      _ = (n : ℝ) * (ε / (n + 1 : ℝ)) := by simp
-      _ < ε := by rw [mul_div_assoc', div_lt_iff₀ (by positivity : (0 : ℝ) < (n : ℝ) + 1)]; nlinarith
+      ⟪Ψ, shiftedGapProd U A ξ Ω⟫_ℂ = 0 := fun ξ hξ => by
+    obtain ⟨hgap, hbn⟩ := shiftGapConfig_prefixSum hε hξ
+    rw [← hgap]; unfold shiftGapConfig; rw [← transOpProd_eq_shiftedGapProd U Ω hΩ A]; exact hlocal _ hbn
   have hvan := reeh_schlieder_gapProd_vanishing U hcont hspec A Ω Metric.isOpen_ball ⟨0, Metric.mem_ball_self (by positivity)⟩ Ψ hball
   intro a; rw [transOpProd_eq_shiftedGapProd U Ω hΩ A a]; exact hvan _
 /-- **4D Reeh–Schlieder Cyclicity Theorem (Bounded Local Algebras):** Local cyclicity follows from
@@ -463,8 +467,7 @@ theorem exists_spacelike_open_ball_of_bounded {𝒪 : Set Momentum} (hbdd : Born
   have hR0 : 0 ≤ R₀ := le_max_right R 0
   change minkNormSq (x - y) < 0; rw [minkNormSq_eq]; simp only [Pi.sub_apply]
   have hsq0 : (x 0 - y 0) ^ 2 < (R₀ + 1) ^ 2 := by have := abs_lt.mp h0; nlinarith
-  have hsq1 : (R₀ + 1) ^ 2 < (x 1 - y 1) ^ 2 := by nlinarith
-  nlinarith [sq_nonneg (x 2 - y 2), sq_nonneg (x 3 - y 3)]
+  nlinarith [sq_nonneg (x 2 - y 2), sq_nonneg (x 3 - y 3), show (R₀ + 1) ^ 2 < (x 1 - y 1) ^ 2 by nlinarith]
 private lemma foldr_comm_anticomm_zero {V : Type*} [AddCommGroup V] [Module ℂ V] {ι : Type*}
     (A : V →ₗ[ℂ] V) (B : ι → V →ₗ[ℂ] V) (v₀ : V) (h0 : A v₀ = 0)
     (l : List ι) (hcomm : ∀ i ∈ l, ∀ u : V, A (B i u) = B i (A u) ∨ A (B i u) = -B i (A u)) :
@@ -492,19 +495,19 @@ theorem reeh_schlieder_separability_bounded {H : Type*} [NormedAddCommGroup H]
 
 section WightmanSeparability
 variable {d : ℕ} {ρ : SpinorRep d} {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
 /-- Local field polynomial sets `𝒜(𝒪) Ω` and `𝒜†(𝒪) Ω` inside `H` for `F : WightmanField4D ρ H`. -/
 def localFieldMonomials (F : WightmanField4D ρ H) (𝒪 : Set Momentum) : Set H :=
   { v | ∃ l : List (Fin d × TestFn4D), (∀ p ∈ l, Function.support p.2 ⊆ 𝒪) ∧
     v = (l.foldr (fun p u => F.field p.1 p.2 u) ⟨F.Ω, F.Ω_mem_domain⟩ : F.domain).1 }
-
 def localAdjFieldMonomials (F : WightmanField4D ρ H) (𝒪 : Set Momentum) : Set H :=
   { v | ∃ l : List (Fin d × TestFn4D), (∀ p ∈ l, Function.support p.2 ⊆ 𝒪) ∧
     v = (l.foldr (fun p u => F.fieldAdj p.1 p.2 u) ⟨F.Ω, F.Ω_mem_domain⟩ : F.domain).1 }
 
-/-- **Reeh–Schlieder Cyclicity for `WightmanField4D` (Fourier–Laplace Correlations):** If every
-`n`-point shifted correlation admits a finite complex Fourier–Laplace representation on
-`(ClosedForwardCone)^n`, then `𝒜(𝒪) Ω` is dense whenever the global translated span is dense. -/
+/-- **Reeh–Schlieder Cyclicity for `WightmanField4D` (Difference-Variable Fourier–Laplace):**
+If every `n`-point shifted correlation admits an `L¹` Fourier–Laplace representation on
+`(ClosedForwardCone)^n` in the successive difference variables `shiftGapConfig a`
+`(a_0, a_1 - a_0, …, a_{n-1} - a_{n-2})`, then `𝒜(𝒪) Ω` is dense whenever the global translated
+span is dense. -/
 theorem reeh_schlieder_wightman_cyclicity (F : WightmanField4D ρ H) {𝒪 : Set Momentum}
     (hfl : ∀ (Ψ : H) (n : ℕ) (α : Fin n → Fin d) (f : Fin n → TestFn4D), (∀ k, Function.support (f k) ⊆ 𝒪) →
       ∃ (μ : Measure (Fin n → Momentum)) (g : (Fin n → Momentum) → ℂ),
@@ -512,7 +515,7 @@ theorem reeh_schlieder_wightman_cyclicity (F : WightmanField4D ρ H) {𝒪 : Set
         ∀ a : Fin n → Momentum,
           ⟪Ψ, ((List.ofFn fun k => (α k, poincareTestAct (poincareTrans (a k)) (f k))).foldr
             (fun p u => F.field p.1 p.2 u) ⟨F.Ω, F.Ω_mem_domain⟩ : F.domain).1⟫_ℂ =
-          fourierLaplace n μ g (ofRealConfig a))
+          fourierLaplace n μ g (ofRealConfig (shiftGapConfig a)))
     (hglob_dense : Dense (Submodule.span ℂ
       { v : H | ∃ (n : ℕ) (α : Fin n → Fin d) (f : Fin n → TestFn4D) (a : Fin n → Momentum),
         (∀ k, Function.support (f k) ⊆ 𝒪) ∧
@@ -520,18 +523,15 @@ theorem reeh_schlieder_wightman_cyclicity (F : WightmanField4D ρ H) {𝒪 : Set
         v = ((List.ofFn fun k => (α k, poincareTestAct (poincareTrans (a k)) (f k))).foldr
           (fun p u => F.field p.1 p.2 u) ⟨F.Ω, F.Ω_mem_domain⟩ : F.domain).1 } : Set H)) :
     Dense (Submodule.span ℂ (localFieldMonomials F 𝒪) : Set H) := by
-  rw [Submodule.dense_iff_topologicalClosure_eq_top, ← Submodule.orthogonal_eq_bot_iff, Submodule.eq_bot_iff]
-  intro Ψ hΨ; refine eq_zero_of_orth_dense_span hglob_dense ?_
+  refine dense_span_of_orth_eq_zero fun Ψ hΨ => eq_zero_of_orth_dense_span hglob_dense ?_
   rintro _ ⟨n, α, f, a, hf, ⟨ε, hε, hshift⟩, rfl⟩
   obtain ⟨μ, g, hsupp, hg, hrep⟩ := hfl Ψ n α f hf; rw [hrep a]
+  have hδ : 0 < ε / (n + 1 : ℝ) := by positivity
   refine (fourierLaplace_eq_zero_of_open_region_vanishing hsupp hg Metric.isOpen_ball
-    ⟨0, Metric.mem_ball_self hε⟩ fun b hb => ?_).2 a
-  rw [← hrep b]
-  have hmem : ((List.ofFn fun k => (α k, poincareTestAct (poincareTrans (b k)) (f k))).foldr
-      (fun p u => F.field p.1 p.2 u) ⟨F.Ω, F.Ω_mem_domain⟩ : F.domain).1 ∈ localFieldMonomials F 𝒪 :=
-    ⟨_, fun p hp => by rcases List.mem_ofFn.mp hp with ⟨k, rfl⟩; exact hshift k (b k) (by simpa [Metric.mem_ball, dist_zero_right] using hb k), rfl⟩
-  have h0 : ⟪_, Ψ⟫_ℂ = 0 := hΨ _ (Submodule.le_topologicalClosure _ (Submodule.subset_span hmem))
-  rw [← inner_conj_symm, h0, map_zero]
+    ⟨0, Metric.mem_ball_self hδ⟩ fun ξ hξ => ?_).2 (shiftGapConfig a)
+  obtain ⟨hgap, hb_norm⟩ := shiftGapConfig_prefixSum hε hξ
+  rw [← hgap, ← hrep]
+  exact hΨ _ ⟨_, fun p hp => by rcases List.mem_ofFn.mp hp with ⟨k, rfl⟩; exact hshift k _ (hb_norm k), rfl⟩
 
 /-- **Reeh–Schlieder Separability for Unbounded `WightmanField4D`:** Using `F.field_adj_inner`
 and `OpSpacelikeComm F ∨ OpSpacelikeAnticomm F`, `F.fieldAdj α (conjTestFn f) Ω = 0` forces `F.field α f = 0`. -/

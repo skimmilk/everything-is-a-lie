@@ -184,7 +184,7 @@ private lemma boostTachyon_eq_of_good {μ : ℝ} {A : SL2C} {x : TachyonChart}
     (hx : x.2 ∈ tachyonExt μ) (h0 : (sl2Act A (tachyonVec μ x)) 0 ≠ 0) :
     boostTachyon μ A x = (decide (0 < (sl2Act A (tachyonVec μ x)) 0), fun i => (sl2Act A (tachyonVec μ x)) i.succ) := by
   unfold boostTachyon; rw [if_pos hx, if_pos h0]
-private lemma measurable_decide_pos {X : Type*} [MeasurableSpace X] {f : X → ℝ} (hf : Measurable f) :
+lemma measurable_decide_pos {X : Type*} [MeasurableSpace X] {f : X → ℝ} (hf : Measurable f) :
     Measurable fun x => decide (0 < f x) := fun s _ => by
   have hm : MeasurableSet {x | 0 < f x} := measurableSet_lt measurable_const hf
   by_cases ht : true ∈ s <;> by_cases hf' : false ∈ s
@@ -442,14 +442,14 @@ theorem wignerTachyonicL2_complete (μ : ℝ) : CompleteSpace (WignerTachyonicL2
 theorem wignerTachyonicL2_separable (μ : ℝ) : TopologicalSpace.SeparableSpace (WignerTachyonicL2 μ) := by
   have : Fact ((2 : ℝ≥0∞) ≠ ∞) := ⟨by simp⟩; infer_instance
 
-private lemma ae_mem_tachyonExt (μ : ℝ) : ∀ᵐ x : TachyonChart ∂(lorentzTachyonicMeasure μ), x.2 ∈ tachyonExt μ := by
+lemma ae_mem_tachyonExt (μ : ℝ) : ∀ᵐ x : TachyonChart ∂(lorentzTachyonicMeasure μ), x.2 ∈ tachyonExt μ := by
   have hm : MeasurableSet {x : TachyonChart | x.2 ∉ tachyonExt μ} := ((isOpen_tachyonExt μ).preimage continuous_snd).measurableSet.compl
   rw [ae_iff, lorentzTachyonicMeasure, Measure.prod_apply hm]; simp only [lintegral_count, tsum_fintype, Fintype.sum_bool, add_eq_zero]
   have h1 (b : Bool) : tachyonSpatialMeasure μ (Prod.mk b ⁻¹' {x : TachyonChart | x.2 ∉ tachyonExt μ}) = 0 := by
     rw [tachyonSpatialMeasure, withDensity_apply _ (measurable_prodMk_left hm)]
     exact setLIntegral_eq_zero (measurable_prodMk_left hm) fun q hq => by have : ¬ (μ ^ 2 < ∑ i : Fin 3, q i ^ 2) := hq; simp [invTachyonDensity, this]
   exact ⟨h1 true, h1 false⟩
-private lemma ae_boostTachyon_good (μ : ℝ) (A : SL2C) :
+lemma ae_boostTachyon_good (μ : ℝ) (A : SL2C) :
     ∀ᵐ x : TachyonChart ∂(lorentzTachyonicMeasure μ), x.2 ∈ tachyonExt μ ∧ (sl2Act A (tachyonVec μ x)) 0 ≠ 0 := by
   have hm : MeasurableSet {x : TachyonChart | x.2 ∈ tachyonExt μ ∧ (sl2Act A (tachyonVec μ x)) 0 = 0} :=
     ((isOpen_tachyonExt μ).preimage continuous_snd).measurableSet.inter (isClosed_eq ((continuous_apply 0).comp (continuous_sl2Act_comp A (continuous_tachyonVec μ))) continuous_const).measurableSet
@@ -459,7 +459,7 @@ private lemma ae_boostTachyon_good (μ : ℝ) (A : SL2C) :
       rw [tachyonSpatialMeasure, withDensity_apply _ (measurable_prodMk_left hm)]; exact setLIntegral_measure_zero _ _ (volume_tachyon_equator_zero b A)
     exact ⟨h1 true, h1 false⟩
   filter_upwards [ae_mem_tachyonExt μ, compl_mem_ae_iff.mpr heq_zero] with x hx hnot; exact ⟨hx, fun h0 => hnot ⟨hx, h0⟩⟩
-private lemma boostTachyon_one_of_mem {μ : ℝ} {x : TachyonChart} (hx : x.2 ∈ tachyonExt μ) : boostTachyon μ 1 x = x := by
+lemma boostTachyon_one_of_mem {μ : ℝ} {x : TachyonChart} (hx : x.2 ∈ tachyonExt μ) : boostTachyon μ 1 x = x := by
   rw [boostTachyon_eq_of_good hx (by rw [sl2Act_one]; exact tachyonVec_zero_ne hx), sl2Act_one]
   exact Prod.ext (tachyonVec_sign hx) (funext (tachyonVec_succ μ x))
 private lemma memLp_tachyon_phase (μ : ℝ) (a : Momentum) (φ : WignerTachyonicL2 μ) :

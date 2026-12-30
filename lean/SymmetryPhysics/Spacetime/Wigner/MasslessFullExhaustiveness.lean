@@ -40,8 +40,11 @@ entire causal cone `p² ≥ 0`:
 The entire causal cone `p² ≥ 0` (future/past massive of all spins, future/past massless of both
 finite helicity and continuous spin, and zero-momentum `SL(2, ℂ)` factorization with finite-
 dimensional vacuum uniqueness) is classified unconditionally with no cyclicity, PVM, or cocycle
-hypotheses. Only infinite-dimensional irreducible unitary `SL(2, ℂ)` representations at `p = 0`
-and non-physical tachyonic (`p² < 0`) `SU(1, 1)` little-group classification remain open.
+hypotheses. Infinite-dimensional irreducible unitary `SL(2, ℂ)` representations (settling the
+entire `p = 0` orbit) and the tachyonic little group `SU(1, 1)` are classified unconditionally
+downstream in `HarishChandraBridge/HarishChandraBridgeMaster.lean`, and unconditional spacelike
+(`p² < 0`) Mackey induction from `SU(1, 1)` to `PoincareCover` (completing the all-four-orbit
+classification) is proved downstream in `TachyonicMackey/TachyonicMackeyMaster.lean`.
 -/
 
 namespace SymmetryPhysics.Spacetime.Wigner

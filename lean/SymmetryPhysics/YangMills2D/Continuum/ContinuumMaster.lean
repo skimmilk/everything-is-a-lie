@@ -28,13 +28,17 @@ import SymmetryPhysics.YangMills2D.LargeN.GrossWittenWadiaLargeN
 # 2D Continuum Yang–Mills Master Theorem
 
 Unifies the machine-checked two-dimensional continuum Yang–Mills library across its main results:
-1. Wilson-lattice-to-continuum limits: for `U(1)` and `SU(2)`, uniform heat-kernel limit, all-genus
-   `Σ_g` partition functions, `S²`/`ℝ²` Wilson loops, and string tensions (`q²/2`, `C₂(j/2)`); for
-   all `SU(N)` (`N ≥ 2`, including `SU(3)`), generalized `U(N)` Bessel-determinant character
-   coefficients, exact `SU(N)` Schwinger–Dyson identities, all-representation continuum string
-   tensions `C₂(λ)`, dynamical Casimir scaling, all-representation refined rectangular Wilson-loop
-   limits, all-`N` Witten zeta convergence (`g ≥ 2`), and genus-`g` (`g ≥ 2`) `Σ_g` partition
-   function limits (genus `g = 0, 1` for `N ≥ 3` remains open).
+1. Wilson-lattice-to-continuum and character-expansion limits: for `U(1)` and `SU(2)`, uniform
+   heat-kernel limit, Haar-derived all-genus `Σ_g` Wilson partition functions (`hasSum_wilsonPartition`),
+   `S²`/`ℝ²` Wilson loops, and string tensions (`q²/2`, `C₂(j/2)`); for all `SU(N)` (`N ≥ 2`,
+   including `SU(3)`), generalized `U(N)` Bessel-determinant character coefficients, exact `SU(N)`
+   Schwinger–Dyson identities, all-representation continuum string tensions `C₂(λ)`, dynamical
+   Casimir scaling, all-representation refined rectangular Wilson-loop limits, all-`N` Witten zeta
+   convergence (`g ≥ 2`), and continuum limits of the `SU(N)` Wilson-action character series
+   `suNWilsonPartitionNorm` for `g ≥ 2` here and all genera `g ≥ 0` (including `S²` and `T²`) in
+   `SUNLowGenusLimit.lean`, together with the exact handle Haar-integral derivation of
+   `suNWilsonPartitionNorm` from `P`-fold Wilson weights (`P ≥ N²`, `β > 0`, all `g ≥ 0`) in
+   `SUNWilsonHaarLimit.lean`.
 2. General compact Lie group heat-kernel Migdal–Witten formula and Atiyah–Segal 2D TQFT gluing,
    instantiated from Mathlib Haar measure on `U(1)`, `SU(2)`, and all-`N` (`N ≥ 2`) `CompactSU N`,
    together with all-`N` Casimir lower bounds (`C₂(λ) ≥ λ₁²/4`), `ℤ_N` center / `PSU(N)` `w₂`
@@ -62,7 +66,13 @@ Unifies the machine-checked two-dimensional continuum Yang–Mills library acros
    `N ≥ 2`, `U(N)` for `N ≥ 1`), plus Biane's free unitary Brownian motion for all winding numbers
    `k ≥ 1` and all-tuple multi-trace large-`N` factorization for both `U(N)` and `SU(N)` with
    explicit `O(1/N²)` convergence rates (together with planar figure-8 Makeenko–Migdal and the
-   `t = 4` spectral-support transition; Lévy's master field for general planar loops remains open).
+   `t = 4` spectral-support transition; Lévy's master field on words in independent face variables,
+   Driver's edge-variable axial-gauge reduction, and automatic primal/dual spanning-tree
+   triangulation from arbitrary finite connected combinatorial planar maps `(D, α, σ)` with
+   `V - E + F = 2` are proved downstream in `LevyMasterFieldSummary.lean`,
+   `PlanarGraphReduction/PlanarGraphReductionMaster.lean`, and
+   `PlanarMapTriangulation/PlanarMapTriangulationMaster.lean`, leaving open arbitrary continuous
+   or piecewise-`C¹` curves in `ℝ²`).
 7. Non-orientable surfaces `N_k = #^k ℝℙ²` via Frobenius–Schur indicators (`SU(2)`, `U(1)`, all-`N`
    `SU(N)`), Gross–Taylor chiral `1/N` string and Frobenius–Burnside Hurwitz expansions, Witten's
    volume formula (`1/6, 1/180, 1/3780`), `SO(3)` untwisted/twisted limits, all-`N` Witten zeta,

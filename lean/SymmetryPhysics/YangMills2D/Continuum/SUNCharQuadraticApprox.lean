@@ -40,12 +40,12 @@ noncomputable section
 
 /-! ### 1. Torus One-Parameter Subgroups, `suNBlock` Conjugations, and Exact Quadratic Form -/
 
-private def suNDiagSL (N : ℕ) (α : Fin N → ℝ) (hα : ∑ j : Fin N, α j = 0) : SL N :=
+def suNDiagSL (N : ℕ) (α : Fin N → ℝ) (hα : ∑ j : Fin N, α j = 0) : SL N :=
   ⟨Matrix.diagonal (fun j => (α j : ℂ)), LinearMap.mem_ker.mpr <| by
     change (Matrix.diagonal (fun j => (α j : ℂ))).trace = 0
     rw [Matrix.trace_diagonal, ← Complex.ofReal_sum, hα, Complex.ofReal_zero]⟩
 
-private def suNDiagOneParam (N : ℕ) (α : Fin N → ℝ) (t : ℝ) : CompactSU N :=
+def suNDiagOneParam (N : ℕ) (α : Fin N → ℝ) (t : ℝ) : CompactSU N :=
   suNTorusProj N (fun j => t * α j)
 
 private lemma suNDiagOneParam_val {N : ℕ} (hN : 1 ≤ N) {α : Fin N → ℝ} (hα : ∑ j : Fin N, α j = 0) (t : ℝ) :
@@ -368,7 +368,7 @@ theorem suNCharQuadForm_eq {N : ℕ} (hN : 2 ≤ N) (lam : SUNDomPart N)
 
 /-! ### 2. Third-Order Taylor Bound and Global Near-Identity Character Expansion -/
 
-private lemma taylor_cubic_bound {f f1 f2 f3 : ℝ → ℝ} {B : ℝ}
+lemma taylor_cubic_bound {f f1 f2 f3 : ℝ → ℝ} {B : ℝ}
     (hf1 : ∀ t, HasDerivAt f (f1 t) t) (hf2 : ∀ t, HasDerivAt f1 (f2 t) t)
     (hf3 : ∀ t, HasDerivAt f2 (f3 t) t) (h0 : f1 0 = 0)
     (hB : ∀ t ∈ Set.Icc (0 : ℝ) 1, |f3 t| ≤ B) : |f 1 - f 0 - f2 0 / 2| ≤ B / 6 := by
@@ -388,11 +388,10 @@ private lemma taylor_cubic_bound {f f1 f2 f3 : ℝ → ℝ} {B : ℝ}
         ((((hf1 t).sub (hasDerivAt_const t _)).sub (((hasDerivAt_pow 2 t).const_mul (f2 0)).div_const 2)).const_mul σ)).congr_deriv (by ring))
       (by ring) h2
     linarith [h1 1 (Set.right_mem_Icc.mpr zero_le_one)]
-  rw [abs_le]; constructor
-  · linarith [hside 1 fun t ht => by linarith [(abs_le.mp (hB t ht)).1]]
-  · linarith [hside (-1) fun t ht => by linarith [(abs_le.mp (hB t ht)).2]]
+  rw [abs_le]; exact ⟨by linarith [hside 1 fun t ht => by linarith [(abs_le.mp (hB t ht)).1]],
+    by linarith [hside (-1) fun t ht => by linarith [(abs_le.mp (hB t ht)).2]]⟩
 
-private lemma one_sub_cos_approx (x : ℝ) : |x ^ 2 / 2 - (1 - Real.cos x)| ≤ |x| ^ 4 / 24 := by
+lemma one_sub_cos_approx (x : ℝ) : |x ^ 2 / 2 - (1 - Real.cos x)| ≤ |x| ^ 4 / 24 := by
   have hmono {u u' : ℝ → ℝ} (hu : ∀ s, HasDerivAt u (u' s) s) (hu0 : u 0 = 0) (hnn : ∀ s, 0 ≤ s → 0 ≤ u' s) : ∀ t, 0 ≤ t → 0 ≤ u t := fun t ht => by
     have hm := monotoneOn_of_deriv_nonneg (convex_Ici 0) (fun s _ => (hu s).continuousAt.continuousWithinAt)
       (fun s _ => (hu s).differentiableAt.differentiableWithinAt) fun s hs => by rw [(hu s).deriv]; exact hnn s (interior_subset hs)
@@ -407,7 +406,7 @@ private lemma one_sub_cos_approx (x : ℝ) : |x ^ 2 / 2 - (1 - Real.cos x)| ≤ 
   have ha := h2 |x| (abs_nonneg x); have hb := h4 |x| (abs_nonneg x)
   rw [sq_abs, Real.cos_abs] at ha hb; rw [abs_of_nonneg ha]; linarith
 
-private lemma suN_dρ_diag_op_bound {N : ℕ} (hN : 2 ≤ N) (lam : SUNDomPart N)
+lemma suN_dρ_diag_op_bound {N : ℕ} (hN : 2 ≤ N) (lam : SUNDomPart N)
     (α : Fin N → ℝ) (hα : ∑ j : Fin N, α j = 0) (v : SUNIrrepSpace N lam.val) :
     ‖(LieModule.toEnd ℂ (SL N) (SUNIrrepSpace N lam.val) (Complex.I • suNDiagSL N α hα) v).1‖ ≤
       (((∑ a : SUNGenIdx N, 2 * ∑ j : Fin N, ‖suNGen N a j j‖) * Real.sqrt (suNCasimir N lam.val)) *
@@ -438,7 +437,7 @@ private lemma suN_dρ_diag_op_bound {N : ℕ} (hN : 2 ≤ N) (lam : SUNDomPart N
         exact mul_le_mul hcoef hv_b (norm_nonneg _) (by positivity)
     _ = (((∑ a : SUNGenIdx N, 2 * ∑ j : Fin N, ‖suNGen N a j j‖) * Real.sqrt (suNCasimir N lam.val)) * r) * ‖v.1‖ := by rw [← Finset.sum_mul, ← Finset.sum_mul]; ring
 
-private lemma suN_small_eigenangle_decomp {N : ℕ} (hN : 2 ≤ N) (U : CompactSU N)
+lemma suN_small_eigenangle_decomp {N : ℕ} (hN : 2 ≤ N) (U : CompactSU N)
     (hsmall : (N : ℝ) - (U.1.trace).re ≤ 1 / (N : ℝ) ^ 2) :
     ∃ (V : CompactSU N) (α : Fin N → ℝ), (∑ j : Fin N, α j = 0) ∧ suNDiagOneParam N α 1 = V * U * V⁻¹ ∧
       (N : ℝ) - (U.1.trace).re = ∑ j : Fin N, (1 - Real.cos (α j)) ∧ ∑ j : Fin N, α j ^ 2 ≤ (Real.pi ^ 2 / 2) * ((N : ℝ) - (U.1.trace).re) := by
@@ -589,10 +588,7 @@ theorem suN_char_re_quadratic_approx {N : ℕ} (hN : 2 ≤ N) (lam : SUNDomPart 
       _ = (d * M_gen ^ 3 / 6) * (Real.pi / Real.sqrt 2) ^ 3 * (D * Real.sqrt D) := by ring
   have h2 : q * |(∑ j : Fin N, α j ^ 2) / 2 - D| ≤ q * (Real.pi ^ 4 / 48) * (D * Real.sqrt D) :=
     (mul_le_mul_of_nonneg_left hcos_err hq_nn).trans <| by
-      rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left (by linarith [pow_pos Real.pi_pos 4]) hq_nn)
-        (mul_nonneg hD_nn (Real.sqrt_nonneg D))
+      rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by linarith [pow_pos Real.pi_pos 4]) hq_nn) (mul_nonneg hD_nn (Real.sqrt_nonneg D))
   calc |(d - ((suNYM2DSystem N hN).char lam U).re) - q * D|
       ≤ d * (M_gen * r) ^ 3 / 6 + q * |(∑ j : Fin N, α j ^ 2) / 2 - D| := htri.trans (add_le_add htay le_rfl)
     _ ≤ (d * M_gen ^ 3 / 6) * (Real.pi / Real.sqrt 2) ^ 3 * (D * Real.sqrt D) + q * (Real.pi ^ 4 / 48) * (D * Real.sqrt D) := add_le_add hr3 h2

@@ -45,7 +45,7 @@ def LorentzAlgC : LieSubalgebra ℂ (Matrix (Fin 4) (Fin 4) ℂ) where
   add_mem' {X Y} hX hY := by change (X + Y)ᵀ * etaC + etaC * (X + Y) = 0; rw [Matrix.transpose_add, Matrix.add_mul, Matrix.mul_add, show (Xᵀ * etaC + Yᵀ * etaC) + (etaC * X + etaC * Y) = (Xᵀ * etaC + etaC * X) + (Yᵀ * etaC + etaC * Y) by abel, hX, hY, add_zero]
   smul_mem' c {X} hX := by change (c • X)ᵀ * etaC + etaC * (c • X) = 0; rw [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, ← smul_add, hX, smul_zero]
   lie_mem' hX hY := lorentzC_comm_skew hX hY
-private def mkLorentzMatC (v : Fin 6 → ℂ) : Matrix (Fin 4) (Fin 4) ℂ := !![0, v 0, v 1, v 2; v 0, 0, v 3, v 4; v 1, -v 3, 0, v 5; v 2, -v 4, -v 5, 0]
+def mkLorentzMatC (v : Fin 6 → ℂ) : Matrix (Fin 4) (Fin 4) ℂ := !![0, v 0, v 1, v 2; v 0, 0, v 3, v 4; v 1, -v 3, 0, v 5; v 2, -v 4, -v 5, 0]
 /-- Explicit `ℂ`-linear equivalence `so(1, 3)_ℂ ≃ₗ[ℂ] ℂ⁶`. -/
 def lorentzAlgCEquivFin6 : LorentzAlgC ≃ₗ[ℂ] (Fin 6 → ℂ) where
   toFun X := ![X.1 0 1, X.1 0 2, X.1 0 3, X.1 1 2, X.1 1 3, X.1 2 3]
@@ -97,20 +97,20 @@ def weylL (L : LorentzAlgC) : Matrix (Fin 2) (Fin 2) ℂ :=
   -(L.1 0 1 • weylUpperM 0 1 + L.1 0 2 • weylUpperM 0 2 + L.1 0 3 • weylUpperM 0 3 + L.1 1 2 • weylUpperM 1 2 + L.1 1 3 • weylUpperM 1 3 + L.1 2 3 • weylUpperM 2 3)
 def weylR (L : LorentzAlgC) : Matrix (Fin 2) (Fin 2) ℂ :=
   -(L.1 0 1 • weylLowerM 0 1 + L.1 0 2 • weylLowerM 0 2 + L.1 0 3 • weylLowerM 0 3 + L.1 1 2 • weylLowerM 1 2 + L.1 1 3 • weylLowerM 1 3 + L.1 2 3 • weylLowerM 2 3)
-private lemma weylL_eq_mat (L : LorentzAlgC) : weylL L = !![(L.1 0 3 + I * L.1 1 2) / 2, (L.1 0 1 - I * L.1 0 2 - L.1 1 3 + I * L.1 2 3) / 2; (L.1 0 1 + I * L.1 0 2 + L.1 1 3 + I * L.1 2 3) / 2, -(L.1 0 3 + I * L.1 1 2) / 2] := by
+lemma weylL_eq_mat (L : LorentzAlgC) : weylL L = !![(L.1 0 3 + I * L.1 1 2) / 2, (L.1 0 1 - I * L.1 0 2 - L.1 1 3 + I * L.1 2 3) / 2; (L.1 0 1 + I * L.1 0 2 + L.1 1 3 + I * L.1 2 3) / 2, -(L.1 0 3 + I * L.1 1 2) / 2] := by
   ext i j; fin_cases i <;> fin_cases j <;> (simp [weylL, weylUpperM, pauliSigma, pauliSigmaBar, etaDiag]; ring_nf)
-private lemma weylR_eq_mat (L : LorentzAlgC) : weylR L = !![(-L.1 0 3 + I * L.1 1 2) / 2, (-L.1 0 1 + I * L.1 0 2 - L.1 1 3 + I * L.1 2 3) / 2; (-L.1 0 1 - I * L.1 0 2 + L.1 1 3 + I * L.1 2 3) / 2, -(-L.1 0 3 + I * L.1 1 2) / 2] := by
+lemma weylR_eq_mat (L : LorentzAlgC) : weylR L = !![(-L.1 0 3 + I * L.1 1 2) / 2, (-L.1 0 1 + I * L.1 0 2 - L.1 1 3 + I * L.1 2 3) / 2; (-L.1 0 1 - I * L.1 0 2 + L.1 1 3 + I * L.1 2 3) / 2, -(-L.1 0 3 + I * L.1 1 2) / 2] := by
   ext i j; fin_cases i <;> fin_cases j <;> (simp [weylR, weylLowerM, pauliSigma, pauliSigmaBar, etaDiag]; ring_nf)
 private lemma weylL_gen (μ ν : Fin 4) : weylL (lorentzGenC μ ν) = weylUpperM μ ν := by
   fin_cases μ <;> fin_cases ν <;> (ext i j; fin_cases i <;> fin_cases j <;> (simp [weylL_eq_mat, lorentzGenC, lorentzGenMat, eta, etaDiag, weylUpperM, pauliSigma, pauliSigmaBar]; try ring))
 private lemma weylR_gen (μ ν : Fin 4) : weylR (lorentzGenC μ ν) = weylLowerM μ ν := by
   fin_cases μ <;> fin_cases ν <;> (ext i j; fin_cases i <;> fin_cases j <;> (simp [weylR_eq_mat, lorentzGenC, lorentzGenMat, eta, etaDiag, weylLowerM, pauliSigma, pauliSigmaBar]; try ring))
-private lemma lorentzC_val_eq (L : LorentzAlgC) : L.1 = mkLorentzMatC ![L.1 0 1, L.1 0 2, L.1 0 3, L.1 1 2, L.1 1 3, L.1 2 3] := congr_arg Subtype.val (lorentzAlgCEquivFin6.left_inv L).symm
-private lemma weylL_bracket (X Y : LorentzAlgC) : weylL ⁅X, Y⁆ = weylL X * weylL Y - weylL Y * weylL X := by
+lemma lorentzC_val_eq (L : LorentzAlgC) : L.1 = mkLorentzMatC ![L.1 0 1, L.1 0 2, L.1 0 3, L.1 1 2, L.1 1 3, L.1 2 3] := congr_arg Subtype.val (lorentzAlgCEquivFin6.left_inv L).symm
+lemma weylL_bracket (X Y : LorentzAlgC) : weylL ⁅X, Y⁆ = weylL X * weylL Y - weylL Y * weylL X := by
   have hXY : ⁅X, Y⁆.1 = X.1 * Y.1 - Y.1 * X.1 := rfl
   rw [weylL_eq_mat, weylL_eq_mat, weylL_eq_mat, hXY, lorentzC_val_eq X, lorentzC_val_eq Y]
   ext i j; fin_cases i <;> fin_cases j <;> (simp [mkLorentzMatC]; ring_nf; simp only [Complex.I_sq]; ring)
-private lemma weylR_bracket (X Y : LorentzAlgC) : weylR ⁅X, Y⁆ = weylR X * weylR Y - weylR Y * weylR X := by
+lemma weylR_bracket (X Y : LorentzAlgC) : weylR ⁅X, Y⁆ = weylR X * weylR Y - weylR Y * weylR X := by
   have hXY : ⁅X, Y⁆.1 = X.1 * Y.1 - Y.1 * X.1 := rfl
   rw [weylR_eq_mat, weylR_eq_mat, weylR_eq_mat, hXY, lorentzC_val_eq X, lorentzC_val_eq Y]
   ext i j; fin_cases i <;> fin_cases j <;> (simp [mkLorentzMatC]; ring_nf; simp only [Complex.I_sq]; ring)

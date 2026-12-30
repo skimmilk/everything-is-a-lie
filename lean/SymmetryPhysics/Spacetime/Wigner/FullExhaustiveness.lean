@@ -29,14 +29,20 @@ for massive representations, and no cocycle-normalization hypothesis anywhere.
 - **Positive-energy massless (`p² = 0, p₀ > 0`):** Constant-rank direct-integral model of rank
   `d : ℕ∞` (`d ≠ 0`) on `lorentzNullMeasure` for every separable `H`, with unconditional
   exhaustiveness into unique finite-helicity `k / 2` (`k : ℤ`) whenever `d = 1` (equivalently,
-  whenever the unique SNAG PVM admits a cyclic vector). Classification of higher-multiplicity
-  (`d > 1`) and infinite-multiplicity continuous-spin massless representations remains open.
+  whenever the unique SNAG PVM admits a cyclic vector). Higher-multiplicity (`1 < d < ∞` no-go)
+  and infinite-multiplicity continuous-spin massless classification is proved downstream in
+  `MasslessFullExhaustiveness.lean`.
 - **Zero-momentum (`p = 0`):** Translations act trivially and `U` factors through an irreducible
   strongly continuous unitary `SL(2, ℂ)` representation `ρ`, with unitary equivalence to the 1D
-  trivial vacuum representation whenever `FiniteDimensional ℂ H`. Classification of
-  infinite-dimensional irreducible unitary `SL(2, ℂ)` representations remains open.
+  trivial vacuum representation whenever `FiniteDimensional ℂ H`. Complete unconditional
+  classification of infinite-dimensional irreducible unitary `SL(2, ℂ)` representations (and the
+  full `p = 0` orbit) is proved downstream in `HarishChandraBridge/HarishChandraBridgeMaster.lean`.
 - **Past-energy (`p₀ < 0`) and tachyonic (`p² < 0`):** Exact single-orbit concentration via SNAG
-  is proved here; little-group classifications on these unphysical sectors remain open.
+  is proved here; past-energy massive and massless sectors are classified in
+  `MasslessFullExhaustiveness.lean`, the tachyonic little group `SU(1, 1)` is classified in
+  `HarishChandraBridge/HarishChandraBridgeMaster.lean`, and unconditional spacelike Mackey
+  induction from `SU(1, 1)` to `PoincareCover` (completing all four momentum orbits) is proved
+  downstream in `TachyonicMackey/TachyonicMackeyMaster.lean`.
 -/
 
 namespace SymmetryPhysics.Spacetime.Wigner
@@ -422,11 +428,14 @@ and topologically irreducible strongly continuous unitary `U : PoincareCover →
      unique `(m, j)` (`m > 0`, spin `j / 2`);
    - `futureMassless`: constant-rank direct-integral model of rank `d : ℕ∞` (`d ≠ 0`), with
      unconditional unique finite-helicity equivalence `wignerMasslessL2Rep k` when `d = 1`
-     (`d > 1` / continuous-spin converse remains open);
+     (`d > 1` no-go and continuous-spin classification proved in `MasslessFullExhaustiveness.lean`);
    - `zero`: trivial translations and irreducible `SL(2, ℂ)` factorization, with equivalence to
-     `wignerZeroTrivialRep` when `FiniteDimensional ℂ H` (infinite-dimensional `SL(2, ℂ)` remains open);
-   - `pastMassive / pastMassless / tachyonic`: exact single-orbit concentration (little-group
-     classifications on these sectors remain open). -/
+     `wignerZeroTrivialRep` when `FiniteDimensional ℂ H` (infinite-dimensional `SL(2, ℂ)`
+     classified in `HarishChandraBridge/HarishChandraBridgeMaster.lean`);
+   - `pastMassive / pastMassless / tachyonic`: exact single-orbit concentration (past-energy
+     sectors classified in `MasslessFullExhaustiveness.lean`, `SU(1, 1)` classified in
+     `HarishChandraBridge/HarishChandraBridgeMaster.lean`, and spacelike Mackey induction proved in
+     `TachyonicMackey/TachyonicMackeyMaster.lean`). -/
 theorem wigner_stage2_master_exhaustiveness
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [SeparableSpace H]
     {U : PoincareCover →* (H →ₗᵢ[ℂ] H)} (hirr : IsTopologicallyIrreducible U)

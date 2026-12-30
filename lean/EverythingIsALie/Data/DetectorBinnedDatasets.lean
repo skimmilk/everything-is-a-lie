@@ -412,10 +412,13 @@ def lepZLineshapeDataset : BinnedSpectrumDataset 7 where
   provenance := .rawDirect
     "OPAL Collaboration, Z. Phys. C 58, 219-238 (1993), Table 6"
 
-/-- Combined LEP-1 QED-deconvoluted pole hadronic cross-section `σ_had⁰ = 41.540 ± 0.037 nb`.
-Tagged `.modelInferred` because initial-state QED radiation is deconvoluted via the SM lineshape
-fit. Primary source: LEP EWWG (ALEPH, DELPHI, L3, OPAL), *Phys. Rept.* **427**, 257 (2006)
-[`hep-ex/0509008`], Table 2.4. -/
+/-- Combined LEP-1 QED-deconvoluted pole hadronic cross-section `σ_had⁰ = 41.540 ± 0.037 nb`
+(historical 2006 LEP EWWG value). Tagged `.modelInferred` because initial-state QED radiation is
+deconvoluted via the SM lineshape fit. Primary source: LEP EWWG (ALEPH, DELPHI, L3, OPAL),
+*Phys. Rept.* **427**, 257 (2006) [`hep-ex/0509008`], Table 2.4. Note: a later Bhabha luminosity
+recalculation (Janot & Jadach 2020, `arXiv:1912.02067`) revised `σ_had⁰` to
+`41.4802 ± 0.0325 nb` and `Γ_Z` to `2.4955 ± 0.0023 GeV` with updated correlations (bringing SM
+`41.478 nb` from `1.7σ` to `0.1σ`; the `N_ν = 2, 4` exclusions do not depend on this shift). -/
 def lepPoleSigmaHad : BinnedSpectrumDataset 1 where
   experimentName := "LEP Combined Pole Hadronic Cross-Section"
   citation := "LEP EWWG, Phys. Rept. 427, 257 (2006) [hep-ex/0509008], Table 2.4"

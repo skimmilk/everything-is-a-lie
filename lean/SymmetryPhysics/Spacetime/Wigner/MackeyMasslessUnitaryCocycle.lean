@@ -216,78 +216,6 @@ theorem iso2_ae_hom_unitary_continuous
 
 /-! ### Section 2: Jointly SOT-Measurable Massless Cocycle Representative -/
 
-omit [CompleteSpace K] in
-private lemma countable_of_orthonormal_null {ι : Type*} {v : ι → K} (hv : Orthonormal ℂ v) : Countable ι := by
-  have : Nonempty K := ⟨0⟩; obtain ⟨d, hd⟩ := TopologicalSpace.exists_dense_seq K
-  have hex (i : ι) : ∃ n : ℕ, d n ∈ Metric.ball (v i) (1 / 2) :=
-    hd.exists_mem_open Metric.isOpen_ball ⟨v i, Metric.mem_ball_self (by norm_num)⟩
-  let f : ι → ℕ := fun i => (hex i).choose
-  refine Function.Injective.countable (f := f) fun i j hij => ?_; by_contra hne
-  have hdist : dist (v i) (v j) < 1 := by
-    calc dist (v i) (v j) ≤ dist (v i) (d (f i)) + dist (d (f i)) (v j) := dist_triangle _ _ _
-      _ = dist (d (f i)) (v i) + dist (d (f j)) (v j) := by rw [dist_comm (v i), hij]
-      _ < 1 / 2 + 1 / 2 := add_lt_add (Metric.mem_ball.mp (hex i).choose_spec) (Metric.mem_ball.mp (hex j).choose_spec)
-      _ = 1 := by norm_num
-  have hnorm_sq : ‖v i - v j‖ ^ 2 = 2 := by rw [norm_sub_sq (𝕜 := ℂ), hv.1 i, hv.1 j, hv.2 hne]; norm_num
-  rw [dist_eq_norm] at hdist; nlinarith [norm_nonneg (v i - v j)]
-
-private lemma hasSum_encodable_tendsto_null {ι : Type*} [Encodable ι] {E : Type*} [NormedAddCommGroup E]
-    {g : ι → E} {a : E} (hg : HasSum g a) :
-    Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, Option.elim (Encodable.decode₂ ι n) 0 g) atTop (nhds a) := by
-  refine HasSum.tendsto_sum_nat ((Function.Injective.hasSum_iff (Encodable.encode_injective (α := ι)) ?_).mp ?_)
-  · intro n hn; cases h : Encodable.decode₂ ι n with
-    | none => rfl
-    | some i => exact absurd ⟨i, Encodable.decode₂_eq_some.mp h⟩ hn
-  · exact hg.congr_fun fun i => by simp [Encodable.decode₂_encode]
-
-private lemma parseval_tsum_enorm_null {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {w : Type*} (bH : HilbertBasis w ℂ H) (x : H) {c : w → ℂ} (hc : ∀ i, ⟪bH i, x⟫_ℂ = c i) :
-    ∑' i : w, ‖c i‖ₑ ^ 2 = ENNReal.ofReal (‖x‖ ^ 2) := by
-  have hre := Complex.reCLM.hasSum (bH.hasSum_inner_mul_inner x x)
-  rw [show Complex.reCLM ⟪x, x⟫_ℂ = ‖x‖ ^ 2 by change (⟪x, x⟫_ℂ).re = ‖x‖ ^ 2; rw [inner_self_eq_norm_sq_to_K]; simp [← Complex.ofReal_pow]] at hre
-  have hpars : HasSum (fun i : w => ‖c i‖ ^ 2) (‖x‖ ^ 2) := hre.congr_fun fun i => by
-    change ‖c i‖ ^ 2 = (⟪x, bH i⟫_ℂ * ⟪bH i, x⟫_ℂ).re
-    rw [← inner_conj_symm x (bH i), hc i, ← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
-  rw [← hpars.tsum_eq, ENNReal.ofReal_tsum_of_nonneg (fun _ => sq_nonneg _) hpars.summable]
-  exact tsum_congr fun i => by rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
-
-omit [SeparableSpace K] in
-private lemma orthonormal_complete_of_parseval_null {w : Type*} (b : HilbertBasis w ℂ K) {v : w → K}
-    (hv : Orthonormal ℂ v) (hp : ∀ j : w, ∑' i : w, ‖⟪v i, b j⟫_ℂ‖ₑ ^ 2 = 1) :
-    ⊤ ≤ (Submodule.span ℂ (Set.range v)).topologicalClosure := by
-  let S : Submodule ℂ K := (Submodule.span ℂ (Set.range v)).topologicalClosure
-  have hS_closed : IsClosed (S : Set K) := (Submodule.span ℂ (Set.range v)).isClosed_topologicalClosure
-  have : CompleteSpace S := hS_closed.completeSpace_coe
-  have : S.HasOrthogonalProjection := Submodule.HasOrthogonalProjection.ofCompleteSpace S
-  let vS : w → S := fun i => ⟨v i, Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨i, rfl⟩)⟩
-  have hspS : ⊤ ≤ (Submodule.span ℂ (Set.range vS)).topologicalClosure := by
-    intro ⟨x, hx⟩ _; change (⟨x, hx⟩ : S) ∈ closure (Submodule.span ℂ (Set.range vS) : Set S)
-    rw [mem_closure_iff]; intro U hU hxU; obtain ⟨V, hV, rfl⟩ := isOpen_induced_iff.mp hU
-    obtain ⟨y, hyV, hy_span⟩ := mem_closure_iff.mp hx V hV hxU
-    have hyS : y ∈ S := Submodule.le_topologicalClosure _ hy_span
-    rw [show Submodule.span ℂ (Set.range v) = (Submodule.span ℂ (Set.range vS)).map S.subtype by rw [Submodule.map_span, ← Set.range_comp]; rfl] at hy_span
-    obtain ⟨z, hz, hzy⟩ := hy_span; exact ⟨⟨y, hyS⟩, hyV, (show (⟨y, hyS⟩ : S) = z from Subtype.ext hzy.symm) ▸ hz⟩
-  let bS : HilbertBasis w ℂ S := HilbertBasis.mk ⟨fun i => hv.1 i, fun {i j} hij => hv.2 hij⟩ hspS
-  have hbj_mem (j : w) : b j ∈ S := by
-    let p : S := ⟨S.starProjection (b j), Submodule.starProjection_apply_mem S (b j)⟩
-    have hinner (i : w) : ⟪bS i, p⟫_ℂ = ⟪v i, b j⟫_ℂ := by
-      have hbi : (bS i : K) = v i := congr_arg Subtype.val (congr_fun (HilbertBasis.coe_mk _ hspS) i)
-      have horth : ⟪v i, b j - (p : K)⟫_ℂ = 0 := Submodule.inner_right_of_mem_orthogonal
-        (Submodule.le_topologicalClosure (Submodule.span ℂ (Set.range v)) (Submodule.subset_span ⟨i, rfl⟩))
-        (Submodule.sub_starProjection_mem_orthogonal (K := S) (b j))
-      change ⟪(bS i : K), (p : K)⟫_ℂ = ⟪v i, b j⟫_ℂ; rw [hbi]; rw [inner_sub_right] at horth; exact (sub_eq_zero.mp horth).symm
-    have hp_sq : ‖(p : K)‖ ^ 2 = 1 := (ENNReal.ofReal_eq_ofReal_iff (sq_nonneg _) zero_le_one).mp
-      (by simpa [hp j] using (parseval_tsum_enorm_null bS p hinner).symm)
-    have hpyth : ‖b j‖ ^ 2 = ‖(p : K)‖ ^ 2 + ‖b j - (p : K)‖ ^ 2 := by
-      have horth : ⟪(p : K), b j - (p : K)⟫_ℂ = 0 :=
-        Submodule.inner_right_of_mem_orthogonal p.2 (Submodule.sub_starProjection_mem_orthogonal (K := S) (b j))
-      conv_lhs => rw [show b j = (p : K) + (b j - (p : K)) by abel, norm_add_sq (𝕜 := ℂ), horth]; simp
-    have hdiff0 : b j - (p : K) = 0 := norm_eq_zero.mp (by nlinarith [b.orthonormal.1 j, norm_nonneg (b j - (p : K))])
-    rw [sub_eq_zero.mp hdiff0]; exact p.2
-  calc (⊤ : Submodule ℂ K) ≤ (Submodule.span ℂ (Set.range b)).topologicalClosure := by rw [b.dense_span]
-    _ ≤ S.topologicalClosure := Submodule.topologicalClosure_mono (Submodule.span_le.mpr (Set.range_subset_iff.mpr hbj_mem))
-    _ = S := hS_closed.submodule_topologicalClosure_eq
-
 private lemma exists_joint_measurable_unitary_cocycle_null
     {U' : PoincareCover →* (Lp K 2 lorentzNullMeasure →ₗᵢ[ℂ] Lp K 2 lorentzNullMeasure)}
     (hU'_cont : ∀ φ, Continuous fun A : SL2C => U' (poincareRot A) φ)
@@ -297,7 +225,7 @@ private lemma exists_joint_measurable_unitary_cocycle_null
       (∀ v : K, StronglyMeasurable fun p => αm p v) ∧ ∀ A : SL2C, ∀ᵐ q ∂lorentzNullMeasure, αm (A, q) = α A q := by
   classical
   let μ := lorentzNullMeasure; obtain ⟨w, b, _⟩ := exists_hilbertBasis ℂ K
-  have : Countable w := countable_of_orthonormal_null b.orthonormal; let _ : Encodable w := Encodable.ofCountable w
+  have : Countable w := countable_of_orthonormal b.orthonormal; let _ : Encodable w := Encodable.ofCountable w
   have hwave (i : w) : MemLp (fun q => nullWaveFn q • b i) 2 μ := by
     refine ⟨(continuous_nullWaveFn.smul continuous_const).aestronglyMeasurable, ?_⟩
     rw [eLpNorm_congr_norm_ae (g := nullWaveFn) (ae_of_all _ fun q => by rw [norm_smul, b.orthonormal.1 i, mul_one])]
@@ -328,7 +256,7 @@ private lemma exists_joint_measurable_unitary_cocycle_null
       exact MeasurableSet.iInter fun j => measurableSet_eq_fun
         (Measurable.tsum fun i => (((continuous_inner (𝕜 := ℂ)).comp_stronglyMeasurable ((hV_sm i).prodMk stronglyMeasurable_const)).enorm).pow_const 2) measurable_const
   let bp (p : SL2C × (Fin 3 → ℝ)) (hp : p ∈ Good) : HilbertBasis w ℂ K :=
-    HilbertBasis.mk (orthonormal_iff_ite.mpr hp.1) (orthonormal_complete_of_parseval_null b (orthonormal_iff_ite.mpr hp.1) hp.2)
+    HilbertBasis.mk (orthonormal_iff_ite.mpr hp.1) (orthonormal_complete_of_parseval b (orthonormal_iff_ite.mpr hp.1) hp.2)
   let αm : SL2C × (Fin 3 → ℝ) → (K ≃ₗᵢ[ℂ] K) := fun p => if hp : p ∈ Good then b.repr.trans (bp p hp).repr.symm else 1
   have hαm_on_good (p : SL2C × (Fin 3 → ℝ)) (hp : p ∈ Good) (v : K) : HasSum (fun i : w => b.repr v i • V i p) (αm p v) := by
     have h1 : αm p v = (bp p hp).repr.symm (b.repr v) := by simp [αm, hp]
@@ -343,14 +271,14 @@ private lemma exists_joint_measurable_unitary_cocycle_null
         stronglyMeasurable_const
     refine stronglyMeasurable_of_tendsto atTop hpart_sm (tendsto_pi_nhds.mpr fun p => ?_)
     by_cases hp : p ∈ Good
-    · simp only [part, if_pos hp]; exact hasSum_encodable_tendsto_null (hαm_on_good p hp v)
+    · simp only [part, if_pos hp]; exact hasSum_encodable_tendsto (hαm_on_good p hp v)
     · simp only [part, if_neg hp, αm, dif_neg hp, LinearIsometryEquiv.coe_one, id_eq]; exact tendsto_const_nhds
   · filter_upwards [ae_all_iff.mpr fun i => hV_ae i A] with q hq
     have hgood : (A, q) ∈ Good := by
       refine ⟨fun i j => by rw [hq i, hq j, (α A q).inner_map_map]; exact orthonormal_iff_ite.mp b.orthonormal i j, fun j => ?_⟩
       have hi (i : w) : ⟪b i, (α A q).symm (b j)⟫_ℂ = ⟪V i (A, q), b j⟫_ℂ := by
         rw [hq i]; conv_lhs => rw [← (α A q).inner_map_map (b i) ((α A q).symm (b j)), (α A q).apply_symm_apply]
-      rw [parseval_tsum_enorm_null b ((α A q).symm (b j)) hi, (α A q).symm.norm_map, b.orthonormal.1 j]; simp
+      rw [parseval_tsum_enorm b ((α A q).symm (b j)) hi, (α A q).symm.norm_map, b.orthonormal.1 j]; simp
     refine LinearIsometryEquiv.ext fun v => (hαm_on_good (A, q) hgood v).unique
       (((b.hasSum_repr v).map (α A q).toLinearIsometry.toContinuousLinearMap (α A q).continuous).congr_fun fun i => by simp [hq i])
 

@@ -160,26 +160,6 @@ theorem weightedHarmAction_pow_eq_one {m : ℕ} {ζ : Fin 3 → ℂ} (hζ : ∀ 
 
 /-! ### 2. Equivariant Trace Asymmetry & 6-Variable Generating Series -/
 
-private lemma trace_ker_add_codomain {V W : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
-    [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W] (D : V →ₗ[ℂ] W) (hD : Function.Surjective D)
-    (TV : V →ₗ[ℂ] V) (TW : W →ₗ[ℂ] W) (hcomm : D.comp TV = TW.comp D) (hinv : ∀ x ∈ LinearMap.ker D, TV x ∈ LinearMap.ker D) :
-    LinearMap.trace ℂ (LinearMap.ker D) (TV.restrict hinv) + LinearMap.trace ℂ W TW = LinearMap.trace ℂ V TV := by
-  obtain ⟨s, hs⟩ := D.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hD)
-  have hsy : ∀ y : W, D (s y) = y := fun y => by simpa using LinearMap.congr_fun hs y
-  let e : (LinearMap.ker D × W) ≃ₗ[ℂ] V :=
-    { toFun := fun p => p.1.1 + s p.2, invFun := fun v => (⟨v - s (D v), by rw [LinearMap.mem_ker, map_sub, hsy, sub_self]⟩, D v),
-      left_inv := fun ⟨⟨x, hx⟩, y⟩ => by rw [LinearMap.mem_ker] at hx; exact Prod.ext (Subtype.ext (by simp [hx, hsy])) (by simp [hx, hsy]),
-      right_inv := fun _ => by simp, map_add' := fun _ _ => by simp; abel, map_smul' := fun _ _ => by simp }
-  rw [(LinearMap.trace_conj' TV e.symm).symm]; let bK := Module.finBasis ℂ (LinearMap.ker D); let bW := Module.finBasis ℂ W
-  rw [LinearMap.trace_eq_matrix_trace ℂ (bK.prod bW), LinearMap.trace_eq_matrix_trace ℂ bK, LinearMap.trace_eq_matrix_trace ℂ bW,
-    Matrix.trace, Matrix.trace, Matrix.trace, Fintype.sum_sum_type]
-  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => ?_) (Finset.sum_congr rfl fun j _ => ?_)
-  · have hD0 : D (TV (bK i).1) = 0 := hinv _ (bK i).2
-    simp [Matrix.diag, LinearMap.toMatrix_apply, LinearEquiv.conj_apply, Module.Basis.prod_repr_inl,
-      show e (bK i, 0) = (bK i).1 by simp [e], show (e.symm (TV (bK i).1)).1 = TV.restrict hinv (bK i) from Subtype.ext (by simp [e, hD0])]
-  · have hDs : D (TV (s (bW j))) = TW (bW j) := by have h1 := LinearMap.congr_fun hcomm (s (bW j)); simp only [LinearMap.comp_apply] at h1; rw [h1, hsy]
-    simp [Matrix.diag, LinearMap.toMatrix_apply, LinearEquiv.conj_apply, e, hDs, Module.Basis.prod_repr_inr]
-
 /-- Exact weighted equivariant trace asymmetry on harmonic spinors `K_k^±`. -/
 theorem trace_weightedHarmAction_asymmetry {ζ : Fin 3 → ℂ} (hζ : ∀ i, ζ i ≠ 0) (u : ℂ) (k : ℕ) :
     LinearMap.trace ℂ (harmSpinor false k) (weightedHarmAction false hζ u k) -
@@ -198,8 +178,8 @@ theorem trace_weightedHarmAction_asymmetry {ζ : Fin 3 → ℂ} (hζ : ∀ i, ζ
       change LinearMap.trace ℂ (⊤ : Submodule ℂ (PolySpinorChiral s 0)) (weightedHarmAction s hζ u 0) = _; rw [← hc, LinearMap.trace_conj']
     rw [h0 false, h0 true, htr, htr, add_zero, ← weightedSpinPhase_supertrace ζ]; ring
   | succ k =>
-    have hP := trace_ker_add_codomain (diracChiral true k) (diracChiral_surjective true k) (weightedActionChiral true ζ u (k + 1)) (weightedActionChiral false ζ u k) (diracChiral_weighted_equivariant true hζ u k) (diracChiral_weighted_ker_inv true hζ u k)
-    have hN := trace_ker_add_codomain (diracChiral false k) (diracChiral_surjective false k) (weightedActionChiral false ζ u (k + 1)) (weightedActionChiral true ζ u k) (diracChiral_weighted_equivariant false hζ u k) (diracChiral_weighted_ker_inv false hζ u k)
+    have hP := DiracEtaHelpers.trace_ker_add_codomain (diracChiral true k) (diracChiral_surjective true k) (weightedActionChiral true ζ u (k + 1)) (weightedActionChiral false ζ u k) (diracChiral_weighted_equivariant true hζ u k) (diracChiral_weighted_ker_inv true hζ u k)
+    have hN := DiracEtaHelpers.trace_ker_add_codomain (diracChiral false k) (diracChiral_surjective false k) (weightedActionChiral false ζ u (k + 1)) (weightedActionChiral true ζ u k) (diracChiral_weighted_equivariant false hζ u k) (diracChiral_weighted_ker_inv false hζ u k)
     change LinearMap.trace ℂ (harmSpinor true (k + 1)) (weightedHarmAction true hζ u (k + 1)) + LinearMap.trace ℂ (PolySpinorChiral false k) (weightedActionChiral false ζ u k) = _ at hP
     change LinearMap.trace ℂ (harmSpinor false (k + 1)) (weightedHarmAction false hζ u (k + 1)) + LinearMap.trace ℂ (PolySpinorChiral true k) (weightedActionChiral true ζ u k) = _ at hN
     rw [htr, htr] at hP hN

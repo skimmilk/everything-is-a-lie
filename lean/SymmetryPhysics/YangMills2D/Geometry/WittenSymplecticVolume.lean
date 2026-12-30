@@ -118,7 +118,7 @@ theorem witten_symplectic_volume_bernoulli {g : ℕ} (hg : 2 ≤ g) :
 theorem wittenSymplecticVolumeRat_pos {g : ℕ} (hg : 2 ≤ g) : 0 < wittenSymplecticVolumeRat g := by
   exact_mod_cast (wittenSymplecticVolume_eq_rat hg ▸ wittenSymplecticVolume_pos hg)
 
-private lemma bernoulli_six : bernoulli 6 = 1 / 42 := by
+lemma bernoulli_six : bernoulli 6 = 1 / 42 := by
   rw [bernoulli_eq_bernoulli'_of_ne_one (by decide : 6 ≠ 1), bernoulli'_def]
   have h5 : bernoulli' 5 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by omega)
   have hc2 : Nat.choose 6 2 = 15 := by decide

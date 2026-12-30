@@ -14,6 +14,7 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.Data.Matrix.Basic
+import SymmetryPhysics.Topology.DiracEta.DiracEtaHelpers
 
 /-!
 # First-Principles 3D Lens Space `L(m; 1) = S³ / ℤ_m` Dirac Spectrum and `η`-Invariant
@@ -33,17 +34,11 @@ import Mathlib.Data.Matrix.Basic
 noncomputable section
 namespace SymmetryPhysics.Topology.LensSpace3DDiracEta
 open Complex Real Filter _root_.Topology Matrix MvPolynomial BigOperators
+open SymmetryPhysics.Topology.DiracEtaHelpers
 
 /-! ## Part 1: Euclidean `Cl(4)`, Algebraic Dirac Operator, and `S³` Harmonic Spinors -/
 
-def sigmaBlock : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ
-  | 0 => !![1, 0; 0, 1] | 1 => !![0, I; I, 0] | 2 => !![0, 1; -1, 0] | 3 => !![I, 0; 0, -I]
-def sigmaBarBlock : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ
-  | 0 => !![1, 0; 0, 1] | 1 => !![0, -I; -I, 0] | 2 => !![0, -1; 1, 0] | 3 => !![-I, 0; 0, I]
-private lemma sigma_anticomm (μ ν : Fin 4) :
-    sigmaBlock μ * sigmaBarBlock ν + sigmaBlock ν * sigmaBarBlock μ = (if μ = ν then (2 : ℂ) else 0) • 1 ∧
-    sigmaBarBlock μ * sigmaBlock ν + sigmaBarBlock ν * sigmaBlock μ = (if μ = ν then (2 : ℂ) else 0) • 1 := by
-  constructor <;> (fin_cases μ <;> fin_cases ν <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [sigmaBlock, sigmaBarBlock] <;> ring_nf)
+export SymmetryPhysics.Topology.DiracEtaHelpers (sigmaBlock sigmaBarBlock)
 
 /-- Explicit `4×4` Euclidean `Cl(4)` Clifford matrices `γ_μ = [[0, σ_μ], [σ̄_μ, 0]]`. -/
 def cliffordGamma (μ : Fin 4) : Matrix (Fin 4) (Fin 4) ℂ :=
@@ -247,36 +242,9 @@ theorem diracMinus_equivariant (θ : ℝ) (k : ℕ) : (diracMinus k).comp (gSpin
     have h2 := LinearMap.congr_fun (pderivHom_comp_gPoly θ 2 k) p; have h3 := LinearMap.congr_fun (pderivHom_comp_gPoly θ 3 k) q
     simp only [LinearMap.comp_apply, LinearMap.smul_apply] at h0 h1 h2 h3; refine Prod.ext ?_ ?_ <;> simp [diracMinus, gSpinPlus, gSpinMinus, h0, h1, h2, h3, smul_add, smul_smul, mul_comm]
 
-private lemma ker_inv_of_eq {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
-    {D : V →ₗ[ℂ] W} {gV : V →ₗ[ℂ] V} {gW : W →ₗ[ℂ] W} (heq : D.comp gV = gW.comp D) : ∀ x ∈ LinearMap.ker D, gV x ∈ LinearMap.ker D :=
-  fun x hx => by rw [LinearMap.mem_ker] at hx ⊢; have h := LinearMap.congr_fun heq x; simp only [LinearMap.comp_apply] at h; rw [h, hx, map_zero]
-
 /-- Restricted `U(1)` actions on `ker D_k⁺` and `ker D_k⁻`. -/
 def gKerPlus (θ : ℝ) (k : ℕ) : LinearMap.ker (diracPlus k) →ₗ[ℂ] LinearMap.ker (diracPlus k) := (gSpinPlus θ k).restrict (ker_inv_of_eq (diracPlus_equivariant θ k))
 def gKerMinus (θ : ℝ) (k : ℕ) : LinearMap.ker (diracMinus k) →ₗ[ℂ] LinearMap.ker (diracMinus k) := (gSpinMinus θ k).restrict (ker_inv_of_eq (diracMinus_equivariant θ k))
-
-private lemma trace_prodMap_eq {V W : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V] [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
-    (f : V →ₗ[ℂ] V) (g : W →ₗ[ℂ] W) : LinearMap.trace ℂ (V × W) (LinearMap.prodMap f g) = LinearMap.trace ℂ V f + LinearMap.trace ℂ W g := by
-  let bV := Module.finBasis ℂ V; let bW := Module.finBasis ℂ W
-  rw [LinearMap.trace_eq_matrix_trace ℂ (bV.prod bW), LinearMap.trace_eq_matrix_trace ℂ bV, LinearMap.trace_eq_matrix_trace ℂ bW, Matrix.trace, Matrix.trace, Matrix.trace, Fintype.sum_sum_type]
-  simp [Matrix.diag, LinearMap.toMatrix_apply, Module.Basis.prod_repr_inl, Module.Basis.prod_repr_inr]
-
-private lemma trace_restrict_add_of_surjective {V W : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V] [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
-    (D : V →ₗ[ℂ] W) (hD : Function.Surjective D) (gV : V →ₗ[ℂ] V) (gW : W →ₗ[ℂ] W) (heq : D.comp gV = gW.comp D) (hinv : ∀ x ∈ LinearMap.ker D, gV x ∈ LinearMap.ker D) :
-    LinearMap.trace ℂ (LinearMap.ker D) (gV.restrict hinv) + LinearMap.trace ℂ W gW = LinearMap.trace ℂ V gV := by
-  obtain ⟨s, hs⟩ := D.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hD)
-  have hsy : ∀ y : W, D (s y) = y := fun y => by simpa using LinearMap.congr_fun hs y
-  let e : (LinearMap.ker D × W) ≃ₗ[ℂ] V :=
-    { toFun := fun p => p.1.1 + s p.2, invFun := fun v => (⟨v - s (D v), by rw [LinearMap.mem_ker, map_sub, hsy, sub_self]⟩, D v),
-      left_inv := fun ⟨⟨x, hx⟩, y⟩ => by rw [LinearMap.mem_ker] at hx; exact Prod.ext (Subtype.ext (by simp [hx, hsy])) (by simp [hx, hsy]),
-      right_inv := fun _ => by simp, map_add' := fun _ _ => by simp; abel, map_smul' := fun _ _ => by simp }
-  rw [(LinearMap.trace_conj' gV e.symm).symm]; let bK := Module.finBasis ℂ (LinearMap.ker D); let bW := Module.finBasis ℂ W
-  rw [LinearMap.trace_eq_matrix_trace ℂ (bK.prod bW), LinearMap.trace_eq_matrix_trace ℂ bK, LinearMap.trace_eq_matrix_trace ℂ bW, Matrix.trace, Matrix.trace, Matrix.trace, Fintype.sum_sum_type]
-  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => ?_) (Finset.sum_congr rfl fun j _ => ?_)
-  · have hD0 : D (gV (bK i).1) = 0 := hinv _ (bK i).2
-    simp [Matrix.diag, LinearMap.toMatrix_apply, LinearEquiv.conj_apply, Module.Basis.prod_repr_inl, show e (bK i, 0) = (bK i).1 by simp [e], show (e.symm (gV (bK i).1)).1 = gV.restrict hinv (bK i) from Subtype.ext (by simp [e, hD0])]
-  · have hDs : D (gV (s (bW j))) = gW (bW j) := by have h1 := LinearMap.congr_fun heq (s (bW j)); simp only [LinearMap.comp_apply] at h1; rw [h1, hsy]
-    simp [Matrix.diag, LinearMap.toMatrix_apply, LinearEquiv.conj_apply, e, hDs, Module.Basis.prod_repr_inr]
 
 /-- `SU(2)` spin-`n/2` character `χ_{n/2}(z) = ∑_{j=0}^n z^{n - 2j}`. -/
 def su2Char (n : ℕ) (z : ℂ) : ℂ := ∑ j ∈ Finset.range (n + 1), z ^ ((n : ℤ) - 2 * j)
@@ -327,18 +295,13 @@ private lemma alg_trace_both (k : ℕ) {z : ℂ} (hz : z ≠ 0) :
       exact ⟨by push_cast at ihA hs1 hs0 hc1 ⊢; linear_combination ihA + (z⁻¹ + z) * hs1 - 2 * hs0 + ((k : ℂ) + 4) * hc1,
              by push_cast at ihB hs1 hs0 hc0 ⊢; linear_combination ihB + 2 * hs1 - (z⁻¹ + z) * hs0 - ((k : ℂ) + 3) * hc0⟩
 
-private lemma trace_ker_eq_top {V : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V] {K : Submodule ℂ V} (hK : K = ⊤) (g : V →ₗ[ℂ] V) (hinv : ∀ x ∈ K, g x ∈ K) :
-    LinearMap.trace ℂ K (g.restrict hinv) = LinearMap.trace ℂ V g := by
-  let e : K ≃ₗ[ℂ] V := (LinearEquiv.ofEq _ _ hK).trans Submodule.topEquiv
-  have hc := LinearMap.trace_conj' (g.restrict hinv) e; rw [show e.conj (g.restrict hinv) = g by ext; rfl] at hc; exact hc.symm
-
 /-- Exact equivariant traces of `g(θ)` on `ker D_k⁺` and `ker D_k⁻`. -/
 theorem trace_gKerPlus (θ : ℝ) (k : ℕ) : LinearMap.trace ℂ (LinearMap.ker (diracPlus k)) (gKerPlus θ k) = ((k + 1 : ℕ) : ℂ) * su2Char (k + 1) (Complex.exp (Complex.I * θ)) := by
   set z : ℂ := Complex.exp (Complex.I * θ); have hz : z ≠ 0 := Complex.exp_ne_zero _
   cases k with
   | zero => rw [gKerPlus, trace_ker_eq_top (by simp [diracPlus]), gSpinPlus, trace_prodMap_eq, map_smul, map_smul, trace_gPoly]; simp [polyTrace, su2Char, Finset.sum_range_succ, z, add_comm]
   | succ k =>
-    have h1 := eq_sub_of_add_eq (trace_restrict_add_of_surjective (diracPlus (k + 1)) (diracPlus_surjective k) (gSpinPlus θ (k + 1)) (gSpinMinus θ k) (diracPlus_equivariant θ (k + 1)) (ker_inv_of_eq (diracPlus_equivariant θ (k + 1))))
+    have h1 := eq_sub_of_add_eq (trace_ker_add_codomain (diracPlus (k + 1)) (diracPlus_surjective k) (gSpinPlus θ (k + 1)) (gSpinMinus θ k) (diracPlus_equivariant θ (k + 1)) (ker_inv_of_eq (diracPlus_equivariant θ (k + 1))))
     change LinearMap.trace ℂ _ (gKerPlus θ (k + 1)) = _ at h1; rw [h1, gSpinPlus, gSpinMinus, trace_prodMap_eq, trace_prodMap_eq, map_smul, map_smul, trace_gPoly]
     change z⁻¹ • polyTrace (k + 1) z + z • polyTrace (k + 1) z - (LinearMap.trace ℂ (HomPoly4 k) (gPoly θ k) + LinearMap.trace ℂ (HomPoly4 k) (gPoly θ k)) = _; rw [trace_gPoly]; simp only [smul_eq_mul]; rw [← (alg_trace_both k hz).1]; ring
 
@@ -347,7 +310,7 @@ theorem trace_gKerMinus (θ : ℝ) (k : ℕ) : LinearMap.trace ℂ (LinearMap.ke
   cases k with
   | zero => rw [gKerMinus, trace_ker_eq_top (by simp [diracMinus]), gSpinMinus, trace_prodMap_eq, trace_gPoly]; simp [polyTrace, su2Char]; norm_num
   | succ k =>
-    have h1 := eq_sub_of_add_eq (trace_restrict_add_of_surjective (diracMinus (k + 1)) (diracMinus_surjective k) (gSpinMinus θ (k + 1)) (gSpinPlus θ k) (diracMinus_equivariant θ (k + 1)) (ker_inv_of_eq (diracMinus_equivariant θ (k + 1))))
+    have h1 := eq_sub_of_add_eq (trace_ker_add_codomain (diracMinus (k + 1)) (diracMinus_surjective k) (gSpinMinus θ (k + 1)) (gSpinPlus θ k) (diracMinus_equivariant θ (k + 1)) (ker_inv_of_eq (diracMinus_equivariant θ (k + 1))))
     change LinearMap.trace ℂ _ (gKerMinus θ (k + 1)) = _ at h1; rw [h1, gSpinPlus, gSpinMinus, trace_prodMap_eq, trace_prodMap_eq, map_smul, map_smul, trace_gPoly]
     change polyTrace (k + 1) z + polyTrace (k + 1) z - (z⁻¹ • LinearMap.trace ℂ (HomPoly4 k) (gPoly θ k) + z • LinearMap.trace ℂ (HomPoly4 k) (gPoly θ k)) = _; rw [trace_gPoly]; simp only [smul_eq_mul]; rw [← (alg_trace_both k hz).2]; ring
 
@@ -420,9 +383,6 @@ theorem hasSum_s3DiracCharDiff (θ : ℝ) {t : ℝ} (ht : |t| < 1) : HasSum (fun
         have hzt2 : z - (t : ℂ) ≠ 0 := fun h => h1zit (by rw [← sub_eq_zero.mp h, inv_mul_cancel₀ hz, sub_self])
         rw [inv_eq_one_div z] at hzz h1zit ⊢; field_simp [hz, hzz, h1zt, h1zit, hz2, hzt2]; ring
       rwa [hterm, hval] at hdiff
-
-private lemma ioo_mem_nhdsWithin_Iio : Set.Ioo (0 : ℝ) 1 ∈ nhdsWithin (1 : ℝ) (Set.Iio 1) := by
-  rw [show Set.Ioo (0 : ℝ) 1 = Set.Iio 1 ∩ Set.Ioi 0 by ext x; simp [and_comm]]; exact inter_mem_nhdsWithin (Set.Iio 1) (Ioi_mem_nhds zero_lt_one)
 
 /-- Exact Abel limit `t → 1⁻` for any `θ` with `sin(θ / 2) ≠ 0`: `-1 / (2 sin²(θ / 2))`. -/
 theorem tendsto_s3DiracCharDiff_abel (θ : ℝ) (hsin : Real.sin (θ / 2) ≠ 0) :

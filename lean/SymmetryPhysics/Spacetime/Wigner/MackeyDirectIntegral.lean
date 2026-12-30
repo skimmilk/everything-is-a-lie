@@ -38,7 +38,7 @@ private lemma indMulOp_indicatorConstLp {E : Type*} [NormedAddCommGroup E] [Inne
     indicatorConstLp_coeFn (p := 2) (hs := ht.inter hBm) (hμs := ((measure_mono Set.inter_subset_right).trans_lt hBfin).ne) (c := v)] with q h1 h2 h3
   rw [h1, h3]; by_cases hqt : q ∈ t <;> by_cases hqb : q ∈ B <;> simp [Set.indicator, hqt, hqb, h2])
 
-private lemma indMulOp_indicatorConstLp_of_subset {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+lemma indMulOp_indicatorConstLp_of_subset {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     {μ : Measure (Fin 3 → ℝ)} {B t : Set (Fin 3 → ℝ)} (hBm : MeasurableSet B) (hBfin : μ B < ∞) (ht : MeasurableSet t) (htB : t ⊆ B) (v : E) :
     indicatorConstLp 2 ht ((measure_mono htB).trans_lt hBfin).ne v = indMulOp (E := E) μ t (indicatorConstLp 2 hBm hBfin.ne v) := by
   rw [indMulOp_indicatorConstLp hBm hBfin ht v]; refine Lp.ext ?_
